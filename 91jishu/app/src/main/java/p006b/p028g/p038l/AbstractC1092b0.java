@@ -1,0 +1,16 @@
+package p006b.p028g.p038l;
+
+import android.view.View;
+
+/* renamed from: b.g.l.b0 */
+/* loaded from: classes.dex */
+public interface AbstractC1092b0 {
+    /* renamed from: a */
+    void mo21809a(View view);
+
+    /* renamed from: b */
+    void mo21811b(View view);
+
+    /* renamed from: c */
+    void mo21808c(View view);
+}

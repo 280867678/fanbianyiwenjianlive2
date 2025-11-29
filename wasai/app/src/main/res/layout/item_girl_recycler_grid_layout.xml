@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.wasai.apk.view.Square4_3FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/default_back_small" android:scaleType="center" android:contentDescription="@null"/>
+    <ImageView android:id="@+id/head_iv" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null"/>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="13sp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/name_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginBottom="8dp" android:text="离子" android:maxLines="1" android:layout_weight="1"/>
+        <TextView android:textSize="13sp" android:textColor="@color/white" android:id="@+id/address_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5dp" android:layout_marginBottom="8dp" android:text="北京" android:maxLines="1" android:drawableLeft="@drawable/icon_dizi" android:drawablePadding="3dp"/>
+    </LinearLayout>
+</com.wasai.apk.view.Square4_3FrameLayout>

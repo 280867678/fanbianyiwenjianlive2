@@ -1,0 +1,13 @@
+package c.a.b.h.f;
+
+import c.a.b.h.e;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* loaded from: classes.dex */
+public class a extends e {
+    @Override // c.a.b.h.e
+    protected JSONObject a() throws JSONException {
+        return e.a("cashier", "main");
+    }
+}

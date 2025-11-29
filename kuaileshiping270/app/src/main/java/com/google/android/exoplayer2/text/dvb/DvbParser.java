@@ -1,0 +1,985 @@
+package com.google.android.exoplayer2.text.dvb;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.util.SparseArray;
+import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.text.Cue;
+import com.google.android.exoplayer2.util.Log;
+import com.google.android.exoplayer2.util.ParsableBitArray;
+import com.google.android.exoplayer2.util.Util;
+import com.tencent.smtt.sdk.TbsListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/* loaded from: classes6.dex */
+public final class DvbParser {
+    public static final int DATA_TYPE_24_TABLE_DATA = 32;
+    public static final int DATA_TYPE_28_TABLE_DATA = 33;
+    public static final int DATA_TYPE_2BP_CODE_STRING = 16;
+    public static final int DATA_TYPE_48_TABLE_DATA = 34;
+    public static final int DATA_TYPE_4BP_CODE_STRING = 17;
+    public static final int DATA_TYPE_8BP_CODE_STRING = 18;
+    public static final int DATA_TYPE_END_LINE = 240;
+    public static final int OBJECT_CODING_PIXELS = 0;
+    public static final int OBJECT_CODING_STRING = 1;
+    public static final int PAGE_STATE_NORMAL = 0;
+    public static final int REGION_DEPTH_4_BIT = 2;
+    public static final int REGION_DEPTH_8_BIT = 3;
+    public static final int SEGMENT_TYPE_CLUT_DEFINITION = 18;
+    public static final int SEGMENT_TYPE_DISPLAY_DEFINITION = 20;
+    public static final int SEGMENT_TYPE_OBJECT_DATA = 19;
+    public static final int SEGMENT_TYPE_PAGE_COMPOSITION = 16;
+    public static final int SEGMENT_TYPE_REGION_COMPOSITION = 17;
+    public static final String TAG = "DvbParser";
+    public static final byte[] defaultMap2To4 = {0, 7, 8, 15};
+    public static final byte[] defaultMap2To8 = {0, 119, -120, -1};
+    public static final byte[] defaultMap4To8 = {0, 17, 34, 51, 68, 85, 102, 119, -120, -103, -86, -69, -52, -35, -18, -1};
+    public Bitmap bitmap;
+    public final Paint defaultPaint;
+    public final Paint fillRegionPaint;
+    public final SubtitleService subtitleService;
+    public final Canvas canvas = new Canvas();
+    public final DisplayDefinition defaultDisplayDefinition = new DisplayDefinition(719, 575, 0, 719, 0, 575);
+    public final ClutDefinition defaultClutDefinition = new ClutDefinition(0, generateDefault2BitClutEntries(), generateDefault4BitClutEntries(), generateDefault8BitClutEntries());
+
+    /* loaded from: classes6.dex */
+    public static final class ClutDefinition {
+        public final int[] clutEntries2Bit;
+        public final int[] clutEntries4Bit;
+        public final int[] clutEntries8Bit;
+
+        /* renamed from: id */
+        public final int f1196id;
+
+        public ClutDefinition(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+            this.f1196id = i;
+            this.clutEntries2Bit = iArr;
+            this.clutEntries4Bit = iArr2;
+            this.clutEntries8Bit = iArr3;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class DisplayDefinition {
+        public final int height;
+        public final int horizontalPositionMaximum;
+        public final int horizontalPositionMinimum;
+        public final int verticalPositionMaximum;
+        public final int verticalPositionMinimum;
+        public final int width;
+
+        public DisplayDefinition(int i, int i2, int i3, int i4, int i5, int i6) {
+            this.width = i;
+            this.height = i2;
+            this.horizontalPositionMinimum = i3;
+            this.horizontalPositionMaximum = i4;
+            this.verticalPositionMinimum = i5;
+            this.verticalPositionMaximum = i6;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class ObjectData {
+        public final byte[] bottomFieldData;
+
+        /* renamed from: id */
+        public final int f1197id;
+        public final boolean nonModifyingColorFlag;
+        public final byte[] topFieldData;
+
+        public ObjectData(int i, boolean z, byte[] bArr, byte[] bArr2) {
+            this.f1197id = i;
+            this.nonModifyingColorFlag = z;
+            this.topFieldData = bArr;
+            this.bottomFieldData = bArr2;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class PageComposition {
+        public final SparseArray<PageRegion> regions;
+        public final int state;
+        public final int timeOutSecs;
+        public final int version;
+
+        public PageComposition(int i, int i2, int i3, SparseArray<PageRegion> sparseArray) {
+            this.timeOutSecs = i;
+            this.version = i2;
+            this.state = i3;
+            this.regions = sparseArray;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class PageRegion {
+        public final int horizontalAddress;
+        public final int verticalAddress;
+
+        public PageRegion(int i, int i2) {
+            this.horizontalAddress = i;
+            this.verticalAddress = i2;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class RegionComposition {
+        public final int clutId;
+        public final int depth;
+        public final boolean fillFlag;
+        public final int height;
+
+        /* renamed from: id */
+        public final int f1198id;
+        public final int levelOfCompatibility;
+        public final int pixelCode2Bit;
+        public final int pixelCode4Bit;
+        public final int pixelCode8Bit;
+        public final SparseArray<RegionObject> regionObjects;
+        public final int width;
+
+        public RegionComposition(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, SparseArray<RegionObject> sparseArray) {
+            this.f1198id = i;
+            this.fillFlag = z;
+            this.width = i2;
+            this.height = i3;
+            this.levelOfCompatibility = i4;
+            this.depth = i5;
+            this.clutId = i6;
+            this.pixelCode8Bit = i7;
+            this.pixelCode4Bit = i8;
+            this.pixelCode2Bit = i9;
+            this.regionObjects = sparseArray;
+        }
+
+        public void mergeFrom(RegionComposition regionComposition) {
+            SparseArray<RegionObject> sparseArray = regionComposition.regionObjects;
+            for (int i = 0; i < sparseArray.size(); i++) {
+                this.regionObjects.put(sparseArray.keyAt(i), sparseArray.valueAt(i));
+            }
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class RegionObject {
+        public final int backgroundPixelCode;
+        public final int foregroundPixelCode;
+        public final int horizontalPosition;
+        public final int provider;
+        public final int type;
+        public final int verticalPosition;
+
+        public RegionObject(int i, int i2, int i3, int i4, int i5, int i6) {
+            this.type = i;
+            this.provider = i2;
+            this.horizontalPosition = i3;
+            this.verticalPosition = i4;
+            this.foregroundPixelCode = i5;
+            this.backgroundPixelCode = i6;
+        }
+    }
+
+    /* loaded from: classes6.dex */
+    public static final class SubtitleService {
+        public final int ancillaryPageId;
+        @Nullable
+        public DisplayDefinition displayDefinition;
+        @Nullable
+        public PageComposition pageComposition;
+        public final int subtitlePageId;
+        public final SparseArray<RegionComposition> regions = new SparseArray<>();
+        public final SparseArray<ClutDefinition> cluts = new SparseArray<>();
+        public final SparseArray<ObjectData> objects = new SparseArray<>();
+        public final SparseArray<ClutDefinition> ancillaryCluts = new SparseArray<>();
+        public final SparseArray<ObjectData> ancillaryObjects = new SparseArray<>();
+
+        public SubtitleService(int i, int i2) {
+            this.subtitlePageId = i;
+            this.ancillaryPageId = i2;
+        }
+
+        public void reset() {
+            this.regions.clear();
+            this.cluts.clear();
+            this.objects.clear();
+            this.ancillaryCluts.clear();
+            this.ancillaryObjects.clear();
+            this.displayDefinition = null;
+            this.pageComposition = null;
+        }
+    }
+
+    public DvbParser(int i, int i2) {
+        Paint paint = new Paint();
+        this.defaultPaint = paint;
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        this.defaultPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        this.defaultPaint.setPathEffect(null);
+        Paint paint2 = new Paint();
+        this.fillRegionPaint = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        this.fillRegionPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OVER));
+        this.fillRegionPaint.setPathEffect(null);
+        this.subtitleService = new SubtitleService(i, i2);
+    }
+
+    public static byte[] buildClutMapTable(int i, int i2, ParsableBitArray parsableBitArray) {
+        byte[] bArr = new byte[i];
+        for (int i3 = 0; i3 < i; i3++) {
+            bArr[i3] = (byte) parsableBitArray.readBits(i2);
+        }
+        return bArr;
+    }
+
+    public static int[] generateDefault2BitClutEntries() {
+        return new int[]{0, -1, -16777216, -8421505};
+    }
+
+    public static int[] generateDefault4BitClutEntries() {
+        int[] iArr = new int[16];
+        iArr[0] = 0;
+        for (int i = 1; i < 16; i++) {
+            if (i < 8) {
+                iArr[i] = getColor(255, (i & 1) != 0 ? 255 : 0, (i & 2) != 0 ? 255 : 0, (i & 4) != 0 ? 255 : 0);
+            } else {
+                int i2 = 127;
+                int i3 = (i & 1) != 0 ? 127 : 0;
+                int i4 = (i & 2) != 0 ? 127 : 0;
+                if ((i & 4) == 0) {
+                    i2 = 0;
+                }
+                iArr[i] = getColor(255, i3, i4, i2);
+            }
+        }
+        return iArr;
+    }
+
+    public static int[] generateDefault8BitClutEntries() {
+        int[] iArr = new int[256];
+        iArr[0] = 0;
+        for (int i = 0; i < 256; i++) {
+            int i2 = 255;
+            if (i < 8) {
+                int i3 = (i & 1) != 0 ? 255 : 0;
+                int i4 = (i & 2) != 0 ? 255 : 0;
+                if ((i & 4) == 0) {
+                    i2 = 0;
+                }
+                iArr[i] = getColor(63, i3, i4, i2);
+            } else {
+                int i5 = i & 136;
+                int i6 = TbsListener.ErrorCode.NEEDDOWNLOAD_TRUE;
+                int i7 = 85;
+                if (i5 == 0) {
+                    int i8 = ((i & 1) != 0 ? 85 : 0) + ((i & 16) != 0 ? TbsListener.ErrorCode.NEEDDOWNLOAD_TRUE : 0);
+                    int i9 = ((i & 2) != 0 ? 85 : 0) + ((i & 32) != 0 ? TbsListener.ErrorCode.NEEDDOWNLOAD_TRUE : 0);
+                    if ((i & 4) == 0) {
+                        i7 = 0;
+                    }
+                    if ((i & 64) == 0) {
+                        i6 = 0;
+                    }
+                    iArr[i] = getColor(255, i8, i9, i7 + i6);
+                } else if (i5 != 8) {
+                    int i10 = 43;
+                    if (i5 == 128) {
+                        int i11 = ((i & 1) != 0 ? 43 : 0) + 127 + ((i & 16) != 0 ? 85 : 0);
+                        int i12 = ((i & 2) != 0 ? 43 : 0) + 127 + ((i & 32) != 0 ? 85 : 0);
+                        if ((i & 4) == 0) {
+                            i10 = 0;
+                        }
+                        int i13 = i10 + 127;
+                        if ((i & 64) == 0) {
+                            i7 = 0;
+                        }
+                        iArr[i] = getColor(255, i11, i12, i13 + i7);
+                    } else if (i5 == 136) {
+                        int i14 = ((i & 1) != 0 ? 43 : 0) + ((i & 16) != 0 ? 85 : 0);
+                        int i15 = ((i & 2) != 0 ? 43 : 0) + ((i & 32) != 0 ? 85 : 0);
+                        if ((i & 4) == 0) {
+                            i10 = 0;
+                        }
+                        if ((i & 64) == 0) {
+                            i7 = 0;
+                        }
+                        iArr[i] = getColor(255, i14, i15, i10 + i7);
+                    }
+                } else {
+                    int i16 = ((i & 1) != 0 ? 85 : 0) + ((i & 16) != 0 ? TbsListener.ErrorCode.NEEDDOWNLOAD_TRUE : 0);
+                    int i17 = ((i & 2) != 0 ? 85 : 0) + ((i & 32) != 0 ? TbsListener.ErrorCode.NEEDDOWNLOAD_TRUE : 0);
+                    if ((i & 4) == 0) {
+                        i7 = 0;
+                    }
+                    if ((i & 64) == 0) {
+                        i6 = 0;
+                    }
+                    iArr[i] = getColor(127, i16, i17, i7 + i6);
+                }
+            }
+        }
+        return iArr;
+    }
+
+    public static int getColor(int i, int i2, int i3, int i4) {
+        return (i << 24) | (i2 << 16) | (i3 << 8) | i4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0063 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0083 A[LOOP:0: B:3:0x0009->B:33:0x0083, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0082 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public static int paint2BitPixelCodeString(com.google.android.exoplayer2.util.ParsableBitArray r13, int[] r14, @androidx.annotation.Nullable byte[] r15, int r16, int r17, @androidx.annotation.Nullable android.graphics.Paint r18, android.graphics.Canvas r19) {
+        /*
+            r0 = r13
+            r1 = r17
+            r8 = r18
+            r9 = 0
+            r10 = r16
+            r2 = 0
+        L9:
+            r3 = 2
+            int r4 = r13.readBits(r3)
+            r5 = 1
+            if (r4 == 0) goto L14
+            r11 = r2
+        L12:
+            r12 = 1
+            goto L61
+        L14:
+            boolean r4 = r13.readBit()
+            r6 = 3
+            if (r4 == 0) goto L28
+            int r4 = r13.readBits(r6)
+            int r4 = r4 + r6
+            int r3 = r13.readBits(r3)
+        L24:
+            r11 = r2
+            r12 = r4
+            r4 = r3
+            goto L61
+        L28:
+            boolean r4 = r13.readBit()
+            if (r4 == 0) goto L31
+            r11 = r2
+            r4 = 0
+            goto L12
+        L31:
+            int r4 = r13.readBits(r3)
+            if (r4 == 0) goto L5e
+            if (r4 == r5) goto L5a
+            if (r4 == r3) goto L4e
+            if (r4 == r6) goto L41
+            r11 = r2
+            r4 = 0
+        L3f:
+            r12 = 0
+            goto L61
+        L41:
+            r4 = 8
+            int r4 = r13.readBits(r4)
+            int r4 = r4 + 29
+            int r3 = r13.readBits(r3)
+            goto L24
+        L4e:
+            r4 = 4
+            int r4 = r13.readBits(r4)
+            int r4 = r4 + 12
+            int r3 = r13.readBits(r3)
+            goto L24
+        L5a:
+            r11 = r2
+            r4 = 0
+            r12 = 2
+            goto L61
+        L5e:
+            r4 = 0
+            r11 = 1
+            goto L3f
+        L61:
+            if (r12 == 0) goto L7f
+            if (r8 == 0) goto L7f
+            if (r15 == 0) goto L69
+            r4 = r15[r4]
+        L69:
+            r2 = r14[r4]
+            r8.setColor(r2)
+            float r3 = (float) r10
+            float r4 = (float) r1
+            int r2 = r10 + r12
+            float r6 = (float) r2
+            int r2 = r1 + 1
+            float r7 = (float) r2
+            r2 = r19
+            r5 = r6
+            r6 = r7
+            r7 = r18
+            r2.drawRect(r3, r4, r5, r6, r7)
+        L7f:
+            int r10 = r10 + r12
+            if (r11 == 0) goto L83
+            return r10
+        L83:
+            r2 = r11
+            goto L9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.exoplayer2.text.dvb.DvbParser.paint2BitPixelCodeString(com.google.android.exoplayer2.util.ParsableBitArray, int[], byte[], int, int, android.graphics.Paint, android.graphics.Canvas):int");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0070 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0074  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x008e A[LOOP:0: B:3:0x0009->B:36:0x008e, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x008d A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public static int paint4BitPixelCodeString(com.google.android.exoplayer2.util.ParsableBitArray r13, int[] r14, @androidx.annotation.Nullable byte[] r15, int r16, int r17, @androidx.annotation.Nullable android.graphics.Paint r18, android.graphics.Canvas r19) {
+        /*
+            r0 = r13
+            r1 = r17
+            r8 = r18
+            r9 = 0
+            r10 = r16
+            r2 = 0
+        L9:
+            r3 = 4
+            int r4 = r13.readBits(r3)
+            r5 = 2
+            r6 = 1
+            if (r4 == 0) goto L16
+            r11 = r2
+        L13:
+            r12 = 1
+            goto L6e
+        L16:
+            boolean r4 = r13.readBit()
+            r7 = 3
+            if (r4 != 0) goto L2c
+            int r3 = r13.readBits(r7)
+            if (r3 == 0) goto L29
+            int r5 = r3 + 2
+            r11 = r2
+            r12 = r5
+            r4 = 0
+            goto L6e
+        L29:
+            r4 = 0
+            r11 = 1
+            goto L4d
+        L2c:
+            boolean r4 = r13.readBit()
+            if (r4 != 0) goto L3f
+            int r4 = r13.readBits(r5)
+            int r5 = r4 + 4
+            int r4 = r13.readBits(r3)
+        L3c:
+            r11 = r2
+            r12 = r5
+            goto L6e
+        L3f:
+            int r4 = r13.readBits(r5)
+            if (r4 == 0) goto L6b
+            if (r4 == r6) goto L67
+            if (r4 == r5) goto L5c
+            if (r4 == r7) goto L4f
+            r11 = r2
+            r4 = 0
+        L4d:
+            r12 = 0
+            goto L6e
+        L4f:
+            r4 = 8
+            int r4 = r13.readBits(r4)
+            int r5 = r4 + 25
+            int r4 = r13.readBits(r3)
+            goto L3c
+        L5c:
+            int r4 = r13.readBits(r3)
+            int r5 = r4 + 9
+            int r4 = r13.readBits(r3)
+            goto L3c
+        L67:
+            r11 = r2
+            r4 = 0
+            r12 = 2
+            goto L6e
+        L6b:
+            r11 = r2
+            r4 = 0
+            goto L13
+        L6e:
+            if (r12 == 0) goto L8a
+            if (r8 == 0) goto L8a
+            if (r15 == 0) goto L76
+            r4 = r15[r4]
+        L76:
+            r2 = r14[r4]
+            r8.setColor(r2)
+            float r3 = (float) r10
+            float r4 = (float) r1
+            int r2 = r10 + r12
+            float r5 = (float) r2
+            int r2 = r1 + 1
+            float r6 = (float) r2
+            r2 = r19
+            r7 = r18
+            r2.drawRect(r3, r4, r5, r6, r7)
+        L8a:
+            int r10 = r10 + r12
+            if (r11 == 0) goto L8e
+            return r10
+        L8e:
+            r2 = r11
+            goto L9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.exoplayer2.text.dvb.DvbParser.paint4BitPixelCodeString(com.google.android.exoplayer2.util.ParsableBitArray, int[], byte[], int, int, android.graphics.Paint, android.graphics.Canvas):int");
+    }
+
+    public static int paint8BitPixelCodeString(ParsableBitArray parsableBitArray, int[] iArr, @Nullable byte[] bArr, int i, int i2, @Nullable Paint paint, Canvas canvas) {
+        int i3;
+        boolean z;
+        int i4 = i;
+        boolean z2 = false;
+        while (true) {
+            byte readBits = parsableBitArray.readBits(8);
+            if (readBits != 0) {
+                z = z2;
+                i3 = 1;
+            } else if (!parsableBitArray.readBit()) {
+                int readBits2 = parsableBitArray.readBits(7);
+                if (readBits2 != 0) {
+                    z = z2;
+                    i3 = readBits2;
+                    readBits = 0;
+                } else {
+                    readBits = 0;
+                    z = true;
+                    i3 = 0;
+                }
+            } else {
+                z = z2;
+                i3 = parsableBitArray.readBits(7);
+                readBits = parsableBitArray.readBits(8);
+            }
+            if (!(i3 == 0 || paint == null)) {
+                if (bArr != null) {
+                    readBits = bArr[readBits];
+                }
+                paint.setColor(iArr[readBits]);
+                canvas.drawRect(i4, i2, i4 + i3, i2 + 1, paint);
+            }
+            i4 += i3;
+            if (z) {
+                return i4;
+            }
+            z2 = z;
+        }
+    }
+
+    public static void paintPixelDataSubBlock(byte[] bArr, int[] iArr, int i, int i2, int i3, @Nullable Paint paint, Canvas canvas) {
+        byte[] bArr2;
+        byte[] bArr3;
+        byte[] bArr4;
+        ParsableBitArray parsableBitArray = new ParsableBitArray(bArr);
+        int i4 = i2;
+        int i5 = i3;
+        byte[] bArr5 = null;
+        byte[] bArr6 = null;
+        byte[] bArr7 = null;
+        while (parsableBitArray.bitsLeft() != 0) {
+            int readBits = parsableBitArray.readBits(8);
+            if (readBits != 240) {
+                switch (readBits) {
+                    case 16:
+                        if (i == 3) {
+                            bArr3 = bArr5 == null ? defaultMap2To8 : bArr5;
+                        } else if (i == 2) {
+                            bArr3 = bArr7 == null ? defaultMap2To4 : bArr7;
+                        } else {
+                            bArr2 = null;
+                            i4 = paint2BitPixelCodeString(parsableBitArray, iArr, bArr2, i4, i5, paint, canvas);
+                            parsableBitArray.byteAlign();
+                            continue;
+                        }
+                        bArr2 = bArr3;
+                        i4 = paint2BitPixelCodeString(parsableBitArray, iArr, bArr2, i4, i5, paint, canvas);
+                        parsableBitArray.byteAlign();
+                        continue;
+                    case 17:
+                        if (i == 3) {
+                            bArr4 = bArr6 == null ? defaultMap4To8 : bArr6;
+                        } else {
+                            bArr4 = null;
+                        }
+                        i4 = paint4BitPixelCodeString(parsableBitArray, iArr, bArr4, i4, i5, paint, canvas);
+                        parsableBitArray.byteAlign();
+                        continue;
+                    case 18:
+                        i4 = paint8BitPixelCodeString(parsableBitArray, iArr, null, i4, i5, paint, canvas);
+                        continue;
+                    default:
+                        switch (readBits) {
+                            case 32:
+                                bArr7 = buildClutMapTable(4, 4, parsableBitArray);
+                                continue;
+                            case 33:
+                                bArr5 = buildClutMapTable(4, 8, parsableBitArray);
+                                continue;
+                            case 34:
+                                bArr6 = buildClutMapTable(16, 8, parsableBitArray);
+                                continue;
+                            default:
+                                continue;
+                        }
+                }
+            } else {
+                i5 += 2;
+                i4 = i2;
+            }
+        }
+    }
+
+    public static void paintPixelDataSubBlocks(ObjectData objectData, ClutDefinition clutDefinition, int i, int i2, int i3, @Nullable Paint paint, Canvas canvas) {
+        int[] iArr;
+        if (i == 3) {
+            iArr = clutDefinition.clutEntries8Bit;
+        } else if (i == 2) {
+            iArr = clutDefinition.clutEntries4Bit;
+        } else {
+            iArr = clutDefinition.clutEntries2Bit;
+        }
+        int[] iArr2 = iArr;
+        paintPixelDataSubBlock(objectData.topFieldData, iArr2, i, i2, i3, paint, canvas);
+        paintPixelDataSubBlock(objectData.bottomFieldData, iArr2, i, i2, i3 + 1, paint, canvas);
+    }
+
+    public static ClutDefinition parseClutDefinition(ParsableBitArray parsableBitArray, int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7 = 8;
+        int readBits = parsableBitArray.readBits(8);
+        parsableBitArray.skipBits(8);
+        int i8 = 2;
+        int i9 = i - 2;
+        int[] generateDefault2BitClutEntries = generateDefault2BitClutEntries();
+        int[] generateDefault4BitClutEntries = generateDefault4BitClutEntries();
+        int[] generateDefault8BitClutEntries = generateDefault8BitClutEntries();
+        while (i9 > 0) {
+            int readBits2 = parsableBitArray.readBits(i7);
+            int readBits3 = parsableBitArray.readBits(i7);
+            int i10 = i9 - 2;
+            int[] iArr = (readBits3 & 128) != 0 ? generateDefault2BitClutEntries : (readBits3 & 64) != 0 ? generateDefault4BitClutEntries : generateDefault8BitClutEntries;
+            if ((readBits3 & 1) != 0) {
+                i5 = parsableBitArray.readBits(i7);
+                i4 = parsableBitArray.readBits(i7);
+                i3 = parsableBitArray.readBits(i7);
+                i2 = parsableBitArray.readBits(i7);
+                i6 = i10 - 4;
+            } else {
+                i5 = parsableBitArray.readBits(6) << i8;
+                i4 = parsableBitArray.readBits(4) << 4;
+                i3 = parsableBitArray.readBits(4) << 4;
+                i2 = parsableBitArray.readBits(i8) << 6;
+                i6 = i10 - 2;
+            }
+            if (i5 == 0) {
+                i4 = 0;
+                i3 = 0;
+                i2 = 255;
+            }
+            i9 = i6;
+            double d = i5;
+            readBits = readBits;
+            double d2 = i4 - 128;
+            double d3 = i3 - 128;
+            iArr[readBits2] = getColor((byte) (255 - (i2 & 255)), Util.constrainValue((int) (d + (1.402d * d2)), 0, 255), Util.constrainValue((int) ((d - (0.34414d * d3)) - (d2 * 0.71414d)), 0, 255), Util.constrainValue((int) (d + (d3 * 1.772d)), 0, 255));
+            i7 = 8;
+            i8 = 2;
+        }
+        return new ClutDefinition(readBits, generateDefault2BitClutEntries, generateDefault4BitClutEntries, generateDefault8BitClutEntries);
+    }
+
+    public static DisplayDefinition parseDisplayDefinition(ParsableBitArray parsableBitArray) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        parsableBitArray.skipBits(4);
+        boolean readBit = parsableBitArray.readBit();
+        parsableBitArray.skipBits(3);
+        int readBits = parsableBitArray.readBits(16);
+        int readBits2 = parsableBitArray.readBits(16);
+        if (readBit) {
+            int readBits3 = parsableBitArray.readBits(16);
+            int readBits4 = parsableBitArray.readBits(16);
+            int readBits5 = parsableBitArray.readBits(16);
+            i = parsableBitArray.readBits(16);
+            i3 = readBits4;
+            i2 = readBits5;
+            i4 = readBits3;
+        } else {
+            i3 = readBits;
+            i = readBits2;
+            i4 = 0;
+            i2 = 0;
+        }
+        return new DisplayDefinition(readBits, readBits2, i4, i3, i2, i);
+    }
+
+    public static ObjectData parseObjectData(ParsableBitArray parsableBitArray) {
+        byte[] bArr;
+        int readBits = parsableBitArray.readBits(16);
+        parsableBitArray.skipBits(4);
+        int readBits2 = parsableBitArray.readBits(2);
+        boolean readBit = parsableBitArray.readBit();
+        parsableBitArray.skipBits(1);
+        byte[] bArr2 = null;
+        if (readBits2 == 1) {
+            parsableBitArray.skipBits(parsableBitArray.readBits(8) * 16);
+        } else if (readBits2 == 0) {
+            int readBits3 = parsableBitArray.readBits(16);
+            int readBits4 = parsableBitArray.readBits(16);
+            if (readBits3 > 0) {
+                bArr2 = new byte[readBits3];
+                parsableBitArray.readBytes(bArr2, 0, readBits3);
+            }
+            if (readBits4 > 0) {
+                bArr = new byte[readBits4];
+                parsableBitArray.readBytes(bArr, 0, readBits4);
+                return new ObjectData(readBits, readBit, bArr2, bArr);
+            }
+        }
+        bArr = bArr2;
+        return new ObjectData(readBits, readBit, bArr2, bArr);
+    }
+
+    public static PageComposition parsePageComposition(ParsableBitArray parsableBitArray, int i) {
+        int readBits = parsableBitArray.readBits(8);
+        int readBits2 = parsableBitArray.readBits(4);
+        int readBits3 = parsableBitArray.readBits(2);
+        parsableBitArray.skipBits(2);
+        int i2 = i - 2;
+        SparseArray sparseArray = new SparseArray();
+        while (i2 > 0) {
+            int readBits4 = parsableBitArray.readBits(8);
+            parsableBitArray.skipBits(8);
+            i2 -= 6;
+            sparseArray.put(readBits4, new PageRegion(parsableBitArray.readBits(16), parsableBitArray.readBits(16)));
+        }
+        return new PageComposition(readBits, readBits2, readBits3, sparseArray);
+    }
+
+    public static RegionComposition parseRegionComposition(ParsableBitArray parsableBitArray, int i) {
+        int i2;
+        int i3;
+        int readBits = parsableBitArray.readBits(8);
+        parsableBitArray.skipBits(4);
+        boolean readBit = parsableBitArray.readBit();
+        parsableBitArray.skipBits(3);
+        int i4 = 16;
+        int readBits2 = parsableBitArray.readBits(16);
+        int readBits3 = parsableBitArray.readBits(16);
+        int readBits4 = parsableBitArray.readBits(3);
+        int readBits5 = parsableBitArray.readBits(3);
+        int i5 = 2;
+        parsableBitArray.skipBits(2);
+        int readBits6 = parsableBitArray.readBits(8);
+        int readBits7 = parsableBitArray.readBits(8);
+        int readBits8 = parsableBitArray.readBits(4);
+        int readBits9 = parsableBitArray.readBits(2);
+        parsableBitArray.skipBits(2);
+        int i6 = i - 10;
+        SparseArray sparseArray = new SparseArray();
+        while (i6 > 0) {
+            int readBits10 = parsableBitArray.readBits(i4);
+            int readBits11 = parsableBitArray.readBits(i5);
+            int readBits12 = parsableBitArray.readBits(i5);
+            int readBits13 = parsableBitArray.readBits(12);
+            readBits9 = readBits9;
+            parsableBitArray.skipBits(4);
+            int readBits14 = parsableBitArray.readBits(12);
+            i6 -= 6;
+            if (readBits11 == 1 || readBits11 == 2) {
+                i6 -= 2;
+                i3 = parsableBitArray.readBits(8);
+                i2 = parsableBitArray.readBits(8);
+            } else {
+                i3 = 0;
+                i2 = 0;
+            }
+            sparseArray.put(readBits10, new RegionObject(readBits11, readBits12, readBits13, readBits14, i3, i2));
+            i5 = 2;
+            i4 = 16;
+        }
+        return new RegionComposition(readBits, readBit, readBits2, readBits3, readBits4, readBits5, readBits6, readBits7, readBits8, readBits9, sparseArray);
+    }
+
+    public static void parseSubtitlingSegment(ParsableBitArray parsableBitArray, SubtitleService subtitleService) {
+        RegionComposition regionComposition;
+        int readBits = parsableBitArray.readBits(8);
+        int readBits2 = parsableBitArray.readBits(16);
+        int readBits3 = parsableBitArray.readBits(16);
+        int bytePosition = parsableBitArray.getBytePosition() + readBits3;
+        if (readBits3 * 8 > parsableBitArray.bitsLeft()) {
+            Log.m968w(TAG, "Data field length exceeds limit");
+            parsableBitArray.skipBits(parsableBitArray.bitsLeft());
+            return;
+        }
+        switch (readBits) {
+            case 16:
+                if (readBits2 == subtitleService.subtitlePageId) {
+                    PageComposition pageComposition = subtitleService.pageComposition;
+                    PageComposition parsePageComposition = parsePageComposition(parsableBitArray, readBits3);
+                    if (parsePageComposition.state == 0) {
+                        if (!(pageComposition == null || pageComposition.version == parsePageComposition.version)) {
+                            subtitleService.pageComposition = parsePageComposition;
+                            break;
+                        }
+                    } else {
+                        subtitleService.pageComposition = parsePageComposition;
+                        subtitleService.regions.clear();
+                        subtitleService.cluts.clear();
+                        subtitleService.objects.clear();
+                        break;
+                    }
+                }
+                break;
+            case 17:
+                PageComposition pageComposition2 = subtitleService.pageComposition;
+                if (readBits2 == subtitleService.subtitlePageId && pageComposition2 != null) {
+                    RegionComposition parseRegionComposition = parseRegionComposition(parsableBitArray, readBits3);
+                    if (pageComposition2.state == 0 && (regionComposition = subtitleService.regions.get(parseRegionComposition.f1198id)) != null) {
+                        parseRegionComposition.mergeFrom(regionComposition);
+                    }
+                    subtitleService.regions.put(parseRegionComposition.f1198id, parseRegionComposition);
+                    break;
+                }
+                break;
+            case 18:
+                if (readBits2 != subtitleService.subtitlePageId) {
+                    if (readBits2 == subtitleService.ancillaryPageId) {
+                        ClutDefinition parseClutDefinition = parseClutDefinition(parsableBitArray, readBits3);
+                        subtitleService.ancillaryCluts.put(parseClutDefinition.f1196id, parseClutDefinition);
+                        break;
+                    }
+                } else {
+                    ClutDefinition parseClutDefinition2 = parseClutDefinition(parsableBitArray, readBits3);
+                    subtitleService.cluts.put(parseClutDefinition2.f1196id, parseClutDefinition2);
+                    break;
+                }
+                break;
+            case 19:
+                if (readBits2 != subtitleService.subtitlePageId) {
+                    if (readBits2 == subtitleService.ancillaryPageId) {
+                        ObjectData parseObjectData = parseObjectData(parsableBitArray);
+                        subtitleService.ancillaryObjects.put(parseObjectData.f1197id, parseObjectData);
+                        break;
+                    }
+                } else {
+                    ObjectData parseObjectData2 = parseObjectData(parsableBitArray);
+                    subtitleService.objects.put(parseObjectData2.f1197id, parseObjectData2);
+                    break;
+                }
+                break;
+            case 20:
+                if (readBits2 == subtitleService.subtitlePageId) {
+                    subtitleService.displayDefinition = parseDisplayDefinition(parsableBitArray);
+                    break;
+                }
+                break;
+        }
+        parsableBitArray.skipBytes(bytePosition - parsableBitArray.getBytePosition());
+    }
+
+    public List<Cue> decode(byte[] bArr, int i) {
+        int i2;
+        int i3;
+        SparseArray<RegionObject> sparseArray;
+        ParsableBitArray parsableBitArray = new ParsableBitArray(bArr, i);
+        while (parsableBitArray.bitsLeft() >= 48 && parsableBitArray.readBits(8) == 15) {
+            parseSubtitlingSegment(parsableBitArray, this.subtitleService);
+        }
+        SubtitleService subtitleService = this.subtitleService;
+        PageComposition pageComposition = subtitleService.pageComposition;
+        if (pageComposition == null) {
+            return Collections.emptyList();
+        }
+        DisplayDefinition displayDefinition = subtitleService.displayDefinition;
+        if (displayDefinition == null) {
+            displayDefinition = this.defaultDisplayDefinition;
+        }
+        Bitmap bitmap = this.bitmap;
+        if (!(bitmap != null && displayDefinition.width + 1 == bitmap.getWidth() && displayDefinition.height + 1 == this.bitmap.getHeight())) {
+            Bitmap createBitmap = Bitmap.createBitmap(displayDefinition.width + 1, displayDefinition.height + 1, Bitmap.Config.ARGB_8888);
+            this.bitmap = createBitmap;
+            this.canvas.setBitmap(createBitmap);
+        }
+        ArrayList arrayList = new ArrayList();
+        SparseArray<PageRegion> sparseArray2 = pageComposition.regions;
+        for (int i4 = 0; i4 < sparseArray2.size(); i4++) {
+            this.canvas.save();
+            PageRegion valueAt = sparseArray2.valueAt(i4);
+            RegionComposition regionComposition = this.subtitleService.regions.get(sparseArray2.keyAt(i4));
+            int i5 = valueAt.horizontalAddress + displayDefinition.horizontalPositionMinimum;
+            int i6 = valueAt.verticalAddress + displayDefinition.verticalPositionMinimum;
+            this.canvas.clipRect(i5, i6, Math.min(regionComposition.width + i5, displayDefinition.horizontalPositionMaximum), Math.min(regionComposition.height + i6, displayDefinition.verticalPositionMaximum));
+            ClutDefinition clutDefinition = this.subtitleService.cluts.get(regionComposition.clutId);
+            if (clutDefinition == null && (clutDefinition = this.subtitleService.ancillaryCluts.get(regionComposition.clutId)) == null) {
+                clutDefinition = this.defaultClutDefinition;
+            }
+            SparseArray<RegionObject> sparseArray3 = regionComposition.regionObjects;
+            int i7 = 0;
+            while (i7 < sparseArray3.size()) {
+                int keyAt = sparseArray3.keyAt(i7);
+                RegionObject valueAt2 = sparseArray3.valueAt(i7);
+                ObjectData objectData = this.subtitleService.objects.get(keyAt);
+                ObjectData objectData2 = objectData == null ? this.subtitleService.ancillaryObjects.get(keyAt) : objectData;
+                if (objectData2 != null) {
+                    i3 = i7;
+                    sparseArray = sparseArray3;
+                    paintPixelDataSubBlocks(objectData2, clutDefinition, regionComposition.depth, valueAt2.horizontalPosition + i5, i6 + valueAt2.verticalPosition, objectData2.nonModifyingColorFlag ? null : this.defaultPaint, this.canvas);
+                } else {
+                    i3 = i7;
+                    sparseArray = sparseArray3;
+                }
+                i7 = i3 + 1;
+                sparseArray3 = sparseArray;
+            }
+            if (regionComposition.fillFlag) {
+                int i8 = regionComposition.depth;
+                if (i8 == 3) {
+                    i2 = clutDefinition.clutEntries8Bit[regionComposition.pixelCode8Bit];
+                } else if (i8 == 2) {
+                    i2 = clutDefinition.clutEntries4Bit[regionComposition.pixelCode4Bit];
+                } else {
+                    i2 = clutDefinition.clutEntries2Bit[regionComposition.pixelCode2Bit];
+                }
+                this.fillRegionPaint.setColor(i2);
+                this.canvas.drawRect(i5, i6, regionComposition.width + i5, regionComposition.height + i6, this.fillRegionPaint);
+            }
+            Bitmap createBitmap2 = Bitmap.createBitmap(this.bitmap, i5, i6, regionComposition.width, regionComposition.height);
+            int i9 = displayDefinition.width;
+            float f = i5 / i9;
+            int i10 = displayDefinition.height;
+            arrayList.add(new Cue(createBitmap2, f, 0, i6 / i10, 0, regionComposition.width / i9, regionComposition.height / i10));
+            this.canvas.drawColor(0, PorterDuff.Mode.CLEAR);
+            this.canvas.restore();
+        }
+        return Collections.unmodifiableList(arrayList);
+    }
+
+    public void reset() {
+        this.subtitleService.reset();
+    }
+}

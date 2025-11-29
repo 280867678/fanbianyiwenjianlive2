@@ -1,0 +1,88 @@
+package p063c.p064a.p065a.p066a.p071e;
+
+import com.alibaba.android.arouter.facade.template.ILogger;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionHandler;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import p063c.p064a.p065a.p066a.p070d.C1385a;
+import p063c.p064a.p065a.p066a.p072f.C1401e;
+
+/* renamed from: c.a.a.a.e.b */
+/* loaded from: classes.dex */
+public class C1392b extends ThreadPoolExecutor {
+
+    /* renamed from: a */
+    private static final int f6464a;
+
+    /* renamed from: b */
+    private static final int f6465b;
+
+    /* renamed from: c */
+    private static final int f6466c;
+
+    /* renamed from: d */
+    private static volatile C1392b f6467d;
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* renamed from: c.a.a.a.e.b$a */
+    /* loaded from: classes.dex */
+    public class RejectedExecutionHandlerC1393a implements RejectedExecutionHandler {
+        RejectedExecutionHandlerC1393a() {
+        }
+
+        @Override // java.util.concurrent.RejectedExecutionHandler
+        public void rejectedExecution(Runnable runnable, ThreadPoolExecutor threadPoolExecutor) {
+            C1385a.f6439c.error(ILogger.defaultTag, "Task rejected, too many task!");
+        }
+    }
+
+    static {
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        f6464a = availableProcessors;
+        int i = availableProcessors + 1;
+        f6465b = i;
+        f6466c = i;
+    }
+
+    private C1392b(int i, int i2, long j, TimeUnit timeUnit, BlockingQueue<Runnable> blockingQueue, ThreadFactory threadFactory) {
+        super(i, i2, j, timeUnit, blockingQueue, threadFactory, new RejectedExecutionHandlerC1393a());
+    }
+
+    /* renamed from: a */
+    public static C1392b m21877a() {
+        if (f6467d == null) {
+            synchronized (C1392b.class) {
+                if (f6467d == null) {
+                    f6467d = new C1392b(f6465b, f6466c, 30L, TimeUnit.SECONDS, new ArrayBlockingQueue(64), new ThreadFactoryC1394c());
+                }
+            }
+        }
+        return f6467d;
+    }
+
+    @Override // java.util.concurrent.ThreadPoolExecutor
+    protected void afterExecute(Runnable runnable, Throwable th) {
+        super.afterExecute(runnable, th);
+        if (th == null && (runnable instanceof Future)) {
+            try {
+                ((Future) runnable).get();
+            } catch (InterruptedException unused) {
+                Thread.currentThread().interrupt();
+            } catch (CancellationException e) {
+                th = e;
+            } catch (ExecutionException e2) {
+                th = e2.getCause();
+            }
+        }
+        if (th != null) {
+            ILogger iLogger = C1385a.f6439c;
+            iLogger.warning(ILogger.defaultTag, "Running task appeared exception! Thread [" + Thread.currentThread().getName() + "], because [" + th.getMessage() + "]\n" + C1401e.m21864a(th.getStackTrace()));
+        }
+    }
+}

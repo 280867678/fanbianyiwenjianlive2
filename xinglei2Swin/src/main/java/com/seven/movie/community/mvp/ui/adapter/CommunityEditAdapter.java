@@ -1,0 +1,151 @@
+package com.seven.movie.community.mvp.ui.adapter;
+
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.UnderlineSpan;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.core.content.ContextCompat;
+import com.jess.arms.integration.AppManager;
+import com.seven.movie.common.helper.HEditHelper;
+import com.seven.movie.common.mvp.model.entity.HEditBean;
+import com.seven.movie.commonres.recyclerview.HLWBaseAdapter;
+import com.seven.movie.commonres.recyclerview.HLWBaseViewHolder;
+import com.seven.movie.commonsdk.core.RouterHub.DialogComponent;
+import com.seven.movie.commonservice.dialog.service.PopupWindowService;
+import com.seven.movie.commonservice.utils.ARouterUtils;
+import com.seven.movie.community.R;
+import com.seven.movie.community.mvp.model.entity.rep.PageEditRep;
+import com.seven.movie.community.mvp.ui.widget.CommunityEditItemView;
+import com.seven.movie.community.mvp.ui.widget.CommunityItemView;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\u0018\u00002\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u0002\u0012\u0004\u0012\u00020\u00040\u0001B\u000f\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\u001e\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00042\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00030\u0002H\u0014J\u0012\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aH\u0002J\u0018\u0010\u001b\u001a\u00020\u00182\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\u000e\u0010 \u001a\u00020\u00142\u0006\u0010\u0005\u001a\u00020\u0006J\u0014\u0010!\u001a\u00020\u00142\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tJ\u0010\u0010\"\u001a\u00020\u00142\u0006\u0010#\u001a\u00020\u001aH\u0002R\u0016\u0010\b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\tX\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u00020\u0006X\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0005\u0010\u000b\"\u0004\b\f\u0010\u0007R\u001c\u0010\r\u001a\u0004\u0018\u00010\u000eX\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012¨\u0006$"}, d2 = {"Lcom/seven/movie/community/mvp/ui/adapter/CommunityEditAdapter;", "Lcom/seven/movie/commonres/recyclerview/HLWBaseAdapter;", "Lcom/seven/movie/common/mvp/model/entity/HEditBean;", "Lcom/seven/movie/community/mvp/model/entity/rep/PageEditRep;", "Lcom/seven/movie/commonres/recyclerview/HLWBaseViewHolder;", "isCanGotoDetail", "", "(Z)V", "hEditHelper", "Lcom/seven/movie/common/helper/HEditHelper;", "", "()Z", "setCanGotoDetail", "popupWindowService", "Lcom/seven/movie/commonservice/dialog/service/PopupWindowService;", "getPopupWindowService", "()Lcom/seven/movie/commonservice/dialog/service/PopupWindowService;", "setPopupWindowService", "(Lcom/seven/movie/commonservice/dialog/service/PopupWindowService;)V", "convert", "", "holder", "model", "getReasonText", "Landroid/text/SpannableString;", "auditRefuseMsg", "", "getStatusText", "context", "Landroid/content/Context;", "postsStatus", "", "setIsCanGoDetail", "sethEditHelper", "showConfuseReason", "reason", "module_community_hlwRelease"}, k = 1, mv = {1, 4, 0})
+public final class CommunityEditAdapter extends HLWBaseAdapter<HEditBean<PageEditRep>, HLWBaseViewHolder> {
+    private HEditHelper<Object> hEditHelper;
+    private boolean isCanGotoDetail;
+    @Nullable
+    private PopupWindowService popupWindowService;
+
+    public CommunityEditAdapter() {
+        this(false, 1, null);
+    }
+
+    public CommunityEditAdapter(boolean z) {
+        super(R.layout.item_community_edit);
+        this.isCanGotoDetail = z;
+    }
+
+    public /* synthetic */ CommunityEditAdapter(boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        if ((i & 1) != 0) {
+            z = false;
+        }
+        this(z);
+    }
+
+    public final boolean isCanGotoDetail() {
+        return this.isCanGotoDetail;
+    }
+
+    public final void setCanGotoDetail(boolean z) {
+        this.isCanGotoDetail = z;
+    }
+
+    @Nullable
+    public final PopupWindowService getPopupWindowService() {
+        return this.popupWindowService;
+    }
+
+    public final void setPopupWindowService(@Nullable PopupWindowService popupWindowService) {
+        this.popupWindowService = popupWindowService;
+    }
+
+    public final void sethEditHelper(@NotNull HEditHelper<Object> hEditHelper) {
+        Intrinsics.checkNotNullParameter(hEditHelper, "hEditHelper");
+        this.hEditHelper = hEditHelper;
+    }
+
+    public final void setIsCanGoDetail(boolean z) {
+        this.isCanGotoDetail = z;
+    }
+
+    protected void convert(@NotNull HLWBaseViewHolder hLWBaseViewHolder, @NotNull HEditBean<PageEditRep> hEditBean) {
+        Intrinsics.checkNotNullParameter(hLWBaseViewHolder, "holder");
+        Intrinsics.checkNotNullParameter(hEditBean, "model");
+        View view = hLWBaseViewHolder.getView(R.id.img_edit);
+        Intrinsics.checkNotNullExpressionValue(view, "holder.getView(R.id.img_edit)");
+        ImageView imageView = (ImageView) view;
+        HEditHelper hEditHelper = this.hEditHelper;
+        if (hEditHelper != null) {
+            hEditHelper.bindItemView(imageView, hEditBean);
+        }
+        View view2 = hLWBaseViewHolder.getView(R.id.ll_view);
+        Intrinsics.checkNotNullExpressionValue(view2, "holder.getView(R.id.ll_view)");
+        hLWBaseViewHolder = hLWBaseViewHolder.getView(R.id.civ_community_item);
+        Intrinsics.checkNotNullExpressionValue(hLWBaseViewHolder, "holder.getView(R.id.civ_community_item)");
+        CommunityItemView communityItemView = (CommunityEditItemView) hLWBaseViewHolder;
+        communityItemView.setMovieClick(this.isCanGotoDetail);
+        CommunityItemView.bindData$default(communityItemView, ((PageEditRep) hEditBean.getData()).convertPageResponse(), false, false, false, 0, 28, null);
+        if (!this.isCanGotoDetail) {
+            TextView textStatus = communityItemView.getTextStatus();
+            Context context = communityItemView.getContext();
+            Intrinsics.checkNotNullExpressionValue(context, "communityItemView.context");
+            textStatus.setText(getStatusText(context, ((PageEditRep) hEditBean.getData()).getPostsStatus()));
+            communityItemView.getTextReason().setText(getReasonText(((PageEditRep) hEditBean.getData()).getAuditRefushMsg()));
+            communityItemView.getTextReason().setOnClickListener(new CommunityEditAdapter$convert$1(this, hEditBean));
+        }
+        communityItemView.setReasonVisible(this.isCanGotoDetail ^ 1);
+        view2.setOnClickListener(new CommunityEditAdapter$convert$2(this, imageView, hEditBean, 1000));
+    }
+
+    private final void showConfuseReason(String str) {
+        if (this.popupWindowService == null) {
+            this.popupWindowService = (PopupWindowService) ARouterUtils.convertServiceForUri(DialogComponent.POPUP_WINDOW_SERVICE);
+        }
+        PopupWindowService popupWindowService = this.popupWindowService;
+        if (popupWindowService != null) {
+            AppManager appManager = AppManager.getAppManager();
+            Intrinsics.checkNotNullExpressionValue(appManager, "AppManager.getAppManager()");
+            String str2 = str;
+            popupWindowService.centerPopupOneConfirm(appManager.getTopActivity(), str2, "确定", CommunityEditAdapter$showConfuseReason$1.INSTANCE, false, false);
+        }
+    }
+
+    private final SpannableString getReasonText(String str) {
+        if (TextUtils.isEmpty(str) != null) {
+            return new SpannableString("");
+        }
+        str = new SpannableString("查看原因");
+        str.setSpan(new UnderlineSpan(), 0, 4, 17);
+        return str;
+    }
+
+    private final SpannableString getStatusText(Context context, int i) {
+        if (i == 0) {
+            i = new SpannableString("已删除");
+            i.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.text_66)), 0, 3, 17);
+            return i;
+        } else if (i == 1) {
+            i = new SpannableString("审核中");
+            i.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.color_system1)), 0, 3, 17);
+            return i;
+        } else if (i == 2) {
+            i = new SpannableString("审核不通过");
+            i.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.text_66)), 0, 5, 17);
+            return i;
+        } else if (i != 4) {
+            return new SpannableString("");
+        } else {
+            i = new SpannableString("已下架");
+            i.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.text_66)), 0, 3, 17);
+            return i;
+        }
+    }
+}

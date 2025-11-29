@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/sv_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@+id/fake_status_bar" android:background="#3a3a3a" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height"/>
+        <RelativeLayout android:background="#3a3a3a" android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+            <ImageView android:id="@+id/back_img" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:src="@drawable/video_back" android:scaleType="center" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_10" android:layout_alignParentStart="true"/>
+            <TextView android:textColor="@color/desc" android:id="@+id/record" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_11" android:text="@string/txt_income_detail" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+            <TextView android:textColor="@color/pic_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/member_recharge" android:layout_centerInParent="true" style="@style/tab_title"/>
+        </RelativeLayout>
+        <RelativeLayout android:background="#3a3a3a" android:layout_width="match_parent" android:layout_height="@dimen/dp_108">
+            <ImageView android:id="@+id/iv_vip_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_92" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="@dimen/dp_16" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/card_default"/>
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/user_icon" android:layout_width="@dimen/dp_44" android:layout_height="@dimen/dp_44" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_40" android:src="@drawable/mine_default_head"/>
+            <TextView android:textColor="@color/pic_text" android:id="@+id/user_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="xxx" android:layout_alignTop="@+id/user_icon" android:layout_marginStart="@dimen/dimen_10" android:layout_toEndOf="@+id/user_icon" style="@style/subtitle2"/>
+            <TextView android:textColor="@color/pic_text" android:id="@+id/user_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="xxx" android:layout_below="@+id/user_name" android:layout_marginStart="@dimen/dimen_10" android:layout_toEndOf="@+id/user_icon" style="@style/desc2"/>
+            <ImageView android:id="@+id/iv_vip_marker" android:layout_width="@dimen/dp_56" android:layout_height="@dimen/dp_56" android:layout_marginTop="@dimen/dp_34" android:src="@drawable/vip_gray_select1" android:layout_marginEnd="@dimen/dp_30" android:layout_alignParentEnd="true"/>
+            <TextView android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" android:layout_alignParentBottom="true"/>
+        </RelativeLayout>
+        <LinearLayout android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_13">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:text="购买会员" style="@style/title2"/>
+                <TextView android:gravity="center" android:id="@+id/tv_check_order" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="订单查询" android:drawableEnd="@drawable/common_icon_more_right" android:layout_marginEnd="@dimen/dimen_10" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <TextView android:textColor="#dfa05b" android:id="@+id/tv_package_desc" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_10" style="@style/desc3"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_membership_package" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="@dimen/dimen_17" android:layout_marginRight="@dimen/dp_12" android:overScrollMode="never"/>
+            <TextView android:gravity="center" android:id="@+id/tv_buy_vip" android:background="@drawable/shape_30_theme" android:paddingTop="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dp_30" android:layout_marginRight="@dimen/dp_16" android:text="立即购买" style="@style/title2"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_34" android:text="会员权益" android:layout_marginStart="@dimen/dp_16" style="@style/title2"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview_vip_permission" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_18" android:layout_marginStart="@dimen/dimen_20" android:layout_marginEnd="@dimen/dimen_20"/>
+            <TextView android:background="@color/background" android:layout_width="match_parent" android:layout_height="@dimen/dimen_10" android:layout_marginTop="@dimen/dimen_22"/>
+            <TextView android:gravity="center_vertical" android:id="@+id/tv_help" android:layout_width="match_parent" android:layout_height="@dimen/dimen_49" android:text="充值帮助" android:drawablePadding="@dimen/dp_12" android:drawableEnd="@drawable/common_icon_more_right" android:paddingStart="@dimen/dp_12" style="@style/title2"/>
+            <TextView android:background="@color/background" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <TextView android:gravity="center_vertical" android:id="@+id/tv_feedback" android:layout_width="match_parent" android:layout_height="@dimen/dimen_49" android:text="充值反馈" android:drawablePadding="@dimen/dp_12" android:drawableEnd="@drawable/common_icon_more_right" android:paddingStart="@dimen/dp_12" style="@style/title2"/>
+            <TextView android:background="@color/background" android:layout_width="match_parent" android:layout_height="@dimen/dp_130"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

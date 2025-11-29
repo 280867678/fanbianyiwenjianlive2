@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/content_ll" android:background="@drawable/selector_charge_item_background" android:layout_width="106dp" android:layout_height="62dp" android:layout_marginTop="10dp" android:layout_centerHorizontal="true">
+        <TextView android:textSize="17sp" android:textColor="@drawable/selector_gold_item_text_color" android:id="@+id/money_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero"/>
+        <TextView android:textSize="13sp" android:textColor="@drawable/selector_gold_item_text_color" android:id="@+id/gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero"/>
+    </LinearLayout>
+</RelativeLayout>

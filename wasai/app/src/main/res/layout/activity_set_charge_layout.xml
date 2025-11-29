@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true">
+        <RelativeLayout android:id="@+id/video_chat_rl" android:padding="14dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/video_chat" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/video_chat_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <RelativeLayout android:id="@+id/audio_rl" android:padding="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/audio_chat_gold" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/audio_chat_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <RelativeLayout android:id="@+id/text_rl" android:padding="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/text_private_chat" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/text_chat_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <RelativeLayout android:id="@+id/phone_rl" android:padding="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/see_phone_gold" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/phone_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <RelativeLayout android:id="@+id/we_chat_rl" android:padding="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/see_we_chat_gold" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/we_chat_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <RelativeLayout android:id="@+id/qq_rl" android:padding="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/see_qq_gold" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_right_text" android:id="@+id/qq_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="7dp" android:drawableEnd="@drawable/icon_right_arrow" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:visibility="gone" android:layout_marginStart="14dp" style="@style/HorizontalDivideLine"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/submit_tv" android:background="@drawable/bg_send_all_btn" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="40dp" android:text="@string/submit" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+    </LinearLayout>
+</RelativeLayout>

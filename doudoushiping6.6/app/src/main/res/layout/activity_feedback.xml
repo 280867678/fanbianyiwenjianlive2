@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" style="@style/root">
+    <include layout="@layout/activity_title"/>
+    <com.one.cucumber.p292ui.usernotification.ViewPagerIndicator_Fix android:orientation="horizontal" android:id="@+id/id_indication" android:layout_width="match_parent" android:layout_height="@dimen/dp_50"/>
+    <android.support.p019v4.view.ViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

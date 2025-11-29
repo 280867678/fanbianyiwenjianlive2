@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="15dp">
+        <TextView android:textSize="15sp" android:textColor="@color/black_text" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_to"/>
+        <TextView android:textSize="15sp" android:textColor="@color/black_3f3b48" android:layout_gravity="right" android:id="@+id/copy_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:text="@string/copy_link"/>
+    </FrameLayout>
+    <View style="@style/HorizontalDivideLine"/>
+    <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <View style="@style/HorizontalDivideLine"/>
+    <TextView android:textSize="15sp" android:textColor="@color/gray_666666" android:gravity="center_horizontal" android:id="@+id/cancel_tv" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/cancel"/>
+</LinearLayout>

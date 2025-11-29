@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:id="@+id/back_img" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:layout_marginLeft="@dimen/dp_10" android:src="@drawable/icon_back" android:scaleType="center" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pay_txt_agency_order_inquiry" android:layout_centerInParent="true" style="@style/tab_title"/>
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/pay_record_recycler" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="40dp"/>
+        <TextView android:gravity="center" android:id="@+id/tv_des_show" android:background="@color/color_F6F8F9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="40dp" android:text="仅展示最近7天的10条数据" android:layout_alignParentBottom="true" style="@style/desc3"/>
+    </RelativeLayout>
+</LinearLayout>

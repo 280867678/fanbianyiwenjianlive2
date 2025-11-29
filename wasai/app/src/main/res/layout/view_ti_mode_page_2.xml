@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:background="@color/ti_bg_panel_content" android:layout_width="match_parent" android:layout_height="225dp">
+    <cn.tillusory.tiui.custom.DrawableTextView android:textSize="12sp" android:textColor="@color/ti_unselected" android:gravity="center" android:id="@+id/quick_beauty" android:layout_width="50dp" android:layout_height="70dp" android:text="@string/quick_beauty" android:drawablePadding="19dp" app:dt_top_drawable="@drawable/ic_ti_mode_quick_beauty" app:dt_top_height="32dp" app:dt_top_width="32dp"/>
+    <cn.tillusory.tiui.custom.DrawableTextView android:textSize="12sp" android:textColor="@color/ti_unselected" android:gravity="center" android:id="@+id/makeup" android:layout_width="50dp" android:layout_height="70dp" android:text="@string/makeup" android:drawablePadding="19dp" android:layout_marginStart="30dp" android:layout_marginEnd="160dp" app:dt_top_drawable="@drawable/ic_ti_mode_makeup_white" app:dt_top_height="32dp" app:dt_top_width="32dp"/>
+</LinearLayout>

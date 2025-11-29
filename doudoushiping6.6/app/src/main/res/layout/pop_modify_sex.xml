@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg_white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_male" android:layout_width="match_parent" android:layout_height="@dimen/dp_55" android:text="@string/male" style="@style/title2"/>
+    <View style="@style/DivideLineGray"/>
+    <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_female" android:layout_width="match_parent" android:layout_height="@dimen/dp_55" android:text="@string/female" style="@style/title2"/>
+    <View android:layout_height="@dimen/dp_10" style="@style/DivideLineGray"/>
+    <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="match_parent" android:layout_height="@dimen/dp_55" android:text="@string/cancel" style="@style/title2"/>
+</LinearLayout>

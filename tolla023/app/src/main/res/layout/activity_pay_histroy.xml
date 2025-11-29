@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:layout_gravity="center_horizontal" android:paddingBottom="@dimen/dp_4" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.flyco.tablayout.SlidingTabLayout android:gravity="start|center_vertical" android:orientation="horizontal" android:id="@+id/id_indication" android:background="@color/white" android:layout_width="180dp" android:layout_height="@dimen/dp_50" app:tl_textBold="2" app:tl_textsize="14sp" style="@style/tab_style4"/>
+        </RelativeLayout>
+        <androidx.viewpager.widget.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </LinearLayout>
+</LinearLayout>

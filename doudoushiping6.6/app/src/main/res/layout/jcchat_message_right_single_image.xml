@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/container" android:background="#f8f8f9" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="right" android:orientation="horizontal" android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ProgressBar android:layout_gravity="bottom" android:id="@+id/aurora_pb_msgitem_sending" android:visibility="visible" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="12dp" android:layout_marginBottom="12.5dp"/>
+        <ImageView android:layout_gravity="bottom" android:id="@+id/messageViewedIconError" android:background="@drawable/jccore_chat_icon_sendfail" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="12dp" android:layout_marginBottom="12.5dp"/>
+        <FrameLayout android:orientation="vertical" android:id="@+id/messageBubble" android:background="@drawable/jccore_qipao_zijifasong" android:paddingLeft="4dp" android:paddingTop="4dp" android:paddingRight="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp">
+            <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/messageText" android:layout_width="wrap_content" android:layout_height="228dp" android:scaleType="fitXY" android:minWidth="64dp" android:minHeight="64dp" app:jccore_riv_corner_radius="3dp"/>
+            <LinearLayout android:layout_gravity="bottom|right" android:orientation="horizontal" android:id="@+id/ll_ts" android:background="@drawable/jccore_shape_ts_bg" android:paddingLeft="4dp" android:paddingRight="7dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="8dp" android:layout_marginBottom="8dp">
+                <ImageView android:id="@+id/messageViewedIcon" android:background="@drawable/jccore_chat_icon_sendsuccess_white_fasong" android:layout_width="20dp" android:layout_height="20dp"/>
+                <TextView android:textSize="12sp" android:textColor="#ffffff" android:layout_gravity="center_vertical" android:id="@+id/messageMeta" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_marginRight="6dp">
+    <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tv_text" android:background="@color/theme2" android:layout_width="match_parent" android:layout_height="32dp"/>
+</LinearLayout>

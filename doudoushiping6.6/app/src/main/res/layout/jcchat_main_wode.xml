@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/layout_personset" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/jcchat_button_item" android:layout_width="match_parent" android:layout_height="80dp">
+            <ImageView android:id="@+id/iv_logo" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginLeft="15dp" android:src="@drawable/jcchat_photo_right_circle" android:scaleType="fitXY"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp">
+                <TextView android:textSize="18sp" android:textColor="#ff333333" android:id="@+id/tv_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                <TextView android:textSize="14sp" android:textColor="#999999" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="ID：/"/>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:background="@drawable/jcchat_list_icon_forward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <View android:layout_width="match_parent" android:layout_height="10dp"/>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/layout_powerset" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:background="@drawable/jcchat_wode_icon_quanxian" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="16dp"/>
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginRight="16dp" android:text="权限设置" android:drawableRight="@drawable/jcchat_list_icon_forward"/>
+    </LinearLayout>
+    <View android:background="#f5f5f5" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="15dp"/>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/layout_notificationoice" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:background="@drawable/jcchat_wode_icon_new" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="16dp"/>
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginRight="16dp" android:text="通知与声音" android:drawableRight="@drawable/jcchat_list_icon_forward"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/layout_cleancache" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp">
+        <ImageView android:background="@drawable/jcchat_wode_icon_delete" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="16dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="16sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginRight="16dp" android:text="清除缓存"/>
+            <TextView android:textSize="16sp" android:textColor="#999999" android:gravity="right" android:id="@+id/tv_cachesize" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginRight="16dp" android:text="" android:drawableRight="@drawable/jcchat_list_icon_forward" android:drawablePadding="5dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

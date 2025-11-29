@@ -1,0 +1,11 @@
+package io.reactivex.internal.disposables;
+
+import io.reactivex.annotations.Experimental;
+import io.reactivex.disposables.Disposable;
+
+@Experimental
+/* loaded from: classes2.dex */
+public interface ResettableConnectable {
+    /* renamed from: b */
+    void mo4982b(Disposable disposable);
+}

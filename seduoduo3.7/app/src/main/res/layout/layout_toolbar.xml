@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/toolbar_top" android:background="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:layout_scrollFlags="0x5" app:popupTheme="@style/AppTheme_PopupOverlay" app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize">
+        <ImageView android:id="@+id/iv_top_back" android:layout_width="wrap_content" android:layout_height="?attr/actionBarSize" android:src="@drawable/ic_ab_back_mtrl_am_alpha"/>
+        <TextView android:textAppearance="@style/TextAppearance_App_Topbar_Title" android:textSize="@dimen/default_medium_text_size" android:textColor="?attr/actionMenuTextColor" android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@+id/tv_top_title" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/default_general_margin" android:layout_marginRight="?attr/actionBarSize" android:maxLines="2"/>
+    </LinearLayout>
+</androidx.appcompat.widget.Toolbar>

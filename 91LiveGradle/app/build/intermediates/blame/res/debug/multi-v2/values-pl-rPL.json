@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-pl-rPL\\values-pl-rPL.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-pl-rPL\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "57,136,208,274,374",
+                        "endColumns": "77,70,64,98,92",
+                        "endOffsets": "130,202,268,368,462"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,133,204,269,368",
+                        "endColumns": "77,70,64,98,92",
+                        "endOffsets": "128,199,264,363,456"
+                    }
+                }
+            ]
+        }
+    ]
+}

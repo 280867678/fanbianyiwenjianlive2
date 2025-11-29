@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/fq_colorWhite" android:paddingLeft="15dp" android:paddingTop="9dp" android:paddingRight="15dp" android:paddingBottom="9dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:id="@+id/iv_avatar" android:layout_width="54dp" android:layout_height="54dp" android:layout_marginEnd="8dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/fq_ml_text_black_37" android:id="@+id/tv_user_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="4dp"/>
+        <com.slzhibo.library.p115ui.view.custom.UserGradeView android:id="@+id/grade_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <TextView android:textSize="14dp" android:textColor="@color/fq_colorWhite" android:gravity="center" android:id="@+id/tv_action" android:background="@drawable/fq_btn_round_red_selector" android:layout_width="86dp" android:layout_height="38dp" android:text="@string/fq_ml_invite_video" android:includeFontPadding="false"/>
+</LinearLayout>

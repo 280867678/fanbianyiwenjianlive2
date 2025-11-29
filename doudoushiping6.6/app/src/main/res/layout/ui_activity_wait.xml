@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/ui_ToolbarThemeDefault"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:background="@drawable/ui_img_paidui_beijing" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="413">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="47dp" android:layout_centerHorizontal="true">
+                    <TextView android:textSize="15sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前排队人数"/>
+                    <TextView android:textSize="80sp" android:textStyle="bold" android:id="@+id/tv_queueNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+            </RelativeLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="186"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <TextView android:textSize="14sp" android:textColor="#ff999999" android:gravity="center" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="抱歉，当前代理坐席全忙，请耐心等候\10我们将会尽快为您服务。" android:lineSpacingExtra="6dp"/>
+            <Button android:textSize="17sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_cancle" android:clickable="true" android:layout_width="161sp" android:layout_height="50dp" android:layout_marginTop="20dp" android:layout_marginBottom="40dp" android:text="取消排队"/>
+            <LinearLayout android:orientation="vertical" android:background="@drawable/ui_shape_fangpian" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="9dp">
+                <TextView android:textSize="14sp" android:textColor="#666666" android:gravity="center" android:id="@+id/tv_fangpian_title_tips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="防骗小提示"/>
+                <ScrollView android:scrollbarSize="4dp" android:scrollbarThumbVertical="@color/ui_colorPrimary" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="80dp" android:layout_marginLeft="10dp" android:layout_marginTop="4dp" android:layout_marginRight="8dp" android:layout_marginBottom="9dp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="8dp">
+                        <TextView android:textSize="14sp" android:textColor="#666666" android:gravity="left" android:id="@+id/tv_fangpian_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="敬告各位用户，充值时认准官方app内部充值渠道 ，任何代充，私下转账，让您提供登陆账号密码的行为均为欺诈行为！禁止任何代充，私下转账。让您提供登陆账号密码的行为。" android:lineSpacingMultiplier="1.2"/>
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/fl_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="right" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="56dp" android:layout_marginRight="8dp">
+        <ImageView android:layout_gravity="right" android:layout_width="12dp" android:layout_height="12dp" android:layout_marginRight="8dp" android:src="@drawable/tv_white_triangle_bg"/>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/tv_white_corners_4" android:layout_width="wrap_content" android:layout_height="96dp">
+            <TextView android:textAppearance="@style/text_33_16_regular" android:gravity="center" android:id="@+id/tv_recharge_record" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值记录" android:layout_weight="1" android:paddingHorizontal="20dp"/>
+            <View android:background="@color/underline" android:layout_width="match_parent" android:layout_height="1dp"/>
+            <TextView android:textAppearance="@style/text_33_16_regular" android:gravity="center" android:id="@+id/tv_recharge_order" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="人工订单查询" android:layout_weight="1" android:paddingHorizontal="20dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,17 @@
+package com.gen.mh.webapps.listener;
+
+import java.util.HashMap;
+
+public interface IWebDataOperation {
+    boolean isCloseButtonHidden();
+
+    boolean isLocalDefaults();
+
+    void setAppID(String str);
+
+    void setCloseButtonHidden(boolean z);
+
+    void setInitParams(HashMap<String, Object> hashMap);
+
+    void setLocalDefaults(boolean z);
+}

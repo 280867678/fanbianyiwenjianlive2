@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f2f3f4" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/bar" android:background="#fff" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:id="@+id/back" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/left_back" app:tint="#202020"/>
+        <com.noober.background.view.BLLinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:layout_marginStart="50dp" android:layout_marginEnd="50dp" app:bl_corners_radius="8dp" app:bl_solid_color="#f6f6f6">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@mipmap/search" app:tint="#c4c4c4"/>
+            <EditText android:textSize="14sp" android:textColor="#202020" android:id="@+id/key_word" android:background="@null" android:layout_width="match_parent" android:layout_height="36dp" android:hint="@string/input_search_tip" android:minLines="1"/>
+        </com.noober.background.view.BLLinearLayout>
+        <TextView android:textSize="14sp" android:textColor="#202020" android:gravity="center" android:layout_gravity="end" android:id="@+id/search" android:layout_width="50dp" android:layout_height="50dp" android:text="@string/search"/>
+    </FrameLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp">
+        <TextView android:textSize="14sp" android:gravity="center" android:id="@+id/small_video" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <TextView android:textSize="14sp" android:gravity="center" android:id="@+id/video" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+    </LinearLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:padding="6dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

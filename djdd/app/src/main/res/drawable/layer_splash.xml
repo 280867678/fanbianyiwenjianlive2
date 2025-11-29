@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="fill">
+        <shape>
+            <solid android:color="#2c2c2c"/>
+        </shape>
+    </item>
+    <item>
+        <bitmap android:gravity="top|center_horizontal" android:src="@drawable/splash_top"/>
+    </item>
+    <item android:gravity="bottom|fill_horizontal">
+        <shape>
+            <size android:height="@dimen/splash_bottom_height"/>
+            <solid android:color="@color/white_color"/>
+        </shape>
+    </item>
+    <item>
+        <bitmap android:gravity="bottom|fill_horizontal" android:src="@drawable/splash_bottom"/>
+    </item>
+</layer-list>

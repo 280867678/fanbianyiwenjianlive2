@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:background="#eeeeee" android:paddingLeft="14dp" android:paddingTop="18dp" android:paddingBottom="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="请上传本人有效期内的身份证照片"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="30dp">
+            <ImageView android:id="@+id/inside_iv" android:layout_width="150dp" android:layout_height="100dp" android:layout_marginBottom="14dp" android:src="@drawable/id_card_inside"/>
+            <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="请上传身份证人像面"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/outside_iv" android:layout_width="150dp" android:layout_height="100dp" android:layout_marginBottom="14dp" android:src="@drawable/id_card_outside"/>
+            <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="请上传身份证国徽面"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="15dp" android:text="1、请保证照片清晰；\102、该照片仅用作认证，官方将对照片保密。" android:lineSpacingExtra="5dp"/>
+    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/next_tv" android:background="@drawable/corner_gradient_blue_pink" android:paddingTop="12dp" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="40dp" android:layout_marginTop="50dp" android:layout_marginRight="40dp" android:text="提交"/>
+</LinearLayout>

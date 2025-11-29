@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:paddingLeft="@dimen/dp_12" android:paddingRight="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/mRefresh" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableRefresh="false">
+        <androidx.core.widget.NestedScrollView android:id="@+id/scrollView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:id="@+id/ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                        <ImageView android:id="@+id/iv_adv" android:background="@drawable/loading_img_bg" android:layout_width="match_parent" android:layout_height="0dp" android:scaleType="fitXY" android:adjustViewBounds="true" app:layout_constraintDimensionRatio="351:94" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <TextView android:textSize="@dimen/title_size" android:textColor="@color/black" android:ellipsize="end" android:gravity="center_vertical" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginEnd="@dimen/dp_20"/>
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp">
+                        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:id="@+id/tv_all_viewcount" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:id="@+id/tv_serial" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_toEndOf="@+id/tv_all_viewcount"/>
+                        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:id="@+id/tv_publish_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_toEndOf="@+id/tv_serial"/>
+                    </RelativeLayout>
+                    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                        <LinearLayout android:id="@+id/ll_zan" android:background="@drawable/bg_gray_corner" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_centerVertical="true" android:paddingStart="2dp" android:paddingEnd="2dp">
+                            <com.like.LikeButton android:id="@+id/iv_zan" android:layout_width="30dp" android:layout_height="30dp" app:anim_scale_factor="3" app:circle_end_color="#fff" app:icon_size="20dp" app:icon_type="thumb" app:like_drawable="@drawable/praise_press" app:unlike_drawable="@drawable/praise_unpress"/>
+                            <TextView android:textSize="13sp" android:textColor="@color/color_33" android:layout_gravity="center_vertical" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--%" android:layout_marginEnd="@dimen/dp_5"/>
+                            <TextView android:textSize="13sp" android:textColor="@color/color_33" android:layout_gravity="center_vertical" android:id="@+id/tv_view_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--人" android:layout_marginEnd="@dimen/dp_10"/>
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginStart="10dp" android:layout_toEndOf="@+id/ll_zan" android:layout_alignParentEnd="true">
+                            <LinearLayout android:gravity="end|center_vertical" android:orientation="horizontal" android:visibility="visible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                                <ImageView android:id="@+id/iv_cache" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_is_cached" android:scaleType="centerInside"/>
+                                <TextView android:textColor="@color/colorBlackText" android:id="@+id/tv_down" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/download" android:layout_marginStart="2dp"/>
+                            </LinearLayout>
+                            <LinearLayout android:gravity="end|center_vertical" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/dp_15">
+                                <ImageView android:id="@+id/iv_favor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_is_liked" android:scaleType="center"/>
+                                <TextView android:textColor="@color/colorBlackText" android:id="@+id/tv_collect" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/collect" android:layout_marginStart="2dp"/>
+                            </LinearLayout>
+                            <LinearLayout android:gravity="end|center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_15">
+                                <ImageView android:id="@+id/iv_share" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/send_nopress" android:scaleType="center"/>
+                                <TextView android:textColor="@color/colorBlackText" android:id="@+id/tv_share" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share" android:layout_marginStart="2dp"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginTop="5dp"/>
+                    <TextView android:textSize="@dimen/sub_title" android:textColor="@color/black" android:id="@+id/tv_preview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/movie_preview"/>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/previewList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+                    <RelativeLayout android:id="@+id/rl_bt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                        <TextView android:textSize="@dimen/sub_title" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bt_url"/>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+                            <TextView android:textSize="14sp" android:id="@+id/tv_all_bts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all"/>
+                            <ImageView android:id="@+id/iv_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_down"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/btList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+                    <RelativeLayout android:id="@+id/rl_guess_like" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                        <TextView android:textSize="@dimen/sub_title" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guess_like"/>
+                        <TextView android:id="@+id/tv_change" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/change_data" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_guess_like" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

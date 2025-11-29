@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/search_empty_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/search_empty_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="200dp" android:src="@drawable/interaction_page_video_empty_img" android:layout_centerHorizontal="true" android:layout_centerVertical="true"/>
+        <TextView android:id="@+id/search_label_top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_feedback" android:layout_below="@+id/search_empty_image" android:layout_centerHorizontal="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <include layout="@layout/recyclerview_layout"/>
+</LinearLayout>

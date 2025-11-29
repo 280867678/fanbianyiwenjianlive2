@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/dialog_layout_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_marginEnd="20dp">
+        <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/c202021" android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="27dp"/>
+        <EditText android:textSize="12sp" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:id="@+id/dialog_edit_text" android:background="@null" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:hint="请输入激活码" android:cursorVisible="true" android:paddingStart="0dp" style="@style/EditTextStyle"/>
+        <View android:layout_gravity="center_horizontal" android:background="@color/cc99c56" android:layout_width="230dp" android:layout_height="1px" android:layout_marginTop="6dp" android:layout_marginBottom="30dp"/>
+        <View android:background="@color/cf2f2f3" android:layout_width="match_parent" android:layout_height="1px"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp">
+            <View android:id="@+id/fenge" android:background="@color/cf2f2f3" android:layout_width="1px" android:layout_height="match_parent" android:layout_centerInParent="true"/>
+            <Button android:textSize="16sp" android:textColor="@color/c49494a" android:id="@+id/btn_cancel" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerVertical="true" android:layout_toStartOf="@+id/fenge"/>
+            <Button android:textSize="16sp" android:textColor="@color/cc99c56" android:gravity="center" android:id="@+id/btn_set" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerVertical="true" android:layout_toEndOf="@+id/fenge"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:background="#88000000" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_12_layer_background" android:layout_width="@dimen/dp_300" android:layout_height="@dimen/dp_209">
+        <TextView android:layout_gravity="center_horizontal" android:id="@+id/dialog_one_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:text="兑换成功" style="@style/qr_btn_unselect"/>
+        <TextView android:textColor="@color/dd_black_desc" android:id="@+id/dialog_one_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_24" android:layout_marginRight="@dimen/dp_24" android:text="1个月会员套餐兑换成功，请去享受快乐的会员之旅吧～" style="@style/subtitle3"/>
+        <TextView android:textColor="@color/dracula_album_dropdown_title_text" android:gravity="center" android:id="@+id/dialog_one_confim" android:background="@drawable/shape_30_theme" android:layout_width="@dimen/dp_252" android:layout_height="@dimen/dp_40" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_40" android:layout_marginRight="@dimen/dp_24" android:text="我知道了" style="@style/title2"/>
+    </LinearLayout>
+</RelativeLayout>

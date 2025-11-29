@@ -1,0 +1,47 @@
+package com.one.tomato.mvp.ui.peripheral.adapter;
+
+import android.content.Context;
+import android.support.v7.widget.RecyclerView;
+import android.view.View;
+import android.widget.TextView;
+import com.broccoli.bh.R;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+import com.one.tomato.entity.CityBean;
+import com.one.tomato.mvp.ui.peripheral.view.CityChooseActivity;
+import com.one.tomato.thirdpart.recyclerview.BaseRecyclerViewAdapter;
+import kotlin.TypeCastException;
+
+/* compiled from: CityCodeAdapter.kt */
+/* loaded from: classes3.dex */
+public final class CityCodeAdapter extends BaseRecyclerViewAdapter<CityBean> {
+    private final Context context;
+
+    public CityCodeAdapter(Context context, RecyclerView recyclerView) {
+        super(context, R.layout.item_country, recyclerView);
+        this.context = context;
+    }
+
+    public void convert(BaseViewHolder baseViewHolder, CityBean cityBean) {
+        super.convert(baseViewHolder, (BaseViewHolder) cityBean);
+        String str = null;
+        TextView textView = baseViewHolder != null ? (TextView) baseViewHolder.getView(R.id.textView) : null;
+        if (textView != null) {
+            if (cityBean != null) {
+                str = cityBean.getCityName();
+            }
+            textView.setText(str);
+        }
+    }
+
+    @Override // com.one.tomato.thirdpart.recyclerview.BaseRecyclerViewAdapter
+    public void onRecyclerItemClick(BaseQuickAdapter<?, ?> baseQuickAdapter, View view, int i) {
+        super.onRecyclerItemClick(baseQuickAdapter, view, i);
+        Context context = this.context;
+        if (context != null) {
+            ((CityChooseActivity) context).onItemClick(i);
+            return;
+        }
+        throw new TypeCastException("null cannot be cast to non-null type com.one.tomato.mvp.ui.peripheral.view.CityChooseActivity");
+    }
+}

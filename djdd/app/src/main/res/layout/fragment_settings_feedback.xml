@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/layout_inside" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_inside_name" android:text="@string/settings_fb_content" style="@style/AppSettingTextView"/>
+                <EditText android:id="@+id/et_fb_content" android:padding="10dp" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="10dp" android:maxLines="20" android:layout_below="@+id/tv_inside_name" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/layout_outside" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_outside_name" android:text="@string/settings_fb_contact" style="@style/AppSettingTextView"/>
+                <EditText android:gravity="center" android:id="@+id/et_fb_contact" android:padding="5dp" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="10dp" android:hint="@string/settings_fb_contact_hint" android:lines="1" android:layout_below="@+id/tv_outside_name" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <TextView android:layout_gravity="center" android:id="@+id/tv_btn_submit" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="20dp" android:text="@string/settings_fb_submit" style="@style/DefaultButton"/>
+            <View style="@style/SettingsItemSeparator"/>
+            <TextView android:autoLink="all" android:layout_gravity="center" android:id="@+id/tv_btn_normal_qa" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="20dp" android:text="@string/settings_fb_faq"/>
+            <View android:layout_width="match_parent" android:layout_height="250dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

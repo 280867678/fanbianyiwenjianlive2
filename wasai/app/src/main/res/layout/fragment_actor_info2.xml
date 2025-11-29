@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+        <android.support.design.widget.CollapsingToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="-65dp" app:layout_scrollFlags="0x3">
+            <com.wasai.apk.banner.MZBannerView android:id="@+id/my_banner" android:layout_width="match_parent" android:layout_height="360dp" app:canLoop="true" app:indicatorAlign="1" app:indicatorPaddingBottom="25dp" app:indicatorPaddingRight="12dp" app:layout_collapseMode="2" app:layout_collapseParallaxMultiplier="0.9" app:open_mz_mode="false"/>
+            <ImageView android:layout_gravity="bottom" android:id="@+id/actor_protect" android:background="@drawable/icon_save" android:layout_width="105dp" android:layout_height="51dp" android:layout_marginLeft="22dp" android:layout_marginBottom="34dp"/>
+        </android.support.design.widget.CollapsingToolbarLayout>
+        <FrameLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="65dp">
+            <View android:layout_gravity="bottom" android:background="@drawable/corner_lr_solid_white_w15" android:layout_width="match_parent" android:layout_height="15dp"/>
+        </FrameLayout>
+    </android.support.design.widget.AppBarLayout>
+    <android.support.p025v4.widget.NestedScrollView android:id="@+id/ns_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="70dp" app:behavior_overlapTop="0dp" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="22sp" android:textColor="@color/black" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="李白的师妹"/>
+                <TextView android:textSize="11sp" android:textColor="@color/main" android:gravity="center" android:id="@+id/status_tv" android:background="@drawable/bg_fans_online" android:layout_width="38dp" android:layout_height="18dp" android:layout_marginLeft="8dp" android:text="在线"/>
+                <TextView android:textSize="11sp" android:textColor="@color/main" android:gravity="center" android:id="@+id/cost_tv" android:background="@drawable/bg_fans_online" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="18dp" android:layout_marginLeft="12dp" android:text="288金币/分钟" android:drawableLeft="@drawable/icon_video_red"/>
+            </LinearLayout>
+            <TextView android:textSize="13sp" android:textColor="@color/gray_999999" android:id="@+id/sign_tv" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="只要你来就有惊喜~"/>
+            <TextView android:textSize="13sp" android:textColor="@color/black_333333" android:id="@+id/fans_msg_tv" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="45粉丝  通话次数：1232次"/>
+            <com.wasai.apk.view.tab.TabPagerLayout android:id="@+id/category_rg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25dp"/>
+            <android.support.p025v4.view.ViewPager android:id="@+id/content_vp" android:layout_width="match_parent" android:layout_height="600dp"/>
+        </LinearLayout>
+    </android.support.p025v4.widget.NestedScrollView>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/bottom_ll" android:background="@color/white" android:paddingLeft="20dp" android:paddingRight="13dp" android:layout_width="match_parent" android:layout_height="70dp">
+        <ImageView android:id="@+id/chat_im" android:background="@drawable/bg_actor_info" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/icon_msg_1"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/chat_video" android:background="@drawable/bg_send_all_btn" android:layout_width="0dp" android:layout_height="56dp" android:layout_marginLeft="17dp" android:layout_marginRight="17dp" android:layout_weight="1">
+            <TextView android:textSize="17sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="视频" android:drawableLeft="@drawable/icon_video_1"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/follow_tv" android:background="@drawable/bg_actor_info" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/icon_like" android:scaleType="fitXY"/>
+    </LinearLayout>
+    <android.support.p036v7.widget.Toolbar android:background="@color/white" android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="65dp" android:layout_marginStart="-10dp" app:layout_anchor="@+id/my_banner" app:layout_behavior="com.wasai.apk.view.behavior.TranslucentBehavior">
+        <ImageView android:id="@+id/back_iv" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/back_black_new" android:contentDescription="@null"/>
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/black_333333" android:layout_gravity="center" android:id="@+id/title_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="个人资料"/>
+        <ImageView android:layout_gravity="end" android:id="@+id/dian_black_iv" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/dian_black" android:contentDescription="@null" android:layout_marginEnd="5dp"/>
+    </android.support.p036v7.widget.Toolbar>
+</android.support.design.widget.CoordinatorLayout>

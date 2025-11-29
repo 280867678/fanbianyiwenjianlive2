@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_top" android:layout_width="match_parent" android:layout_height="240dp"/>
+    <LinearLayout android:id="@+id/easy_common" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="50dp" android:layout_below="@+id/view_top">
+        <LinearLayout android:orientation="vertical" android:id="@+id/full_detail" android:visibility="visible" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_community_user_info"/>
+            <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_detail_labels_and_topics"/>
+            <RelativeLayout android:id="@+id/rl_serial_number" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="68dp">
+                <View android:id="@+id/view_bottom_line" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+                <TextView android:id="@+id/tv_number_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="番号" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:textColor="@color/remind" android:id="@+id/tv_original_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_toRightOf="@+id/tv_number_title" android:layout_centerVertical="true" style="@style/title1"/>
+                <TextView android:textColor="@color/button_text" android:gravity="center" android:id="@+id/tv_original_mov" android:background="@drawable/shape_30_theme" android:visibility="gone" android:layout_width="92dp" android:layout_height="30dp" android:layout_marginRight="10dp" android:text="@string/txt_watch_ori" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/desc2"/>
+                <View android:id="@+id/view_focus_line" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_alignParentBottom="true"/>
+                <View android:id="@+id/view_comment" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginLeft="10dp" android:layout_marginRight="10dp"/>
+            </RelativeLayout>
+            <include layout="@layout/layout_wonderful_comment"/>
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.one.cucumber.video.VideoPlayer android:id="@+id/video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+        <com.one.cucumber.video.HeadVideoPlayer android:id="@+id/head_video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/video_ad" android:background="@color/transparent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp">
+        <ImageView android:id="@+id/ad_image" android:background="#393939" android:layout_width="match_parent" android:layout_height="240dp"/>
+        <TextView android:gravity="center" android:id="@+id/know_detail" android:layout_width="@dimen/dp_76" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_11" android:layout_marginRight="@dimen/dp_10" android:text="@string/click_details" android:layout_alignParentRight="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/tv_jump_ad" android:background="@color/black_50" android:layout_width="120dp" android:layout_height="@dimen/dp_30" android:layout_marginBottom="2dp" android:text="跳过广告（5）" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/ad_count_down" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_26" android:layout_marginTop="@dimen/dp_12" android:layout_marginRight="@dimen/dp_10" android:text="1" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" style="@style/pic_desc"/>
+        <ImageView android:id="@+id/img_ad_back" style="@style/VideoBackImg"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_bottom_marquee" android:background="#ffe9e9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginBottom="-5dp" android:layout_above="@+id/ll_bottom">
+        <com.one.cucumber.widget.MarqueeView android:textColor="@color/remind" android:layout_gravity="center" android:id="@+id/marqueeView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="36dp" android:layout_weight="1" android:layout_centerVertical="true"/>
+        <ImageView android:id="@+id/img_close_marquee" android:background="@drawable/icon_shutdown_button" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginRight="10dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_bottom" android:layout_width="match_parent" android:layout_height="55dp" android:layout_alignParentBottom="true">
+        <ImageView android:id="@+id/img_shadow" android:background="@drawable/view_yinying" android:layout_width="match_parent" android:layout_height="5dp"/>
+        <include android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true" layout="@layout/layout_wonderful_comment_bottom"/>
+    </LinearLayout>
+    <View android:id="@+id/temp" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+</RelativeLayout>

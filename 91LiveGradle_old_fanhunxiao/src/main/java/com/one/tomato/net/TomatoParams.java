@@ -1,0 +1,58 @@
+package com.one.tomato.net;
+
+import com.one.tomato.utils.AppSecretUtil;
+import com.slzhibo.library.utils.ConstantUtils;
+import org.xutils.C5236x;
+import org.xutils.common.Callback;
+import org.xutils.http.RequestParams;
+import org.xutils.http.annotation.HttpRequest;
+
+@HttpRequest(builder = TomatoParamsBuilder.class, host = "http://www.fanqie345.com", path = "xxx")
+public class TomatoParams extends RequestParams {
+    private String path;
+
+    public TomatoParams(String str) {
+        super(str);
+        setReadTimeout(ConstantUtils.MAX_ITEM_NUM);
+        setConnectTimeout(ConstantUtils.MAX_ITEM_NUM);
+    }
+
+    public TomatoParams(String str, String str2) {
+        this(str, str2, 10);
+    }
+
+    public TomatoParams(String str, String str2, int i) {
+        super(str + AppSecretUtil.encodePath(str2));
+        this.path = str2;
+        int i2 = i * 1000;
+        setReadTimeout(i2);
+        setConnectTimeout(i2);
+    }
+
+    public <T> Callback.Cancelable post(TomatoCallback tomatoCallback) {
+        try {
+            init();
+        } catch (Throwable th) {
+            th.printStackTrace();
+        }
+        return C5236x.http().post(this, tomatoCallback);
+    }
+
+    public <T> Callback.Cancelable get(TomatoCallback tomatoCallback) {
+        try {
+            init();
+        } catch (Throwable th) {
+            th.printStackTrace();
+        }
+        return C5236x.http().get(this, tomatoCallback);
+    }
+
+    public String getSourcePath() {
+        return this.path;
+    }
+
+    @Override // org.xutils.http.BaseParams, org.xutils.http.RequestParams
+    public String toString() {
+        return super.toString();
+    }
+}

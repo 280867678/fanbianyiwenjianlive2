@@ -1,0 +1,68 @@
+package com.gen.mh.webapp_extensions.matisse.internal.ui;
+
+import android.database.Cursor;
+import android.os.Bundle;
+import android.support.annotation.Nullable;
+import com.gen.mh.webapp_extensions.matisse.internal.entity.Album;
+import com.gen.mh.webapp_extensions.matisse.internal.entity.Item;
+import com.gen.mh.webapp_extensions.matisse.internal.entity.SelectionSpec;
+import com.gen.mh.webapp_extensions.matisse.internal.model.AlbumMediaCollection;
+import com.gen.mh.webapp_extensions.matisse.internal.ui.adapter.PreviewPagerAdapter;
+import java.util.ArrayList;
+
+public class AlbumPreviewActivity extends BasePreviewActivity implements AlbumMediaCollection.AlbumMediaCallbacks {
+    public static final String EXTRA_ALBUM = "extra_album";
+    public static final String EXTRA_ITEM = "extra_item";
+    private AlbumMediaCollection mCollection = new AlbumMediaCollection();
+    private boolean mIsAlreadySetPosition;
+
+    @Override // com.gen.mh.webapp_extensions.matisse.internal.model.AlbumMediaCollection.AlbumMediaCallbacks
+    public void onAlbumMediaReset() {
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // android.support.v4.app.SupportActivity, android.support.v7.app.AppCompatActivity, com.gen.mh.webapp_extensions.matisse.internal.ui.BasePreviewActivity, android.support.v4.app.FragmentActivity
+    public void onCreate(@Nullable Bundle bundle) {
+        super.onCreate(bundle);
+        if (!SelectionSpec.getInstance().hasInited) {
+            setResult(0);
+            finish();
+            return;
+        }
+        this.mCollection.onCreate(this, this);
+        this.mCollection.load((Album) getIntent().getParcelableExtra("extra_album"));
+        Item item = (Item) getIntent().getParcelableExtra("extra_item");
+        if (this.mSpec.countable) {
+            this.mCheckView.setCheckedNum(this.mSelectedCollection.checkedNumOf(item));
+        } else {
+            this.mCheckView.setChecked(this.mSelectedCollection.isSelected(item));
+        }
+        updateSize(item);
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity
+    public void onDestroy() {
+        super.onDestroy();
+        this.mCollection.onDestroy();
+    }
+
+    @Override // com.gen.mh.webapp_extensions.matisse.internal.model.AlbumMediaCollection.AlbumMediaCallbacks
+    public void onAlbumMediaLoad(Cursor cursor) {
+        ArrayList arrayList = new ArrayList();
+        while (cursor.moveToNext()) {
+            arrayList.add(Item.valueOf(cursor));
+        }
+        if (!arrayList.isEmpty()) {
+            PreviewPagerAdapter previewPagerAdapter = (PreviewPagerAdapter) this.mPager.getAdapter();
+            previewPagerAdapter.addAll(arrayList);
+            previewPagerAdapter.notifyDataSetChanged();
+            if (!this.mIsAlreadySetPosition) {
+                this.mIsAlreadySetPosition = true;
+                int indexOf = arrayList.indexOf((Item) getIntent().getParcelableExtra("extra_item"));
+                this.mPager.setCurrentItem(indexOf, false);
+                this.mPreviousPos = indexOf;
+            }
+        }
+    }
+}

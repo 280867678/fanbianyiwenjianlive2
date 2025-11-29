@@ -1,0 +1,58 @@
+package com.gyf.immersionbar;
+
+import android.app.Fragment;
+import android.content.res.Configuration;
+import android.os.Bundle;
+
+/* renamed from: com.gyf.immersionbar.r */
+/* loaded from: classes.dex */
+public final class FragmentC5076r extends Fragment {
+
+    /* renamed from: a */
+    private RunnableC5066j f19763a;
+
+    /* renamed from: a */
+    public C5062h mo18476a(Object obj) {
+        if (this.f19763a == null) {
+            this.f19763a = new RunnableC5066j(obj);
+        }
+        return this.f19763a.mo18465b();
+    }
+
+    @Override // android.app.Fragment
+    public void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        RunnableC5066j runnableC5066j = this.f19763a;
+        if (runnableC5066j != null) {
+            runnableC5066j.mo18466c(getResources().getConfiguration());
+        }
+    }
+
+    @Override // android.app.Fragment, android.content.ComponentCallbacks
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        RunnableC5066j runnableC5066j = this.f19763a;
+        if (runnableC5066j != null) {
+            runnableC5066j.mo18467d(configuration);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public void onDestroy() {
+        super.onDestroy();
+        RunnableC5066j runnableC5066j = this.f19763a;
+        if (runnableC5066j != null) {
+            runnableC5066j.mo18468e();
+            this.f19763a = null;
+        }
+    }
+
+    @Override // android.app.Fragment
+    public void onResume() {
+        super.onResume();
+        RunnableC5066j runnableC5066j = this.f19763a;
+        if (runnableC5066j != null) {
+            runnableC5066j.mo18469f();
+        }
+    }
+}

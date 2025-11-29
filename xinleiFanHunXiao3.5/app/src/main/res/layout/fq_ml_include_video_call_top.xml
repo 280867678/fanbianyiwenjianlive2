@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_pusher_info" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/view_top_shadow_bg" android:background="@drawable/fq_shape_live_gradient_shadow_top_bg" android:layout_width="match_parent" android:layout_height="120dp"/>
+    <RelativeLayout android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="42dp">
+        <com.slzhibo.library.p115ui.view.widget.RoundRelativeLayout android:id="@+id/rl_avatar_bg" android:background="@color/fq_colorWhite" android:layout_width="@dimen/fq_ml_call_avatar_size" android:layout_height="@dimen/fq_ml_call_avatar_size" android:layout_marginEnd="14dp" app:rlClipBackground="true" app:rlRadius="@dimen/fq_ml_cover_round_corners">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_avatar" android:layout_width="54dp" android:layout_height="54dp" android:layout_centerInParent="true"/>
+        </com.slzhibo.library.p115ui.view.widget.RoundRelativeLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@+id/rl_avatar_bg">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dp">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/fq_text_white_color" android:ellipsize="end" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false"/>
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_add_follow" android:visibility="invisible" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/fq_ic_ml_add" android:layout_marginStart="10dp"/>
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/fq_text_white_color" android:ellipsize="end" android:gravity="center_vertical" android:id="@+id/tv_status_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/fq_ml_call_ing_tips" android:singleLine="true" android:includeFontPadding="false" android:drawablePadding="3dp" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toBottomOf="@+id/tv_name"/>
+        </LinearLayout>
+    </RelativeLayout>
+</merge>

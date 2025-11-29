@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/main_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.niming.framework.widget.XRefreshLayout>
+</FrameLayout>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/page_user_layout" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/page_header">
+                <com.duoduo.ui.widgets.RoundImageView android:id="@+id/wallet_user_icon" android:clickable="true" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginLeft="10dp" android:src="@drawable/default_user" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:contentDescription="@string/song_playing"/>
+                <TextView android:gravity="top" android:id="@+id/tv_mine_login_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:text="@string/ui_no_login" android:layout_toRightOf="@+id/wallet_user_icon" style="@style/MineListItemTitle"/>
+                <ImageView android:id="@+id/wallet_cert_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2dp" android:src="@drawable/ic_user_cert" android:scaleType="centerInside" android:layout_toRightOf="@+id/tv_mine_login_title" android:layout_alignBottom="@+id/tv_mine_login_title"/>
+                <TextView android:textColor="@color/mine_list_item_title" android:id="@+id/iv_vip_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2dp" android:scaleType="centerInside" android:drawableLeft="@drawable/icon_vip_user_small" android:layout_toRightOf="@+id/wallet_cert_icon"/>
+                <TextView android:textSize="12sp" android:gravity="top" android:id="@+id/tv_mine_login_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginTop="5dp" android:text="@string/wallet_info" android:layout_toRightOf="@+id/wallet_user_icon" android:layout_below="@+id/tv_mine_login_title" style="@style/MineListItemTitle"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/app_user_feedback" android:clickable="false" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/btn_recharge" android:text="@string/wallet_recharge" android:layout_weight="1" android:textAlignment="center" style="@style/AppSettingTextView"/>
+                <View android:background="@color/gary_btn_bg" android:layout_width="1dp" android:layout_height="match_parent"/>
+                <TextView android:id="@+id/btn_cash" android:text="@string/wallet_withdraw_cash" android:layout_weight="1" android:textAlignment="center" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/btn_my_bang" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/wallet_gifts" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:orientation="vertical" android:id="@+id/btn_cert" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_cert" android:text="@string/wallet_cert" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View android:id="@+id/cert_separator" android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_duiba" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_duiba" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/btn_setPassword" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/wallet_password" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/btn_withdraw_list" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/wallet_list" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View android:id="@+id/withdraw_list_separator" android:visibility="gone" style="@style/SettingsItemSeparator"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

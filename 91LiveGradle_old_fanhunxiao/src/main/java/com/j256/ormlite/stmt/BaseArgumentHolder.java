@@ -1,0 +1,94 @@
+package com.j256.ormlite.stmt;
+
+import com.j256.ormlite.field.FieldType;
+import com.j256.ormlite.field.SqlType;
+import java.sql.SQLException;
+
+public abstract class BaseArgumentHolder implements ArgumentHolder {
+    public String columnName = null;
+    public FieldType fieldType = null;
+    public SqlType sqlType = null;
+
+    public BaseArgumentHolder() {
+    }
+
+    public BaseArgumentHolder(SqlType sqlType2) {
+        this.sqlType = sqlType2;
+    }
+
+    public BaseArgumentHolder(String str) {
+        this.columnName = str;
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public String getColumnName() {
+        return this.columnName;
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public FieldType getFieldType() {
+        return this.fieldType;
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public Object getSqlArgValue() {
+        if (isValueSet()) {
+            Object value = getValue();
+            if (value == null) {
+                return null;
+            }
+            FieldType fieldType2 = this.fieldType;
+            return fieldType2 == null ? value : (!fieldType2.isForeign() || this.fieldType.getType() != value.getClass()) ? this.fieldType.convertJavaFieldToSqlArgValue(value) : this.fieldType.getForeignIdField().extractJavaFieldValue(value);
+        }
+        throw new SQLException("Column value has not been set for " + this.columnName);
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public SqlType getSqlType() {
+        return this.sqlType;
+    }
+
+    public abstract Object getValue();
+
+    public abstract boolean isValueSet();
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public void setMetaInfo(FieldType fieldType2) {
+        FieldType fieldType3 = this.fieldType;
+        if (fieldType3 == null || fieldType3 == fieldType2) {
+            this.fieldType = fieldType2;
+            return;
+        }
+        throw new IllegalArgumentException("FieldType name cannot be set twice from " + this.fieldType + " to " + fieldType2 + ".  Using a SelectArg twice in query with different columns?");
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public void setMetaInfo(String str) {
+        String str2 = this.columnName;
+        if (str2 != null && !str2.equals(str)) {
+            throw new IllegalArgumentException("Column name cannot be set twice from " + this.columnName + " to " + str + ".  Using a SelectArg twice in query with different columns?");
+        }
+        this.columnName = str;
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public void setMetaInfo(String str, FieldType fieldType2) {
+        setMetaInfo(str);
+        setMetaInfo(fieldType2);
+    }
+
+    @Override // com.j256.ormlite.stmt.ArgumentHolder
+    public abstract void setValue(Object obj);
+
+    public String toString() {
+        if (!isValueSet()) {
+            return "[unset]";
+        }
+        try {
+            Object sqlArgValue = getSqlArgValue();
+            return sqlArgValue == null ? "[null]" : sqlArgValue.toString();
+        } catch (SQLException e) {
+            return "[could not get value: " + e + "]";
+        }
+    }
+}

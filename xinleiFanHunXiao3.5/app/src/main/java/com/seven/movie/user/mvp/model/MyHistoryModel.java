@@ -1,0 +1,30 @@
+package com.seven.movie.user.mvp.model;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.integration.IRepositoryManager;
+import com.jess.arms.mvp.BaseModel;
+import com.jess.arms.p047di.scope.FragmentScope;
+import com.seven.movie.user.mvp.contract.MyHistoryContract;
+import javax.inject.Inject;
+
+@FragmentScope
+/* loaded from: classes6.dex */
+public class MyHistoryModel extends BaseModel implements MyHistoryContract.Model {
+    @Inject
+    Application mApplication;
+    @Inject
+    Gson mGson;
+
+    @Inject
+    public MyHistoryModel(IRepositoryManager iRepositoryManager) {
+        super(iRepositoryManager);
+    }
+
+    @Override // com.jess.arms.mvp.BaseModel, com.jess.arms.mvp.IModel
+    public void onDestroy() {
+        super.onDestroy();
+        this.mGson = null;
+        this.mApplication = null;
+    }
+}

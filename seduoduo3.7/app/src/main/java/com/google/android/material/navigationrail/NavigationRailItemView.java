@@ -1,0 +1,36 @@
+package com.google.android.material.navigationrail;
+
+import android.content.Context;
+import android.view.View;
+import androidx.annotation.DimenRes;
+import androidx.annotation.LayoutRes;
+import androidx.annotation.NonNull;
+import com.google.android.material.C3162R;
+import com.google.android.material.navigation.NavigationBarItemView;
+
+/* loaded from: classes.dex */
+public final class NavigationRailItemView extends NavigationBarItemView {
+    public NavigationRailItemView(@NonNull Context context) {
+        super(context);
+    }
+
+    @Override // com.google.android.material.navigation.NavigationBarItemView
+    @DimenRes
+    public int getItemDefaultMarginResId() {
+        return C3162R.dimen.mtrl_navigation_rail_icon_margin;
+    }
+
+    @Override // com.google.android.material.navigation.NavigationBarItemView
+    @LayoutRes
+    public int getItemLayoutResId() {
+        return C3162R.C3168layout.mtrl_navigation_rail_item;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (View.MeasureSpec.getMode(i2) == 0) {
+            setMeasuredDimension(getMeasuredWidthAndState(), View.resolveSizeAndState(Math.max(getMeasuredHeight(), View.MeasureSpec.getSize(i2)), i2, 0));
+        }
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#ff5ad290" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/ok" android:background="@drawable/btn_three_return" android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginBottom="23.5dp" android:text="返回首页" android:layout_alignParentBottom="true" android:layout_marginStart="25dp" android:layout_marginEnd="25dp"/>
+    <ImageView android:id="@+id/iv_status" android:layout_width="170dp" android:layout_height="170dp" android:layout_marginBottom="40dp" android:src="@drawable/icon_three_status_success" android:layout_above="@+id/ll_info" android:layout_centerHorizontal="true"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/ll_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <TextView android:textSize="21sp" android:textColor="#ffffffff" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提现申请成功" android:includeFontPadding="false"/>
+        <TextView android:textSize="16sp" android:textColor="#ffffffff" android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:text="预计2018.10.23 16:55前到账" android:includeFontPadding="false"/>
+        <TextView android:textSize="16sp" android:textColor="#ffffffff" android:id="@+id/tv_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="¥0.00" android:includeFontPadding="false"/>
+    </LinearLayout>
+</RelativeLayout>

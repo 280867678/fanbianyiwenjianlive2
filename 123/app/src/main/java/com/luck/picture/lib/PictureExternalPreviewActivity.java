@@ -1,0 +1,661 @@
+package com.luck.picture.lib;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.PointF;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.viewpager.widget.PagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import com.luck.picture.lib.PictureExternalPreviewActivity;
+import com.luck.picture.lib.broadcast.BroadcastAction;
+import com.luck.picture.lib.broadcast.BroadcastManager;
+import com.luck.picture.lib.config.PictureConfig;
+import com.luck.picture.lib.config.PictureMimeType;
+import com.luck.picture.lib.config.PictureSelectionConfig;
+import com.luck.picture.lib.dialog.PictureCustomDialog;
+import com.luck.picture.lib.engine.ImageEngine;
+import com.luck.picture.lib.entity.LocalMedia;
+import com.luck.picture.lib.listener.OnImageCompleteCallback;
+import com.luck.picture.lib.listener.OnVideoSelectedPlayCallback;
+import com.luck.picture.lib.permissions.PermissionChecker;
+import com.luck.picture.lib.photoview.OnViewTapListener;
+import com.luck.picture.lib.photoview.PhotoView;
+import com.luck.picture.lib.style.PictureParameterStyle;
+import com.luck.picture.lib.style.PictureWindowAnimationStyle;
+import com.luck.picture.lib.thread.PictureThreadUtils;
+import com.luck.picture.lib.tools.AttrsUtils;
+import com.luck.picture.lib.tools.DateUtils;
+import com.luck.picture.lib.tools.JumpUtils;
+import com.luck.picture.lib.tools.MediaUtils;
+import com.luck.picture.lib.tools.PictureFileUtils;
+import com.luck.picture.lib.tools.SdkVersionUtils;
+import com.luck.picture.lib.tools.ToastUtils;
+import com.luck.picture.lib.tools.ValueOf;
+import com.luck.picture.lib.widget.PreviewViewPager;
+import com.luck.picture.lib.widget.longimage.ImageSource;
+import com.luck.picture.lib.widget.longimage.ImageViewState;
+import com.luck.picture.lib.widget.longimage.SubsamplingScaleImageView;
+import com.seven.movie.common.utils.IOUtils;
+import com.yanzhenjie.permission.Permission;
+import java.io.File;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import okio.BufferedSource;
+import okio.Okio;
+
+/* loaded from: classes7.dex */
+public class PictureExternalPreviewActivity extends PictureBaseActivity implements View.OnClickListener {
+    private SimpleFragmentAdapter adapter;
+    private String downloadPath;
+    private ImageButton ibDelete;
+    private ImageButton ibLeftBack;
+    private String mMimeType;
+    private View titleViewBg;
+    private TextView tvTitle;
+    private PreviewViewPager viewPager;
+    private List<LocalMedia> images = new ArrayList();
+    private int position = 0;
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static /* synthetic */ void lambda$onSuccessful$2() {
+    }
+
+    @Override // com.luck.picture.lib.PictureBaseActivity
+    public int getResourceId() {
+        return R.layout.picture_activity_external_preview;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.luck.picture.lib.PictureBaseActivity
+    public void initWidgets() {
+        super.initWidgets();
+        this.titleViewBg = findViewById(R.id.titleViewBg);
+        this.tvTitle = (TextView) findViewById(R.id.picture_title);
+        this.ibLeftBack = (ImageButton) findViewById(R.id.left_back);
+        this.ibDelete = (ImageButton) findViewById(R.id.ib_delete);
+        this.viewPager = (PreviewViewPager) findViewById(R.id.preview_pager);
+        this.position = getIntent().getIntExtra("position", 0);
+        this.images = (List) getIntent().getSerializableExtra(PictureConfig.EXTRA_PREVIEW_SELECT_LIST);
+        this.ibLeftBack.setOnClickListener(this);
+        this.ibDelete.setOnClickListener(this);
+        ImageButton imageButton = this.ibDelete;
+        PictureParameterStyle pictureParameterStyle = this.config.style;
+        int i = 8;
+        if (pictureParameterStyle != null && pictureParameterStyle.pictureExternalPreviewGonePreviewDelete) {
+            i = 0;
+        }
+        imageButton.setVisibility(i);
+        initViewPageAdapterData();
+    }
+
+    @Override // com.luck.picture.lib.PictureBaseActivity
+    public void initPictureSelectorStyle() {
+        PictureParameterStyle pictureParameterStyle = this.config.style;
+        if (pictureParameterStyle != null) {
+            int i = pictureParameterStyle.pictureTitleTextColor;
+            if (i != 0) {
+                this.tvTitle.setTextColor(i);
+            }
+            int i2 = this.config.style.pictureTitleTextSize;
+            if (i2 != 0) {
+                this.tvTitle.setTextSize(i2);
+            }
+            int i3 = this.config.style.pictureLeftBackIcon;
+            if (i3 != 0) {
+                this.ibLeftBack.setImageResource(i3);
+            }
+            int i4 = this.config.style.pictureExternalPreviewDeleteStyle;
+            if (i4 != 0) {
+                this.ibDelete.setImageResource(i4);
+            }
+            if (this.config.style.pictureTitleBarBackgroundColor != 0) {
+                this.titleViewBg.setBackgroundColor(this.colorPrimary);
+                return;
+            }
+            return;
+        }
+        int typeValueColor = AttrsUtils.getTypeValueColor(getContext(), R.attr.picture_ac_preview_title_bg);
+        if (typeValueColor != 0) {
+            this.titleViewBg.setBackgroundColor(typeValueColor);
+        } else {
+            this.titleViewBg.setBackgroundColor(this.colorPrimary);
+        }
+    }
+
+    private void initViewPageAdapterData() {
+        this.tvTitle.setText(getString(R.string.picture_preview_image_num, new Object[]{Integer.valueOf(this.position + 1), Integer.valueOf(this.images.size())}));
+        this.adapter = new SimpleFragmentAdapter();
+        this.viewPager.setAdapter(this.adapter);
+        this.viewPager.setCurrentItem(this.position);
+        this.viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() { // from class: com.luck.picture.lib.PictureExternalPreviewActivity.1
+            @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+            public void onPageScrollStateChanged(int i) {
+            }
+
+            @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+            public void onPageScrolled(int i, float f, int i2) {
+            }
+
+            @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+            public void onPageSelected(int i) {
+                PictureExternalPreviewActivity.this.tvTitle.setText(PictureExternalPreviewActivity.this.getString(R.string.picture_preview_image_num, new Object[]{Integer.valueOf(i + 1), Integer.valueOf(PictureExternalPreviewActivity.this.images.size())}));
+                PictureExternalPreviewActivity.this.position = i;
+            }
+        });
+    }
+
+    @Override // android.view.View.OnClickListener
+    public void onClick(View view) {
+        List<LocalMedia> list;
+        int id = view.getId();
+        if (id == R.id.left_back) {
+            finish();
+            exitAnimation();
+        } else if (id == R.id.ib_delete && (list = this.images) != null && list.size() > 0) {
+            int currentItem = this.viewPager.getCurrentItem();
+            this.images.remove(currentItem);
+            this.adapter.removeCacheView(currentItem);
+            Bundle bundle = new Bundle();
+            bundle.putInt("position", currentItem);
+            BroadcastManager.getInstance(getContext()).action(BroadcastAction.ACTION_DELETE_PREVIEW_POSITION).extras(bundle).broadcast();
+            if (this.images.size() == 0) {
+                onBackPressed();
+                return;
+            }
+            this.tvTitle.setText(getString(R.string.picture_preview_image_num, new Object[]{Integer.valueOf(this.position + 1), Integer.valueOf(this.images.size())}));
+            this.position = currentItem;
+            this.adapter.notifyDataSetChanged();
+        }
+    }
+
+    /* loaded from: classes7.dex */
+    public class SimpleFragmentAdapter extends PagerAdapter {
+        private static final int MAX_CACHE_SIZE = 20;
+        private SparseArray<View> mCacheView = new SparseArray<>();
+
+        @Override // androidx.viewpager.widget.PagerAdapter
+        public int getItemPosition(@NonNull Object obj) {
+            return -2;
+        }
+
+        @Override // androidx.viewpager.widget.PagerAdapter
+        public boolean isViewFromObject(View view, Object obj) {
+            return view == obj;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public void clear() {
+            SparseArray<View> sparseArray = this.mCacheView;
+            if (sparseArray != null) {
+                sparseArray.clear();
+                this.mCacheView = null;
+            }
+        }
+
+        public void removeCacheView(int i) {
+            SparseArray<View> sparseArray = this.mCacheView;
+            if (sparseArray != null && i < sparseArray.size()) {
+                this.mCacheView.removeAt(i);
+            }
+        }
+
+        public SimpleFragmentAdapter() {
+        }
+
+        @Override // androidx.viewpager.widget.PagerAdapter
+        public int getCount() {
+            if (PictureExternalPreviewActivity.this.images != null) {
+                return PictureExternalPreviewActivity.this.images.size();
+            }
+            return 0;
+        }
+
+        @Override // androidx.viewpager.widget.PagerAdapter
+        public void destroyItem(ViewGroup viewGroup, int i, Object obj) {
+            viewGroup.removeView((View) obj);
+            if (this.mCacheView.size() > 20) {
+                this.mCacheView.remove(i);
+            }
+        }
+
+        @Override // androidx.viewpager.widget.PagerAdapter
+        public Object instantiateItem(final ViewGroup viewGroup, int i) {
+            final String str;
+            ImageEngine imageEngine;
+            ImageEngine imageEngine2;
+            View view = this.mCacheView.get(i);
+            if (view == null) {
+                view = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.picture_image_preview, viewGroup, false);
+                this.mCacheView.put(i, view);
+            }
+            PhotoView photoView = (PhotoView) view.findViewById(R.id.preview_image);
+            SubsamplingScaleImageView subsamplingScaleImageView = (SubsamplingScaleImageView) view.findViewById(R.id.longImg);
+            ImageView imageView = (ImageView) view.findViewById(R.id.iv_play);
+            final LocalMedia localMedia = (LocalMedia) PictureExternalPreviewActivity.this.images.get(i);
+            if (localMedia != null) {
+                if (localMedia.isCut() && !localMedia.isCompressed()) {
+                    str = localMedia.getCutPath();
+                } else if (localMedia.isCompressed() || (localMedia.isCut() && localMedia.isCompressed())) {
+                    str = localMedia.getCompressPath();
+                } else if (!TextUtils.isEmpty(localMedia.getAndroidQToPath())) {
+                    str = localMedia.getAndroidQToPath();
+                } else {
+                    str = localMedia.getPath();
+                }
+                boolean isHasHttp = PictureMimeType.isHasHttp(str);
+                String imageMimeType = isHasHttp ? PictureMimeType.getImageMimeType(localMedia.getPath()) : localMedia.getMimeType();
+                boolean isHasVideo = PictureMimeType.isHasVideo(imageMimeType);
+                int i2 = 8;
+                imageView.setVisibility(isHasVideo ? 0 : 8);
+                boolean isGif = PictureMimeType.isGif(imageMimeType);
+                boolean isLongImg = MediaUtils.isLongImg(localMedia);
+                photoView.setVisibility((!isLongImg || isGif) ? 0 : 8);
+                if (isLongImg && !isGif) {
+                    i2 = 0;
+                }
+                subsamplingScaleImageView.setVisibility(i2);
+                if (!isGif || localMedia.isCompressed()) {
+                    PictureExternalPreviewActivity pictureExternalPreviewActivity = PictureExternalPreviewActivity.this;
+                    if (!(pictureExternalPreviewActivity.config == null || (imageEngine = PictureSelectionConfig.imageEngine) == null)) {
+                        if (isHasHttp) {
+                            imageEngine.loadImage(view.getContext(), str, photoView, subsamplingScaleImageView, new OnImageCompleteCallback() { // from class: com.luck.picture.lib.PictureExternalPreviewActivity.SimpleFragmentAdapter.1
+                                @Override // com.luck.picture.lib.listener.OnImageCompleteCallback
+                                public void onShowLoading() {
+                                    PictureExternalPreviewActivity.this.showPleaseDialog();
+                                }
+
+                                @Override // com.luck.picture.lib.listener.OnImageCompleteCallback
+                                public void onHideLoading() {
+                                    PictureExternalPreviewActivity.this.dismissDialog();
+                                }
+                            });
+                        } else if (isLongImg) {
+                            pictureExternalPreviewActivity.displayLongPic(PictureMimeType.isContent(str) ? Uri.parse(str) : Uri.fromFile(new File(str)), subsamplingScaleImageView);
+                        } else {
+                            imageEngine.loadImage(view.getContext(), str, photoView);
+                        }
+                    }
+                } else {
+                    PictureExternalPreviewActivity pictureExternalPreviewActivity2 = PictureExternalPreviewActivity.this;
+                    if (!(pictureExternalPreviewActivity2.config == null || (imageEngine2 = PictureSelectionConfig.imageEngine) == null)) {
+                        imageEngine2.loadAsGifImage(pictureExternalPreviewActivity2.getContext(), str, photoView);
+                    }
+                }
+                photoView.setOnViewTapListener(new OnViewTapListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$SimpleFragmentAdapter$MkgowPnHjx5ddrfk7AJgghO8nPg
+                    @Override // com.luck.picture.lib.photoview.OnViewTapListener
+                    public final void onViewTap(View view2, float f, float f2) {
+                        PictureExternalPreviewActivity.SimpleFragmentAdapter.this.lambda$instantiateItem$0$PictureExternalPreviewActivity$SimpleFragmentAdapter(view2, f, f2);
+                    }
+                });
+                subsamplingScaleImageView.setOnClickListener(new View.OnClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$SimpleFragmentAdapter$gbfEqjnU6VMmqfOcy1gUV8H5Krk
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view2) {
+                        PictureExternalPreviewActivity.SimpleFragmentAdapter.this.lambda$instantiateItem$1$PictureExternalPreviewActivity$SimpleFragmentAdapter(view2);
+                    }
+                });
+                if (!isHasVideo) {
+                    subsamplingScaleImageView.setOnLongClickListener(new View.OnLongClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$SimpleFragmentAdapter$QMCBWC0MjLmlbl-DaCykGwK77ig
+                        @Override // android.view.View.OnLongClickListener
+                        public final boolean onLongClick(View view2) {
+                            return PictureExternalPreviewActivity.SimpleFragmentAdapter.this.lambda$instantiateItem$2$PictureExternalPreviewActivity$SimpleFragmentAdapter(str, localMedia, view2);
+                        }
+                    });
+                }
+                if (!isHasVideo) {
+                    photoView.setOnLongClickListener(new View.OnLongClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$SimpleFragmentAdapter$Vh8dP81InQbUnCEQTLMc1EPqBeg
+                        @Override // android.view.View.OnLongClickListener
+                        public final boolean onLongClick(View view2) {
+                            return PictureExternalPreviewActivity.SimpleFragmentAdapter.this.lambda$instantiateItem$3$PictureExternalPreviewActivity$SimpleFragmentAdapter(str, localMedia, view2);
+                        }
+                    });
+                }
+                imageView.setOnClickListener(new View.OnClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$SimpleFragmentAdapter$hQuFHKZ29WMgEDMtIIQdIxQX2to
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view2) {
+                        PictureExternalPreviewActivity.SimpleFragmentAdapter.lambda$instantiateItem$4(LocalMedia.this, str, viewGroup, view2);
+                    }
+                });
+            }
+            viewGroup.addView(view, 0);
+            return view;
+        }
+
+        public /* synthetic */ void lambda$instantiateItem$0$PictureExternalPreviewActivity$SimpleFragmentAdapter(View view, float f, float f2) {
+            PictureExternalPreviewActivity.this.finish();
+            PictureExternalPreviewActivity.this.exitAnimation();
+        }
+
+        public /* synthetic */ void lambda$instantiateItem$1$PictureExternalPreviewActivity$SimpleFragmentAdapter(View view) {
+            PictureExternalPreviewActivity.this.finish();
+            PictureExternalPreviewActivity.this.exitAnimation();
+        }
+
+        public /* synthetic */ boolean lambda$instantiateItem$2$PictureExternalPreviewActivity$SimpleFragmentAdapter(String str, LocalMedia localMedia, View view) {
+            PictureExternalPreviewActivity pictureExternalPreviewActivity = PictureExternalPreviewActivity.this;
+            if (pictureExternalPreviewActivity.config.isNotPreviewDownload) {
+                if (PermissionChecker.checkSelfPermission(pictureExternalPreviewActivity.getContext(), Permission.WRITE_EXTERNAL_STORAGE)) {
+                    PictureExternalPreviewActivity.this.downloadPath = str;
+                    String imageMimeType = PictureMimeType.isHasHttp(str) ? PictureMimeType.getImageMimeType(localMedia.getPath()) : localMedia.getMimeType();
+                    PictureExternalPreviewActivity pictureExternalPreviewActivity2 = PictureExternalPreviewActivity.this;
+                    if (PictureMimeType.isJPG(imageMimeType)) {
+                        imageMimeType = "image/jpeg";
+                    }
+                    pictureExternalPreviewActivity2.mMimeType = imageMimeType;
+                    PictureExternalPreviewActivity.this.showDownLoadDialog();
+                } else {
+                    PermissionChecker.requestPermissions(PictureExternalPreviewActivity.this, new String[]{Permission.WRITE_EXTERNAL_STORAGE}, 1);
+                }
+            }
+            return true;
+        }
+
+        public /* synthetic */ boolean lambda$instantiateItem$3$PictureExternalPreviewActivity$SimpleFragmentAdapter(String str, LocalMedia localMedia, View view) {
+            PictureExternalPreviewActivity pictureExternalPreviewActivity = PictureExternalPreviewActivity.this;
+            if (pictureExternalPreviewActivity.config.isNotPreviewDownload) {
+                if (PermissionChecker.checkSelfPermission(pictureExternalPreviewActivity.getContext(), Permission.WRITE_EXTERNAL_STORAGE)) {
+                    PictureExternalPreviewActivity.this.downloadPath = str;
+                    String imageMimeType = PictureMimeType.isHasHttp(str) ? PictureMimeType.getImageMimeType(localMedia.getPath()) : localMedia.getMimeType();
+                    PictureExternalPreviewActivity pictureExternalPreviewActivity2 = PictureExternalPreviewActivity.this;
+                    if (PictureMimeType.isJPG(imageMimeType)) {
+                        imageMimeType = "image/jpeg";
+                    }
+                    pictureExternalPreviewActivity2.mMimeType = imageMimeType;
+                    PictureExternalPreviewActivity.this.showDownLoadDialog();
+                } else {
+                    PermissionChecker.requestPermissions(PictureExternalPreviewActivity.this, new String[]{Permission.WRITE_EXTERNAL_STORAGE}, 1);
+                }
+            }
+            return true;
+        }
+
+        /* JADX INFO: Access modifiers changed from: package-private */
+        public static /* synthetic */ void lambda$instantiateItem$4(LocalMedia localMedia, String str, ViewGroup viewGroup, View view) {
+            OnVideoSelectedPlayCallback onVideoSelectedPlayCallback = PictureSelectionConfig.customVideoPlayCallback;
+            if (onVideoSelectedPlayCallback != null) {
+                onVideoSelectedPlayCallback.startPlayVideo(localMedia);
+                return;
+            }
+            Intent intent = new Intent();
+            Bundle bundle = new Bundle();
+            bundle.putString(PictureConfig.EXTRA_VIDEO_PATH, str);
+            intent.putExtras(bundle);
+            JumpUtils.startPictureVideoPlayActivity(viewGroup.getContext(), bundle, 166);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void displayLongPic(Uri uri, SubsamplingScaleImageView subsamplingScaleImageView) {
+        subsamplingScaleImageView.setQuickScaleEnabled(true);
+        subsamplingScaleImageView.setZoomEnabled(true);
+        subsamplingScaleImageView.setPanEnabled(true);
+        subsamplingScaleImageView.setDoubleTapZoomDuration(100);
+        subsamplingScaleImageView.setMinimumScaleType(2);
+        subsamplingScaleImageView.setDoubleTapZoomDpi(2);
+        subsamplingScaleImageView.setImage(ImageSource.uri(uri), new ImageViewState(0.0f, new PointF(0.0f, 0.0f), 0));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void showDownLoadDialog() {
+        if (!isFinishing() && !TextUtils.isEmpty(this.downloadPath)) {
+            final PictureCustomDialog pictureCustomDialog = new PictureCustomDialog(getContext(), R.layout.picture_wind_base_dialog);
+            ((TextView) pictureCustomDialog.findViewById(R.id.tvTitle)).setText(getString(R.string.picture_prompt));
+            ((TextView) pictureCustomDialog.findViewById(R.id.tv_content)).setText(getString(R.string.picture_prompt_content));
+            ((Button) pictureCustomDialog.findViewById(R.id.btn_cancel)).setOnClickListener(new View.OnClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$qKVtHY2I5kxeVkmP4Pw0AdtjFDU
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    PictureExternalPreviewActivity.this.lambda$showDownLoadDialog$0$PictureExternalPreviewActivity(pictureCustomDialog, view);
+                }
+            });
+            ((Button) pictureCustomDialog.findViewById(R.id.btn_commit)).setOnClickListener(new View.OnClickListener() { // from class: com.luck.picture.lib.-$$Lambda$PictureExternalPreviewActivity$wteLrkruQxV_Pz_YQfcha8xSBUA
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    PictureExternalPreviewActivity.this.lambda$showDownLoadDialog$1$PictureExternalPreviewActivity(pictureCustomDialog, view);
+                }
+            });
+            pictureCustomDialog.show();
+        }
+    }
+
+    public /* synthetic */ void lambda$showDownLoadDialog$0$PictureExternalPreviewActivity(PictureCustomDialog pictureCustomDialog, View view) {
+        if (!isFinishing()) {
+            pictureCustomDialog.dismiss();
+        }
+    }
+
+    public /* synthetic */ void lambda$showDownLoadDialog$1$PictureExternalPreviewActivity(PictureCustomDialog pictureCustomDialog, View view) {
+        boolean isHasHttp = PictureMimeType.isHasHttp(this.downloadPath);
+        showPleaseDialog();
+        if (isHasHttp) {
+            PictureThreadUtils.executeByIo(new PictureThreadUtils.SimpleTask<String>() { // from class: com.luck.picture.lib.PictureExternalPreviewActivity.2
+                @Override // com.luck.picture.lib.thread.PictureThreadUtils.Task
+                public String doInBackground() {
+                    PictureExternalPreviewActivity pictureExternalPreviewActivity = PictureExternalPreviewActivity.this;
+                    return pictureExternalPreviewActivity.showLoadingImage(pictureExternalPreviewActivity.downloadPath);
+                }
+
+                public void onSuccess(String str) {
+                    PictureExternalPreviewActivity.this.onSuccessful(str);
+                }
+            });
+        } else {
+            try {
+                if (PictureMimeType.isContent(this.downloadPath)) {
+                    savePictureAlbumAndroidQ(PictureMimeType.isContent(this.downloadPath) ? Uri.parse(this.downloadPath) : Uri.fromFile(new File(this.downloadPath)));
+                } else {
+                    savePictureAlbum();
+                }
+            } catch (Exception e) {
+                Context context = getContext();
+                ToastUtils.s(context, getString(R.string.picture_save_error) + IOUtils.LINE_SEPARATOR_UNIX + e.getMessage());
+                dismissDialog();
+                e.printStackTrace();
+            }
+        }
+        if (!isFinishing()) {
+            pictureCustomDialog.dismiss();
+        }
+    }
+
+    private void savePictureAlbum() throws Exception {
+        File file;
+        String str;
+        String lastImgSuffix = PictureMimeType.getLastImgSuffix(this.mMimeType);
+        String externalStorageState = Environment.getExternalStorageState();
+        if (externalStorageState.equals("mounted")) {
+            file = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM);
+        } else {
+            file = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        }
+        if (file != null && !file.exists()) {
+            file.mkdirs();
+        }
+        if (SdkVersionUtils.checkedAndroid_Q() || !externalStorageState.equals("mounted")) {
+            str = file.getAbsolutePath();
+        } else {
+            str = file.getAbsolutePath() + File.separator + "Camera" + File.separator;
+        }
+        File file2 = new File(str);
+        if (!file2.exists()) {
+            file2.mkdirs();
+        }
+        File file3 = new File(file2, DateUtils.getCreateFileName("IMG_") + lastImgSuffix);
+        PictureFileUtils.copyFile(this.downloadPath, file3.getAbsolutePath());
+        onSuccessful(file3.getAbsolutePath());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void onSuccessful(String str) {
+        dismissDialog();
+        if (!TextUtils.isEmpty(str)) {
+            try {
+                if (!SdkVersionUtils.checkedAndroid_Q()) {
+                    File file = new File(str);
+                    MediaStore.Images.Media.insertImage(getContentResolver(), file.getAbsolutePath(), file.getName(), (String) null);
+                    new PictureMediaScannerConnection(getContext(), file.getAbsolutePath(), $$Lambda$PictureExternalPreviewActivity$gva7b6rUctWQr62K08HaUc0SYxs.INSTANCE);
+                }
+                Context context = getContext();
+                ToastUtils.s(context, getString(R.string.picture_save_success) + IOUtils.LINE_SEPARATOR_UNIX + str);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            ToastUtils.s(getContext(), getString(R.string.picture_save_error));
+        }
+    }
+
+    private void savePictureAlbumAndroidQ(final Uri uri) {
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("_display_name", DateUtils.getCreateFileName("IMG_"));
+        contentValues.put("datetaken", ValueOf.toString(Long.valueOf(System.currentTimeMillis())));
+        contentValues.put("mime_type", this.mMimeType);
+        contentValues.put("relative_path", PictureMimeType.DCIM);
+        final Uri insert = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues);
+        if (insert == null) {
+            ToastUtils.s(getContext(), getString(R.string.picture_save_error));
+        } else {
+            PictureThreadUtils.executeByIo(new PictureThreadUtils.SimpleTask<String>() { // from class: com.luck.picture.lib.PictureExternalPreviewActivity.3
+                @Override // com.luck.picture.lib.thread.PictureThreadUtils.Task
+                public String doInBackground() {
+                    BufferedSource bufferedSource = null;
+                    try {
+                        try {
+                            bufferedSource = Okio.buffer(Okio.source((InputStream) Objects.requireNonNull(PictureExternalPreviewActivity.this.getContentResolver().openInputStream(uri))));
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            if (bufferedSource == null || !bufferedSource.isOpen()) {
+                                return "";
+                            }
+                        }
+                        if (PictureFileUtils.bufferCopy(bufferedSource, PictureExternalPreviewActivity.this.getContentResolver().openOutputStream(insert))) {
+                            String path = PictureFileUtils.getPath(PictureExternalPreviewActivity.this.getContext(), insert);
+                            if (bufferedSource != null && bufferedSource.isOpen()) {
+                                PictureFileUtils.close(bufferedSource);
+                            }
+                            return path;
+                        }
+                        if (bufferedSource == null || !bufferedSource.isOpen()) {
+                            return "";
+                        }
+                        PictureFileUtils.close(bufferedSource);
+                        return "";
+                    } catch (Throwable th) {
+                        if (bufferedSource != null && bufferedSource.isOpen()) {
+                            PictureFileUtils.close(bufferedSource);
+                        }
+                        throw th;
+                    }
+                }
+
+                public void onSuccess(String str) {
+                    PictureThreadUtils.cancel(PictureThreadUtils.getIoPool());
+                    PictureExternalPreviewActivity.this.onSuccessful(str);
+                }
+            });
+        }
+    }
+
+    private Uri createOutImageUri() {
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("_display_name", DateUtils.getCreateFileName("IMG_"));
+        contentValues.put("datetaken", ValueOf.toString(Long.valueOf(System.currentTimeMillis())));
+        contentValues.put("mime_type", this.mMimeType);
+        contentValues.put("relative_path", PictureMimeType.DCIM);
+        return getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r2v0, types: [java.io.Closeable] */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v10, types: [java.io.OutputStream, java.io.Closeable] */
+    /* JADX WARN: Type inference failed for: r2v11 */
+    /* JADX WARN: Type inference failed for: r2v16 */
+    /* JADX WARN: Type inference failed for: r2v17 */
+    /* JADX WARN: Type inference failed for: r2v18 */
+    /* JADX WARN: Type inference failed for: r2v19 */
+    /* JADX WARN: Type inference failed for: r7v0, types: [java.lang.String] */
+    /* JADX WARN: Type inference failed for: r7v1, types: [java.io.Closeable] */
+    /* JADX WARN: Type inference failed for: r7v10 */
+    /* JADX WARN: Type inference failed for: r7v14 */
+    /* JADX WARN: Type inference failed for: r7v15 */
+    /* JADX WARN: Type inference failed for: r7v16 */
+    /* JADX WARN: Type inference failed for: r7v2 */
+    /* JADX WARN: Type inference failed for: r7v7 */
+    /* JADX WARN: Type inference failed for: r7v9, types: [java.io.Closeable, java.io.InputStream] */
+    /* JADX WARN: Unknown variable types count: 1 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public java.lang.String showLoadingImage(java.lang.String r7) {
+        /*
+            Method dump skipped, instructions count: 267
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.luck.picture.lib.PictureExternalPreviewActivity.showLoadingImage(java.lang.String):java.lang.String");
+    }
+
+    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    public void onBackPressed() {
+        super.onBackPressed();
+        finish();
+        exitAnimation();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void exitAnimation() {
+        int i;
+        int i2 = R.anim.picture_anim_fade_in;
+        PictureWindowAnimationStyle pictureWindowAnimationStyle = this.config.windowAnimationStyle;
+        if (pictureWindowAnimationStyle == null || (i = pictureWindowAnimationStyle.activityPreviewExitAnimation) == 0) {
+            i = R.anim.picture_anim_exit;
+        }
+        overridePendingTransition(i2, i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.luck.picture.lib.PictureBaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onDestroy() {
+        super.onDestroy();
+        SimpleFragmentAdapter simpleFragmentAdapter = this.adapter;
+        if (simpleFragmentAdapter != null) {
+            simpleFragmentAdapter.clear();
+        }
+        if (PictureSelectionConfig.customVideoPlayCallback != null) {
+            PictureSelectionConfig.customVideoPlayCallback = null;
+        }
+        if (PictureSelectionConfig.onCustomCameraInterfaceListener != null) {
+            PictureSelectionConfig.onCustomCameraInterfaceListener = null;
+        }
+    }
+
+    @Override // com.luck.picture.lib.PictureBaseActivity, androidx.fragment.app.FragmentActivity, android.app.Activity, androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback
+    public void onRequestPermissionsResult(int i, @NonNull String[] strArr, @NonNull int[] iArr) {
+        super.onRequestPermissionsResult(i, strArr, iArr);
+        if (i == 1) {
+            for (int i2 : iArr) {
+                if (i2 == 0) {
+                    showDownLoadDialog();
+                } else {
+                    ToastUtils.s(getContext(), getString(R.string.picture_jurisdiction));
+                }
+            }
+        }
+    }
+}

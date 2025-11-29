@@ -1,0 +1,19 @@
+package tencent.p805z6;
+
+@Deprecated
+/* renamed from: tencent.z6.x */
+/* loaded from: classes.dex */
+public interface VideoListener {
+    default void onRenderedFirstFrame() {
+    }
+
+    default void onSurfaceSizeChanged(int i, int i2) {
+    }
+
+    @Deprecated
+    default void onVideoSizeChanged(int i, int i2, int i3, float f) {
+    }
+
+    default void onVideoSizeChanged(VideoSize zVar) {
+    }
+}

@@ -1,0 +1,180 @@
+package com.alibaba.fastjson.parser.deserializer;
+
+import com.alibaba.fastjson.parser.DefaultJSONParser;
+import com.alibaba.fastjson.parser.Feature;
+import com.alibaba.fastjson.parser.JSONLexer;
+import com.alibaba.fastjson.parser.ParseContext;
+import com.alibaba.fastjson.parser.ParserConfig;
+import com.alibaba.fastjson.util.FieldInfo;
+import com.alibaba.fastjson.util.ParameterizedTypeImpl;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
+import java.lang.reflect.WildcardType;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Map;
+
+/* loaded from: classes.dex */
+public class ArrayListTypeFieldDeserializer extends FieldDeserializer {
+    public ObjectDeserializer deserializer;
+    public int itemFastMatchToken;
+    public final Type itemType;
+
+    public ArrayListTypeFieldDeserializer(ParserConfig parserConfig, Class<?> cls, FieldInfo fieldInfo) {
+        super(cls, fieldInfo);
+        Type type = fieldInfo.fieldType;
+        if (type instanceof ParameterizedType) {
+            Type type2 = ((ParameterizedType) type).getActualTypeArguments()[0];
+            if (type2 instanceof WildcardType) {
+                Type[] upperBounds = ((WildcardType) type2).getUpperBounds();
+                if (upperBounds.length == 1) {
+                    type2 = upperBounds[0];
+                }
+            }
+            this.itemType = type2;
+            return;
+        }
+        this.itemType = Object.class;
+    }
+
+    @Override // com.alibaba.fastjson.parser.deserializer.FieldDeserializer
+    public int getFastMatchToken() {
+        return 14;
+    }
+
+    public final void parseArray(DefaultJSONParser defaultJSONParser, Type type, Collection collection) {
+        int i2;
+        int i3;
+        Type type2 = this.itemType;
+        ObjectDeserializer objectDeserializer = this.deserializer;
+        int i4 = 0;
+        if (type instanceof ParameterizedType) {
+            Class cls = null;
+            if (type2 instanceof TypeVariable) {
+                TypeVariable typeVariable = (TypeVariable) type2;
+                ParameterizedType parameterizedType = (ParameterizedType) type;
+                if (parameterizedType.getRawType() instanceof Class) {
+                    cls = (Class) parameterizedType.getRawType();
+                }
+                if (cls != null) {
+                    int length = cls.getTypeParameters().length;
+                    i3 = 0;
+                    while (i3 < length) {
+                        if (cls.getTypeParameters()[i3].getName().equals(typeVariable.getName())) {
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+                i3 = -1;
+                if (i3 != -1) {
+                    type2 = parameterizedType.getActualTypeArguments()[i3];
+                    if (!type2.equals(this.itemType)) {
+                        objectDeserializer = defaultJSONParser.getConfig().getDeserializer(type2);
+                    }
+                }
+            } else if (type2 instanceof ParameterizedType) {
+                ParameterizedType parameterizedType2 = (ParameterizedType) type2;
+                Type[] actualTypeArguments = parameterizedType2.getActualTypeArguments();
+                if (actualTypeArguments.length == 1 && (actualTypeArguments[0] instanceof TypeVariable)) {
+                    TypeVariable typeVariable2 = (TypeVariable) actualTypeArguments[0];
+                    ParameterizedType parameterizedType3 = (ParameterizedType) type;
+                    if (parameterizedType3.getRawType() instanceof Class) {
+                        cls = (Class) parameterizedType3.getRawType();
+                    }
+                    if (cls != null) {
+                        int length2 = cls.getTypeParameters().length;
+                        i2 = 0;
+                        while (i2 < length2) {
+                            if (cls.getTypeParameters()[i2].getName().equals(typeVariable2.getName())) {
+                                break;
+                            }
+                            i2++;
+                        }
+                    }
+                    i2 = -1;
+                    if (i2 != -1) {
+                        actualTypeArguments[0] = parameterizedType3.getActualTypeArguments()[i2];
+                        type2 = new ParameterizedTypeImpl(actualTypeArguments, parameterizedType2.getOwnerType(), parameterizedType2.getRawType());
+                    }
+                }
+            }
+        } else if ((type2 instanceof TypeVariable) && (type instanceof Class)) {
+            Class cls2 = (Class) type;
+            TypeVariable typeVariable3 = (TypeVariable) type2;
+            cls2.getTypeParameters();
+            int length3 = cls2.getTypeParameters().length;
+            int i5 = 0;
+            while (true) {
+                if (i5 >= length3) {
+                    break;
+                }
+                TypeVariable typeVariable4 = cls2.getTypeParameters()[i5];
+                if (typeVariable4.getName().equals(typeVariable3.getName())) {
+                    Type[] bounds = typeVariable4.getBounds();
+                    if (bounds.length == 1) {
+                        type2 = bounds[0];
+                    }
+                } else {
+                    i5++;
+                }
+            }
+        }
+        JSONLexer jSONLexer = defaultJSONParser.lexer;
+        if (jSONLexer.token() == 14) {
+            if (objectDeserializer == null) {
+                objectDeserializer = defaultJSONParser.getConfig().getDeserializer(type2);
+                this.deserializer = objectDeserializer;
+                this.itemFastMatchToken = this.deserializer.getFastMatchToken();
+            }
+            jSONLexer.nextToken(this.itemFastMatchToken);
+            while (true) {
+                if (jSONLexer.isEnabled(Feature.AllowArbitraryCommas)) {
+                    while (jSONLexer.token() == 16) {
+                        jSONLexer.nextToken();
+                    }
+                }
+                if (jSONLexer.token() == 15) {
+                    jSONLexer.nextToken(16);
+                    return;
+                }
+                collection.add(objectDeserializer.deserialze(defaultJSONParser, type2, Integer.valueOf(i4)));
+                defaultJSONParser.checkListResolve(collection);
+                if (jSONLexer.token() == 16) {
+                    jSONLexer.nextToken(this.itemFastMatchToken);
+                }
+                i4++;
+            }
+        } else {
+            if (objectDeserializer == null) {
+                objectDeserializer = defaultJSONParser.getConfig().getDeserializer(type2);
+                this.deserializer = objectDeserializer;
+            }
+            collection.add(objectDeserializer.deserialze(defaultJSONParser, type2, 0));
+            defaultJSONParser.checkListResolve(collection);
+        }
+    }
+
+    @Override // com.alibaba.fastjson.parser.deserializer.FieldDeserializer
+    public void parseField(DefaultJSONParser defaultJSONParser, Object obj, Type type, Map<String, Object> map) {
+        JSONLexer jSONLexer = defaultJSONParser.lexer;
+        int i2 = jSONLexer.token();
+        if (i2 != 8 && (i2 != 4 || jSONLexer.stringVal().length() != 0)) {
+            Collection arrayList = new ArrayList();
+            ParseContext context = defaultJSONParser.getContext();
+            defaultJSONParser.setContext(context, obj, this.fieldInfo.name);
+            parseArray(defaultJSONParser, type, arrayList);
+            defaultJSONParser.setContext(context);
+            if (obj == null) {
+                map.put(this.fieldInfo.name, arrayList);
+            } else {
+                setValue(obj, arrayList);
+            }
+        } else if (obj == null) {
+            map.put(this.fieldInfo.name, null);
+        } else {
+            setValue(obj, (String) null);
+        }
+    }
+}

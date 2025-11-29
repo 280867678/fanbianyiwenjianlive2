@@ -1,0 +1,191 @@
+package com.seven.movie.user.di.component;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.base.BaseActivity_MembersInjector;
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.http.imageloader.ImageLoader;
+import com.jess.arms.integration.AppManager;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.user.di.module.QuestionDetailModule;
+import com.seven.movie.user.di.module.QuestionDetailModule_ProvideQuestionDetailModelFactory;
+import com.seven.movie.user.di.module.QuestionDetailModule_ProvideQuestionDetailViewFactory;
+import com.seven.movie.user.mvp.contract.QuestionDetailContract;
+import com.seven.movie.user.mvp.model.QuestionDetailModel;
+import com.seven.movie.user.mvp.model.QuestionDetailModel_Factory;
+import com.seven.movie.user.mvp.presenter.QuestionDetailPresenter;
+import com.seven.movie.user.mvp.presenter.QuestionDetailPresenter_Factory;
+import com.seven.movie.user.mvp.ui.activity.QuestionDetailActivity;
+import dagger.internal.DoubleCheck;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+import me.jessyan.rxerrorhandler.core.RxErrorHandler;
+
+/* loaded from: classes6.dex */
+public final class DaggerQuestionDetailComponent implements QuestionDetailComponent {
+    private com_jess_arms_di_component_AppComponent_appManager appManagerProvider;
+    private com_jess_arms_di_component_AppComponent_application applicationProvider;
+    private com_jess_arms_di_component_AppComponent_gson gsonProvider;
+    private com_jess_arms_di_component_AppComponent_imageLoader imageLoaderProvider;
+    private Provider<QuestionDetailContract.Model> provideQuestionDetailModelProvider;
+    private Provider<QuestionDetailContract.View> provideQuestionDetailViewProvider;
+    private Provider<QuestionDetailModel> questionDetailModelProvider;
+    private Provider<QuestionDetailPresenter> questionDetailPresenterProvider;
+    private com_jess_arms_di_component_AppComponent_repositoryManager repositoryManagerProvider;
+    private com_jess_arms_di_component_AppComponent_rxErrorHandler rxErrorHandlerProvider;
+
+    private DaggerQuestionDetailComponent(Builder builder) {
+        initialize(builder);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    private void initialize(Builder builder) {
+        this.repositoryManagerProvider = new com_jess_arms_di_component_AppComponent_repositoryManager(builder.appComponent);
+        this.gsonProvider = new com_jess_arms_di_component_AppComponent_gson(builder.appComponent);
+        this.applicationProvider = new com_jess_arms_di_component_AppComponent_application(builder.appComponent);
+        this.questionDetailModelProvider = DoubleCheck.provider(QuestionDetailModel_Factory.create(this.repositoryManagerProvider, this.gsonProvider, this.applicationProvider));
+        this.provideQuestionDetailModelProvider = DoubleCheck.provider(QuestionDetailModule_ProvideQuestionDetailModelFactory.create(builder.questionDetailModule, this.questionDetailModelProvider));
+        this.provideQuestionDetailViewProvider = DoubleCheck.provider(QuestionDetailModule_ProvideQuestionDetailViewFactory.create(builder.questionDetailModule));
+        this.rxErrorHandlerProvider = new com_jess_arms_di_component_AppComponent_rxErrorHandler(builder.appComponent);
+        this.imageLoaderProvider = new com_jess_arms_di_component_AppComponent_imageLoader(builder.appComponent);
+        this.appManagerProvider = new com_jess_arms_di_component_AppComponent_appManager(builder.appComponent);
+        this.questionDetailPresenterProvider = DoubleCheck.provider(QuestionDetailPresenter_Factory.create(this.provideQuestionDetailModelProvider, this.provideQuestionDetailViewProvider, this.rxErrorHandlerProvider, this.applicationProvider, this.imageLoaderProvider, this.appManagerProvider, this.repositoryManagerProvider));
+    }
+
+    @Override // com.seven.movie.user.di.component.QuestionDetailComponent
+    public void inject(QuestionDetailActivity questionDetailActivity) {
+        injectQuestionDetailActivity(questionDetailActivity);
+    }
+
+    private QuestionDetailActivity injectQuestionDetailActivity(QuestionDetailActivity questionDetailActivity) {
+        BaseActivity_MembersInjector.injectMPresenter(questionDetailActivity, this.questionDetailPresenterProvider.get());
+        return questionDetailActivity;
+    }
+
+    /* loaded from: classes5.dex */
+    public static final class Builder {
+        private AppComponent appComponent;
+        private QuestionDetailModule questionDetailModule;
+
+        private Builder() {
+        }
+
+        public QuestionDetailComponent build() {
+            if (this.questionDetailModule == null) {
+                throw new IllegalStateException(QuestionDetailModule.class.getCanonicalName() + " must be set");
+            } else if (this.appComponent != null) {
+                return new DaggerQuestionDetailComponent(this);
+            } else {
+                throw new IllegalStateException(AppComponent.class.getCanonicalName() + " must be set");
+            }
+        }
+
+        public Builder questionDetailModule(QuestionDetailModule questionDetailModule) {
+            this.questionDetailModule = (QuestionDetailModule) Preconditions.checkNotNull(questionDetailModule);
+            return this;
+        }
+
+        public Builder appComponent(AppComponent appComponent) {
+            this.appComponent = (AppComponent) Preconditions.checkNotNull(appComponent);
+            return this;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_repositoryManager implements Provider<IRepositoryManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_repositoryManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public IRepositoryManager get() {
+            return (IRepositoryManager) Preconditions.checkNotNull(this.appComponent.repositoryManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_gson implements Provider<Gson> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_gson(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public Gson get() {
+            return (Gson) Preconditions.checkNotNull(this.appComponent.gson(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_application implements Provider<Application> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_application(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public Application get() {
+            return (Application) Preconditions.checkNotNull(this.appComponent.application(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_rxErrorHandler implements Provider<RxErrorHandler> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_rxErrorHandler(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        @Override // javax.inject.Provider
+        public RxErrorHandler get() {
+            return (RxErrorHandler) Preconditions.checkNotNull(this.appComponent.rxErrorHandler(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_imageLoader implements Provider<ImageLoader> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_imageLoader(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public ImageLoader get() {
+            return (ImageLoader) Preconditions.checkNotNull(this.appComponent.imageLoader(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes6.dex */
+    public static class com_jess_arms_di_component_AppComponent_appManager implements Provider<AppManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_appManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public AppManager get() {
+            return (AppManager) Preconditions.checkNotNull(this.appComponent.appManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+}

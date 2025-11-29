@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-12dp" android:src="@mipmap/rchg_vip_card_plat" android:scaleType="fitXY" android:layout_below="@+id/view_pager"/>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/view_pager" android:background="@color/transparent" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="168dp" android:overScrollMode="never"/>
+    <RelativeLayout android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/iv_bg">
+        <TextView android:textAppearance="@style/text_white_16_bold_80" android:gravity="center" android:id="@+id/tv_title" android:background="@drawable/tv_vip_new_bg" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="match_parent" android:layout_height="50dp" android:paddingHorizontal="20dp"/>
+        <TextView android:textAppearance="@style/text_white_12_regular_60" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16dp" android:text="更多权益" android:drawableRight="@mipmap/common_arrow_12_gray" android:drawablePadding="2dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_svip" android:background="@drawable/tv_vip_new_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_title"/>
+</RelativeLayout>

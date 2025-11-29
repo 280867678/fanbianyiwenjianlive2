@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/ll_top" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:layout_gravity="start|center_vertical" android:id="@+id/iv_back" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/icon_back" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10"/>
+        <TextView android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_title" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/tab_title"/>
+        <TextView android:gravity="center" android:layout_gravity="end|center_vertical" android:id="@+id/tv_feature" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" style="@style/subtitle3"/>
+    </FrameLayout>
+</LinearLayout>

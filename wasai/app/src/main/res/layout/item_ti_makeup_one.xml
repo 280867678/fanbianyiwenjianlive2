@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="62dp" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="50dp" android:layout_height="50dp" android:layout_marginTop="20dp">
+        <ImageView android:id="@+id/thumbIV" android:padding="1dp" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null"/>
+        <ImageView android:layout_gravity="center" android:id="@+id/loadingIV" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_ti_loading" android:contentDescription="@null"/>
+        <ImageView android:layout_gravity="end|bottom" android:id="@+id/downloadIV" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_ti_download" android:contentDescription="@null"/>
+    </FrameLayout>
+    <TextView android:id="@+id/nameTV" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9dp" style="@style/TiTextView"/>
+</LinearLayout>

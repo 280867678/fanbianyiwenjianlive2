@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/bg" android:scaleType="centerCrop"/>
+    <com.cxw.comment.ext.view.AdImageView android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:src="@mipmap/ad_banner"/>
+    <com.cxw.comment.video.PlayVideo android:layout_gravity="center_vertical" android:id="@+id/video" android:layout_width="match_parent" android:layout_height="250dp"/>
+</FrameLayout>

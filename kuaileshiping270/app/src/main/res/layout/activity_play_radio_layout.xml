@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#fff" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/thumb_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:alpha="0.6"/>
+    <FrameLayout android:id="@+id/bar" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:id="@+id/finish" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/ic_back" android:rotation="-90"/>
+        <TextView android:textSize="16sp" android:gravity="center" android:id="@+id/music_info" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="50dp"/>
+    </FrameLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="100dp">
+        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="10sp" android:textColor="#333" android:gravity="center" android:id="@+id/current_time" android:layout_width="50dp" android:layout_height="match_parent"/>
+            <SeekBar android:id="@+id/seekBar" android:layout_width="0dp" android:layout_height="20dp" android:maxHeight="2dp" android:progressDrawable="@drawable/background_seek_bar_music" android:minHeight="4dp" android:thumb="@drawable/background_seek_bar_thumb" android:layout_weight="1" android:alpha="0.72" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:splitTrack="false"/>
+            <TextView android:textSize="10sp" android:textColor="#333" android:gravity="center" android:id="@+id/all_time" android:layout_width="50dp" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.cxw.comment.ext.view.PlayStatusImageView android:layout_gravity="start|center_vertical" android:id="@+id/ivMode" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/ic_player_random" android:layout_marginStart="14dp"/>
+            <FrameLayout android:layout_gravity="center" android:layout_width="160dp" android:layout_height="match_parent">
+                <ImageView android:layout_gravity="start|center_vertical" android:id="@+id/ivLast" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="10dp" app:srcCompat="@drawable/ic_player_previous"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/ivPlay" android:layout_width="50dp" android:layout_height="50dp" app:srcCompat="@drawable/ic_player_paused"/>
+                <ImageView android:layout_gravity="end|center_vertical" android:id="@+id/ivNext" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:rotation="180" android:layout_marginStart="10dp" app:srcCompat="@drawable/ic_player_previous"/>
+            </FrameLayout>
+            <ImageView android:layout_gravity="end|center_vertical" android:id="@+id/ivList" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" app:srcCompat="@drawable/ic_player_play_queue"/>
+        </FrameLayout>
+    </LinearLayout>
+    <de.hdodenhof.circleimageview.CircleImageView android:layout_gravity="center" android:id="@+id/thumb" android:layout_width="200dp" android:layout_height="200dp" android:scaleType="centerCrop"/>
+    <com.cxw.comment.ext.view.SpeedText android:textSize="18sp" android:textColor="#000" android:layout_gravity="end" android:id="@+id/speed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="80dp" android:text="1.0X" android:layout_marginEnd="20dp"/>
+    <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="70dp" android:text="由于框架设计\10后台播放功能舍弃\10关闭页面就会释放播放" android:layout_marginStart="12dp"/>
+</FrameLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="jccore_tindroid_downloads" path="./Download"/>
+    <external-cache-path name="jccore_hm_external_cache" path="./"/>
+</paths>

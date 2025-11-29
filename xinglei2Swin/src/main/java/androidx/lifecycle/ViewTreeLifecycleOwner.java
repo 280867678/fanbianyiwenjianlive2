@@ -1,0 +1,30 @@
+package androidx.lifecycle;
+
+import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.runtime.R;
+
+public class ViewTreeLifecycleOwner {
+    private ViewTreeLifecycleOwner() {
+    }
+
+    public static void set(@NonNull View view, @Nullable LifecycleOwner lifecycleOwner) {
+        view.setTag(R.id.view_tree_lifecycle_owner, lifecycleOwner);
+    }
+
+    @Nullable
+    public static LifecycleOwner get(@NonNull View view) {
+        LifecycleOwner lifecycleOwner = (LifecycleOwner) view.getTag(R.id.view_tree_lifecycle_owner);
+        if (lifecycleOwner != null) {
+            return lifecycleOwner;
+        }
+        view = view.getParent();
+        while (lifecycleOwner == null && (view instanceof View)) {
+            view = view;
+            lifecycleOwner = (LifecycleOwner) view.getTag(R.id.view_tree_lifecycle_owner);
+            view = view.getParent();
+        }
+        return lifecycleOwner;
+    }
+}

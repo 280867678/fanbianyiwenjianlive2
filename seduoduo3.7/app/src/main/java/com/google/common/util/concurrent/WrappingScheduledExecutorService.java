@@ -1,0 +1,35 @@
+package com.google.common.util.concurrent;
+
+import com.google.common.annotations.GwtIncompatible;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+@GwtIncompatible
+/* loaded from: classes2.dex */
+public abstract class WrappingScheduledExecutorService extends WrappingExecutorService implements ScheduledExecutorService {
+
+    /* renamed from: b */
+    public final ScheduledExecutorService f26702b;
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture<?> schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return this.f26702b.schedule(mo16702a(runnable), j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture<?> scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return this.f26702b.scheduleAtFixedRate(mo16702a(runnable), j, j2, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture<?> scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return this.f26702b.scheduleWithFixedDelay(mo16702a(runnable), j, j2, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final <V> ScheduledFuture<V> schedule(Callable<V> callable, long j, TimeUnit timeUnit) {
+        return this.f26702b.schedule(mo16700a(callable), j, timeUnit);
+    }
+}

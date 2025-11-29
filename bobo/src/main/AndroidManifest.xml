@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.eg.android.AlipayGphone.a17a0c4424e01"
+    platformBuildVersionCode="30"
+    platformBuildVersionName="11"
+    android:compileSdkVersion="30"
+    android:compileSdkVersionCodename="11"
+    android:versionCode="107"
+    android:versionName="8.1.17">
+
+    <uses-sdk
+        android:minSdkVersion="19"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature android:name="android.hardware.camera.autofocus" />
+
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-feature android:name="android.hardware.Camera" />
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="MediaStore.Images.Media.INTERNAL_CONTENT_URI" />
+    <uses-permission android:name="MediaStore.Images.Media.EXTERNAL_CONTENT_URI" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+
+    <application
+        android:name="com.eg.android.AlipayGphone.a17a0c4424e01.MainApplication"
+        android:allowBackup="false"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="2.4" />
+
+        <activity
+            android:name="com.eg.android.AlipayGphone.a17a0c4424e01.SplashActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:taskAffinity="com.ppp.bbb"
+            android:theme="@style/SplashTheme"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.eg.android.AlipayGphone.a17a0c4424e01.MainActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:taskAffinity="com.ppp.bbb"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="iavbobo.com"
+                    android:pathPrefix="/"
+                    android:scheme="avbobo" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.eg.android.AlipayGphone.a17a0c4424e01.live.LiveActivity" />
+        <activity android:name="com.eg.android.AlipayGphone.a17a0c4424e01.ui.rn.LoginRnActivity" />
+        <activity android:name="com.eg.android.AlipayGphone.a17a0c4424e01.ui.rn.WalletRnActivity" />
+        <activity
+            android:name="com.facebook.react.devsupport.DevSettingsActivity"
+            android:exported="false" />
+        <activity android:name="com.eg.android.AlipayGphone.a17a0c4424e01.jinchanpay.JinChanActivity" />
+
+        <provider
+            android:name="com.eg.android.AlipayGphone.a17a0c4424e01.MyFileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.myfileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <provider
+            android:name="com.gg.ssp.ggs.SspFileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.SspFileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/ssp_file_path" />
+        </provider>
+        <provider
+            android:name="com.iceteck.silicompressorr.provider.GenericFileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.iceteck.silicompressor.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_sili_paths" />
+        </provider>
+        <provider
+            android:name="com.gen.mh.webapp_extensions.utils.WebSdkFileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.websdk.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_webapp_paths" />
+        </provider>
+
+        <activity
+            android:name="com.gen.mh.webapp_extensions.activities.WebAppActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="locked"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustUnspecified" />
+        <activity
+            android:name="com.gen.mh.webapp_extensions.activities.OpenWebActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.gen.mh.webapp_extensions.matisse.ui.WebSdkMatisseActivity"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.AlbumPreviewActivity" />
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.SelectedPreviewActivity" />
+        <activity
+            android:name="com.gen.mh.webapp_extensions.activities.TakePhotoActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="cn.bertsir.zbar.QRActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize" />
+        <activity
+            android:name="com.soundcloud.android.crop.CropImageActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.mh.webappStart.test.audio.TestZZBMediaPlayerActivity" />
+        <activity
+            android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayingDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.mh.webappStart.test.audio.BackgroundPlayActivity"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.mh.webappStart.test.audio.ManyAudioPlayActivity"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.mh.webappStart.test.audio.SingleAudioPlayActivity"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.mh.webappStart.test.CZTestActivity"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <service android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayService" />
+        <provider
+            android:name="com.imagepicker.FileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+        <service
+            android:name="com.burnweb.rnsendintent.RNSendIntentModule"
+            android:exported="true" />
+        <provider
+            android:name="com.burnweb.rnsendintent.FileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <activity android:name="com.masteratul.exceptionhandler.DefaultErrorScreen" />
+        <receiver
+            android:name="com.learnium.RNDeviceInfo.RNDeviceReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.vending.INSTALL_REFERRER" />
+            </intent-filter>
+        </receiver>
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <provider
+            android:name="com.slzhibo.library.utils.PictureFileProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <provider
+            android:name="com.slzhibo.library.analytics.data.SensorsDataContentProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.SensorsDataContentProvider"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service android:name="com.slzhibo.library.service.KickDialogService" />
+        <service android:name="com.slzhibo.library.service.TokenDialogService" />
+
+        <activity
+            android:name="com.slzhibo.library.ui.view.widget.matisse.ui.MatisseActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.AlbumPreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.SelectedPreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.live.SLLiveActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.SearchActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.utils.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthActivity"
+            android:label="@string/fq_anchor_identy"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustNothing" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity"
+            android:label="@string/fq_anchor_identy"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.WebViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyLiveActivity"
+            android:label="@string/fq_my_live"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MLMyLiveActivity"
+            android:label="@string/fq_my_live"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyIncomeActivity"
+            android:label="@string/fq_my_live_my_income"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.IncomeRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.DedicateTopActivity"
+            android:label="@string/fq_my_live_dedicate"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.HouseSettingActivity"
+            android:label="@string/fq_my_live_house_setting"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.BannedSettingActivity"
+            android:label="@string/fq_my_live_banned_setting"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.WatchRecordActivity"
+            android:label="@string/fq_my_live_watch_record"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.RankingActivity"
+            android:label="@string/fq_home_top"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.LivePreNoticeActivity"
+            android:label="@string/fq_my_live_pre_notice"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.UserGradeActivity"
+            android:label="@string/fq_my_live_user_grade"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.AnchorGradeActivity"
+            android:label="@string/fq_my_live_anchor_grade"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.CarMallActivity"
+            android:label="@string/fq_my_live_car_mall"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyCarActivity"
+            android:label="@string/fq_my_live_my_garage"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.CarMallDetailActivity"
+            android:label="@string/fq_my_live_car_mall_detail"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.IncomeDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.live.ReportLiveActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobilityPrivilegeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenOrderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyAccountActivity"
+            android:label="@string/fq_my_account"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobleHiddenInRankListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobleRecommendActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.noble.NobilityRecommendHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyTicketActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.AwardHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.AwardDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.SubmitAppealActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.AppealHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.AppealDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.RankingNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.TargetFragmentActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.TransparentDialogActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/MyTranslucentTheme" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.live.AnchorImpressionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.WearCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.UserIncomeDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.MyClanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.mylive.BusinessIncomeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.FastAuthLoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJProductDynamicActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJApplyOpenActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJProductConfigActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentUploadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.HJProductAddActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.shelf.VodPreviewPlayerActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.home.VodPlayerActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:launchMode="singleTask" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLSetupActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLBlacklistActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLTypeTagActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLRankingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLReportActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLVideoMainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLImagePreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.ui.activity.ml.MLGrabOrderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.blankj.utilcode.util.PermissionUtils$PermissionActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:multiprocess="true"
+            android:theme="@style/ActivityTranslucent"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <provider
+            android:name="com.blankj.utilcode.util.Utils$FileProvider4UtilCode"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.utilcode.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/util_code_provider_paths" />
+        </provider>
+        <service android:name="com.blankj.utilcode.util.MessengerUtils$ServerService">
+            <intent-filter>
+                <action android:name="com.eg.android.AlipayGphone.a17a0c4424e01.messenger" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+            android:value="GlideModule" />
+        <provider
+            android:name="com.squareup.picasso.PicassoProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.com.squareup.picasso"
+            android:exported="false" />
+        <receiver
+            android:name="com.google.android.gms.analytics.AnalyticsReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service
+            android:name="com.google.android.gms.analytics.AnalyticsService"
+            android:enabled="true"
+            android:exported="false" />
+        <service
+            android:name="com.google.android.gms.analytics.AnalyticsJobService"
+            android:enabled="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <activity
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Translucent.NoTitleBar" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+        <provider
+            android:name="com.liulishuo.okdownload.OkDownloadProvider"
+            android:authorities="com.eg.android.AlipayGphone.a17a0c4424e01.com.liulishuo.okdownload"
+            android:exported="false" />
+        <meta-data
+            android:name="com.bumptech.glide.integration.webp.WebpGlideModule"
+            android:value="GlideModule" />
+    </application>
+</manifest>

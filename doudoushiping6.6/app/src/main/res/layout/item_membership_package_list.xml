@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/pay_list_layout" android:layout_width="wrap_content" android:layout_height="@dimen/dp_130">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:background="@drawable/shape_4_ffd219_theme" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dimen_8">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_15" android:layout_marginStart="@dimen/dp_6" android:layout_marginEnd="@dimen/dp_6">
+            <ImageView android:id="@+id/iv_vip_icon" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:src="@drawable/vip_year"/>
+            <TextView android:id="@+id/tv_package_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="年卡" android:layout_marginStart="@dimen/dp_6" style="@style/subtitle1"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/sp_22" android:textColor="@color/theme" android:gravity="center" android:id="@+id/tv_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_7" android:text="¥200.00" android:singleLine="true" android:layout_marginStart="@dimen/dp_6" android:layout_marginEnd="@dimen/dp_6"/>
+        <TextView android:gravity="center" android:id="@+id/tv_original_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_1" android:text="原价¥255.00" style="@style/desc3"/>
+    </LinearLayout>
+    <TextView android:textColor="@color/pic_text" android:id="@+id/tv_active" android:background="@drawable/recharge" android:layout_width="wrap_content" android:layout_height="@dimen/dp_16" android:text="赠送20元" android:paddingStart="@dimen/dp_9" android:paddingEnd="@dimen/dp_9" android:layout_alignEnd="@+id/ll_content" style="@style/desc2"/>
+</RelativeLayout>

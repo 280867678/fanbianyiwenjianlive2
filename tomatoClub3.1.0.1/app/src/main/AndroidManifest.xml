@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="310" android:versionName="3.1.0" android:compileSdkVersion="28" android:compileSdkVersionCodename="9" package="com.one.fq.ad" platformBuildVersionCode="28" platformBuildVersionName="9">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <permission android:name="com.one.fq.ad.permission.JPUSH_MESSAGE" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.one.fq.ad.permission.JPUSH_MESSAGE"/>
+    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.READ_PROFILE"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-feature android:name="android.hardware.Camera"/>
+    <application android:theme="@style/AppTheme" android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:name="com.one.tomato.mvp.base.BaseApplication" android:allowBackup="true" android:largeHeap="true" android:supportsRtl="true" android:networkSecurityConfig="@xml/network_security_config" android:appComponentFactory="android.support.v4.app.CoreComponentFactory">
+        <meta-data android:name="CHANNEL_KEY" android:value="001_A008"/>
+        <meta-data android:name="io.fabric.ApiKey" android:value="7ffd6eb075160853bdc6153cd32a4960c3eacaef"/>
+        <meta-data android:name="android.notch_support" android:value="true"/>
+        <meta-data android:name="com.openinstall.APP_KEY" android:value="cb4ehf"/>
+        <provider android:name="com.one.tomato.provider.ImgProvider" android:exported="false" android:authorities="com.one.fq.ad.imgProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/img_path"/>
+        </provider>
+        <provider android:name="com.one.tomato.provider.ApkProvider" android:exported="false" android:authorities="com.one.fq.ad.apkProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/apk_path"/>
+        </provider>
+        <activity android:theme="@style/Theme_AppStartLoadTranslucent" android:name="com.one.tomato.mvp.ui.start.view.SplashActivity" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.one.tomato.mvp.ui.start.view.WarnActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.start.view.AdActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.start.view.LauncherActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/MainTabTheme" android:name="com.one.tomato.ui.MainTabActivity" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:theme="@style/ShowImageStyle" android:name="com.one.tomato.mvp.ui.showimage.ImageShowActivity"/>
+        <activity android:name="com.one.tomato.ui.post.PostSearchActivity" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.search.view.PostSearchActivity" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.post.PostDetailActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden" android:parentActivityName="com.one.tomato.ui.MainTabActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".ui.MainTabActivity"/>
+            <intent-filter>
+                <data android:scheme="tomato" android:host="tomato.app" android:port="1024" android:path="/main" android:pathPrefix="/openwith"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.one.tomato.ui.post.PostCommentReplyActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.publish.PublishActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:theme="@style/Theme_Translucent" android:name="com.one.tomato.ui.publish.PublishStatusActivity" android:launchMode="singleTask"/>
+        <activity android:theme="@style/Theme_Translucent" android:name="com.one.tomato.ui.publish.PapaPublishStatusActivity" android:launchMode="singleTask"/>
+        <activity android:name="com.one.tomato.ui.circle.CircleSearchActivity" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.PersonInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.ModifyPersonInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyFocusMemberActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyCollectPostActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.MyThumbPostActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.MyMessageSystemDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyBrowseListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyPublishActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.MySignActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyCommentListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.MessageSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.AboutActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.AccountActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.PhoneBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.ShieldListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.LoginActivity" android:launchMode="singleTop" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.RegisterActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.RegisterUpdateActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.login.ModifyPSActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.CountryCodeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateAlwaysHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.UserProtocolActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.feedback.FeedbackActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.feedback.ReportActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.webview.HtmlShowActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyFanListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.SuggestActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.feedback.FeedbackHistoryActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.task.VirtualRecordInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.task.ExpireRecordInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.IncomeActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.IncomeDetailActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.CashActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.CashApplyCompeledActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.FirstSettingTradePwdActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.VeritifyIdentityActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.TradePwdSettingActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.CashProgressDetailActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.IncomeDetailListActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.task.TaskCenterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.AlipayBindSuccessActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.BankBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.BankSelectListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.MyLevelActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.recharge.ui.RechargeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.recharge.ui.RechargeRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.livepay.AlipayBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.tag.TagPostActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.post.PostVideoListActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.tag.TagSelectActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.tag.TagFeedbackActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.one.tomato.ui.lockscreen.LoginAccountVerityActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.one.tomato.ui.lockscreen.LockScreenPwdEnterActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.one.tomato.ui.lockscreen.LockScreenPwdSettingActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.one.tomato.ui.post.PostAndMemberReportActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.one.tomato.mvp.ui.papa.PapaReportActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.one.tomato.ui.mine.LocationPickActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.circle.CircleSingleActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:parentActivityName="com.one.tomato.ui.MainTabActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".ui.MainTabActivity"/>
+        </activity>
+        <activity android:name="com.one.tomato.ui.circle.CircleDetailNewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.circle.CircleTypeListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.circle.CircleActiveListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.circle.CircleNoticeDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.recharge.ui.RechargeAgentOrderActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.recharge.ui.RechargeAgentChatActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.recharge.view.FeedbackRechargeIssuesActivity"/>
+        <activity android:name="com.one.tomato.mvp.ui.recharge.view.FeedbackRechargeActivity" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.recharge.view.FeedbackOrderActivity"/>
+        <activity android:name="com.one.tomato.ui.mine.LanguageSwitchActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MyMessageNotifctionActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyExchangeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.mine.MySpreadActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MySpreadListActivity" android:screenOrientation="portrait"/>
+        <service android:name="com.one.tomato.service.PublishService"/>
+        <activity android:theme="@android:style/Theme.NoTitleBar" android:name="cn.jpush.android.ui.PushActivity" android:exported="false" android:configChanges="orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="cn.jpush.android.ui.PushActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="com.one.fq.ad"/>
+            </intent-filter>
+        </activity>
+        <service android:name="cn.jpush.android.service.PushService" android:exported="false" android:process=":pushcore">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.REGISTER"/>
+                <action android:name="cn.jpush.android.intent.REPORT"/>
+                <action android:name="cn.jpush.android.intent.PushService"/>
+                <action android:name="cn.jpush.android.intent.PUSH_TIME"/>
+            </intent-filter>
+        </service>
+        <provider android:name="cn.jpush.android.service.DataProvider" android:exported="false" android:process=":pushcore" android:authorities="com.one.fq.ad.DataProvider"/>
+        <service android:name="cn.jpush.android.service.DaemonService" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.DaemonService"/>
+                <category android:name="com.one.fq.ad"/>
+            </intent-filter>
+        </service>
+        <provider android:name="cn.jpush.android.service.DownloadProvider" android:exported="true" android:authorities="com.one.fq.ad.DownloadProvider"/>
+        <receiver android:name="cn.jpush.android.service.PushReceiver" android:enabled="true" android:exported="false">
+            <intent-filter android:priority="1000">
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY"/>
+                <category android:name="com.one.fq.ad"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.USER_PRESENT"/>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="cn.jpush.android.service.AlarmReceiver" android:exported="false"/>
+        <receiver android:name="com.one.tomato.thirdpart.jpush.MyReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.REGISTRATION"/>
+                <action android:name="cn.jpush.android.intent.MESSAGE_RECEIVED"/>
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED"/>
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_OPENED"/>
+                <action android:name="cn.jpush.android.intent.CONNECTION"/>
+                <category android:name="com.one.fq.ad"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.one.tomato.thirdpart.jpush.MyJPushMessageReceiver">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.RECEIVE_MESSAGE"/>
+                <category android:name="com.one.fq.ad"/>
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="JPUSH_CHANNEL" android:value="developer-default"/>
+        <meta-data android:name="JPUSH_APPKEY" android:value="4f8475da21db8bae328af0ec"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.PostReviewMessageActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.CommentResponseActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.FeedBackResponseActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.FeedBackDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.SystemNoticeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.SystemNoticeDetailAct" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.papa.PapaVideoListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.download.view.VideoDownloadActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@style/ActivityTransparent" android:name="com.one.tomato.mvp.ui.papa.view.NewPaPaListVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:theme="@style/ActivityTransparent" android:name="com.one.tomato.mvp.ui.mine.view.NewMyHomePageActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@style/ActivityTranction" android:name="com.one.tomato.mvp.ui.post.view.NewPostDetailViewPagerActivity"/>
+        <activity android:name="com.one.tomato.mvp.ui.game.view.GameCenterActivity"/>
+        <provider android:name="com.gen.mh.webapp_extensions.utils.WebSdkFileProvider" android:exported="false" android:authorities="com.one.fq.ad.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_webapp_paths"/>
+        </provider>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.WebAppActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustUnspecified"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.OpenWebActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustUnspecified"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.matisse.ui.WebSdkMatisseActivity"/>
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.AlbumPreviewActivity"/>
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.SelectedPreviewActivity"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.TakePhotoActivity" android:screenOrientation="portrait"/>
+        <provider android:name="com.luck.picture.lib.PictureFileProvider" android:exported="false" android:authorities="com.one.fq.ad.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <activity android:name="com.luck.picture.lib.PictureSelectorActivity" android:windowSoftInputMode="adjustPan"/>
+        <activity android:name="com.luck.picture.lib.PicturePreviewActivity"/>
+        <activity android:name="com.luck.picture.lib.PictureVideoPlayActivity" android:screenOrientation="sensor" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.luck.picture.lib.PictureExternalPreviewActivity"/>
+        <activity android:name="com.tomato.ucrop.UCropActivity"/>
+        <activity android:name="com.tomato.ucrop.PictureMultiCuttingActivity"/>
+        <activity android:name="com.luck.picture.lib.PicturePlayAudioActivity"/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <provider android:name="com.tomatolive.library.utils.PictureFileProvider" android:exported="false" android:authorities="com.one.fq.ad.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <service android:name="com.tomatolive.library.service.KickDialogService"/>
+        <service android:name="com.tomatolive.library.service.TokenDialogService"/>
+        <activity android:name="com.tomatolive.library.ui.view.widget.matisse.ui.MatisseActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.view.widget.matisse.internal.ui.AlbumPreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.view.widget.matisse.internal.ui.SelectedPreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.live.TomatoLiveActivity" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.home.SearchActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.yalantis.ucrop.UCropActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.live.PrepareLiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.live.CoverUploadActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.home.AnchorAuthActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
+        <activity android:name="com.tomatolive.library.ui.activity.home.AnchorAuthResultActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.home.WebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.MyLiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.MyIncomeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.IncomeRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.DedicateTopActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.HouseSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.BannedSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.WatchRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.home.RankingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.LivePreNoticeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.UserGradeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.AnchorGradeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.CarMallActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.MyCarActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.CarMallDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.mylive.IncomeDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tomatolive.library.ui.activity.live.ReportLiveActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/ActivityTranslucent" android:name="com.blankj.utilcode.util.PermissionUtils.PermissionActivity" android:multiprocess="true" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <provider android:name="com.blankj.utilcode.util.Utils.FileProvider4UtilCode" android:exported="false" android:multiprocess="true" android:authorities="com.one.fq.ad.utilcode.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/util_code_provider_paths"/>
+        </provider>
+        <provider android:name="com.crashlytics.android.CrashlyticsInitProvider" android:exported="false" android:authorities="com.one.fq.ad.crashlyticsinitprovider" android:initOrder="90"/>
+    </application>
+</manifest>

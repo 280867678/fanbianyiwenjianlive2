@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height" app:layout_constraintTop_toTopOf="0"/>
+    <com.one.cucumber.widget.CommonTitleBar android:id="@+id/title_bar" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/fake_status_bar" app:darkMode="true" app:showBottomDivider="false" app:titleText="@string/detail"/>
+    <include layout="@layout/layout_square_comment"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refresh_layout" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toTopOf="@+id/layout_comment" app:layout_constraintTop_toBottomOf="@+id/title_bar" app:srlDisableContentWhenLoading="true" app:srlDisableContentWhenRefresh="true" app:srlEnableAutoLoadMore="true" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnableLoadMore="false" app:srlEnableOverScrollBounce="false" app:srlEnableRefresh="false" app:srlEnableScrollContentWhenLoaded="false" app:srlEnableScrollContentWhenRefreshed="false">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p019v4.widget.NestedScrollView android:id="@+id/nested_scroll_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <include layout="@layout/layout_square_user_info"/>
+                <TextView android:id="@+id/tv_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.2" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" style="@style/title2"/>
+                <ImageView android:id="@+id/iv_image" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_10" android:scaleType="centerCrop" android:adjustViewBounds="true" app:layout_constraintDimensionRatio="1" app:layout_constraintTop_toTopOf="0"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_image" android:focusable="false" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:layout_marginBottom="@dimen/dp_10" android:paddingStart="@dimen/dp_6" android:paddingEnd="@dimen/dp_6"/>
+                <include layout="@layout/layout_square_topic_labels"/>
+                <include layout="@layout/layout_square_av_num_bar"/>
+                <include layout="@layout/layout_square_comment_title"/>
+                <FrameLayout android:id="@+id/layout_status_container" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_comment" android:focusable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+            </LinearLayout>
+        </android.support.p019v4.widget.NestedScrollView>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <View android:layout_gravity="bottom" android:background="@drawable/shape_gradient_bottom_to_top_black_shadow" android:layout_width="match_parent" android:layout_height="@dimen/dp_4" app:layout_constraintBottom_toTopOf="@+id/layout_comment"/>
+</android.support.constraint.ConstraintLayout>

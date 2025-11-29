@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="24dp">
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/search_bg" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginLeft="8dp" android:layout_marginRight="52dp" android:layout_centerVertical="true">
+            <EditText android:textAppearance="@style/text_main_13_regular" android:textColorHint="@color/text_9f" android:id="@+id/et_search" android:background="@null" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="12dp" android:layout_marginRight="10dp" android:hint="请输入完整的邀请码" android:singleLine="true" android:drawableLeft="@mipmap/search_nav_search_black" android:drawablePadding="4dp" android:layout_weight="1" android:imeOptions="actionSearch"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_cancel" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="12dp" android:src="@mipmap/common_input_clear"/>
+        </LinearLayout>
+        <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="4dp" android:text="@string/cancel" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="44dp">
+        <TextView android:textAppearance="@style/text_66_13_regular" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_user_title_name" android:layout_width="0dp" android:layout_height="wrap_content" android:text="直属用户邀请码" android:singleLine="true" android:layout_weight="1"/>
+        <TextView android:textAppearance="@style/text_66_13_regular" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_user_title_mobile" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/user_mobile" android:singleLine="true" android:layout_weight="1"/>
+        <TextView android:textAppearance="@style/text_66_13_regular" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_user_title_time" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/user_time" android:singleLine="true" android:layout_weight="1"/>
+    </LinearLayout>
+    <View android:background="@color/underline" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="1dp"/>
+    <include android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/item_my_promotion"/>
+    <TextView android:textAppearance="@style/text_99_12_regular" android:gravity="center" android:id="@+id/tv_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:text="暂无数据"/>
+</LinearLayout>

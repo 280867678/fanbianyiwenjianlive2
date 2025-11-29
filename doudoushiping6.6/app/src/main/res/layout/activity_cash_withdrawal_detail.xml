@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:id="@+id/img_back" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:layout_marginLeft="@dimen/dp_10" android:src="@drawable/icon_back" android:scaleType="center" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/income_cash_withdrawal" android:layout_centerInParent="true" style="@style/tab_title"/>
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+        <TextView android:id="@+id/tv_complete" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16dp" android:text="@string/txt_complete" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/easy_common" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="50dp" android:layout_below="@+id/rl_title">
+        <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/tv_income_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/cash_withdrawal_amount" android:layout_centerHorizontal="true" style="@style/title2"/>
+            <TextView android:textSize="36sp" android:textColor="@color/title" android:id="@+id/tv_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_below="@+id/tv_income_tip" android:layout_centerHorizontal="true"/>
+            <View android:id="@+id/view_1" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="@dimen/dp_10" android:layout_marginTop="20dp" android:layout_below="@+id/tv_income"/>
+            <RelativeLayout android:id="@+id/rl_income_steps_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_below="@+id/view_1" android:layout_centerHorizontal="true">
+                <RelativeLayout android:id="@+id/rl_income_steps1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="60dp" android:layout_centerHorizontal="true">
+                    <TextView android:gravity="center" android:id="@+id/tv_income_steps1" android:background="@color/color_56D978" android:layout_width="4dp" android:layout_height="32dp" android:layout_marginLeft="7dp" android:layout_below="@+id/img_income_steps1" android:layout_alignParentLeft="true" android:layout_centerHorizontal="true"/>
+                    <ImageView android:id="@+id/img_income_steps1" android:background="@drawable/success_limit" android:layout_width="18dp" android:layout_height="18dp"/>
+                    <TextView android:id="@+id/tv_income_tip1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:text="@string/withdrawal_application_filed" android:singleLine="true" android:layout_toRightOf="@+id/img_income_steps1" style="@style/subtitle3"/>
+                </RelativeLayout>
+                <RelativeLayout android:id="@+id/rl_income_steps2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="60dp" android:layout_below="@+id/rl_income_steps1" android:layout_centerHorizontal="true">
+                    <TextView android:gravity="center" android:id="@+id/tv_income_steps2" android:background="@color/color_EEEEEE" android:layout_width="4dp" android:layout_height="32dp" android:layout_marginLeft="7dp" android:layout_below="@+id/img_income_steps2" android:layout_alignParentLeft="true"/>
+                    <ImageView android:id="@+id/img_income_steps2" android:background="@drawable/shape_eeeeee_circle" android:layout_width="18dp" android:layout_height="18dp"/>
+                    <TextView android:id="@+id/tv_income_tip2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:text="@string/order_approval_passed" android:layout_toRightOf="@+id/img_income_steps2" style="@style/subtitle3"/>
+                </RelativeLayout>
+                <RelativeLayout android:id="@+id/rl_income_steps3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="60dp" android:layout_below="@+id/rl_income_steps2" android:layout_centerHorizontal="true">
+                    <TextView android:gravity="center" android:id="@+id/tv_income_steps3" android:background="@color/color_EEEEEE" android:layout_width="4dp" android:layout_height="32dp" android:layout_marginLeft="7dp" android:layout_below="@+id/img_income_steps3" android:layout_alignParentLeft="true"/>
+                    <ImageView android:id="@+id/img_income_steps3" android:background="@drawable/shape_eeeeee_circle" android:layout_width="18dp" android:layout_height="18dp"/>
+                    <TextView android:id="@+id/tv_income_tip3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:text="@string/processed" android:layout_toRightOf="@+id/img_income_steps3" style="@style/subtitle3"/>
+                    <TextView android:textColor="#54a3ff" android:id="@+id/tv_pro_income_time" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_toRightOf="@+id/tv_income_tip3"/>
+                </RelativeLayout>
+                <RelativeLayout android:id="@+id/rl_income_steps4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="60dp" android:layout_below="@+id/rl_income_steps3" android:layout_centerHorizontal="true">
+                    <ImageView android:id="@+id/img_income_steps4" android:background="@drawable/shape_eeeeee_circle" android:layout_width="18dp" android:layout_height="18dp"/>
+                    <TextView android:id="@+id/tv_income_tip4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:text="@string/successful_withdrawals" android:layout_toRightOf="@+id/img_income_steps4" style="@style/subtitle3"/>
+                </RelativeLayout>
+            </RelativeLayout>
+            <View android:id="@+id/view_2" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="@dimen/dp_10" android:layout_marginTop="20dp" android:layout_below="@+id/rl_income_steps_layout"/>
+            <RelativeLayout android:id="@+id/rl_type" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/view_2">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/type" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_type_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:text="@string/txt_withdraw_title" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_time" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/rl_type">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/cash_withdrawal_time" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_income_time_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_order_number" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/rl_time">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/order_number" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_order_number_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_account" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/rl_order_number">
+                <TextView android:id="@+id/tv_withdraw_account" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/arrival_account_alipay" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_account_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_service_charge" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/rl_account">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/service_charge" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_service_charge_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_amount_account_payable" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/rl_service_charge">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@string/amount_received" android:layout_centerVertical="true" style="@style/title2"/>
+                <TextView android:id="@+id/tv_amount_account_payable_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle3"/>
+                <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+        </RelativeLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+</RelativeLayout>

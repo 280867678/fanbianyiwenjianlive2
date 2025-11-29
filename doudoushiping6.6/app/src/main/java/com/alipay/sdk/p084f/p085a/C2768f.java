@@ -1,0 +1,15 @@
+package com.alipay.sdk.p084f.p085a;
+
+import com.alipay.sdk.p084f.AbstractC2772e;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* renamed from: com.alipay.sdk.f.a.f */
+/* loaded from: classes2.dex */
+public class C2768f extends AbstractC2772e {
+    @Override // com.alipay.sdk.p084f.AbstractC2772e
+    /* renamed from: a */
+    protected JSONObject mo66693a() throws JSONException {
+        return AbstractC2772e.m66684a("cashier", "main");
+    }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginTop="14dp" android:layout_marginRight="24dp" android:layout_marginBottom="14dp">
+        <TextView android:textSize="16sp" android:textColor="#ff232323" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="/"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <TextView android:textSize="16sp" android:textColor="#ff727272" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="数量："/>
+            <co.tinode.tinodesdk.basic.FreeNumberPicker android:id="@+id/numperPicker" android:layout_width="135dp" android:layout_height="34dp" app:jccoresub_btnDisableColor="#ffffff" app:jccoresub_btnRadius="2dp" app:jccoresub_btnTextColor="#ffac48" app:jccoresub_btnTextDisableColor="#cccccc" app:jccoresub_btnTextPressColor="#cccccc" app:jccoresub_maxValue="999999" app:jccoresub_minValue="1" app:jccoresub_numberSize="6dp" app:jccoresub_numberTextColor="#333333" app:jccoresub_numberWidth="67dp" app:jccoresub_storkColor="#cccccc" app:jccoresub_storkWidth="1dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <TextView android:textSize="16sp" android:textColor="#ff727272" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="总价："/>
+            <TextView android:textSize="16sp" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="¥ 20.00"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

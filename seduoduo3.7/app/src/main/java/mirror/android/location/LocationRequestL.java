@@ -1,0 +1,15 @@
+package mirror.android.location;
+
+import mirror.RefBoolean;
+import mirror.RefClass;
+import mirror.RefMethod;
+import mirror.RefObject;
+
+/* loaded from: classes.dex */
+public class LocationRequestL {
+    public static Class<?> TYPE = RefClass.load(LocationRequestL.class, "android.location.LocationRequest");
+    public static RefMethod<String> getProvider;
+    public static RefBoolean mHideFromAppOps;
+    public static RefObject<String> mProvider;
+    public static RefObject<Object> mWorkSource;
+}

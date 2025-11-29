@@ -1,0 +1,17 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* loaded from: classes6.dex */
+public final class zzarc implements Parcelable.Creator<zzarf> {
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ zzarf createFromParcel(Parcel parcel) {
+        return new zzarf(parcel);
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ zzarf[] newArray(int i) {
+        return new zzarf[i];
+    }
+}

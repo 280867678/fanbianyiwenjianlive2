@@ -1,0 +1,27 @@
+package kotlin.collections;
+
+import java.util.Iterator;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: MutableCollections.kt */
+/* loaded from: classes.dex */
+public class CollectionsKt__MutableCollectionsKt extends CollectionsKt__MutableCollectionsJVMKt {
+    public static <T> boolean retainAll(Iterable<? extends T> retainAll, Function1<? super T, Boolean> predicate) {
+        Intrinsics.checkParameterIsNotNull(retainAll, "$this$retainAll");
+        Intrinsics.checkParameterIsNotNull(predicate, "predicate");
+        return filterInPlace$CollectionsKt__MutableCollectionsKt(retainAll, predicate, false);
+    }
+
+    private static final <T> boolean filterInPlace$CollectionsKt__MutableCollectionsKt(Iterable<? extends T> iterable, Function1<? super T, Boolean> function1, boolean z) {
+        Iterator<? extends T> it2 = iterable.iterator();
+        boolean z2 = false;
+        while (it2.hasNext()) {
+            if (function1.invoke((Object) it2.next()).booleanValue() == z) {
+                it2.remove();
+                z2 = true;
+            }
+        }
+        return z2;
+    }
+}

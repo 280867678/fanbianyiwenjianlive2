@@ -1,0 +1,166 @@
+package com.slzhibo.library.p115ui.view.custom;
+
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import com.blankj.utilcode.util.ConvertUtils;
+import com.slzhibo.library.C6134R;
+import com.slzhibo.library.model.LeftAnimEntity;
+import com.slzhibo.library.p115ui.view.widget.drawabletext.DrawableTextView;
+import com.slzhibo.library.utils.AppUtils;
+import com.slzhibo.library.utils.ConstantUtils;
+import com.slzhibo.library.utils.GlideUtils;
+import io.reactivex.Observable;
+import io.reactivex.Observer;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import java.util.concurrent.TimeUnit;
+
+/* renamed from: com.slzhibo.library.ui.view.custom.NobilityEnterDanmuView */
+/* loaded from: classes6.dex */
+public class NobilityEnterDanmuView extends LeftAnimView {
+    private RelativeLayout alAvatarBg;
+    private ImageView ivAvatar;
+    private ImageView ivBadge;
+    private View rootView;
+    private TextView tvName;
+    private DrawableTextView tvTips;
+
+    private int getAnimDuration(int i) {
+        if (i == 5 || i == 6 || i != 7) {
+        }
+        return 6000;
+    }
+
+    private int getAvatarBgTopPadding(int i) {
+        if (i != 6) {
+            return i != 7 ? 17 : 23;
+        }
+        return 20;
+    }
+
+    public NobilityEnterDanmuView(Context context) {
+        super(context);
+    }
+
+    public NobilityEnterDanmuView(Context context, @Nullable AttributeSet attributeSet) {
+        super(context, attributeSet);
+    }
+
+    @Override // com.slzhibo.library.p115ui.view.custom.LeftAnimView
+    public void initView(Context context) {
+        this.animType = ConstantUtils.LEFT_ANIM_ENTER_NOBILITY_TYPE;
+        this.rootView = RelativeLayout.inflate(context, C6134R.C6141layout.fq_layout_nobility_enter_anim_view, this);
+        this.alAvatarBg = (RelativeLayout) findViewById(C6134R.C6139id.rl_nobility_avatar_bg);
+        this.tvName = (TextView) findViewById(C6134R.C6139id.tv_name);
+        this.tvTips = (DrawableTextView) findViewById(C6134R.C6139id.tv_tips);
+        this.ivAvatar = (ImageView) findViewById(C6134R.C6139id.iv_avatar);
+        this.ivBadge = (ImageView) findViewById(C6134R.C6139id.iv_badge);
+        setRootViewVisibility(4);
+        this.tvName.setSelected(true);
+    }
+
+    @Override // com.slzhibo.library.p115ui.view.custom.LeftAnimView
+    public void addItemInfo(final LeftAnimEntity leftAnimEntity) {
+        int i;
+        if (leftAnimEntity != null) {
+            this.leftAnimEntity = leftAnimEntity;
+            leftAnimEntity.leftAnimType = this.animType;
+            this.tvName.setText(leftAnimEntity.userName);
+            this.alAvatarBg.setBackgroundResource(getAvatarBgDrawableRes(leftAnimEntity.nobilityType));
+            this.ivBadge.setImageResource(AppUtils.getNobilityEnterBadgeDrawableRes(leftAnimEntity.nobilityType));
+            initViewTopPaddingLayoutParams(this.alAvatarBg, leftAnimEntity.nobilityType);
+            this.tvName.setTextColor(ContextCompat.getColor(this.mContext, leftAnimEntity.nobilityType == 7 ? C6134R.C6137color.fq_nobility_red : C6134R.C6137color.fq_text_white_color));
+            GlideUtils.loadAvatar(this.mContext, this.ivAvatar, leftAnimEntity.avatar);
+            DrawableTextView drawableTextView = this.tvTips;
+            Context context = this.mContext;
+            drawableTextView.setText(context.getString(C6134R.string.fq_nobility_open_left_anim_enter_tips, AppUtils.getNobilityBadgeName(context, leftAnimEntity.nobilityType)));
+            int i2 = leftAnimEntity.nobilityType;
+            if (i2 == 5) {
+                i = C6134R.C6138drawable.fq_gradient_gj_shape;
+            } else if (i2 != 6) {
+                i = i2 != 7 ? -1 : C6134R.C6138drawable.fq_gradient_hd_shape;
+            } else {
+                i = C6134R.C6138drawable.fq_gradient_gw_shape;
+            }
+            if (i != -1) {
+                this.tvTips.setTextDrawable(ContextCompat.getDrawable(this.mContext, i));
+            }
+            Observable.timer(500L, TimeUnit.MILLISECONDS, AndroidSchedulers.mainThread()).subscribe(new Observer<Long>() { // from class: com.slzhibo.library.ui.view.custom.NobilityEnterDanmuView.1
+                @Override // io.reactivex.Observer
+                public void onComplete() {
+                }
+
+                @Override // io.reactivex.Observer
+                public void onError(Throwable th) {
+                }
+
+                @Override // io.reactivex.Observer
+                public void onSubscribe(Disposable disposable) {
+                }
+
+                public void onNext(Long l) {
+                    NobilityEnterDanmuView nobilityEnterDanmuView = NobilityEnterDanmuView.this;
+                    nobilityEnterDanmuView.isShowing = true;
+                    nobilityEnterDanmuView.startAnim(nobilityEnterDanmuView.rootView, leftAnimEntity.nobilityType);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void startAnim(View view, int i) {
+        float f = -view.getWidth();
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, this.animPropertyName, f, 0.0f);
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(view, this.animPropertyName, 0.0f, f);
+        ofFloat2.setStartDelay(getAnimDuration(i) - 2000);
+        this.animatorSet.play(ofFloat).before(ofFloat2);
+        this.animatorSet.setDuration(2000L);
+        this.animatorSet.addListener(new Animator.AnimatorListener() { // from class: com.slzhibo.library.ui.view.custom.NobilityEnterDanmuView.2
+            @Override // android.animation.Animator.AnimatorListener
+            public void onAnimationCancel(Animator animator) {
+            }
+
+            @Override // android.animation.Animator.AnimatorListener
+            public void onAnimationRepeat(Animator animator) {
+            }
+
+            @Override // android.animation.Animator.AnimatorListener
+            public void onAnimationStart(Animator animator) {
+                NobilityEnterDanmuView.this.startAnim();
+            }
+
+            @Override // android.animation.Animator.AnimatorListener
+            public void onAnimationEnd(Animator animator) {
+                NobilityEnterDanmuView.this.endAnim();
+            }
+        });
+        this.animatorSet.start();
+    }
+
+    @DrawableRes
+    private int getAvatarBgDrawableRes(int i) {
+        if (i == 5) {
+            return C6134R.C6138drawable.fq_ic_nobility_open_avatar_bg_5;
+        }
+        if (i == 6) {
+            return C6134R.C6138drawable.fq_ic_nobility_open_avatar_bg_6;
+        }
+        if (i != 7) {
+            return C6134R.C6138drawable.fq_ic_nobility_open_avatar_bg_1;
+        }
+        return C6134R.C6138drawable.fq_ic_nobility_open_avatar_bg_7;
+    }
+
+    private void initViewTopPaddingLayoutParams(View view, int i) {
+        view.setPadding(0, ConvertUtils.dp2px(getAvatarBgTopPadding(i)), 0, 0);
+    }
+}

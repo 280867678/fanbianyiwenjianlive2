@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/dialog_buy_bg" android:layout_width="135dp" android:layout_height="135dp">
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <com.seven.movie.commonres.loading.LoadingView android:layout_gravity="center" android:id="@+id/lv_loading" android:layout_width="60dp" android:layout_height="60dp"/>
+        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/public_white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_info" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</RelativeLayout>

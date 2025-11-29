@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:background="@color/dd_short_video_bg" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+            <com.one.cucumber.widget.component.ShortVideoAttentionEmptyView android:id="@+id/short_video_attention_empty_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:background="@color/color_121314" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <android.support.constraint.ConstraintLayout android:gravity="center" android:id="@+id/rl_time" android:background="@drawable/shape_4_40black" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dp_50" android:minWidth="@dimen/dp_120" android:layout_centerInParent="true" android:paddingStart="@dimen/dp_14" android:paddingEnd="@dimen/dp_14">
+        <TextView android:textSize="@dimen/textSize_20" android:id="@+id/tv_bottom_time_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:lines="1" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toStartOf="@+id/view_bottom_center" app:layout_constraintTop_toTopOf="0" style="@style/pic_title"/>
+        <TextView android:textSize="@dimen/textSize_20" android:textColor="@color/white" android:id="@+id/view_bottom_center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <TextView android:textSize="@dimen/textSize_20" android:textColor="#aaaaaa" android:id="@+id/tv_bottom_time_end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:lines="1" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toEndOf="@+id/view_bottom_center" app:layout_constraintTop_toTopOf="0" style="@style/pic_title"/>
+    </android.support.constraint.ConstraintLayout>
+    <SeekBar android:id="@+id/short_video_progress" android:background="@color/transparent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/dp_10" android:max="100" android:progress="0" android:progressDrawable="@drawable/shape_short_video_seek_progress_transparent" android:thumb="@null" android:layout_alignParentBottom="true"/>
+    <com.one.cucumber.utils.DouyinLoadingBarView android:id="@+id/load_ball" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

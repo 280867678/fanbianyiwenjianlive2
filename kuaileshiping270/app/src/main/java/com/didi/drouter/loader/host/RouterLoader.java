@@ -1,0 +1,96 @@
+package com.didi.drouter.loader.host;
+
+import com.google.android.exoplayer2.util.AbstractC1992w7;
+import com.google.android.exoplayer2.util.C2065y7;
+import java.util.Map;
+
+/* loaded from: classes6.dex */
+public class RouterLoader extends AbstractC1992w7 {
+    @Override // com.google.android.exoplayer2.util.AbstractC1992w7
+    public void load(Map map) {
+        C2065y7 OooO0o0 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o0.OooO0Oo("", "", "/Aq/MainActivity", "com.cxw.hv_aq.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Aq/MainActivity", OooO0o0);
+        C2065y7 OooO0o02 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o02.OooO0Oo("", "", "/Bl/MainActivity", "com.cxw.hv_bl.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Bl/MainActivity", OooO0o02);
+        C2065y7 OooO0o03 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o03.OooO0Oo("", "", "/Cm/MainActivity", "com.cxw.hv_cm.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Cm/MainActivity", OooO0o03);
+        C2065y7 OooO0o04 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o04.OooO0Oo("", "", "/Dxj/MainActivity", "com.cxw.hv_dxj.ui.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Dxj/MainActivity", OooO0o04);
+        C2065y7 OooO0o05 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o05.OooO0Oo("", "", "/Fl2/MainActivity", "com.cxw.hv_fulao2.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Fl2/MainActivity", OooO0o05);
+        C2065y7 OooO0o06 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o06.OooO0Oo("", "", "/HhLz/MainActivity", "com.cxw.hv_hhlz.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/HhLz/MainActivity", OooO0o06);
+        C2065y7 OooO0o07 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o07.OooO0Oo("", "", "/Hjt/MainActivity", "com.cxw.hv_hjt.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Hjt/MainActivity", OooO0o07);
+        C2065y7 OooO0o08 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o08.OooO0Oo("", "", "/KM/MainActivity", "com.cxw.hv_km.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/KM/MainActivity", OooO0o08);
+        C2065y7 OooO0o09 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o09.OooO0Oo("", "", "/KhSp/MainActivity", "com.cxw.hv_khsp.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/KhSp/MainActivity", OooO0o09);
+        C2065y7 OooO0o010 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o010.OooO0Oo("", "", "/LiveBox/MainActivity", "com.cxw.hv_livebox.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/LiveBox/MainActivity", OooO0o010);
+        C2065y7 OooO0o011 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o011.OooO0Oo("", "", "/Lsj/MainActivity", "com.cxw.hv_lsj.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Lsj/MainActivity", OooO0o011);
+        C2065y7 OooO0o012 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o012.OooO0Oo("", "", "/M51Fl/MainActivity", "com.cxw.hv_lf.ui.ActorActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/M51Fl/MainActivity", OooO0o012);
+        C2065y7 OooO0o013 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o013.OooO0Oo("", "", "/M91/MainActivity", "com.cxw.hv_m91.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/M91/MainActivity", OooO0o013);
+        C2065y7 OooO0o014 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o014.OooO0Oo("", "", "/M91Porn/MainActivity", "com.cxw.hv_m91porn.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/M91Porn/MainActivity", OooO0o014);
+        C2065y7 OooO0o015 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o015.OooO0Oo("", "", "/MT/MainActivity", "com.cxw.hv_mt.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/MT/MainActivity", OooO0o015);
+        C2065y7 OooO0o016 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o016.OooO0Oo("", "", "/MhSp/MainActivity", "com.cxw.hv_mhsp.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/MhSp/MainActivity", OooO0o016);
+        C2065y7 OooO0o017 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o017.OooO0Oo("", "", "/MiMei/MainActivity", "com.cxw.hv_mmmh.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/MiMei/MainActivity", OooO0o017);
+        C2065y7 OooO0o018 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o018.OooO0Oo("", "", "/MmSp/MainActivity", "com.cxw.hv_mmsh.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/MmSp/MainActivity", OooO0o018);
+        C2065y7 OooO0o019 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o019.OooO0Oo("", "", "/OnlineGirl/MainActivity", "com.cxw.hv_ng.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/OnlineGirl/MainActivity", OooO0o019);
+        C2065y7 OooO0o020 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o020.OooO0Oo("", "", "/Sg/MainActivity", "com.cxw.hv_sg.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Sg/MainActivity", OooO0o020);
+        C2065y7 OooO0o021 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o021.OooO0Oo("", "", "/Sgp/MainActivity", "com.cxw.hv_sgp.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Sgp/MainActivity", OooO0o021);
+        C2065y7 OooO0o022 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o022.OooO0Oo("", "", "/Xj/MainActivity", "com.cxw.hv_xj.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Xj/MainActivity", OooO0o022);
+        C2065y7 OooO0o023 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o023.OooO0Oo("", "", "/Xrk/MainActivity", "com.cxw.hv_xrk.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Xrk/MainActivity", OooO0o023);
+        C2065y7 OooO0o024 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o024.OooO0Oo("", "", "/Xz/MainActivity", "com.cxw.hv_xz.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Xz/MainActivity", OooO0o024);
+        C2065y7 OooO0o025 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o025.OooO0Oo("", "", "/ZY/MainActivity", "com.cxw.hv_zy.ui.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/ZY/MainActivity", OooO0o025);
+        C2065y7 OooO0o026 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o026.OooO0Oo("", "", "/Zlt/MainActivity", "com.cxw.hv_zlt.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/Zlt/MainActivity", OooO0o026);
+        C2065y7 OooO0o027 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o027.OooO0Oo("", "", "/luSir/MainActivity", "com.cxw.hv_lusir.ui.activity.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/luSir/MainActivity", OooO0o027);
+        C2065y7 OooO0o028 = C2065y7.OooO0o0(C2065y7.OooOo0O);
+        OooO0o028.OooO0Oo("", "", "/yxFm/MainActivity", "com.cxw.hv_yxfm.ui.MainActivity", null, null, null, 0, 0, false);
+        map.put("@@$$/yxFm/MainActivity", OooO0o028);
+    }
+}

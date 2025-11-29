@@ -1,0 +1,136 @@
+package com.bytedance.pangle.e.a;
+
+import android.content.pm.PackageInfo;
+import com.bytedance.pangle.Zeus;
+import com.bytedance.pangle.log.ZeusLogger;
+import java.io.Closeable;
+import java.io.File;
+import java.io.InputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+
+/* loaded from: classes7.dex */
+public final class d {
+    private static String a(int i) {
+        return (i >>> 24) == 1 ? "android:" : "";
+    }
+
+    public static e a(File file) {
+        ZipFile zipFile;
+        a aVar;
+        int b2;
+        int i;
+        try {
+            if (!file.exists()) {
+                ZeusLogger.e(ZeusLogger.TAG_INSTALL, file.getAbsolutePath() + " not exists!");
+                com.bytedance.pangle.util.f.a((Closeable) null);
+                return null;
+            }
+            ZipFile zipFile2 = new ZipFile(file);
+            try {
+                ZipEntry entry = zipFile2.getEntry("AndroidManifest.xml");
+                if (entry == null) {
+                    ZeusLogger.e(ZeusLogger.TAG_INSTALL, "没有找到AndroidManifest.xml entry");
+                    com.bytedance.pangle.util.f.a(zipFile2);
+                    return null;
+                }
+                aVar = new a();
+                try {
+                    InputStream inputStream = zipFile2.getInputStream(entry);
+                    aVar.a();
+                    if (inputStream != null) {
+                        aVar.f914b = new b(inputStream);
+                    }
+                    do {
+                        b2 = aVar.b();
+                        if (b2 == 1) {
+                            ZeusLogger.e(ZeusLogger.TAG_INSTALL, "已达到END_DOCUMENT");
+                            try {
+                                aVar.a();
+                            } catch (Throwable unused) {
+                            }
+                            com.bytedance.pangle.util.f.a(zipFile2);
+                            return null;
+                        }
+                    } while (b2 != 2);
+                    int length = aVar.f913a != 2 ? -1 : aVar.c.length / 5;
+                    String str = null;
+                    String str2 = null;
+                    for (int i2 = 0; i2 != length; i2++) {
+                        if ("versionCode".equals(aVar.a(i2))) {
+                            str = a(aVar, i2);
+                        } else if ("package".equals(aVar.a(i2))) {
+                            str2 = a(aVar, i2);
+                        }
+                    }
+                    try {
+                        i = Integer.parseInt(str);
+                    } catch (Throwable unused2) {
+                        i = -1;
+                    }
+                    if (i == -1) {
+                        ZeusLogger.e(ZeusLogger.TAG_INSTALL, "versionCode获取失败:".concat(String.valueOf(str)));
+                        try {
+                            aVar.a();
+                        } catch (Throwable unused3) {
+                        }
+                        com.bytedance.pangle.util.f.a(zipFile2);
+                        return null;
+                    }
+                    e eVar = new e(str2, i);
+                    try {
+                        aVar.a();
+                    } catch (Throwable unused4) {
+                    }
+                    com.bytedance.pangle.util.f.a(zipFile2);
+                    return eVar;
+                } catch (Throwable th) {
+                    th = th;
+                    Throwable th2 = th;
+                    zipFile = zipFile2;
+                    th = th2;
+                    try {
+                        PackageInfo packageArchiveInfo = Zeus.getAppApplication().getPackageManager().getPackageArchiveInfo(file.getPath(), 0);
+                        if (packageArchiveInfo == null) {
+                            ZeusLogger.e(ZeusLogger.TAG_INSTALL, "packageArchiveInfo == null", th);
+                            return null;
+                        }
+                        e eVar2 = new e(packageArchiveInfo.packageName, packageArchiveInfo.versionCode);
+                        if (aVar != null) {
+                            try {
+                                aVar.a();
+                            } catch (Throwable unused5) {
+                            }
+                        }
+                        com.bytedance.pangle.util.f.a(zipFile);
+                        return eVar2;
+                    } finally {
+                        if (aVar != null) {
+                            try {
+                                aVar.a();
+                            } catch (Throwable unused6) {
+                            }
+                        }
+                        com.bytedance.pangle.util.f.a(zipFile);
+                    }
+                }
+            } catch (Throwable th3) {
+                th = th3;
+                aVar = null;
+            }
+        } catch (Throwable th4) {
+            th = th4;
+            zipFile = null;
+            aVar = null;
+        }
+    }
+
+    private static String a(a aVar, int i) {
+        int b2 = aVar.b(i);
+        int c = aVar.c(i);
+        if (b2 == 3) {
+            return aVar.d(i);
+        }
+        return b2 == 2 ? String.format("?%s%08X", a(c), Integer.valueOf(c)) : (b2 < 16 || b2 > 31) ? String.format("<0x%X, type 0x%02X>", Integer.valueOf(c), Integer.valueOf(b2)) : String.valueOf(c);
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.limit.cache.p348ui.widget.RecyclerCoverFlow android:id="@+id/headerRv" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="170dp" app:AutoPlayTime="3000" app:clipChildrenLeftRightMargin="100dp" app:isClipChildrenMode="true" app:isHandLoop="true" app:isShowIndicatorOnlyOne="false" app:isShowNumberIndicator="false" app:pageChangeDuration="800" app:pointContainerLeftRightPadding="10dp" app:pointsContainerBackground="@android:color/transparent" app:pointsVisibility="false"/>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_move" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="10dp" android:layout_marginBottom="30dp" android:overScrollMode="never"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

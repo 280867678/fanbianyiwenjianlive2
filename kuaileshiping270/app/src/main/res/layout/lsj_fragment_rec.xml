@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/srl" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="8dp" android:paddingEnd="8dp" app:srlEnableLoadMore="false">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="16sp" android:textColor="#fff" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="50dp" android:text="草榴热点"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/new_vod" android:layout_width="164dp" android:layout_height="90dp" android:src="@mipmap/lsj_ic_new_vod" android:layout_marginStart="10dp"/>
+                <ImageView android:layout_gravity="end" android:id="@+id/gold" android:layout_width="164dp" android:layout_height="90dp" android:src="@mipmap/lsj_ic_gold" android:layout_marginEnd="10dp"/>
+            </FrameLayout>
+            <TextView android:textSize="16sp" android:textColor="#fff" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="50dp" android:text="原创大神"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/author_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+            <TextView android:textSize="16sp" android:textColor="#fff" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="50dp" android:text="更多精彩"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/more_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

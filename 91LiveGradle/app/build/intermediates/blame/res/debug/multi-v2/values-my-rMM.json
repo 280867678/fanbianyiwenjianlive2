@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-my-rMM\\values-my-rMM.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-my-rMM\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "57,150,217,266,377",
+                        "endColumns": "91,65,47,109,119",
+                        "endOffsets": "144,211,260,371,492"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,147,213,261,371",
+                        "endColumns": "91,65,47,109,119",
+                        "endOffsets": "142,208,256,366,486"
+                    }
+                }
+            ]
+        }
+    ]
+}

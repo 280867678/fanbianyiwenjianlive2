@@ -1,0 +1,87 @@
+package org.bouncycastle.cert.path.validations;
+
+import org.bouncycastle.asn1.ASN1Encodable;
+import org.bouncycastle.asn1.ASN1Null;
+import org.bouncycastle.asn1.x500.X500Name;
+import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
+import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.cert.X509CertificateHolder;
+import org.bouncycastle.cert.X509ContentVerifierProviderBuilder;
+import org.bouncycastle.cert.path.CertPathValidation;
+import org.bouncycastle.cert.path.CertPathValidationContext;
+import org.bouncycastle.cert.path.CertPathValidationException;
+import org.bouncycastle.util.Memoable;
+
+public class ParentCertIssuedValidation implements CertPathValidation {
+    private X509ContentVerifierProviderBuilder contentVerifierProvider;
+    private AlgorithmIdentifier workingAlgId;
+    private X500Name workingIssuerName;
+    private SubjectPublicKeyInfo workingPublicKey;
+
+    public ParentCertIssuedValidation(X509ContentVerifierProviderBuilder x509ContentVerifierProviderBuilder) {
+        this.contentVerifierProvider = x509ContentVerifierProviderBuilder;
+    }
+
+    private boolean isNull(ASN1Encodable aSN1Encodable) {
+        if (aSN1Encodable != null) {
+            if (!(aSN1Encodable instanceof ASN1Null)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public Memoable copy() {
+        Memoable parentCertIssuedValidation = new ParentCertIssuedValidation(this.contentVerifierProvider);
+        parentCertIssuedValidation.workingAlgId = this.workingAlgId;
+        parentCertIssuedValidation.workingIssuerName = this.workingIssuerName;
+        parentCertIssuedValidation.workingPublicKey = this.workingPublicKey;
+        return parentCertIssuedValidation;
+    }
+
+    public void reset(Memoable memoable) {
+        ParentCertIssuedValidation parentCertIssuedValidation = (ParentCertIssuedValidation) memoable;
+        this.contentVerifierProvider = parentCertIssuedValidation.contentVerifierProvider;
+        this.workingAlgId = parentCertIssuedValidation.workingAlgId;
+        this.workingIssuerName = parentCertIssuedValidation.workingIssuerName;
+        this.workingPublicKey = parentCertIssuedValidation.workingPublicKey;
+    }
+
+    public void validate(CertPathValidationContext certPathValidationContext, X509CertificateHolder x509CertificateHolder) throws CertPathValidationException {
+        StringBuilder stringBuilder;
+        X500Name x500Name = this.workingIssuerName;
+        if (x500Name != null) {
+            if (!x500Name.equals(x509CertificateHolder.getIssuer())) {
+                throw new CertPathValidationException("Certificate issue does not match parent");
+            }
+        }
+        SubjectPublicKeyInfo subjectPublicKeyInfo = this.workingPublicKey;
+        if (subjectPublicKeyInfo != null) {
+            try {
+                if (!x509CertificateHolder.isSignatureValid(this.contentVerifierProvider.build(subjectPublicKeyInfo.getAlgorithm().equals(this.workingAlgId) ? this.workingPublicKey : new SubjectPublicKeyInfo(this.workingAlgId, this.workingPublicKey.parsePublicKey())))) {
+                    throw new CertPathValidationException("Certificate signature not for public key in parent");
+                }
+            } catch (Exception e) {
+                stringBuilder = new StringBuilder();
+                stringBuilder.append("Unable to create verifier: ");
+                stringBuilder.append(e.getMessage());
+                throw new CertPathValidationException(stringBuilder.toString(), e);
+            } catch (Exception e2) {
+                stringBuilder = new StringBuilder();
+                stringBuilder.append("Unable to validate signature: ");
+                stringBuilder.append(e2.getMessage());
+                throw new CertPathValidationException(stringBuilder.toString(), e2);
+            } catch (Exception e22) {
+                stringBuilder = new StringBuilder();
+                stringBuilder.append("Unable to build public key: ");
+                stringBuilder.append(e22.getMessage());
+                throw new CertPathValidationException(stringBuilder.toString(), e22);
+            }
+        }
+        this.workingIssuerName = x509CertificateHolder.getSubject();
+        this.workingPublicKey = x509CertificateHolder.getSubjectPublicKeyInfo();
+        if (this.workingAlgId == null || !this.workingPublicKey.getAlgorithm().getAlgorithm().equals(this.workingAlgId.getAlgorithm()) || !isNull(this.workingPublicKey.getAlgorithm().getParameters())) {
+            this.workingAlgId = this.workingPublicKey.getAlgorithm();
+        }
+    }
+}

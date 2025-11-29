@@ -1,0 +1,1326 @@
+package com.ss.android.socialbase.downloader.f;
+
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.text.TextUtils;
+import android.util.Log;
+import com.ss.android.socialbase.downloader.exception.BaseException;
+import com.ss.android.socialbase.downloader.h.e;
+import com.ss.android.socialbase.downloader.model.DownloadInfo;
+import com.ss.android.socialbase.downloader.network.c;
+import java.net.InetAddress;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: SegmentDispatcher.java */
+/* loaded from: classes6.dex */
+public class k implements f, c.a {
+    private int A;
+    private final boolean B;
+
+    /* renamed from: a  reason: collision with root package name */
+    private final DownloadInfo f4674a;
+
+    /* renamed from: b  reason: collision with root package name */
+    private final n f4675b;
+    private final b c;
+    private final com.ss.android.socialbase.downloader.h.f d;
+    private final g e;
+    private com.ss.android.socialbase.downloader.model.d j;
+    private com.ss.android.socialbase.downloader.model.d k;
+    private long m;
+    private int p;
+    private BaseException q;
+    private volatile boolean r;
+    private long w;
+    private long x;
+    private long y;
+    private float z;
+    private volatile boolean f = false;
+    private volatile boolean g = false;
+    private final List<m> h = new ArrayList();
+    private final List<q> i = new ArrayList();
+    private volatile boolean l = true;
+    private final LinkedList<i> n = new LinkedList<>();
+    private final List<i> o = new ArrayList();
+    private final Object s = new Object();
+    private volatile boolean v = false;
+    private final e.b C = new e.b() { // from class: com.ss.android.socialbase.downloader.f.k.1
+
+        /* renamed from: b  reason: collision with root package name */
+        private int f4677b;
+
+        @Override // com.ss.android.socialbase.downloader.h.e.b
+        public long a() {
+            if (k.this.f || k.this.g) {
+                return -1L;
+            }
+            synchronized (k.this) {
+                if (k.this.j == null && k.this.k == null) {
+                    long j = k.this.w;
+                    if (j <= 0) {
+                        return -1L;
+                    }
+                    this.f4677b++;
+                    m a2 = k.this.a(false, System.currentTimeMillis(), j);
+                    if (a2 == null) {
+                        return j;
+                    }
+                    Log.i("SegmentDispatcher", "connectWatcher: switchUrl and reconnect");
+                    k.this.c(a2);
+                    a2.f();
+                    return ((this.f4677b / k.this.i.size()) + 1) * j;
+                }
+                return -1L;
+            }
+        }
+    };
+    private final e.b D = new e.b() { // from class: com.ss.android.socialbase.downloader.f.k.2
+        @Override // com.ss.android.socialbase.downloader.h.e.b
+        public long a() {
+            return k.this.r();
+        }
+    };
+    private final com.ss.android.socialbase.downloader.h.e u = new com.ss.android.socialbase.downloader.h.e();
+    private final com.ss.android.socialbase.downloader.i.e t = new com.ss.android.socialbase.downloader.i.e();
+
+    public k(DownloadInfo downloadInfo, n nVar, com.ss.android.socialbase.downloader.h.f fVar) {
+        boolean z = false;
+        this.f4674a = downloadInfo;
+        this.f4675b = nVar;
+        b bVar = new b(nVar.d(), nVar.e());
+        this.c = bVar;
+        this.d = fVar;
+        this.e = new g(downloadInfo, fVar, bVar);
+        this.B = com.ss.android.socialbase.downloader.g.a.a(downloadInfo.getId()).b("debug") == 1 ? true : z;
+    }
+
+    public boolean a(List<i> list) throws BaseException, InterruptedException {
+        try {
+            f();
+            b(list);
+            e();
+            g();
+            i();
+            long currentTimeMillis = System.currentTimeMillis();
+            c();
+            long currentTimeMillis2 = System.currentTimeMillis() - currentTimeMillis;
+            this.f4674a.increaseAllConnectTime(currentTimeMillis2);
+            this.f4674a.setFirstSpeedTime(currentTimeMillis2);
+            if (!this.g && !this.f) {
+                this.d.a(this.m);
+                h();
+                d();
+                return true;
+            }
+            if (!this.g && !this.f) {
+                com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "finally pause");
+                b();
+            }
+            this.u.b();
+            return true;
+        } finally {
+            if (!this.g && !this.f) {
+                com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "finally pause");
+                b();
+            }
+            this.u.b();
+        }
+    }
+
+    private void b(List<i> list) {
+        long totalBytes = this.f4674a.getTotalBytes();
+        this.m = totalBytes;
+        if (totalBytes <= 0) {
+            this.m = this.f4674a.getExpectFileLength();
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "initSegments: getExpectFileLength = " + this.m);
+        }
+        synchronized (this) {
+            this.n.clear();
+            if (list != null && !list.isEmpty()) {
+                for (i iVar : list) {
+                    a((List<i>) this.n, new i(iVar), false);
+                }
+                d(this.n);
+                c(this.n);
+                com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "initSegments: totalLength = " + this.m);
+            }
+            a((List<i>) this.n, new i(0L, -1L), false);
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "initSegments: totalLength = " + this.m);
+        }
+    }
+
+    private void c() throws BaseException, InterruptedException {
+        BaseException baseException;
+        synchronized (this.s) {
+            if (this.j == null && this.k == null) {
+                this.s.wait();
+            }
+        }
+        if (this.j == null && this.k == null && (baseException = this.q) != null) {
+            throw baseException;
+        }
+    }
+
+    private void d() throws BaseException {
+        try {
+            this.e.a((d) this.c);
+        } catch (p unused) {
+        } catch (BaseException e) {
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "dispatchSegments: loopAndWrite e = " + e);
+            a(e);
+            throw e;
+        }
+        if (this.g || this.f) {
+            return;
+        }
+        try {
+            synchronized (this) {
+                while (!this.n.isEmpty()) {
+                    i poll = this.n.poll();
+                    if (poll != null) {
+                        a(this.o, poll, true);
+                    }
+                }
+                c(this.o);
+            }
+        } catch (Throwable th) {
+            th.printStackTrace();
+        }
+        if (this.v && this.q != null) {
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "dispatchSegments: loopAndWrite  failedException = " + this.q);
+            throw this.q;
+        }
+        if (this.f4674a.getCurBytes() != this.f4674a.getTotalBytes()) {
+            com.ss.android.socialbase.downloader.d.a.a(this.f4674a, this.o);
+        }
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "dispatchSegments::download finished");
+    }
+
+    private void c(List<i> list) {
+        long b2 = o.b(list);
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "checkDownloadBytes: getCurBytes = " + this.f4674a.getCurBytes() + ", totalBytes = " + this.f4674a.getTotalBytes() + ", downloadedBytes = " + b2);
+        if (b2 > this.f4674a.getTotalBytes() && this.f4674a.getTotalBytes() > 0) {
+            b2 = this.f4674a.getTotalBytes();
+        }
+        if (this.f4674a.getCurBytes() == this.f4674a.getTotalBytes() || this.f4674a.getCurBytes() == b2) {
+            return;
+        }
+        this.f4674a.setCurBytes(b2);
+    }
+
+    private void e() {
+        int i;
+        int i2 = 1;
+        if (this.m <= 0 || this.l) {
+            i = 1;
+        } else {
+            i = this.f4675b.a();
+            int h = (int) (this.m / this.f4675b.h());
+            if (i > h) {
+                i = h;
+            }
+        }
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "dispatchReadThread: totalLength = " + this.m + ", threadCount = " + i);
+        if (i > 0) {
+            i2 = i;
+        }
+        synchronized (this) {
+            do {
+                if (this.h.size() >= i2) {
+                    break;
+                }
+                if (!this.g && !this.f) {
+                    a(j());
+                }
+                return;
+            } while (!this.f4675b.f());
+        }
+    }
+
+    private void f() {
+        this.i.add(new q(this.f4674a.getUrl(), true));
+        List<String> backUpUrls = this.f4674a.getBackUpUrls();
+        if (backUpUrls != null) {
+            for (String str : backUpUrls) {
+                if (!TextUtils.isEmpty(str)) {
+                    this.i.add(new q(str, false));
+                }
+            }
+        }
+        this.f4675b.a(this.i.size());
+    }
+
+    private void g() {
+        n nVar = this.f4675b;
+        this.w = nVar.j();
+        this.x = nVar.k();
+        this.z = nVar.o();
+        int i = this.A;
+        if (i > 0) {
+            this.u.a(this.C, i);
+        }
+    }
+
+    private void h() {
+        if (this.x > 0) {
+            this.y = System.currentTimeMillis();
+            this.u.a(this.D, 0L);
+        }
+    }
+
+    private void i() {
+        List<String> backUpUrls;
+        int l = this.f4675b.l();
+        if (l <= 0) {
+            this.l = false;
+            e();
+            return;
+        }
+        com.ss.android.socialbase.downloader.network.c a2 = com.ss.android.socialbase.downloader.network.c.a();
+        a2.a(this.f4674a.getUrl(), this, 2000L);
+        if (l <= 2 || (backUpUrls = this.f4674a.getBackUpUrls()) == null) {
+            return;
+        }
+        for (String str : backUpUrls) {
+            if (!TextUtils.isEmpty(str)) {
+                a2.a(str, this, 2000L);
+            }
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.network.c.a
+    public void a(String str, List<InetAddress> list) {
+        if (this.g || this.f) {
+            return;
+        }
+        List<q> list2 = null;
+        try {
+            list2 = c(str, list);
+        } catch (Throwable th) {
+            th.printStackTrace();
+        }
+        synchronized (this) {
+            if (list2 != null) {
+                b(str, list2);
+            }
+            this.l = false;
+            this.f4675b.a(this.i.size());
+            Log.i("SegmentDispatcher", "onDnsResolved: dispatchReadThread");
+            e();
+        }
+    }
+
+    private void b(String str, List<q> list) {
+        int a2;
+        if (this.B) {
+            Iterator<q> it = list.iterator();
+            while (it.hasNext()) {
+                Log.i("SegmentDispatcher", "addIpListLocked: urlRecord = " + it.next());
+            }
+        }
+        int l = this.f4675b.l();
+        if ((l == 1 || l == 3) && (a2 = a(str)) >= 0 && a2 < this.i.size()) {
+            this.i.addAll(a2 + 1, list);
+        } else {
+            this.i.addAll(list);
+        }
+    }
+
+    private int a(String str) {
+        int size = this.i.size();
+        for (int i = 0; i < size; i++) {
+            if (TextUtils.equals(this.i.get(i).f4685a, str)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private List<q> c(String str, List<InetAddress> list) {
+        boolean z;
+        if (list != null && !list.isEmpty()) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            int i = 0;
+            for (InetAddress inetAddress : list) {
+                if (inetAddress != null) {
+                    String hostAddress = inetAddress.getHostAddress();
+                    if (!TextUtils.isEmpty(hostAddress)) {
+                        if (this.B) {
+                            Log.i("SegmentDispatcher", "onDnsResolved: ip = " + hostAddress);
+                        }
+                        q qVar = new q(str, hostAddress);
+                        LinkedList linkedList = (LinkedList) linkedHashMap.get(qVar.c);
+                        if (linkedList == null) {
+                            linkedList = new LinkedList();
+                            linkedHashMap.put(qVar.c, linkedList);
+                        }
+                        linkedList.add(qVar);
+                        i++;
+                    }
+                }
+            }
+            if (i > 0) {
+                ArrayList arrayList = new ArrayList();
+                do {
+                    z = false;
+                    for (Map.Entry entry : linkedHashMap.entrySet()) {
+                        LinkedList linkedList2 = (LinkedList) entry.getValue();
+                        if (linkedList2 != null && !linkedList2.isEmpty()) {
+                            arrayList.add((q) linkedList2.pollFirst());
+                            i--;
+                            z = true;
+                        }
+                    }
+                    if (i <= 0) {
+                        break;
+                    }
+                } while (z);
+                return arrayList;
+            }
+        }
+        return null;
+    }
+
+    private q j() {
+        q qVar;
+        synchronized (this) {
+            int size = this.p % this.i.size();
+            if (this.f4675b.b()) {
+                this.p++;
+            }
+            qVar = this.i.get(size);
+        }
+        return qVar;
+    }
+
+    private void a(List<i> list, i iVar, boolean z) {
+        long c = iVar.c();
+        int size = list.size();
+        int i = 0;
+        while (i < size && c >= list.get(i).c()) {
+            i++;
+        }
+        list.add(i, iVar);
+        if (z) {
+            iVar.a(size);
+        }
+    }
+
+    private void d(List<i> list) {
+        i iVar = list.get(0);
+        long c = iVar.c();
+        if (c > 0) {
+            i iVar2 = new i(0L, c - 1);
+            Log.w("SegmentDispatcher", "fixSegmentsLocked: first = " + iVar + ", add new first = " + iVar2);
+            a(list, iVar2, true);
+        }
+        Iterator<i> it = list.iterator();
+        if (it.hasNext()) {
+            i next = it.next();
+            while (it.hasNext()) {
+                i next2 = it.next();
+                if (next.f() < next2.c() - 1) {
+                    com.ss.android.socialbase.downloader.c.a.d("SegmentDispatcher", "fixSegment: segment = " + next + ", new end = " + (next2.c() - 1));
+                    next.c(next2.c() - 1);
+                }
+                next = next2;
+            }
+        }
+        i iVar3 = list.get(list.size() - 1);
+        long totalBytes = this.f4674a.getTotalBytes();
+        if (totalBytes <= 0 || (iVar3.f() != -1 && iVar3.f() < totalBytes - 1)) {
+            com.ss.android.socialbase.downloader.c.a.d("SegmentDispatcher", "fixSegment: last segment = " + iVar3 + ", new end=-1");
+            iVar3.c(-1L);
+        }
+    }
+
+    private void a(q qVar) {
+        m mVar = new m(this.f4674a, this, this.c, qVar, this.h.size());
+        this.h.add(mVar);
+        mVar.a(com.ss.android.socialbase.downloader.downloader.c.q().submit(mVar));
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void a(m mVar) {
+        if (this.B) {
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "onReaderRun, threadIndex = " + mVar.c);
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public i a(m mVar, q qVar) {
+        if (this.f || this.g) {
+            return null;
+        }
+        synchronized (this) {
+            i b2 = b(mVar, qVar);
+            if (b2 != null) {
+                b2.h();
+                if (b2.j() > 1) {
+                    return new i(b2);
+                }
+            }
+            return b2;
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void a(m mVar, i iVar) {
+        synchronized (this) {
+            iVar.i();
+        }
+    }
+
+    private i b(m mVar, q qVar) {
+        while (!this.n.isEmpty()) {
+            i poll = this.n.poll();
+            if (poll != null) {
+                a(this.o, poll, true);
+                if (a(poll) > 0 || this.m <= 0) {
+                    return poll;
+                }
+            }
+        }
+        m();
+        i c = c(mVar, qVar);
+        if (c != null && a(c) > 0) {
+            a(this.o, c, true);
+            return c;
+        }
+        i p = p();
+        if (p == null) {
+            return null;
+        }
+        return p;
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void a(m mVar, i iVar, q qVar, com.ss.android.socialbase.downloader.model.d dVar) throws BaseException, com.ss.android.socialbase.downloader.exception.i {
+        synchronized (this) {
+            if (this.f || this.g) {
+                throw new p("connected");
+            }
+            b(mVar, iVar, qVar, dVar);
+            mVar.b(false);
+            if (this.m <= 0) {
+                long totalBytes = this.f4674a.getTotalBytes();
+                this.m = totalBytes;
+                if (totalBytes <= 0) {
+                    this.m = dVar.j();
+                }
+                e();
+            } else if (this.f4675b.f()) {
+                e();
+            }
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void b(m mVar, i iVar) throws BaseException {
+        synchronized (this) {
+            e(mVar, iVar);
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void c(m mVar, i iVar) {
+        synchronized (this) {
+            if (iVar.f4671a == mVar) {
+                com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "unApplySegment " + iVar);
+                iVar.d(mVar.d());
+                iVar.f4671a = null;
+                mVar.a();
+            }
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public e d(m mVar, i iVar) throws BaseException {
+        e a2;
+        synchronized (this) {
+            l lVar = new l(this.f4674a, this.c, iVar);
+            this.e.a(lVar);
+            a2 = lVar.a();
+        }
+        return a2;
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void a(m mVar, q qVar, i iVar, BaseException baseException, int i, int i2) {
+        boolean b2 = com.ss.android.socialbase.downloader.i.f.b(baseException);
+        int errorCode = baseException.getErrorCode();
+        if (errorCode == 1047 || errorCode == 1074 || errorCode == 1055) {
+            b2 = true;
+        }
+        if (b2 || i >= i2) {
+            c(mVar);
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void a(m mVar, q qVar, i iVar, BaseException baseException) {
+        synchronized (this) {
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "onSegmentFailed: segment = " + iVar + ", e = " + baseException);
+            mVar.b(true);
+            if (mVar.c == 0) {
+                this.q = baseException;
+            }
+            if (l()) {
+                if (this.q == null) {
+                    this.q = baseException;
+                }
+                this.v = true;
+                a(this.q);
+            }
+        }
+    }
+
+    @Override // com.ss.android.socialbase.downloader.f.f
+    public void b(m mVar) {
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "onReaderExit: threadIndex = " + mVar.c);
+        synchronized (this) {
+            mVar.c(true);
+            this.h.remove(mVar);
+            m();
+            if (this.h.isEmpty()) {
+                k();
+            } else if (n()) {
+                Log.i("SegmentDispatcher", "onReaderExit: allContentDownloaded");
+                for (m mVar2 : this.h) {
+                    mVar2.e();
+                }
+                k();
+            }
+        }
+    }
+
+    private void a(BaseException baseException) {
+        com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "onError, e = " + baseException);
+        this.q = baseException;
+        this.c.c();
+        synchronized (this) {
+            for (m mVar : this.h) {
+                mVar.e();
+            }
+        }
+    }
+
+    private void k() {
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "onComplete");
+        this.c.c();
+        synchronized (this.s) {
+            this.s.notify();
+        }
+    }
+
+    private boolean l() {
+        for (m mVar : this.h) {
+            if (!mVar.g()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public boolean c(m mVar) {
+        synchronized (this) {
+            q d = d(mVar);
+            if (d == null) {
+                return false;
+            }
+            return mVar.a(d);
+        }
+    }
+
+    private q d(m mVar) {
+        q qVar;
+        Iterator<q> it = this.i.iterator();
+        q qVar2 = null;
+        while (true) {
+            if (!it.hasNext()) {
+                qVar = null;
+                break;
+            }
+            qVar = it.next();
+            if (qVar != mVar.f4682b && !qVar.d()) {
+                if (qVar2 == null) {
+                    qVar2 = qVar;
+                }
+                if (qVar.a() <= 0) {
+                    break;
+                }
+            }
+        }
+        if (this.f4675b.b()) {
+            if (qVar != null) {
+                return qVar;
+            }
+            if (this.f4675b.c()) {
+                return null;
+            }
+        }
+        return qVar2;
+    }
+
+    private void b(m mVar, i iVar, q qVar, com.ss.android.socialbase.downloader.model.d dVar) throws BaseException, com.ss.android.socialbase.downloader.exception.i {
+        m mVar2 = iVar.f4671a;
+        if (mVar2 != null && mVar2 != mVar) {
+            throw new j(1, "segment already has an owner");
+        }
+        if (mVar.h() != iVar.e()) {
+            throw new j(5, "applySegment");
+        }
+        if (!dVar.b()) {
+            if (iVar.e() > 0) {
+                int i = dVar.c;
+                throw new com.ss.android.socialbase.downloader.exception.b(1004, i, "1: response code error : " + dVar.c + " segment=" + iVar);
+            }
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "parseHttpResponse: segment.getCurrentOffsetRead = " + iVar.e());
+            if (!dVar.a()) {
+                int i2 = dVar.c;
+                throw new com.ss.android.socialbase.downloader.exception.b(1004, i2, "2: response code error : " + dVar.c + " segment=" + iVar);
+            }
+        }
+        if (qVar.d) {
+            if (this.j != null) {
+                return;
+            }
+            this.j = dVar;
+            synchronized (this.s) {
+                this.s.notify();
+            }
+            com.ss.android.socialbase.downloader.h.f fVar = this.d;
+            if (fVar != null) {
+                fVar.a(qVar.f4685a, dVar.f4840b, iVar.e());
+            }
+            long j = dVar.j();
+            if (j <= 0) {
+                return;
+            }
+            for (i iVar2 : this.o) {
+                if (iVar2.f() <= 0 || iVar2.f() > j - 1) {
+                    iVar2.c(j - 1);
+                }
+            }
+            return;
+        }
+        a(dVar);
+        if (this.k != null) {
+            return;
+        }
+        this.k = dVar;
+        if (this.f4674a.getTotalBytes() <= 0) {
+            long j2 = dVar.j();
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "checkSegmentHttpResponse:len=" + j2 + ",url=" + qVar.f4685a);
+            this.f4674a.setTotalBytes(j2);
+        }
+        synchronized (this.s) {
+            this.s.notify();
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a1, code lost:
+        if ((r10.e() - r24.e()) < (r14 / 2)) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x01f2, code lost:
+        r3 = r3 + 1;
+        r6 = r22.o.size();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x01fa, code lost:
+        if (r3 >= r6) goto L81;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x01fc, code lost:
+        r7 = r22.o.get(r3);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x020c, code lost:
+        if (r7.a() > 0) goto L80;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0210, code lost:
+        if (r7.f4671a == null) goto L62;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0213, code lost:
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0216, code lost:
+        r11 = r24.f();
+        r15 = r7.c();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0220, code lost:
+        if (r11 <= 0) goto L79;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0224, code lost:
+        if (r11 < r15) goto L68;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x0247, code lost:
+        android.util.Log.d("SegmentDispatcher", "applySegmentLocked: break 2");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x024c, code lost:
+        r6 = r24.f();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x0254, code lost:
+        if (r6 <= 0) goto L77;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x0258, code lost:
+        if (r20 > r6) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:74:0x0260, code lost:
+        if (r24.e() > r6) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x0278, code lost:
+        throw new com.ss.android.socialbase.downloader.f.j(6, "applySegment: " + r24);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x0279, code lost:
+        r24.f4671a = r23;
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: OK " + r24);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x028f, code lost:
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x0226, code lost:
+        r8 = r15 - 1;
+        r24.c(r8);
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: segment set end:" + r8 + ", later = " + r7);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0107  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private void e(m mVar, i iVar) throws j {
+        i iVar2;
+        long j;
+        boolean z;
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: start " + iVar);
+        if (iVar.f4671a == mVar) {
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: " + mVar + " is already the owner of " + iVar);
+        } else if (iVar.f4671a != null) {
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "applySegment: " + iVar + " is already has an owner:" + iVar.f4671a);
+            throw new j(1, "segment already has an owner");
+        } else if (mVar.h() != iVar.e()) {
+            throw new j(5, "applySegment");
+        } else {
+            long c = iVar.c();
+            int a2 = a(c);
+            if (a2 == -1 || (iVar2 = this.o.get(a2)) == null) {
+                com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "applySegment: " + iVar + " not exist! segmentIndex = " + a2);
+                throw new j(2, "segment not exist");
+            }
+            if (iVar2 != iVar) {
+                if (iVar2.c() == iVar.c()) {
+                    long a3 = a(iVar2);
+                    if (a3 > 0) {
+                        m mVar2 = iVar2.f4671a;
+                        if (mVar2 != null) {
+                            if (a3 < PlaybackStateCompat.ACTION_SET_SHUFFLE_MODE_ENABLED) {
+                                j = c;
+                                if (mVar.f - mVar2.f > 1000) {
+                                }
+                            } else {
+                                j = c;
+                            }
+                            Log.i("SegmentDispatcher", "applySegmentLocked: has same segment, but owner is normal, abort. segmentInList = " + iVar2);
+                            z = false;
+                            if (!z) {
+                                com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "applySegment: " + iVar + " not exist! but has another same segment, segmentInList = " + iVar2);
+                                throw new j(2, "segment not exist, but has another same segment");
+                            }
+                        } else {
+                            j = c;
+                        }
+                        if (mVar2 != null) {
+                            Log.i("SegmentDispatcher", "applySegmentLocked: has same segment,and owner too slow, segmentInList = " + iVar2);
+                            mVar2.a(true);
+                        } else {
+                            Log.i("SegmentDispatcher", "applySegmentLocked: has same segment and no owner, segmentInList = " + iVar2);
+                        }
+                        iVar.c(iVar2.f());
+                        iVar.b(iVar2.j());
+                        this.o.set(a2, iVar);
+                        z = true;
+                        if (!z) {
+                        }
+                    }
+                }
+                j = c;
+                z = false;
+                if (!z) {
+                }
+            } else {
+                j = c;
+            }
+            long a4 = iVar.a();
+            int i = a2 - 1;
+            while (true) {
+                if (i < 0) {
+                    break;
+                }
+                i iVar3 = this.o.get(i);
+                long f = iVar3.f();
+                if (f <= 0 || f >= j) {
+                    if (a4 <= 0 && iVar3.e() > j) {
+                        com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "applySegment:prev's current has over this start, prev = " + iVar3 + ", segment = " + iVar);
+                        this.o.remove(iVar);
+                        throw new j(3, "prev overstep");
+                    } else if (iVar3.f4671a == null) {
+                        iVar3.c(j - 1);
+                        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: prev set end, prev = " + iVar3);
+                        if (iVar3.a() > 0) {
+                            Log.d("SegmentDispatcher", "applySegmentLocked:q break");
+                            break;
+                        }
+                    } else {
+                        long j2 = j - 1;
+                        if (iVar3.f4671a.a(j2)) {
+                            iVar3.c(j2);
+                            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "applySegment: adjustSegmentEndOffset succeed, prev = " + iVar3);
+                        } else {
+                            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", "applySegment: adjustSegmentEndOffset filed, prev = " + iVar3);
+                            throw new j(4, "prev end adjust fail");
+                        }
+                    }
+                }
+                i--;
+            }
+        }
+    }
+
+    private void a(com.ss.android.socialbase.downloader.model.d dVar) throws BaseException {
+        com.ss.android.socialbase.downloader.model.d dVar2 = this.j;
+        if (dVar2 == null && (dVar2 = this.k) == null) {
+            return;
+        }
+        long j = dVar.j();
+        long j2 = dVar2.j();
+        if (j != j2) {
+            String str = "total len not equals,len=" + j + ",sLen=" + j2 + ",code=" + dVar.c + ",sCode=" + dVar2.c + ",range=" + dVar.e() + ",sRange = " + dVar2.e() + ",url = " + dVar.f4839a + ",sUrl=" + dVar2.f4839a;
+            com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", str);
+            if (j > 0 && j2 > 0) {
+                throw new BaseException(1074, str);
+            }
+        }
+        String c = dVar.c();
+        String c2 = dVar2.c();
+        if (TextUtils.equals(c, c2)) {
+            return;
+        }
+        String str2 = "etag not equals with main url, etag = " + c + ", mainEtag = " + c2;
+        com.ss.android.socialbase.downloader.c.a.e("SegmentDispatcher", str2);
+        if (!TextUtils.isEmpty(c) && !TextUtils.isEmpty(c2) && !c.equalsIgnoreCase(c2)) {
+            throw new BaseException(1074, str2);
+        }
+    }
+
+    public void a() {
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "cancel");
+        this.f = true;
+        synchronized (this) {
+            for (m mVar : this.h) {
+                mVar.e();
+            }
+        }
+        this.e.a();
+        this.c.c();
+    }
+
+    public void b() {
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "pause1");
+        this.g = true;
+        synchronized (this) {
+            for (m mVar : this.h) {
+                mVar.e();
+            }
+        }
+        this.e.b();
+        this.c.c();
+    }
+
+    private int a(long j) {
+        int size = this.o.size();
+        for (int i = 0; i < size; i++) {
+            i iVar = this.o.get(i);
+            if (iVar.c() == j) {
+                return i;
+            }
+            if (iVar.c() > j) {
+                return -1;
+            }
+        }
+        return -1;
+    }
+
+    private void m() {
+        int size;
+        if (this.m > 0 && (size = this.o.size()) > 1) {
+            ArrayList<i> arrayList = null;
+            int i = 0;
+            for (int i2 = 1; i2 < size; i2++) {
+                i iVar = this.o.get(i);
+                i iVar2 = this.o.get(i2);
+                if (iVar.e() > iVar2.c() && iVar2.a() <= 0 && iVar2.f4671a == null) {
+                    if (arrayList == null) {
+                        arrayList = new ArrayList(1);
+                    }
+                    arrayList.add(iVar2);
+                    if (this.B) {
+                        Log.w("SegmentDispatcher", "clearCovered, covered = " + iVar2 + ", prev = " + iVar);
+                    }
+                } else if (iVar2.e() > iVar.e()) {
+                    i++;
+                }
+            }
+            if (arrayList == null) {
+                return;
+            }
+            for (i iVar3 : arrayList) {
+                this.o.remove(iVar3);
+                for (m mVar : this.h) {
+                    if (mVar.f4681a == iVar3) {
+                        if (this.B) {
+                            Log.w("SegmentDispatcher", "clearCoveredSegmentLocked: reconnect, segment = " + iVar3 + ", threadIndex = " + mVar.c);
+                        }
+                        mVar.a(true);
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean n() {
+        long j = this.m;
+        if (j <= 0) {
+            this.r = false;
+            return false;
+        }
+        synchronized (this) {
+            long a2 = o.a(this.o);
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "isAllContentDownloaded: firstOffset = " + a2);
+            if (a2 >= j) {
+                this.r = true;
+                return true;
+            }
+            this.r = false;
+            return false;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00b7  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private i c(m mVar, q qVar) {
+        String str;
+        float f;
+        float f2;
+        int size = this.o.size();
+        long j = -1;
+        int i = -1;
+        for (int i2 = 0; i2 < size; i2++) {
+            long a2 = a(i2, size);
+            if (a2 > j) {
+                i = i2;
+                j = a2;
+            }
+        }
+        long g = this.f4675b.g();
+        long i3 = this.f4675b.i();
+        if (i < 0 || j <= g) {
+            return null;
+        }
+        i iVar = this.o.get(i);
+        int n = this.o.size() < this.h.size() ? 2 : this.f4675b.n();
+        if (n == 1) {
+            m mVar2 = iVar.f4671a;
+            if (mVar2 != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - 4000;
+                long a3 = mVar2.a(j2, currentTimeMillis);
+                long a4 = mVar.a(j2, currentTimeMillis);
+                float f3 = (a3 <= 0 || a4 <= 0) ? -1.0f : ((float) a4) / ((float) (a3 + a4));
+                if (f3 == -1.0f) {
+                    long b2 = mVar2.b();
+                    f = f3;
+                    long b3 = mVar.b();
+                    if (b2 > 0 && b3 > 0) {
+                        f2 = ((float) b3) / ((float) (b2 + b3));
+                        if (f2 > 0.0f) {
+                            float f4 = f2 * 0.9f;
+                            long j3 = ((float) j) * f4;
+                            if (j3 < g) {
+                                j3 = g;
+                            }
+                            if (i3 <= 0 || j3 <= i3) {
+                                i3 = j3;
+                            }
+                            long j4 = g / 2;
+                            long j5 = j - j4;
+                            if (i3 > j5) {
+                                i3 = j5;
+                            } else if (i3 < j4) {
+                                i3 = j4;
+                            }
+                            i iVar2 = new i(iVar.e() + (j - i3), iVar.f());
+                            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "obtainSegment: parent = " + iVar + ", child = " + iVar2 + ", maxRemainBytes = " + j + ", childLength = " + i3 + ", ratio = " + f4 + ", threadIndex = " + mVar.c);
+                            return iVar2;
+                        }
+                    }
+                } else {
+                    f = f3;
+                }
+                f2 = f;
+                if (f2 > 0.0f) {
+                }
+            }
+            str = "SegmentDispatcher";
+        } else if (n == 2) {
+            float d = d(mVar, qVar);
+            long curBytes = ((float) (this.m - this.f4674a.getCurBytes())) * d;
+            if (curBytes < g) {
+                curBytes = g;
+            }
+            if (i3 <= 0 || curBytes <= i3) {
+                i3 = curBytes;
+            }
+            long j6 = g / 2;
+            long j7 = j - j6;
+            if (i3 > j7) {
+                i3 = j7;
+            } else if (i3 < j6) {
+                i3 = j6;
+            }
+            i iVar3 = new i(iVar.e() + (j - i3), iVar.f());
+            com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "obtainSegment: parent = " + iVar + ", child = " + iVar3 + ", maxRemainBytes = " + j + ", childLength = " + i3 + ", ratio = " + d + ", threadIndex = " + mVar.c);
+            return iVar3;
+        } else {
+            str = "SegmentDispatcher";
+        }
+        i iVar4 = new i(iVar.e() + (j / 2), iVar.f());
+        com.ss.android.socialbase.downloader.c.a.c(str, "obtainSegment: parent = " + iVar + ",child = " + iVar4);
+        return iVar4;
+    }
+
+    private float d(m mVar, q qVar) {
+        long b2 = mVar.b();
+        int size = this.h.size();
+        if (size <= 1) {
+            size = this.f4675b.a();
+        }
+        float f = 1.0f;
+        if (b2 <= 0) {
+            float m = this.f4675b.m();
+            if (m <= 0.0f || m >= 1.0f) {
+                m = 1.0f / size;
+            }
+            if (mVar.c == 0) {
+                return m;
+            }
+            if (size > 1) {
+                f = 1.0f - m;
+                size--;
+            }
+        } else {
+            long o = o();
+            if (o > b2) {
+                return ((float) b2) / ((float) o);
+            }
+        }
+        return f / size;
+    }
+
+    private long o() {
+        long j = 0;
+        for (m mVar : this.h) {
+            j += mVar.b();
+        }
+        return j;
+    }
+
+    private i p() {
+        int i = 0;
+        while (true) {
+            i q = q();
+            if (q == null) {
+                return null;
+            }
+            m mVar = q.f4671a;
+            if (mVar == null) {
+                return q;
+            }
+            if (q.j() >= 2) {
+                return null;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            b(currentTimeMillis);
+            if (currentTimeMillis - mVar.f > 2000 && a(mVar, currentTimeMillis - 2000, currentTimeMillis, 500L, 1.0d)) {
+                if (this.B) {
+                    Log.i("SegmentDispatcher", "obtainSegmentWhenNoNewSegment: isDownloadSpeedPoor segment = " + q + ", owner.threadIndex = " + mVar.c);
+                }
+                return q;
+            }
+            int i2 = i + 1;
+            if (i > 2) {
+                if (this.B) {
+                    Log.i("SegmentDispatcher", "obtainSegmentWhenNoNewSegment: waitCount > 2, return segment = " + q);
+                }
+                return q;
+            }
+            try {
+                synchronized (this) {
+                    wait(500L);
+                }
+                i = i2;
+            } catch (InterruptedException unused) {
+                return null;
+            }
+        }
+    }
+
+    private i q() {
+        int j;
+        i iVar = null;
+        int i = Integer.MAX_VALUE;
+        for (i iVar2 : this.o) {
+            if (a(iVar2) > 0 && (j = iVar2.j()) < i) {
+                iVar = iVar2;
+                i = j;
+            }
+        }
+        return iVar;
+    }
+
+    private long a(int i, int i2) {
+        i iVar = this.o.get(i);
+        long a2 = a(iVar);
+        int i3 = i + 1;
+        i iVar2 = i3 < i2 ? this.o.get(i3) : null;
+        if (iVar2 == null) {
+            return a2;
+        }
+        long c = iVar2.c() - iVar.e();
+        return a2 == -1 ? c : Math.min(a2, c);
+    }
+
+    private long a(i iVar) {
+        long b2 = iVar.b();
+        if (b2 == -1) {
+            long j = this.m;
+            return j > 0 ? j - iVar.e() : b2;
+        }
+        return b2;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public m a(boolean z, long j, long j2) {
+        m mVar = null;
+        for (m mVar2 : this.h) {
+            if (mVar2.c != 0 || z) {
+                if (mVar2.d > 0 && mVar2.e <= 0 && j - mVar2.d > j2 && (mVar == null || mVar2.d < mVar.d)) {
+                    mVar = mVar2;
+                }
+            }
+        }
+        return mVar;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public long r() {
+        if (this.f || this.g) {
+            return -1L;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        synchronized (this) {
+            b(currentTimeMillis);
+            long k = this.f4675b.k();
+            if (k > 0) {
+                long j = this.y;
+                if (j > 0 && currentTimeMillis - j > k && a(currentTimeMillis, k)) {
+                    this.y = currentTimeMillis;
+                    this.A++;
+                }
+            }
+        }
+        return 2000L;
+    }
+
+    private void b(long j) {
+        this.t.a(this.f4674a.getCurBytes(), j);
+        for (m mVar : this.h) {
+            mVar.b(j);
+        }
+    }
+
+    private boolean a(m mVar, long j, long j2, long j3, double d) {
+        if (mVar.f > 0) {
+            long b2 = this.t.b(j, j2);
+            int size = this.h.size();
+            long j4 = size > 0 ? b2 / size : b2;
+            long a2 = mVar.a(j, j2);
+            if (a2 >= j3 && a2 >= j4 * d) {
+                return false;
+            }
+            Log.i("SegmentDispatcher", "isDownloadSpeedPoor: totalSpeed = " + b2 + ", threadAvgSpeed = " + j4 + ", poorSpeed = " + j3 + ", speed = " + a2 + ",threadIndex = " + mVar.c);
+            return true;
+        }
+        return false;
+    }
+
+    private boolean a(long j, long j2) {
+        long j3 = j - j2;
+        long b2 = this.t.b(j3, j);
+        int size = this.h.size();
+        if (size > 0) {
+            b2 /= size;
+        }
+        m a2 = a(j3, j, Math.max(10.0f, ((float) b2) * this.z), size / 2);
+        if (a2 != null) {
+            c(a2);
+            com.ss.android.socialbase.downloader.c.a.d("SegmentDispatcher", "handlePoorReadThread: reconnect for poor speed, threadIndex = " + a2.c);
+            a2.f();
+            return true;
+        }
+        m a3 = a(true, j, j2);
+        if (a3 == null) {
+            return false;
+        }
+        c(a3);
+        com.ss.android.socialbase.downloader.c.a.d("SegmentDispatcher", "handlePoorReadThread: reconnect for connect timeout, threadIndex = " + a3.c);
+        a3.f();
+        return true;
+    }
+
+    private m a(long j, long j2, long j3, int i) {
+        long j4;
+        long j5 = Long.MAX_VALUE;
+        int i2 = 0;
+        m mVar = null;
+        for (m mVar2 : this.h) {
+            if (mVar2.f > 0) {
+                i2++;
+                long j6 = j5;
+                if (mVar2.f < j) {
+                    long a2 = mVar2.a(j, j2);
+                    if (this.B) {
+                        Log.i("SegmentDispatcher", "findPoorReadThread: speed = " + a2 + ", threadIndex = " + mVar2.c);
+                        j4 = 0;
+                    } else {
+                        j4 = 0;
+                    }
+                    if (a2 >= j4 && a2 < j6) {
+                        j5 = a2;
+                        mVar = mVar2;
+                    }
+                }
+                j5 = j6;
+            }
+        }
+        long j7 = j5;
+        if (mVar == null || i2 < i || j7 >= j3) {
+            return null;
+        }
+        com.ss.android.socialbase.downloader.c.a.c("SegmentDispatcher", "findPoorReadThread: ----------- minSpeed = " + j7 + ", threadIndex = " + mVar.c);
+        return mVar;
+    }
+}

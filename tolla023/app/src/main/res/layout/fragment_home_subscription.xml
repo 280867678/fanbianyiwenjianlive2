@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/mRefresh" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+    <androidx.core.widget.NestedScrollView android:id="@+id/scrollView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@+id/subStartLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="25dp" layout="@layout/layout_home_type_newest"/>
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.stx.xhb.xbanner.XBanner android:id="@+id/banner1" android:background="@drawable/default_image_oval" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp" android:scaleType="centerCrop" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" app:AutoPlayTime="3000" app:layout_constraintDimensionRatio="351:94" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <include android:id="@+id/subProLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="25dp" layout="@layout/layout_home_type_newest"/>
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.stx.xhb.xbanner.XBanner android:id="@+id/banner2" android:background="@drawable/default_image_oval" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp" android:scaleType="centerCrop" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" app:AutoPlayTime="3000" app:layout_constraintDimensionRatio="351:94" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <include android:id="@+id/subNewLayout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" layout="@layout/layout_home_type_newest"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading"/>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

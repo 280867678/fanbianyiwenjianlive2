@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="16dp" android:textStyle="bold" android:textColor="@color/xj_header_more_color" android:gravity="center_horizontal" android:id="@+id/empty_content" android:paddingTop="100dp" android:layout_width="match_parent" android:layout_height="match_parent"/>

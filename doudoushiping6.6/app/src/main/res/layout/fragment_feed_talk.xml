@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_view" android:background="@drawable/dialog_custom_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:layout_marginTop="@dimen/dp_10" android:layout_marginRight="@dimen/dimen_10">
+        <EditText android:textSize="@dimen/sp_14" android:id="@+id/et_type" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:hint="输入反馈问题" android:maxLength="300"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tv_textsize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="0/300" android:layout_below="@+id/ll_view" android:layout_alignStart="@+id/ll_view" style="@style/subtitle3"/>
+    <TextView android:id="@+id/tv_complete" android:background="@drawable/circle" android:paddingLeft="@dimen/dimen_17" android:paddingTop="@dimen/dp_4" android:paddingRight="@dimen/dimen_17" android:paddingBottom="@dimen/dp_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12" android:layout_marginBottom="@dimen/dimen_12" android:text="发送" android:layout_below="@+id/ll_view" android:layout_alignEnd="@+id/ll_view" style="@style/subtitle2"/>
+</RelativeLayout>

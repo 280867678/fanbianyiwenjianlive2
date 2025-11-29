@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-hi-rIN\\values-hi-rIN.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-hi-rIN\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "57,158,219,272,381",
+                        "endColumns": "99,59,51,107,104",
+                        "endOffsets": "152,213,266,375,481"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,155,215,267,375",
+                        "endColumns": "99,59,51,107,104",
+                        "endOffsets": "150,210,262,370,475"
+                    }
+                }
+            ]
+        }
+    ]
+}

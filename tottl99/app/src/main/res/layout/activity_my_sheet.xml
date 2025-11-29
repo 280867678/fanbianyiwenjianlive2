@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <include android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" layout="@layout/layout_refresh_list"/>
+    <RelativeLayout android:id="@+id/rlBottom" android:background="@drawable/ab_solid_shadow_holo" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp">
+        <CheckBox android:id="@+id/rbAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@drawable/rb_select" android:text="全选" android:layout_centerVertical="true" android:paddingStart="2dp" android:paddingEnd="2dp" android:layout_marginStart="10dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/colorPrimary" android:gravity="center" android:id="@+id/tvDelete" android:layout_width="50dp" android:layout_height="match_parent" android:text="@string/delete" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <TextView android:textColor="@color/black" android:gravity="center" android:id="@+id/tvBottom" android:background="@drawable/ab_solid_shadow_holo" android:layout_width="match_parent" android:layout_height="50dp" android:text="+ 新建文件夹"/>
+</LinearLayout>

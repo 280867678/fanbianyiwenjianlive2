@@ -1,0 +1,39 @@
+package com.amazonaws.services.cognitoidentity.model;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum MappingRuleMatchType {
+    Equals("Equals"),
+    Contains("Contains"),
+    StartsWith("StartsWith"),
+    NotEqual("NotEqual");
+    
+    private static final Map<String, MappingRuleMatchType> enumMap = new HashMap();
+    private String value;
+
+    static {
+        enumMap.put("Equals", Equals);
+        enumMap.put("Contains", Contains);
+        enumMap.put("StartsWith", StartsWith);
+        enumMap.put("NotEqual", NotEqual);
+    }
+
+    private MappingRuleMatchType(String str) {
+        this.value = str;
+    }
+
+    public String toString() {
+        return this.value;
+    }
+
+    public static MappingRuleMatchType fromValue(String str) {
+        if (str == null || str.isEmpty()) {
+            throw new IllegalArgumentException("Value cannot be null or empty!");
+        } else if (enumMap.containsKey(str)) {
+            return enumMap.get(str);
+        } else {
+            throw new IllegalArgumentException("Cannot create enum from " + str + " value!");
+        }
+    }
+}

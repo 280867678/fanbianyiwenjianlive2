@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.bifan.txtreaderlib.main.TxtReaderView android:id="@+id/novel_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.github.ybq.android.spinkit.SpinKitView android:layout_gravity="center_horizontal" android:id="@+id/loading_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:SpinKit_Color="@color/white" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" style="@style/SpinKitView.DoubleBounce"/>
+    <TextView android:textColor="@color/color_666666" android:id="@+id/novel_read_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/s_dp_10" android:text="@string/zero_percent" android:layout_marginStart="@dimen/s_dp_10" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintRight_toRightOf="0"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="30dp" android:layout_height="30dp">
+    <ImageView android:id="@+id/iv_icon" android:layout_width="22.5dp" android:layout_height="22.5dp" android:layout_centerInParent="true"/>
+    <com.niming.framework.widget.RedDotView android:textSize="8sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/rtv_msg_tip" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:layout_alignParentTop="true" android:layout_alignParentRight="true" mv:mv_backgroundColor="#fffd481f" mv:mv_isRadiusHalfHeight="true" mv:mv_isWidthHeightEqual="true" mv:mv_strokeColor="#ffffffff" mv:mv_strokeWidth="0dp"/>
+</RelativeLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_dialog_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <View android:layout_height="@dimen/dp_10" style="@style/DivideLineGray"/>
+    <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:text="@string/cancel" style="@style/subtitle2"/>
+</LinearLayout>

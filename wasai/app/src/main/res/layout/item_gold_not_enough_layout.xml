@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/content_ll" android:background="@drawable/selector_gold_item_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <TextView android:textSize="10sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/des_tv" android:background="@drawable/shape_charge_des_back" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginBottom="3dp" android:lines="1" android:paddingStart="6dp" android:paddingEnd="6dp"/>
+        <TextView android:textSize="17sp" android:textColor="@drawable/selector_gold_item_text_color" android:id="@+id/money_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero"/>
+        <TextView android:textSize="13sp" android:textColor="@drawable/selector_gold_item_text_color" android:id="@+id/gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero"/>
+    </LinearLayout>
+</RelativeLayout>

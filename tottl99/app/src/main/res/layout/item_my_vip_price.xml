@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.cardview.widget.CardView android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="5dp" app:cardElevation="5dp" app:cardUseCompatPadding="true">
+        <LinearLayout android:orientation="vertical" android:id="@+id/lly_my_vip_price_bg" android:background="@drawable/bg_my_vip_price_bg_un_checked" android:layout_width="match_parent" android:layout_height="158dp">
+            <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:gravity="center" android:id="@+id/item_my_vip_price_title" android:background="@drawable/tv_bg_my_vip_price_un_checked" android:layout_width="match_parent" android:layout_height="30dp" android:text="月卡"/>
+            <TextView android:textSize="12sp" android:textColor="@color/red" android:layout_gravity="center" android:id="@+id/tv_svip_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="付费视频免费看"/>
+            <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp">
+                <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/money_tag"/>
+                <TextView android:textSize="@dimen/sp_30" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:id="@+id/item_my_vip_price_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="38"/>
+            </LinearLayout>
+            <TextView android:textSize="10sp" android:textColor="@color/color_B25B00" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_cheap" android:background="@drawable/shape_tag_cheap" android:paddingLeft="6dp" android:paddingTop="1dp" android:paddingRight="6dp" android:paddingBottom="1dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="优惠¥2"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_969696" android:gravity="center" android:layout_gravity="center" android:id="@+id/item_my_vip_price_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="38/月"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+    <ImageView android:layout_gravity="center" android:id="@+id/item_my_vip_price_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_vip_top_arrow" app:tint="@color/color_f1f1f1"/>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_img" android:background="#393939" android:layout_width="0dp" android:layout_height="0dp" android:scaleType="centerCrop" app:layout_constraintDimensionRatio="@string/common_movie_image_wh_ratio" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <ImageView android:id="@+id/iv_play" android:layout_width="@dimen/dp_45" android:layout_height="@dimen/dp_45" android:src="@drawable/small_video_play" app:layout_constraintBottom_toBottomOf="@+id/iv_img" app:layout_constraintLeft_toLeftOf="@+id/iv_img" app:layout_constraintRight_toRightOf="@+id/iv_img" app:layout_constraintTop_toTopOf="@+id/iv_img"/>
+    <com.one.cucumber.widget.component.VideoTagView android:id="@+id/video_tag_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:id="@+id/tv_gif" android:visibility="gone" android:layout_margin="@dimen/dp_10" app:layout_constraintBottom_toBottomOf="@+id/iv_img" app:layout_constraintRight_toRightOf="@+id/iv_img" style="@style/ItemGifFlag"/>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/ll_score" android:background="@drawable/shape_score_bg" android:padding="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="@+id/iv_img">
+        <TextView android:id="@+id/tv_length" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/pic_desc"/>
+        <TextView android:id="@+id/tv_score" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/pic_desc"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/dp_12" android:paddingBottom="@dimen/dp_20" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_12" android:paddingEnd="@dimen/dp_12" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/iv_img">
+        <TextView android:id="@+id/tv_name" android:layout_width="0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1" android:layout_marginEnd="@dimen/dp_12" style="@style/title"/>
+        <ImageView android:id="@+id/iv_good" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_collect_normal" android:layout_marginEnd="@dimen/dp_18"/>
+        <ImageView android:id="@+id/iv_download" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_shortvideo_icon_download_normal"/>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

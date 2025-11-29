@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/ui_button_myorder" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="16dp" android:layout_marginRight="15dp">
+        <FrameLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="47dp">
+            <TextView android:textSize="14sp" android:textColor="#999999" android:layout_gravity="center" android:id="@+id/tv_createTime" android:paddingLeft="13.8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2020-04-11  20:00:00" android:singleLine="true"/>
+            <TextView android:textSize="14sp" android:textColor="#22bb43" android:layout_gravity="center" android:id="@+id/tv_status" android:paddingRight="15dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="待处理" android:singleLine="true"/>
+        </FrameLayout>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+        <TextView android:textSize="20sp" android:textColor="#fe5223" android:gravity="center_vertical" android:id="@+id/tv_businessMoney" android:paddingLeft="14dp" android:layout_width="match_parent" android:layout_height="56.5dp" android:text="1200.00"/>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+        <LinearLayout android:orientation="vertical" android:paddingTop="9dp" android:paddingBottom="9dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text=" 交 易 号 ："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_businessId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="jy20200412200019"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="交易币种历史余额："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_sourceUserBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="兑换币种："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_targetCurrencyName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CNY"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="兑换金额："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_targetMoney" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1200.00"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/layout_collectMoneyType" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="收款方式："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_payWay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@+id/layout_bank" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="开户行："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_bankName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="收款账号："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_bankAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="姓名："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_bankFullname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@+id/layout_alipayoWechat" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="收款账号："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_alipayoWechatAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="姓名："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_alipayoWechatFullname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="处理时间："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_handleTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2020-04-11  02:00:00"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/layout_reason" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+                <TextView android:textSize="14sp" android:textColor="#ff999999" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="拒绝原因："/>
+                <TextView android:textSize="14sp" android:textColor="#ff666666" android:id="@+id/tv_reason" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,45 @@
+package com.seven.movie.pay.mvp.ui.activity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import butterknife.BindView;
+import butterknife.ButterKnife;
+import com.alibaba.android.arouter.facade.annotation.Route;
+import com.seven.movie.commonres.widget.StatusBar;
+import com.seven.movie.commonservice.cache.session.SessionManager;
+import com.seven.movie.pay.R;
+
+@Route(path = "/pay/RechargeHelpActivity")
+public class RechargeHelpActivity extends AppCompatActivity {
+    @BindView(2131427954)
+    StatusBar sbUserTitle;
+    @BindView(2131428186)
+    TextView tvName;
+
+    protected void onCreate(@Nullable Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.activity_pay_help);
+        ButterKnife.bind(this);
+        initTitle();
+        bundle = this.tvName;
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("请您不要接受他人以代充为借口向您索要账号密码的行为，任何情况不要将密码泄露给他人。");
+        stringBuilder.append(SessionManager.getDefault().getSessionBrand().getName());
+        stringBuilder.append(" VIP/代理员/代理员兑换码的APP充值入口，请不要相信通过其他渠道传达的代充行为，以避免因不被保护的充值行为给您造成资金损失！");
+        bundle.setText(stringBuilder.toString());
+    }
+
+    public void initTitle() {
+        this.sbUserTitle.setWhiteToBlackImmersive(this);
+        this.sbUserTitle.setTitleColor(R.color.text_title);
+        this.sbUserTitle.setImageResId(R.mipmap.common_nav_back_black);
+        this.sbUserTitle.setLeftOnClickListener(new -$$Lambda$RechargeHelpActivity$aDdxIq6E45DWB7-zBHzpTCdIRGc(this));
+    }
+
+    public /* synthetic */ void lambda$initTitle$0$RechargeHelpActivity(View view) {
+        finish();
+    }
+}

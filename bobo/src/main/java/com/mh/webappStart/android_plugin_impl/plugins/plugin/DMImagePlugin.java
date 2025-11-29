@@ -1,0 +1,38 @@
+package com.mh.webappStart.android_plugin_impl.plugins.plugin;
+
+import com.gen.mh.webapps.Plugin;
+import com.mh.webappStart.android_plugin_impl.beans.CompressImageParamsBean;
+import com.mh.webappStart.android_plugin_impl.beans.ImagePathParamsBean;
+import com.mh.webappStart.android_plugin_impl.beans.ImageSrcParamsBean;
+import com.mh.webappStart.android_plugin_impl.beans.PreviewImageParamsBean;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.CompressImageImpl;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.GetImageInfoImpl;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.PreviewImageOnWebViewFragmentImpl;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.SaveImageToPhotosAlbumImpl;
+import com.mh.webappStart.util.GsonUtil;
+
+public class DMImagePlugin extends BasePlugin {
+    public DMImagePlugin() {
+        super("image.tools");
+    }
+
+    private void compressImage(String str, Plugin.PluginCallback pluginCallback) throws Exception {
+        getBasePluginImpl(CompressImageImpl.class).action(getWebViewFragment(), GsonUtil.getInstance().fromJson(str, CompressImageParamsBean.class), pluginCallback);
+    }
+
+    private void getImageInfo(String str, Plugin.PluginCallback pluginCallback) throws Exception {
+        getBasePluginImpl(GetImageInfoImpl.class).action(getWebViewFragment(), GsonUtil.getInstance().fromJson(str, ImageSrcParamsBean.class), pluginCallback);
+    }
+
+    private void saveImage(String str, Plugin.PluginCallback pluginCallback) throws Exception {
+        getBasePluginImpl(SaveImageToPhotosAlbumImpl.class).action(getWebViewFragment(), GsonUtil.getInstance().fromJson(str, ImagePathParamsBean.class), pluginCallback);
+    }
+
+    private void saveVideo(String str, Plugin.PluginCallback pluginCallback) throws Exception {
+        getBasePluginImpl(SaveImageToPhotosAlbumImpl.class).action(getWebViewFragment(), GsonUtil.getInstance().fromJson(str, ImagePathParamsBean.class), pluginCallback);
+    }
+
+    private void previewImage(String str, Plugin.PluginCallback pluginCallback) throws Exception {
+        getBasePluginImpl(PreviewImageOnWebViewFragmentImpl.class).action(getWebViewFragment(), GsonUtil.getInstance().fromJson(str, PreviewImageParamsBean.class), pluginCallback);
+    }
+}

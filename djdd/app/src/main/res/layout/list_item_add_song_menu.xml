@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.duoduo.ui.widgets.RoundImageView android:id="@+id/iv_cover" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/default_song_cover_m" app:borderRadius="5dp" app:type="radial"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_toRightOf="@+id/iv_cover" android:layout_centerVertical="true">
+        <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="#333333" android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:maxLines="1"/>
+        <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:id="@+id/tv_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</RelativeLayout>

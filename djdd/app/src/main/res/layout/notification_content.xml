@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/notify_pic" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginLeft="2dp" android:src="@drawable/ic_launcher" android:scaleType="fitXY"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/content_ll" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="7dp" android:layout_marginRight="7dp" android:layout_weight="1">
+        <TextView android:ellipsize="end" android:id="@+id/notify_chapter_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:maxLines="1" style="@style/NotificationTitle"/>
+        <TextView android:ellipsize="end" android:id="@+id/notify_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" style="@style/NotificationText"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/notify_ll" android:layout_width="100dp" android:layout_height="match_parent">
+        <ImageView android:id="@+id/paly_pause_music" android:layout_width="0dp" android:layout_height="40dp" android:src="@drawable/notify_player_start_selector" android:layout_weight="1"/>
+        <ImageView android:id="@+id/next_music" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:src="@drawable/notify_player_next_selector" android:layout_weight="1"/>
+        <ImageView android:id="@+id/notify_close_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_app_exit"/>
+    </LinearLayout>
+</LinearLayout>

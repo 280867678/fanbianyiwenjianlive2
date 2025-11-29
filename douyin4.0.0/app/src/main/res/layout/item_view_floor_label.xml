@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvContent" android:background="@drawable/shape_255_88_77_radiu_2" android:layout_width="wrap_content" android:layout_height="23dp" android:paddingStart="7dp" android:paddingEnd="7dp"/>
+</FrameLayout>

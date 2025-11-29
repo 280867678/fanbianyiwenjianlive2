@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="1dp">
+    <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_name" android:background="@color/level_name_bg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="8"/>
+    <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_income_name" android:background="@color/level_name_bg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:layout_weight="9"/>
+    <LinearLayout android:orientation="vertical" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:layout_weight="9">
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_level_one" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:text="无" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tv_level_two" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="1dp" android:text="月卡" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_level_three" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="1dp" android:text="季卡" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_level_four" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="1dp" android:text="年卡" android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:layout_weight="8">
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_proportion_one" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:layout_weight="9">
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/text_33" android:gravity="center" android:id="@+id/tv_proportion_num" android:background="@color/level_name_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>
+</LinearLayout>

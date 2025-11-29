@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_4">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_4_layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="@dimen/dp_56" android:layout_marginTop="@dimen/dimen_8" android:layout_marginBottom="@dimen/dimen_7" android:src="@drawable/ad_bg" android:scaleType="centerCrop"/>
+            <ImageView android:layout_gravity="bottom" android:id="@+id/iv_game_brand" android:layout_width="match_parent" android:layout_height="@dimen/dp_16" android:layout_marginBottom="@dimen/dimen_10" android:src="@drawable/bingbingqipai"/>
+        </FrameLayout>
+        <TextView android:gravity="center" android:id="@+id/tv_name" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_6" android:text="akjsdkjh" android:singleLine="true" style="@style/subtitle2"/>
+    </LinearLayout>
+</LinearLayout>

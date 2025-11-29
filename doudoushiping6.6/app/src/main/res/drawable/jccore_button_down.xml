@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#fafafa"/>
+                    <size android:height="44dp" android:width="44dp"/>
+                </shape>
+            </item>
+            <item android:gravity="center" android:drawable="@drawable/jccore_icon_yijiandoadi" android:left="9dp" android:top="9dp" android:right="9dp" android:bottom="9dp"/>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#ffffff"/>
+                    <size android:height="44dp" android:width="44dp"/>
+                </shape>
+            </item>
+            <item android:gravity="center" android:drawable="@drawable/jccore_icon_yijiandoadi" android:left="9dp" android:top="9dp" android:right="9dp" android:bottom="9dp"/>
+        </layer-list>
+    </item>
+</selector>

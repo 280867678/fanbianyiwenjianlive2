@@ -1,0 +1,79 @@
+package android.support.design.widget;
+
+import android.content.Context;
+import android.support.design.widget.CoordinatorLayout;
+import android.util.AttributeSet;
+import android.view.View;
+
+/* loaded from: classes.dex */
+public class ViewOffsetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
+    public ViewOffsetHelper viewOffsetHelper;
+    public int tempTopBottomOffset = 0;
+    public int tempLeftRightOffset = 0;
+
+    public ViewOffsetBehavior() {
+    }
+
+    public int getLeftAndRightOffset() {
+        ViewOffsetHelper viewOffsetHelper = this.viewOffsetHelper;
+        if (viewOffsetHelper != null) {
+            return viewOffsetHelper.getLeftAndRightOffset();
+        }
+        return 0;
+    }
+
+    public int getTopAndBottomOffset() {
+        ViewOffsetHelper viewOffsetHelper = this.viewOffsetHelper;
+        if (viewOffsetHelper != null) {
+            return viewOffsetHelper.getTopAndBottomOffset();
+        }
+        return 0;
+    }
+
+    public void layoutChild(CoordinatorLayout coordinatorLayout, V v, int i2) {
+        coordinatorLayout.onLayoutChild(v, i2);
+    }
+
+    @Override // android.support.design.widget.CoordinatorLayout.Behavior
+    public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i2) {
+        layoutChild(coordinatorLayout, v, i2);
+        if (this.viewOffsetHelper == null) {
+            this.viewOffsetHelper = new ViewOffsetHelper(v);
+        }
+        this.viewOffsetHelper.onViewLayout();
+        int i3 = this.tempTopBottomOffset;
+        if (i3 != 0) {
+            this.viewOffsetHelper.setTopAndBottomOffset(i3);
+            this.tempTopBottomOffset = 0;
+        }
+        int i4 = this.tempLeftRightOffset;
+        if (i4 == 0) {
+            return true;
+        }
+        this.viewOffsetHelper.setLeftAndRightOffset(i4);
+        this.tempLeftRightOffset = 0;
+        return true;
+    }
+
+    public boolean setLeftAndRightOffset(int i2) {
+        ViewOffsetHelper viewOffsetHelper = this.viewOffsetHelper;
+        if (viewOffsetHelper != null) {
+            return viewOffsetHelper.setLeftAndRightOffset(i2);
+        }
+        this.tempLeftRightOffset = i2;
+        return false;
+    }
+
+    public boolean setTopAndBottomOffset(int i2) {
+        ViewOffsetHelper viewOffsetHelper = this.viewOffsetHelper;
+        if (viewOffsetHelper != null) {
+            return viewOffsetHelper.setTopAndBottomOffset(i2);
+        }
+        this.tempTopBottomOffset = i2;
+        return false;
+    }
+
+    public ViewOffsetBehavior(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+    }
+}

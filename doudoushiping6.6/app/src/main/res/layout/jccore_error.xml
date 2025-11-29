@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/jccore_layout_error" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/jccore_bg_loadfailure"/>
+    <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="加载失败"/>
+    <TextView android:textSize="15sp" android:textColor="#ffac48" android:id="@+id/tv_retry" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/jccore_retry"/>
+</LinearLayout>

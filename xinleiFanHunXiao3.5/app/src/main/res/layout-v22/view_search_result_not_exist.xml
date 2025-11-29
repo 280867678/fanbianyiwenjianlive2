@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="132dp">
+    <LinearLayout android:orientation="vertical" android:background="@color/bg_color" android:layout_width="match_parent" android:layout_height="90dp">
+        <TextView android:textAppearance="@style/text_33_15_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="未搜索到相关内容"/>
+        <TextView android:textAppearance="@style/text_66_13_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="建议缩短关键词或更换关键词"/>
+    </LinearLayout>
+    <TextView android:textAppearance="@style/text_main_16_bold" android:id="@+id/tv_search_more" android:background="@color/public_white" android:paddingLeft="12dp" android:paddingTop="16dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="42dp" android:text="为您推荐更好更多的视频" android:paddingHorizontal="12dp"/>
+</LinearLayout>

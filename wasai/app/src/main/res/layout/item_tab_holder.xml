@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="11sp" android:textColor="@drawable/selector_navigation_text_color" android:gravity="center" android:layout_gravity="bottom" android:paddingLeft="10dp" android:paddingTop="8dp" android:paddingRight="10dp" android:paddingBottom="4dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="短视频" android:drawableTop="@drawable/selector_navigation_mine_background" android:layout_weight="1"/>

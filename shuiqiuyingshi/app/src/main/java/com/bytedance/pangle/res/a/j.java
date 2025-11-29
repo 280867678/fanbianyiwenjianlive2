@@ -1,0 +1,98 @@
+package com.bytedance.pangle.res.a;
+
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+/* loaded from: classes7.dex */
+public abstract class j extends FilterInputStream {
+    protected void a(int i) {
+    }
+
+    public j(InputStream inputStream) {
+        super(inputStream);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read() {
+        try {
+            int read = this.in.read();
+            int i = -1;
+            if (read != -1) {
+                i = 1;
+            }
+            a(i);
+            return read;
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr) {
+        try {
+            int read = this.in.read(bArr);
+            a(read);
+            return read;
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i, int i2) {
+        try {
+            int read = this.in.read(bArr, i, i2);
+            a(read);
+            return read;
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j) {
+        try {
+            return this.in.skip(j);
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int available() {
+        try {
+            return super.available();
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public void close() {
+        try {
+            this.in.close();
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public synchronized void mark(int i) {
+        this.in.mark(i);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public synchronized void reset() {
+        try {
+            this.in.reset();
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public boolean markSupported() {
+        return this.in.markSupported();
+    }
+}

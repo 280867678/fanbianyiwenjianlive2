@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <TextView android:textSize="@dimen/text_size_18" android:textColor="@color/white" android:gravity="center" android:id="@+id/text_join" android:background="@drawable/common_shape_solid_corner5_coloraccent" android:paddingLeft="@dimen/dimen_16" android:paddingTop="@dimen/dimen_4" android:paddingRight="@dimen/dimen_16" android:paddingBottom="@dimen/dimen_4" android:visibility="gone" android:layout_width="136dp" android:layout_height="44dp" android:layout_marginBottom="@dimen/dimen_40" android:text="@string/common_launcher_goin" android:layout_alignParentBottom="true" android:layout_centerInParent="true"/>
+</RelativeLayout>

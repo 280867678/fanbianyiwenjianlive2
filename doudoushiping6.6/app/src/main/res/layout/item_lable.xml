@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:gravity="center" android:id="@+id/rl" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_2">
+        <ImageView android:id="@+id/iv_mark" android:visibility="gone" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:src="@drawable/common_icon_selected_circle_yellow" android:layout_centerVertical="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_4" android:singleLine="true" android:layout_toEndOf="@+id/iv_mark" style="@style/subtitle2"/>
+    </RelativeLayout>
+</RelativeLayout>

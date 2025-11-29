@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.flyco.roundview.RoundLinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="105dp" android:layout_height="105dp" app:rv_backgroundColor="@color/black_transparent_50" app:rv_cornerRadius="8dp">
+        <ImageView android:id="@+id/loading" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/common_loading_center"/>
+        <TextView android:id="@+id/tv_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </com.flyco.roundview.RoundLinearLayout>
+</RelativeLayout>

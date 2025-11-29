@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#15151c" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/bar" android:background="#222727" android:layout_width="match_parent" android:layout_height="50dp">
+        <com.google.android.material.tabs.TabLayout android:layout_gravity="center" android:id="@+id/tabLayout" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="#fff" app:tabTextColor="#707070"/>
+        <ImageView android:id="@+id/search" android:padding="10dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/search"/>
+    </LinearLayout>
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/vp2" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:paddingTop="@dimen/dp_5" android:paddingBottom="@dimen/dp_20" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textColor="@color/dd_desc" android:id="@+id/tv_anchor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dimen_2" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0" style="@style/subtitle2"/>
+    <ImageView android:id="@+id/iv_toggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/home_sort_icon_sort_add" android:layout_marginStart="@dimen/dp_10" app:layout_constraintBottom_toBottomOf="@+id/tv_anchor" app:layout_constraintLeft_toRightOf="@+id/tv_anchor" app:layout_constraintTop_toTopOf="@+id/tv_anchor"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_channel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/tv_anchor"/>
+</android.support.constraint.ConstraintLayout>

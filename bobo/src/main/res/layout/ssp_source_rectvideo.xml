@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="#ffffff" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/ad_rectangle_top_icon" android:layout_width="30dp" android:layout_height="30dp"/>
+            <TextView android:textSize="16sp" android:textColor="#333333" android:id="@+id/ad_rectangle_top_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:singleLine="true"/>
+        </LinearLayout>
+        <TextView android:textSize="15sp" android:textColor="#333333" android:id="@+id/ad_rectangle_content_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="10dp" android:maxLines="2"/>
+        <FrameLayout android:layout_gravity="center" android:id="@+id/ssp_ad_rect_video_layout" android:layout_width="match_parent" android:layout_height="190dp">
+            <com.gg.ssp.ui.view.SspVideoView android:id="@+id/ssp_ad_rect_videoview" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/ssp_ad_rect_video_lastlayout" android:background="#66000000" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <ImageView android:id="@+id/ssp_ad_rect_video_headimg" android:layout_width="50dp" android:layout_height="50dp"/>
+                <TextView android:textSize="14sp" android:textColor="#ffffff" android:id="@+id/ssp_ad_rect_video_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp"/>
+                <TextView android:textSize="12sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/ssp_ad_rect_video_download_link" android:background="@drawable/ssp_selector_download_bg" android:paddingLeft="10dp" android:paddingTop="5dp" android:paddingRight="10dp" android:paddingBottom="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ssp_click_download_txt"/>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</merge>

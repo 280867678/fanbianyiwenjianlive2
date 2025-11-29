@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-iw-rIL\\values-iw-rIL.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-iw-rIL\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "57,134,191,245,325",
+                        "endColumns": "75,55,52,78,85",
+                        "endOffsets": "128,185,239,319,406"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,131,187,240,319",
+                        "endColumns": "75,55,52,78,85",
+                        "endOffsets": "126,182,235,314,400"
+                    }
+                }
+            ]
+        }
+    ]
+}

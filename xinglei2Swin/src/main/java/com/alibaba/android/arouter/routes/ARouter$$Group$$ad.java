@@ -1,0 +1,22 @@
+package com.alibaba.android.arouter.routes;
+
+import com.alibaba.android.arouter.facade.enums.RouteType;
+import com.alibaba.android.arouter.facade.model.RouteMeta;
+import com.alibaba.android.arouter.facade.template.IRouteGroup;
+import com.seven.movie.ad.app.service.ADBizServiceImpl;
+import com.seven.movie.ad.app.service.ADModelServiceImpl;
+import com.seven.movie.ad.app.service.MarqueeServiceImpl;
+import com.seven.movie.ad.app.service.NoticeBizServiceImpl;
+import com.seven.movie.ad.app.service.NoticeMessageBizServiceImpl;
+import com.seven.movie.commonsdk.core.RouterHub.ADComponent;
+import java.util.Map;
+
+public class ARouter$$Group$$ad implements IRouteGroup {
+    public void loadInto(Map<String, RouteMeta> map) {
+        map.put(ADComponent.FETCH_AD_MODEL_SERVICE, RouteMeta.build(RouteType.PROVIDER, ADModelServiceImpl.class, "/ad/service/admodelservice", "ad", null, -1, Integer.MIN_VALUE));
+        map.put(ADComponent.FETCH_AD_SERVICE, RouteMeta.build(RouteType.PROVIDER, ADBizServiceImpl.class, "/ad/service/adservice", "ad", null, -1, Integer.MIN_VALUE));
+        map.put(ADComponent.FETCH_MARQUEE_SERVICE, RouteMeta.build(RouteType.PROVIDER, MarqueeServiceImpl.class, "/ad/service/marqueeserviceimpl", "ad", null, -1, Integer.MIN_VALUE));
+        map.put(ADComponent.FETCH_NOTICE_SERVICE, RouteMeta.build(RouteType.PROVIDER, NoticeBizServiceImpl.class, "/ad/service/noticebizservice", "ad", null, -1, Integer.MIN_VALUE));
+        map.put(ADComponent.FETCH_NOTICE_MESSAGE_SERVICE, RouteMeta.build(RouteType.PROVIDER, NoticeMessageBizServiceImpl.class, "/ad/service/noticemessagebizservice", "ad", null, -1, Integer.MIN_VALUE));
+    }
+}

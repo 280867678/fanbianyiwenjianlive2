@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/rank_filter" android:background="@drawable/bg_rank_tab_2" android:visibility="visible" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginLeft="49dp" android:layout_marginTop="24dp" android:layout_marginRight="49dp" android:layout_marginBottom="24dp">
+            <TextView android:textSize="14sp" android:textColor="@drawable/selector_rank_choose_text_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/day_tv" android:background="@drawable/bg_rank_tab_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/day_rank" android:drawablePadding="6dp" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@drawable/selector_rank_choose_text_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/week_tv" android:background="@drawable/bg_rank_tab_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/week_rank" android:drawablePadding="6dp" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@drawable/selector_rank_choose_text_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/month_tv" android:background="@drawable/bg_rank_tab_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/month_rank" android:drawablePadding="6dp" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@drawable/selector_rank_choose_text_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/total_tv" android:background="@drawable/bg_rank_tab_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/total_rank" android:drawablePadding="6dp" android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="140dp" android:layout_marginBottom="30dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp">
+            <FrameLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_rank_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <LinearLayout android:gravity="top|center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="76dp">
+                    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/gray_868686" android:id="@+id/two_chat_number_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"/>
+                    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/black_333333" android:gravity="center" android:id="@+id/two_gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:textSize="9sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="距离上一名差"/>
+                    <TextView android:textSize="11sp" android:textColor="@color/black_555555" android:gravity="center_horizontal" android:id="@+id/two_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+                <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:layout_gravity="center_horizontal" android:id="@+id/two_head_iv" android:background="@drawable/circle_rank1" android:padding="2dp" android:layout_width="54dp" android:layout_height="54dp" android:layout_marginTop="17dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/rank_two" android:layout_width="25dp" android:layout_height="18dp" android:layout_marginTop="0dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="bottom|center_horizontal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:src="@drawable/rank_two2"/>
+                </FrameLayout>
+            </FrameLayout>
+            <View android:layout_width="8dp" android:layout_height="match_parent"/>
+            <FrameLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_rank_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <LinearLayout android:gravity="top|center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="76dp">
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:id="@+id/one_chat_number_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"/>
+                    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/black_333333" android:gravity="center" android:id="@+id/one_gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="5dp"/>
+                    <TextView android:textSize="9sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="距离上一名差"/>
+                    <TextView android:textSize="11sp" android:textColor="@color/black_555555" android:gravity="center_horizontal" android:id="@+id/one_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+                <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:layout_gravity="center_horizontal" android:id="@+id/one_head_iv" android:background="@drawable/circle_rank2" android:padding="2dp" android:layout_width="54dp" android:layout_height="54dp" android:layout_marginTop="17dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/rank_one" android:layout_width="25dp" android:layout_height="18dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="top|center_horizontal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:src="@drawable/rank_one1"/>
+                </FrameLayout>
+            </FrameLayout>
+            <View android:layout_width="8dp" android:layout_height="match_parent"/>
+            <FrameLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_rank_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <LinearLayout android:gravity="top|center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="76dp">
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:id="@+id/three_chat_number_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"/>
+                    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/black_333333" android:gravity="center" android:id="@+id/three_gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="5dp"/>
+                    <TextView android:textSize="9sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="距离上一名差"/>
+                    <TextView android:textSize="11sp" android:textColor="@color/black_555555" android:gravity="center_horizontal" android:id="@+id/three_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+                <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:layout_gravity="center_horizontal" android:id="@+id/three_head_iv" android:background="@drawable/circle_rank3" android:padding="2dp" android:layout_width="54dp" android:layout_height="54dp" android:layout_marginTop="17dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/rank_three" android:layout_width="25dp" android:layout_height="18dp" android:contentDescription="@null"/>
+                    <ImageView android:layout_gravity="top|center_horizontal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:src="@drawable/rank_three3"/>
+                </FrameLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:background="@color/gray_f5f5f5" android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.p025v4.widget.NestedScrollView android:background="@drawable/corner25_top_lr_solid_white" android:scrollbars="none" android:animationCache="false" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:background="@color/white" android:paddingLeft="6dp" android:paddingRight="6dp" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                <TextView android:textSize="14sp" android:layout_gravity="center_horizontal" android:id="@+id/no_more_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="15dp" android:text="@string/no_more"/>
+            </LinearLayout>
+        </android.support.p025v4.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/title_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <EditText android:textSize="14sp" android:textColor="#ffffffff" android:textColorHint="#ff77787d" android:gravity="top|left" android:id="@+id/et_feedback_content" android:background="@drawable/round_black_5" android:paddingTop="20dp" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="163dp" android:layout_marginLeft="18dp" android:layout_marginTop="20dp" android:layout_marginRight="18dp" android:hint="@string/feedback_content_hint" android:textCursorDrawable="@null" android:paddingStart="20dp" android:paddingEnd="20dp" android:elevation="2dp"/>
+    <TextView android:enabled="true" android:textSize="18sp" android:textColor="#ff161824" android:gravity="center" android:id="@+id/tv_commit" android:background="@drawable/bg_feed_back_commit" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginLeft="30dp" android:layout_marginTop="40dp" android:layout_marginRight="30dp" android:text="@string/submit_feedback"/>
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="36dp">
+    <TextView android:textSize="@dimen/public_font_18sp" android:textColor="@color/white" android:id="@+id/tv_lv_tab_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="关注" android:shadowColor="@color/black_transparent_50" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="1"/>
+    <View android:id="@+id/v_lv_tab_selected" android:background="@drawable/tab_lv_home" android:layout_width="20dp" android:layout_height="2dp" android:layout_marginTop="2dp"/>
+</LinearLayout>

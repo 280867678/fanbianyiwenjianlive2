@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/v_status" android:layout_width="match_parent" android:layout_height="0dp"/>
+    <com.seven.movie.agent.mvp.view.GameHeadView android:id="@+id/ghv_head" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <FrameLayout android:id="@+id/rl_bg" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/tv_game_new_bottom_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvGameTitle" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="84dp" android:layout_height="match_parent" android:overScrollMode="never"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvGame" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

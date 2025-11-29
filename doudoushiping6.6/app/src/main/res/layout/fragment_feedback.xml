@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.p019v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="@string/feedback_detail_describe" android:paddingStart="@dimen/sp_16" style="@style/subtitle2"/>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_12">
+            <EditText android:textColorHint="@color/desc" android:gravity="top" android:id="@+id/et_feedback" android:background="@color/transparent" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_10" android:hint="@string/feedback_detail_describe_hint" android:maxLength="100" style="@style/subtitle2"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_img" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_30"/>
+        </LinearLayout>
+        <TextView android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/my_problem" style="@style/subtitle2"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_5"/>
+        <TextView android:gravity="center" android:layout_gravity="center" android:id="@+id/bt_submit" android:background="@drawable/shape_30_promotion_desc" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:layout_marginLeft="@dimen/dimen_14" android:layout_marginTop="@dimen/dp_24" android:layout_marginRight="@dimen/dimen_14" android:layout_marginBottom="@dimen/dp_50" android:text="@string/commit_feedback" style="@style/subtitle3"/>
+    </LinearLayout>
+</android.support.p019v4.widget.NestedScrollView>

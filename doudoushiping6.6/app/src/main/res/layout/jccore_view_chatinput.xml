@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/jccore_aurora_bg_input_default" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/aurora_ll_input_container" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+        <android.support.p019v4.widget.Space android:id="@+id/aurora_input_margin_left" android:layout_width="12dp" android:layout_height="match_parent"/>
+        <p477jc.chatinput.emoji.widget.EmoticonsEditText android:textSize="18sp" android:textColor="@android:color/black" android:gravity="center_vertical" android:id="@+id/aurora_et_chat_input" android:background="@drawable/jccore_aurora_edittext_bg" android:paddingLeft="16dp" android:paddingTop="5dp" android:paddingRight="6dp" android:paddingBottom="5dp" android:focusableInTouchMode="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:minHeight="34dp" android:cursorVisible="true" android:maxLines="4" android:maxLength="2048" android:layout_weight="7" android:inputType="textMultiLine" android:textCursorDrawable="@drawable/jccore_aurora_edittext_cursor_bg"/>
+        <android.support.p019v4.widget.Space android:id="@+id/aurora_input_margin_right" android:layout_width="12dp" android:layout_height="match_parent"/>
+    </LinearLayout>
+    <android.support.p019v4.widget.Space android:layout_width="match_parent" android:layout_height="7dp"/>
+    <include android:id="@+id/aurora_ll_menuitem_container" layout="@layout/jccore_layout_chatinput_menu"/>
+    <FrameLayout android:gravity="center" android:id="@+id/aurora_fl_menu_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@+id/aurora_rl_recordvoice_container" layout="@layout/jccore_layout_chatinput_recordvoice"/>
+        <p477jc.chatinput.photo.SelectPhotoView android:id="@+id/aurora_view_selectphoto" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <include android:id="@+id/aurora_fl_camera_container" android:visibility="gone" layout="@layout/jccore_layout_chatinput_camera"/>
+        <p477jc.chatinput.emoji.EmojiView android:id="@+id/aurora_rl_emoji_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </FrameLayout>
+</LinearLayout>

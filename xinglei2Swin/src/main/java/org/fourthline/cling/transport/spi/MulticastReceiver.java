@@ -1,0 +1,12 @@
+package org.fourthline.cling.transport.spi;
+
+import java.net.NetworkInterface;
+import org.fourthline.cling.transport.Router;
+
+public interface MulticastReceiver<C extends MulticastReceiverConfiguration> extends Runnable {
+    C getConfiguration();
+
+    void init(NetworkInterface networkInterface, Router router, NetworkAddressFactory networkAddressFactory, DatagramProcessor datagramProcessor) throws InitializationException;
+
+    void stop();
+}

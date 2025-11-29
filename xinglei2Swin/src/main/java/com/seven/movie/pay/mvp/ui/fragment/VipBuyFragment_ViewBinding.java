@@ -1,0 +1,41 @@
+package com.seven.movie.pay.mvp.ui.fragment;
+
+import android.view.View;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.annotation.CallSuper;
+import androidx.annotation.UiThread;
+import butterknife.Unbinder;
+import butterknife.internal.Utils;
+import com.seven.movie.commonres.widget.StatusBar;
+import com.seven.movie.commonres.widget.TabLayotViewpagerView;
+import com.seven.movie.pay.R;
+
+public class VipBuyFragment_ViewBinding implements Unbinder {
+    private VipBuyFragment target;
+
+    @UiThread
+    public VipBuyFragment_ViewBinding(VipBuyFragment vipBuyFragment, View view) {
+        this.target = vipBuyFragment;
+        vipBuyFragment.tvvTab = (TabLayotViewpagerView) Utils.findRequiredViewAsType(view, R.id.tvv_tab, "field 'tvvTab'", TabLayotViewpagerView.class);
+        vipBuyFragment.sbTitle = (StatusBar) Utils.findRequiredViewAsType(view, R.id.sb_title, "field 'sbTitle'", StatusBar.class);
+        vipBuyFragment.rlEmpty = (RelativeLayout) Utils.findRequiredViewAsType(view, R.id.rl_empty, "field 'rlEmpty'", RelativeLayout.class);
+        vipBuyFragment.mTvBtnEmpty = (TextView) Utils.findRequiredViewAsType(view, R.id.tv_btn_empty, "field 'mTvBtnEmpty'", TextView.class);
+        vipBuyFragment.rlBg = (RelativeLayout) Utils.findRequiredViewAsType(view, R.id.rl_bg, "field 'rlBg'", RelativeLayout.class);
+    }
+
+    @CallSuper
+    public void unbind() {
+        VipBuyFragment vipBuyFragment = this.target;
+        if (vipBuyFragment != null) {
+            this.target = null;
+            vipBuyFragment.tvvTab = null;
+            vipBuyFragment.sbTitle = null;
+            vipBuyFragment.rlEmpty = null;
+            vipBuyFragment.mTvBtnEmpty = null;
+            vipBuyFragment.rlBg = null;
+            return;
+        }
+        throw new IllegalStateException("Bindings already cleared.");
+    }
+}

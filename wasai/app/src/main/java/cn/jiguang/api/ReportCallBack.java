@@ -1,0 +1,13 @@
+package cn.jiguang.api;
+
+/* loaded from: classes.dex */
+public interface ReportCallBack {
+    public static final int DELIVERED = 1;
+    public static final int ERROR = -2;
+    public static final int FAILED = -1;
+
+    /* renamed from: OK */
+    public static final int f5316OK = 0;
+
+    void onFinish(int i);
+}

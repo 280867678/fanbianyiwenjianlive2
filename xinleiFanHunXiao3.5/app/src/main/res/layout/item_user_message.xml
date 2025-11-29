@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_user_layout" android:background="@color/public_white" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+    <TextView android:textAppearance="@style/text_main_14_bold" android:id="@+id/tv_user_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
+    <TextView android:textAppearance="@style/text_99_11_regular" android:id="@+id/tv_user_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="16dp">
+        <TextView android:textAppearance="@style/text_66_13_regular" android:id="@+id/tv_user_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp" android:lineSpacingExtra="4dp"/>
+    </LinearLayout>
+</LinearLayout>

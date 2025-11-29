@@ -1,0 +1,360 @@
+package kotlin.text;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import kotlin.AbstractC19145ae;
+import kotlin.AbstractC19741t;
+import kotlin.collections.C19309u;
+import kotlin.jvm.internal.C19563ae;
+import kotlin.jvm.internal.C19599u;
+import kotlin.jvm.p509a.AbstractC19517a;
+import kotlin.jvm.p509a.AbstractC19518b;
+import kotlin.p505i.C19455o;
+import kotlin.sequences.AbstractC19710m;
+import kotlin.sequences.C19713p;
+import org.jetbrains.annotations.AbstractC21186d;
+import org.jetbrains.annotations.AbstractC21187e;
+
+@AbstractC19741t(m10024a = 1, m10023b = {1, 1, 15}, m10022c = {1, 0, 3}, m10021d = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0002\b\u0003\u0018\u0000 ,2\u00060\u0001j\u0002`\u0002:\u0002,-B\u000f\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005B\u0017\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bB\u001d\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00070\n¢\u0006\u0002\u0010\u000bB\u000f\b\u0001\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eJ\u000e\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017J\u001a\u0010\u0018\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u0016\u001a\u00020\u00172\b\b\u0002\u0010\u001a\u001a\u00020\u001bJ\u001e\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00190\u001d2\u0006\u0010\u0016\u001a\u00020\u00172\b\b\u0002\u0010\u001a\u001a\u00020\u001bJ\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u0016\u001a\u00020\u0017J\u0011\u0010\u001f\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0086\u0004J\"\u0010 \u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00172\u0012\u0010!\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u00170\"J\u0016\u0010 \u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010#\u001a\u00020\u0004J\u0016\u0010$\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010#\u001a\u00020\u0004J\u001e\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00040&2\u0006\u0010\u0016\u001a\u00020\u00172\b\b\u0002\u0010'\u001a\u00020\u001bJ\u0006\u0010(\u001a\u00020\rJ\b\u0010)\u001a\u00020\u0004H\u0016J\b\u0010*\u001a\u00020+H\u0002R\u0016\u0010\u000f\u001a\n\u0012\u0004\u0012\u00020\u0007\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00070\n8F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0003\u001a\u00020\u00048F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006."}, m10020e = {"Lkotlin/text/Regex;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "pattern", "", "(Ljava/lang/String;)V", "option", "Lkotlin/text/RegexOption;", "(Ljava/lang/String;Lkotlin/text/RegexOption;)V", "options", "", "(Ljava/lang/String;Ljava/util/Set;)V", "nativePattern", "Ljava/util/regex/Pattern;", "(Ljava/util/regex/Pattern;)V", "_options", "getOptions", "()Ljava/util/Set;", "getPattern", "()Ljava/lang/String;", "containsMatchIn", "", "input", "", "find", "Lkotlin/text/MatchResult;", "startIndex", "", "findAll", "Lkotlin/sequences/Sequence;", "matchEntire", "matches", "replace", "transform", "Lkotlin/Function1;", "replacement", "replaceFirst", "split", "", "limit", "toPattern", "toString", "writeReplace", "", "Companion", "Serialized", "kotlin-stdlib"})
+/* loaded from: classes.dex */
+public final class Regex implements Serializable {
+    public static final C19745a Companion = new C19745a(null);
+    private Set<? extends RegexOption> _options;
+    private final Pattern nativePattern;
+
+    @AbstractC19145ae
+    public Regex(@AbstractC21186d Pattern nativePattern) {
+        C19563ae.m10736f(nativePattern, "nativePattern");
+        this.nativePattern = nativePattern;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public Regex(@org.jetbrains.annotations.AbstractC21186d java.lang.String r2) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.C19563ae.m10736f(r2, r0)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2)
+            java.lang.String r0 = "Pattern.compile(pattern)"
+            kotlin.jvm.internal.C19563ae.m10749b(r2, r0)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String):void");
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public Regex(@org.jetbrains.annotations.AbstractC21186d java.lang.String r2, @org.jetbrains.annotations.AbstractC21186d kotlin.text.RegexOption r3) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.C19563ae.m10736f(r2, r0)
+            java.lang.String r0 = "option"
+            kotlin.jvm.internal.C19563ae.m10736f(r3, r0)
+            kotlin.text.Regex$a r0 = kotlin.text.Regex.Companion
+            int r3 = r3.getValue()
+            int r3 = kotlin.text.Regex.C19745a.m10010a(r0, r3)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2, r3)
+            java.lang.String r3 = "Pattern.compile(pattern,…nicodeCase(option.value))"
+            kotlin.jvm.internal.C19563ae.m10749b(r2, r3)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String, kotlin.text.RegexOption):void");
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public Regex(@org.jetbrains.annotations.AbstractC21186d java.lang.String r2, @org.jetbrains.annotations.AbstractC21186d java.util.Set<? extends kotlin.text.RegexOption> r3) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.C19563ae.m10736f(r2, r0)
+            java.lang.String r0 = "options"
+            kotlin.jvm.internal.C19563ae.m10736f(r3, r0)
+            kotlin.text.Regex$a r0 = kotlin.text.Regex.Companion
+            java.lang.Iterable r3 = (java.lang.Iterable) r3
+            int r3 = kotlin.text.C19767m.m9903a(r3)
+            int r3 = kotlin.text.Regex.C19745a.m10010a(r0, r3)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2, r3)
+            java.lang.String r3 = "Pattern.compile(pattern,…odeCase(options.toInt()))"
+            kotlin.jvm.internal.C19563ae.m10749b(r2, r3)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String, java.util.Set):void");
+    }
+
+    @AbstractC21186d
+    public final String getPattern() {
+        String pattern = this.nativePattern.pattern();
+        C19563ae.m10749b(pattern, "nativePattern.pattern()");
+        return pattern;
+    }
+
+    @AbstractC21186d
+    public final Set<RegexOption> getOptions() {
+        Set set = this._options;
+        if (set != null) {
+            return set;
+        }
+        int flags = this.nativePattern.flags();
+        EnumSet allOf = EnumSet.allOf(RegexOption.class);
+        C19309u.m14039b((Iterable) allOf, (AbstractC19518b) new Regex$fromInt$$inlined$apply$lambda$1(flags));
+        Set<RegexOption> unmodifiableSet = Collections.unmodifiableSet(allOf);
+        C19563ae.m10749b(unmodifiableSet, "Collections.unmodifiable…mask == it.value }\n    })");
+        this._options = unmodifiableSet;
+        return unmodifiableSet;
+    }
+
+    public final boolean matches(@AbstractC21186d CharSequence input) {
+        C19563ae.m10736f(input, "input");
+        return this.nativePattern.matcher(input).matches();
+    }
+
+    public final boolean containsMatchIn(@AbstractC21186d CharSequence input) {
+        C19563ae.m10736f(input, "input");
+        return this.nativePattern.matcher(input).find();
+    }
+
+    public static /* synthetic */ AbstractC19761k find$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        return regex.find(charSequence, i);
+    }
+
+    @AbstractC21187e
+    public final AbstractC19761k find(@AbstractC21186d CharSequence input, int i) {
+        C19563ae.m10736f(input, "input");
+        Matcher matcher = this.nativePattern.matcher(input);
+        C19563ae.m10749b(matcher, "nativePattern.matcher(input)");
+        return C19767m.m9900a(matcher, i, input);
+    }
+
+    public static /* synthetic */ AbstractC19710m findAll$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        return regex.findAll(charSequence, i);
+    }
+
+    @AbstractC21186d
+    public final AbstractC19710m<AbstractC19761k> findAll(@AbstractC21186d CharSequence input, int i) {
+        C19563ae.m10736f(input, "input");
+        return C19713p.m10210a((AbstractC19517a) new Regex$findAll$1(this, input, i), (AbstractC19518b) Regex$findAll$2.INSTANCE);
+    }
+
+    @AbstractC21187e
+    public final AbstractC19761k matchEntire(@AbstractC21186d CharSequence input) {
+        C19563ae.m10736f(input, "input");
+        Matcher matcher = this.nativePattern.matcher(input);
+        C19563ae.m10749b(matcher, "nativePattern.matcher(input)");
+        return C19767m.m9899a(matcher, input);
+    }
+
+    @AbstractC21186d
+    public final String replace(@AbstractC21186d CharSequence input, @AbstractC21186d String replacement) {
+        C19563ae.m10736f(input, "input");
+        C19563ae.m10736f(replacement, "replacement");
+        String replaceAll = this.nativePattern.matcher(input).replaceAll(replacement);
+        C19563ae.m10749b(replaceAll, "nativePattern.matcher(in…).replaceAll(replacement)");
+        return replaceAll;
+    }
+
+    @AbstractC21186d
+    public final String replace(@AbstractC21186d CharSequence input, @AbstractC21186d AbstractC19518b<? super AbstractC19761k, ? extends CharSequence> transform) {
+        C19563ae.m10736f(input, "input");
+        C19563ae.m10736f(transform, "transform");
+        int i = 0;
+        AbstractC19761k find$default = find$default(this, input, 0, 2, null);
+        if (find$default == null) {
+            return input.toString();
+        }
+        int length = input.length();
+        StringBuilder sb = new StringBuilder(length);
+        do {
+            if (find$default == null) {
+                C19563ae.m10770a();
+            }
+            sb.append(input, i, find$default.mo9920a().mo11033g().intValue());
+            sb.append(transform.invoke(find$default));
+            i = find$default.mo9920a().mo11031i().intValue() + 1;
+            find$default = find$default.mo9914f();
+            if (i >= length) {
+                break;
+            }
+        } while (find$default != null);
+        if (i < length) {
+            sb.append(input, i, length);
+        }
+        String sb2 = sb.toString();
+        C19563ae.m10749b(sb2, "sb.toString()");
+        return sb2;
+    }
+
+    @AbstractC21186d
+    public final String replaceFirst(@AbstractC21186d CharSequence input, @AbstractC21186d String replacement) {
+        C19563ae.m10736f(input, "input");
+        C19563ae.m10736f(replacement, "replacement");
+        String replaceFirst = this.nativePattern.matcher(input).replaceFirst(replacement);
+        C19563ae.m10749b(replaceFirst, "nativePattern.matcher(in…replaceFirst(replacement)");
+        return replaceFirst;
+    }
+
+    public static /* synthetic */ List split$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        return regex.split(charSequence, i);
+    }
+
+    @AbstractC21186d
+    public final List<String> split(@AbstractC21186d CharSequence input, int i) {
+        C19563ae.m10736f(input, "input");
+        int i2 = 0;
+        if (i >= 0) {
+            Matcher matcher = this.nativePattern.matcher(input);
+            if (!matcher.find() || i == 1) {
+                return C19309u.m11555a(input.toString());
+            }
+            int i3 = 10;
+            if (i > 0) {
+                i3 = C19455o.m11069d(i, 10);
+            }
+            ArrayList arrayList = new ArrayList(i3);
+            int i4 = i - 1;
+            do {
+                arrayList.add(input.subSequence(i2, matcher.start()).toString());
+                i2 = matcher.end();
+                if (i4 >= 0 && arrayList.size() == i4) {
+                    break;
+                }
+            } while (matcher.find());
+            arrayList.add(input.subSequence(i2, input.length()).toString());
+            return arrayList;
+        }
+        throw new IllegalArgumentException(("Limit must be non-negative, but was " + i + '.').toString());
+    }
+
+    @AbstractC21186d
+    public String toString() {
+        String pattern = this.nativePattern.toString();
+        C19563ae.m10749b(pattern, "nativePattern.toString()");
+        return pattern;
+    }
+
+    @AbstractC21186d
+    public final Pattern toPattern() {
+        return this.nativePattern;
+    }
+
+    private final Object writeReplace() {
+        String pattern = this.nativePattern.pattern();
+        C19563ae.m10749b(pattern, "nativePattern.pattern()");
+        return new Serialized(pattern, this.nativePattern.flags());
+    }
+
+    @AbstractC19741t(m10024a = 1, m10023b = {1, 1, 15}, m10022c = {1, 0, 3}, m10021d = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0002\b\u0002\b\u0002\u0018\u0000 \u000e2\u00060\u0001j\u0002`\u0002:\u0001\u000eB\u0015\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\b\u0010\f\u001a\u00020\rH\u0002R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u000f"}, m10020e = {"Lkotlin/text/Regex$Serialized;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "pattern", "", "flags", "", "(Ljava/lang/String;I)V", "getFlags", "()I", "getPattern", "()Ljava/lang/String;", "readResolve", "", "Companion", "kotlin-stdlib"})
+    /* loaded from: classes.dex */
+    private static final class Serialized implements Serializable {
+        public static final C19744a Companion = new C19744a(null);
+        private static final long serialVersionUID = 0;
+        private final int flags;
+        @AbstractC21186d
+        private final String pattern;
+
+        @AbstractC19741t(m10024a = 1, m10023b = {1, 1, 15}, m10022c = {1, 0, 3}, m10021d = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0005"}, m10020e = {"Lkotlin/text/Regex$Serialized$Companion;", "", "()V", "serialVersionUID", "", "kotlin-stdlib"})
+        /* renamed from: kotlin.text.Regex$Serialized$a */
+        /* loaded from: classes.dex */
+        public static final class C19744a {
+            private C19744a() {
+            }
+
+            public /* synthetic */ C19744a(C19599u uVar) {
+                this();
+            }
+        }
+
+        public Serialized(@AbstractC21186d String pattern, int i) {
+            C19563ae.m10736f(pattern, "pattern");
+            this.pattern = pattern;
+            this.flags = i;
+        }
+
+        public final int getFlags() {
+            return this.flags;
+        }
+
+        @AbstractC21186d
+        public final String getPattern() {
+            return this.pattern;
+        }
+
+        private final Object readResolve() {
+            Pattern compile = Pattern.compile(this.pattern, this.flags);
+            C19563ae.m10749b(compile, "Pattern.compile(pattern, flags)");
+            return new Regex(compile);
+        }
+    }
+
+    @AbstractC19741t(m10024a = 1, m10023b = {1, 1, 15}, m10022c = {1, 0, 3}, m10021d = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0004H\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007J\u000e\u0010\t\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\b\u001a\u00020\u0007¨\u0006\f"}, m10020e = {"Lkotlin/text/Regex$Companion;", "", "()V", "ensureUnicodeCase", "", "flags", "escape", "", "literal", "escapeReplacement", "fromLiteral", "Lkotlin/text/Regex;", "kotlin-stdlib"})
+    /* renamed from: kotlin.text.Regex$a */
+    /* loaded from: classes.dex */
+    public static final class C19745a {
+        /* JADX INFO: Access modifiers changed from: private */
+        /* renamed from: a */
+        public final int m10012a(int i) {
+            return (i & 2) != 0 ? i | 64 : i;
+        }
+
+        private C19745a() {
+        }
+
+        public /* synthetic */ C19745a(C19599u uVar) {
+            this();
+        }
+
+        @AbstractC21186d
+        /* renamed from: a */
+        public final Regex m10011a(@AbstractC21186d String literal) {
+            C19563ae.m10736f(literal, "literal");
+            return new Regex(literal, RegexOption.LITERAL);
+        }
+
+        @AbstractC21186d
+        /* renamed from: b */
+        public final String m10009b(@AbstractC21186d String literal) {
+            C19563ae.m10736f(literal, "literal");
+            String quote = Pattern.quote(literal);
+            C19563ae.m10749b(quote, "Pattern.quote(literal)");
+            return quote;
+        }
+
+        @AbstractC21186d
+        /* renamed from: c */
+        public final String m10008c(@AbstractC21186d String literal) {
+            C19563ae.m10736f(literal, "literal");
+            String quoteReplacement = Matcher.quoteReplacement(literal);
+            C19563ae.m10749b(quoteReplacement, "Matcher.quoteReplacement(literal)");
+            return quoteReplacement;
+        }
+    }
+}

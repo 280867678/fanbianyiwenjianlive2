@@ -1,0 +1,98 @@
+package com.liulishuo.okdownload.core.file;
+
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.os.ParcelFileDescriptor;
+import android.support.annotation.NonNull;
+import android.system.Os;
+import com.liulishuo.okdownload.core.Util;
+import com.liulishuo.okdownload.core.file.DownloadOutputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+
+public class DownloadUriOutputStream implements DownloadOutputStream {
+    @NonNull
+    private final FileChannel channel;
+    @NonNull
+    final FileOutputStream fos;
+    @NonNull
+    final BufferedOutputStream out;
+    @NonNull
+    final ParcelFileDescriptor pdf;
+
+    public DownloadUriOutputStream(Context context, Uri uri, int i) throws FileNotFoundException {
+        ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "rw");
+        if (openFileDescriptor != null) {
+            this.pdf = openFileDescriptor;
+            this.fos = new FileOutputStream(openFileDescriptor.getFileDescriptor());
+            this.channel = this.fos.getChannel();
+            this.out = new BufferedOutputStream(this.fos, i);
+            return;
+        }
+        throw new FileNotFoundException("result of " + uri + " is null!");
+    }
+
+    DownloadUriOutputStream(@NonNull FileChannel fileChannel, @NonNull ParcelFileDescriptor parcelFileDescriptor, @NonNull FileOutputStream fileOutputStream, @NonNull BufferedOutputStream bufferedOutputStream) {
+        this.channel = fileChannel;
+        this.pdf = parcelFileDescriptor;
+        this.fos = fileOutputStream;
+        this.out = bufferedOutputStream;
+    }
+
+    @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream
+    public void write(byte[] bArr, int i, int i2) throws IOException {
+        this.out.write(bArr, i, i2);
+    }
+
+    @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream
+    public void close() throws IOException {
+        this.out.close();
+        this.fos.close();
+    }
+
+    @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream
+    public void flushAndSync() throws IOException {
+        this.out.flush();
+        this.pdf.getFileDescriptor().sync();
+    }
+
+    @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream
+    public void seek(long j) throws IOException {
+        this.channel.position(j);
+    }
+
+    @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream
+    public void setLength(long j) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            try {
+                Os.ftruncate(this.pdf.getFileDescriptor(), j);
+            } catch (Throwable th) {
+                Util.w("DownloadUriOutputStream", "It can't pre-allocate length(" + j + ") on the sdk" + " version(" + Build.VERSION.SDK_INT + "), because of " + th);
+            }
+        } else {
+            Util.w("DownloadUriOutputStream", "It can't pre-allocate length(" + j + ") on the sdk " + "version(" + Build.VERSION.SDK_INT + ")");
+        }
+    }
+
+    public static class Factory implements DownloadOutputStream.Factory {
+        @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream.Factory
+        public boolean supportSeek() {
+            return true;
+        }
+
+        @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream.Factory
+        public DownloadOutputStream create(Context context, File file, int i) throws FileNotFoundException {
+            return new DownloadUriOutputStream(context, Uri.fromFile(file), i);
+        }
+
+        @Override // com.liulishuo.okdownload.core.file.DownloadOutputStream.Factory
+        public DownloadOutputStream create(Context context, Uri uri, int i) throws FileNotFoundException {
+            return new DownloadUriOutputStream(context, uri, i);
+        }
+    }
+}

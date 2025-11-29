@@ -1,0 +1,14 @@
+package com.kwad.sdk.core.a;
+
+import java.util.Map;
+
+/* loaded from: classes6.dex */
+public interface h {
+    String a(String str);
+
+    void a(String str, Map<String, String> map, String str2);
+
+    void a(Map<String, String> map);
+
+    String b(String str);
+}

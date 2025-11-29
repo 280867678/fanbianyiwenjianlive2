@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/linearLayout" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_check" android:background="@drawable/common_icon_normal_circle_gray" android:visibility="gone" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginRight="@dimen/dimen_10"/>
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_img" android:layout_width="@dimen/dp_128" android:layout_height="@dimen/dp_80" android:scaleType="fitXY"/>
+            <ImageView android:id="@+id/iv_frame" android:visibility="gone" android:layout_width="@dimen/dp_128" android:layout_height="@dimen/dp_80"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_status" android:visibility="gone" android:layout_width="@dimen/dp_32" android:layout_height="@dimen/dp_32" android:src="@drawable/video_play_pressed"/>
+            <ImageView android:layout_gravity="top|right" android:id="@+id/iv_vip" android:padding="@dimen/dp_4" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/list_video_vip"/>
+            <TextView android:id="@+id/iv_pay" style="@style/VideoItemPayFlag"/>
+            <TextView android:gravity="right" android:layout_gravity="bottom|right" android:id="@+id/tv_mins" android:background="@drawable/shape_score_bg" android:padding="@dimen/dp_5" android:layout_width="@dimen/dp_128" android:layout_height="wrap_content" style="@style/pic_desc"/>
+        </FrameLayout>
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:ellipsize="end" android:id="@+id/tv_title" android:paddingLeft="@dimen/dimen_10" android:paddingTop="@dimen/dimen_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:lines="2" style="@style/subtitle2"/>
+            <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/dimen_10" android:paddingTop="@dimen/dimen_5" android:paddingBottom="@dimen/dimen_5" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:layout_weight="1" style="@style/desc3"/>
+                <TextView android:id="@+id/tv_length" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" style="@style/desc3"/>
+            </LinearLayout>
+            <ProgressBar android:id="@+id/pb_loading" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" android:layout_marginLeft="@dimen/dimen_10" android:progressDrawable="@drawable/shape_progressbar" android:indeterminateTintMode="src_atop" style="?android:attr/progressBarStyleHorizontal"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

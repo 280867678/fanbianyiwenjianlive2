@@ -1,0 +1,64 @@
+package com.pm.liquidlink.activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import com.pm.liquidlink.LiquidLink;
+import com.pm.liquidlink.listener.AppWakeUpAdapter;
+import com.pm.liquidlink.model.AppData;
+
+/* loaded from: classes3.dex */
+public abstract class LiquidLinkAppCompatActivity extends AppCompatActivity {
+    Intent liquidlinkIntent;
+    AppWakeUpAdapter liquidlinkWakeUpAdapter;
+
+    @Override // android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, android.support.v4.app.SupportActivity, android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.liquidlinkWakeUpAdapter = new AppWakeUpAdapter() { // from class: com.pm.liquidlink.activity.LiquidLinkAppCompatActivity.1
+            @Override // com.pm.liquidlink.listener.AppWakeUpAdapter
+            public void onWakeUp(AppData appData) {
+                LiquidLinkAppCompatActivity.this.wakeup(appData);
+            }
+        };
+        this.liquidlinkIntent = getIntent();
+    }
+
+    @Override // android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, android.app.Activity
+    public void onDestroy() {
+        super.onDestroy();
+        this.liquidlinkIntent = null;
+        this.liquidlinkWakeUpAdapter = null;
+    }
+
+    @Override // android.support.v4.app.FragmentActivity, android.app.Activity
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        this.liquidlinkIntent = intent;
+    }
+
+    @Override // android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, android.app.Activity
+    public void onStart() {
+        super.onStart();
+        LiquidLink.getWakeUpYYB(this.liquidlinkIntent, this.liquidlinkWakeUpAdapter);
+    }
+
+    @Override // android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, android.app.Activity
+    public void onStop() {
+        super.onStop();
+        getIntent().removeExtra("liquidlink_intent");
+    }
+
+    @Override // android.app.Activity, android.content.ContextWrapper, android.content.Context
+    public void startActivity(Intent intent) {
+        super.startActivity(intent);
+    }
+
+    @Override // android.support.v4.app.FragmentActivity, android.app.Activity
+    public void startActivityForResult(Intent intent, int i, Bundle bundle) {
+        intent.putExtra("liquidlink_intent", true);
+        super.startActivityForResult(intent, i, bundle);
+    }
+
+    protected abstract void wakeup(AppData appData);
+}

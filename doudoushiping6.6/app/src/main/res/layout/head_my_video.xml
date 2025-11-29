@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_upload" android:paddingTop="@dimen/dimen_20" android:paddingBottom="@dimen/dp_16" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout android:id="@+id/fl_pic" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:src="@drawable/upload_video"/>
+        <TextView android:layout_gravity="right" android:id="@+id/tv_upload_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:layout_marginEnd="@dimen/dp_4" style="@style/pic_title"/>
+    </FrameLayout>
+    <ProgressBar android:id="@+id/progressbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_12" android:layout_marginRight="@dimen/dimen_12" android:layout_alignBottom="@+id/fl_pic" android:paddingEnd="@dimen/dimen_10" android:layout_toEndOf="@+id/fl_pic" style="?android:attr/progressBarStyleHorizontal"/>
+    <TextView android:id="@+id/tv_head_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:maxLines="2" android:layout_marginStart="@dimen/dimen_12" android:layout_toEndOf="@+id/fl_pic" style="@style/subtitle2"/>
+    <TextView android:id="@+id/tv_upload_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_6" android:maxLines="1" android:layout_above="@+id/progressbar" android:layout_marginStart="@dimen/dimen_12" android:layout_toEndOf="@+id/fl_pic" style="@style/desc3"/>
+    <TextView android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_6" android:maxLines="1" android:layout_above="@+id/progressbar" android:layout_marginEnd="@dimen/dimen_12" android:layout_alignParentEnd="true" style="@style/desc3"/>
+</RelativeLayout>

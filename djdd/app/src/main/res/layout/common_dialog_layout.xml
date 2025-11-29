@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/custom_dialog_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="18sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/commonDialog_title" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="提示"/>
+    <ImageView android:id="@+id/commonDialog_close" android:padding="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_ad_close" android:layout_alignParentRight="true"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/commonDialog_content_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="5dp" android:layout_marginRight="15dp" android:layout_below="@+id/commonDialog_title"/>
+    <View android:id="@+id/commonDialog_line" android:background="@color/common_dialog_border_color" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginTop="20dp" android:layout_below="@+id/commonDialog_content_layout"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:layout_below="@+id/commonDialog_line">
+        <TextView android:textSize="15sp" android:textColor="@color/common_dialog_content_color" android:gravity="center" android:id="@+id/commonDialog_ok_tv" android:layout_width="0dp" android:layout_height="match_parent" android:text="确定" android:layout_weight="1"/>
+        <View android:id="@+id/commonDialog_line_tv" android:background="@color/common_dialog_border_color" android:layout_width="1px" android:layout_height="match_parent"/>
+        <TextView android:textSize="15sp" android:textColor="@color/common_dialog_content_color" android:gravity="center" android:id="@+id/commonDialog_cancel_tv" android:layout_width="0dp" android:layout_height="match_parent" android:text="取消" android:layout_weight="1"/>
+    </LinearLayout>
+</RelativeLayout>

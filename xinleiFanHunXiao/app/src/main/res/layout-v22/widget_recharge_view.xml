@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@color/public_white" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="80dp" android:paddingHorizontal="16dp">
+    <FrameLayout android:layout_gravity="center" android:id="@+id/rl_recharge" android:background="@drawable/tv_recharge_bg" android:layout_width="0dp" android:layout_height="48dp" android:foreground="?android:attr/selectableItemBackground" android:layout_weight="1">
+        <RelativeLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/public_font_16sp" android:textColor="@color/text_button_change" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值" android:drawablePadding="4dp" android:layout_centerInParent="true"/>
+            <ImageView android:id="@+id/iv_red_point_new" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="80dp" android:src="@drawable/message_red_bg"/>
+        </RelativeLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_gravity="center" android:id="@+id/rl_withdraw" android:background="@drawable/tv_recharge_bg" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginLeft="11dp" android:foreground="?android:attr/selectableItemBackground" android:layout_weight="1">
+        <TextView android:textSize="@dimen/public_font_16sp" android:textColor="@color/text_button_change" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提现" android:drawablePadding="4dp" android:layout_centerInParent="true"/>
+    </FrameLayout>
+</LinearLayout>

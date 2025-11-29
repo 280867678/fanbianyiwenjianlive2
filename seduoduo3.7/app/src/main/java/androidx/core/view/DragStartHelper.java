@@ -1,0 +1,116 @@
+package androidx.core.view;
+
+import android.view.MotionEvent;
+import android.view.View;
+
+/* loaded from: classes.dex */
+public class DragStartHelper {
+
+    /* renamed from: a */
+    public final OnDragStartListener f3551a;
+
+    /* renamed from: b */
+    public int f3552b;
+
+    /* renamed from: c */
+    public int f3553c;
+
+    /* renamed from: d */
+    public boolean f3554d;
+
+    /* renamed from: androidx.core.view.DragStartHelper$1 */
+    /* loaded from: classes.dex */
+    public class View$OnLongClickListenerC02791 implements View.OnLongClickListener {
+        public final /* synthetic */ DragStartHelper this$0;
+
+        @Override // android.view.View.OnLongClickListener
+        public boolean onLongClick(View view) {
+            return this.this$0.m39744a(view);
+        }
+    }
+
+    /* renamed from: androidx.core.view.DragStartHelper$2 */
+    /* loaded from: classes.dex */
+    public class View$OnTouchListenerC02802 implements View.OnTouchListener {
+        public final /* synthetic */ DragStartHelper this$0;
+
+        @Override // android.view.View.OnTouchListener
+        public boolean onTouch(View view, MotionEvent motionEvent) {
+            return this.this$0.m39743a(view, motionEvent);
+        }
+    }
+
+    /* loaded from: classes.dex */
+    public interface OnDragStartListener {
+        /* renamed from: a */
+        boolean m39742a(View view, DragStartHelper dragStartHelper);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0018, code lost:
+        if (r2 != 3) goto L24;
+     */
+    /* renamed from: a */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public boolean m39743a(android.view.View r7, android.view.MotionEvent r8) {
+        /*
+            r6 = this;
+            float r0 = r8.getX()
+            int r0 = (int) r0
+            float r1 = r8.getY()
+            int r1 = (int) r1
+            int r2 = r8.getAction()
+            r3 = 0
+            if (r2 == 0) goto L4b
+            r4 = 1
+            if (r2 == r4) goto L48
+            r5 = 2
+            if (r2 == r5) goto L1b
+            r7 = 3
+            if (r2 == r7) goto L48
+            goto L4f
+        L1b:
+            r2 = 8194(0x2002, float:1.1482E-41)
+            boolean r2 = androidx.core.view.MotionEventCompat.m39706e(r8, r2)
+            if (r2 == 0) goto L4f
+            int r8 = r8.getButtonState()
+            r8 = r8 & r4
+            if (r8 != 0) goto L2b
+            goto L4f
+        L2b:
+            boolean r8 = r6.f3554d
+            if (r8 == 0) goto L30
+            goto L4f
+        L30:
+            int r8 = r6.f3552b
+            if (r8 != r0) goto L39
+            int r8 = r6.f3553c
+            if (r8 != r1) goto L39
+            goto L4f
+        L39:
+            r6.f3552b = r0
+            r6.f3553c = r1
+            androidx.core.view.DragStartHelper$OnDragStartListener r8 = r6.f3551a
+            boolean r7 = r8.m39742a(r7, r6)
+            r6.f3554d = r7
+            boolean r7 = r6.f3554d
+            return r7
+        L48:
+            r6.f3554d = r3
+            goto L4f
+        L4b:
+            r6.f3552b = r0
+            r6.f3553c = r1
+        L4f:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.view.DragStartHelper.m39743a(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    /* renamed from: a */
+    public boolean m39744a(View view) {
+        return this.f3551a.m39742a(view, this);
+    }
+}

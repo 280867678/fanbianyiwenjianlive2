@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_anim_car_bg_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="120dp"/>
+    <com.opensource.svgaplayer.SVGAImageView android:id="@+id/iv_anim_gift" android:layout_width="match_parent" android:layout_height="match_parent" app:antiAlias="true" app:loopCount="1"/>
+    <com.opensource.svgaplayer.SVGAImageView android:id="@+id/iv_anim_car" android:layout_width="match_parent" android:layout_height="80dp" android:layout_above="@+id/iv_anim_enter" app:antiAlias="true" app:loopCount="1"/>
+    <com.opensource.svgaplayer.SVGAImageView android:id="@+id/iv_anim_open" android:layout_width="match_parent" android:layout_height="match_parent" app:loopCount="1"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_anim_open_bg_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_above="@+id/ll_anim_gift_bg_view"/>
+    <com.opensource.svgaplayer.SVGAImageView android:id="@+id/iv_anim_enter" android:layout_width="match_parent" android:layout_height="60dp" android:layout_below="@+id/ll_anim_gift_bg_view" app:loopCount="1"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_anim_gift_bg_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true"/>
+</RelativeLayout>

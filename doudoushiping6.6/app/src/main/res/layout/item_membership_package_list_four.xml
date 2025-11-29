@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/pay_list_layout" android:layout_width="120dp" android:layout_height="@dimen/dp_129" android:layout_marginLeft="6dp" android:layout_marginRight="6dp">
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/white" android:gravity="center" android:id="@+id/recommend" android:padding="@dimen/dp_2" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="推荐" android:layout_alignParentRight="true"/>
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/title" android:gravity="center" android:id="@+id/tv_gift_amount" android:background="@drawable/shape_0_4_4_0_theme" android:paddingLeft="8dp" android:paddingTop="2dp" android:paddingRight="8dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="推荐dwdwdw" android:layout_alignParentRight="true"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:id="@+id/rl_month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="35dp" android:layout_centerHorizontal="true">
+            <ImageView android:id="@+id/img_vip_card" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/vip_year"/>
+            <TextView android:textColor="@color/color_646464" android:layout_gravity="center_horizontal" android:id="@+id/month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginTop="2dp" android:text="月卡" android:layout_toRightOf="@+id/img_vip_card" style="@style/title2"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_below="@+id/rl_month" android:layout_centerHorizontal="true">
+            <TextView android:id="@+id/tv_total_tag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="¥" android:layout_alignBottom="@+id/price"/>
+            <TextView android:textSize="@dimen/dp_24" android:textColor="@color/theme" android:layout_gravity="center_horizontal" android:id="@+id/price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@+id/tv_total_tag"/>
+        </RelativeLayout>
+        <TextView android:textSize="@dimen/dp_14" android:textColor="@color/color_646464" android:layout_gravity="center_horizontal" android:id="@+id/lie_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:layout_below="@+id/rl_center" android:layout_centerHorizontal="true"/>
+    </RelativeLayout>
+</RelativeLayout>

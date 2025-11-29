@@ -1,0 +1,40 @@
+package com.alipay.sdk.widget;
+
+import android.os.Handler;
+import android.view.View;
+import android.widget.ImageView;
+import com.alipay.sdk.widget.p;
+
+/* loaded from: classes2.dex */
+public class q implements View.OnClickListener {
+
+    /* renamed from: a */
+    final /* synthetic */ p f412a;
+
+    public q(p pVar) {
+        this.f412a = pVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public void onClick(View view) {
+        p.c cVar;
+        Handler handler;
+        ImageView imageView;
+        ImageView imageView2;
+        cVar = this.f412a.i;
+        if (cVar != null) {
+            view.setEnabled(false);
+            handler = p.f;
+            handler.postDelayed(new r(this, view), 256L);
+            imageView = this.f412a.f410a;
+            if (view == imageView) {
+                cVar.a(this.f412a);
+                return;
+            }
+            imageView2 = this.f412a.c;
+            if (view == imageView2) {
+                cVar.b(this.f412a);
+            }
+        }
+    }
+}

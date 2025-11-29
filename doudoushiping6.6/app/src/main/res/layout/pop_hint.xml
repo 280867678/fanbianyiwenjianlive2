@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/shape_30_layer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_36" android:layout_marginEnd="@dimen/dp_36">
+    <TextView android:textSize="@dimen/sp_18" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:text="提示" android:layout_centerHorizontal="true" style="@style/title1"/>
+    <ImageView android:id="@+id/iv_close" android:padding="@dimen/dp_16" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/common_icon_close" android:layout_alignParentEnd="true"/>
+    <TextView android:gravity="center" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_26" android:layout_marginBottom="@dimen/dimen_22" android:text="content" android:layout_below="@+id/tv_title" android:layout_centerHorizontal="true" android:layout_marginStart="@dimen/dimen_22" android:layout_marginEnd="@dimen/dimen_22" style="@style/subtitle2"/>
+</RelativeLayout>

@@ -1,0 +1,11 @@
+package com.gen.mh.webapps.utils.interpolator;
+
+import android.view.animation.Interpolator;
+
+/* loaded from: classes.dex */
+public class EaseInQuartInterpolator implements Interpolator {
+    @Override // android.animation.TimeInterpolator
+    public float getInterpolation(float f) {
+        return f * f * f * f;
+    }
+}

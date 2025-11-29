@@ -1,0 +1,1554 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.totfq.liverr"
+4    platformBuildVersionCode="28"
+5    platformBuildVersionName="9"
+6    android:compileSdkVersion="28"
+7    android:compileSdkVersionCodename="9"
+8    android:versionCode="342"
+9    android:versionName="3.4.2" >
+10
+11    <uses-sdk
+11-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:11:5-13:41
+12        android:minSdkVersion="21"
+12-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:12:9-35
+13        android:targetSdkVersion="28" />
+13-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:13:9-38
+14
+15    <uses-permission android:name="android.permission.INTERNET" />
+15-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:15:5-67
+15-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:15:22-64
+16    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+16-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:16:5-76
+16-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:16:22-73
+17    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+17-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:17:5-79
+17-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:17:22-76
+18    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+18-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:18:5-81
+18-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:18:22-78
+19    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+19-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:19:5-80
+19-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:19:22-77
+20    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+20-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:20:5-79
+20-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:20:22-76
+21    <uses-permission android:name="android.permission.CAMERA" />
+21-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:21:5-65
+21-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:21:22-62
+22    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+22-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:22:5-75
+22-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:22:22-72
+23    <uses-permission android:name="android.permission.WAKE_LOCK" />
+23-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:23:5-68
+23-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:23:22-65
+24    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+24-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:24:5-83
+24-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:24:22-80
+25    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+25-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:25:5-78
+25-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:25:22-75
+26    <uses-permission android:name="android.permission.BLUETOOTH" />
+26-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:26:5-68
+26-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:26:22-65
+27    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+27-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:27:5-77
+27-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:27:22-74
+28    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+28-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:28:5-79
+28-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:28:22-76
+29    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+29-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:29:5-80
+29-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:29:22-77
+30    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+30-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:30:5-81
+30-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:30:22-78
+31    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+31-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:31:5-71
+31-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:31:22-68
+32    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+32-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:32:5-74
+32-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:32:22-71
+33    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT" />
+33-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:33:5-79
+33-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:33:22-76
+34    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+34-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:34:5-82
+34-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:34:22-79
+35    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+35-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:35:5-76
+35-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:35:22-73
+36
+37    <uses-feature android:name="android.hardware.camera" />
+37-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:37:5-60
+37-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:37:19-57
+38    <uses-feature android:name="android.hardware.camera.autofocus" />
+38-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:38:5-70
+38-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:38:19-67
+39
+40    <uses-permission android:name="android.permission.FLASHLIGHT" />
+40-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:40:5-69
+40-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:40:22-66
+41    <uses-permission android:name="android.permission.VIBRATE" />
+41-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:41:5-66
+41-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:41:22-63
+42
+43    <supports-screens
+43-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:43:5-48:39
+44        android:anyDensity="true"
+44-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:44:9-34
+45        android:largeScreens="true"
+45-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:45:9-36
+46        android:normalScreens="true"
+46-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:46:9-37
+47        android:resizeable="true"
+47-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:47:9-34
+48        android:smallScreens="true" />
+48-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:48:9-36
+49
+50    <uses-feature android:name="android.hardware.Camera" />
+50-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:49:5-60
+50-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:49:19-57
+51
+52    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+52-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:51:5-81
+52-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:51:22-78
+53    <uses-permission android:name="MediaStore.Images.Media.INTERNAL_CONTENT_URI" />
+53-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:52:5-84
+53-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:52:22-81
+54    <uses-permission android:name="MediaStore.Images.Media.EXTERNAL_CONTENT_URI" />
+54-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:53:5-84
+54-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:53:22-81
+55
+56    <application
+56-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:55:5-771:19
+57        android:name="com.one.tomato.mvp.base.BaseApplication"
+57-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:56:9-63
+58        android:allowBackup="false"
+58-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:57:9-36
+59        android:appComponentFactory="@string/app_name"
+59-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:58:9-55
+60        android:debuggable="true"
+61        android:icon="@drawable/ic_launcher"
+61-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:59:9-45
+62        android:label="@string/app_name"
+62-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:60:9-41
+63        android:largeHeap="true"
+63-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:61:9-33
+64        android:networkSecurityConfig="@xml/network_security_config"
+64-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:62:9-69
+65        android:supportsRtl="true"
+65-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:63:9-35
+66        android:testOnly="true"
+67        android:theme="@style/AppTheme" >
+67-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:64:9-40
+68        <activity
+68-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:65:9-75:20
+69            android:name="com.one.tomato.mvp.ui.start.view.SplashActivity"
+69-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:66:13-75
+70            android:screenOrientation="portrait"
+70-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:67:13-49
+71            android:theme="@style/Theme.AppStartLoadTranslucent" >
+71-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:68:13-65
+72            <intent-filter>
+72-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:69:13-74:29
+73                <action android:name="android.intent.action.MAIN" />
+73-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:70:17-69
+73-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:70:25-66
+74                <action android:name="android.intent.action.VIEW" />
+74-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:71:17-69
+74-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:71:25-66
+75
+76                <category android:name="android.intent.category.LAUNCHER" />
+76-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:73:17-77
+76-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:73:27-74
+77            </intent-filter>
+78        </activity>
+79        <activity
+79-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:76:9-78:52
+80            android:name="com.one.tomato.mvp.ui.start.view.LauncherActivity"
+80-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:77:13-77
+81            android:screenOrientation="portrait" />
+81-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:78:13-49
+82        <activity
+82-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:79:9-85:70
+83            android:name="com.one.tomato.mvp.ui.main.MainTabActivity"
+83-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:80:13-70
+84            android:configChanges="screenSize|orientation|keyboardHidden"
+84-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:81:13-74
+85            android:launchMode="singleTask"
+85-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:82:13-44
+86            android:screenOrientation="portrait"
+86-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:83:13-49
+87            android:theme="@style/MainTabTheme"
+87-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:84:13-48
+88            android:windowSoftInputMode="adjustResize|stateHidden" />
+88-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:85:13-67
+89        <activity
+89-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:86:9-88:53
+90            android:name="com.one.tomato.mvp.ui.showimage.ImageShowActivity"
+90-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:87:13-77
+91            android:theme="@style/ShowImageStyle" />
+91-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:88:13-50
+92        <activity
+92-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:89:9-91:52
+93            android:name="com.one.tomato.ui.mine.PersonInfoActivity"
+93-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:90:13-69
+94            android:screenOrientation="portrait" />
+94-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:91:13-49
+95        <activity
+95-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:92:9-94:52
+96            android:name="com.one.tomato.ui.mine.ModifyPersonInfoActivity"
+96-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:93:13-75
+97            android:screenOrientation="portrait" />
+97-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:94:13-49
+98        <activity
+98-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:95:9-97:52
+99            android:name="com.one.tomato.mvp.ui.login.view.AccoutnAprealActivity"
+99-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:96:13-82
+100            android:screenOrientation="portrait" />
+100-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:97:13-49
+101        <activity
+101-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:98:9-100:52
+102            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackSystemActivity"
+102-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:99:13-86
+103            android:screenOrientation="portrait" />
+103-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:100:13-49
+104        <activity
+104-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:101:9-103:52
+105            android:name="com.one.tomato.ui.mine.MySignActivity"
+105-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:102:13-65
+106            android:screenOrientation="portrait" />
+106-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:103:13-49
+107        <activity
+107-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:104:9-106:52
+108            android:name="com.one.tomato.ui.setting.SettingActivity"
+108-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:105:13-69
+109            android:screenOrientation="portrait" />
+109-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:106:13-49
+110        <activity
+110-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:107:9-109:52
+111            android:name="com.one.tomato.ui.setting.MessageSettingActivity"
+111-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:108:13-76
+112            android:screenOrientation="portrait" />
+112-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:109:13-49
+113        <activity
+113-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:110:9-112:52
+114            android:name="com.one.tomato.ui.setting.AboutActivity"
+114-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:111:13-67
+115            android:screenOrientation="portrait" />
+115-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:112:13-49
+116        <activity
+116-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:113:9-115:52
+117            android:name="com.one.tomato.ui.setting.AccountActivity"
+117-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:114:13-69
+118            android:screenOrientation="portrait" />
+118-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:115:13-49
+119        <activity
+119-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:116:9-118:52
+120            android:name="com.one.tomato.ui.setting.PhoneBindActivity"
+120-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:117:13-71
+121            android:screenOrientation="portrait" />
+121-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:118:13-49
+122        <activity
+122-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:119:9-123:67
+123            android:name="com.one.tomato.mvp.ui.login.view.LoginActivity"
+123-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:120:13-74
+124            android:launchMode="singleTop"
+124-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:121:13-43
+125            android:screenOrientation="portrait"
+125-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:122:13-49
+126            android:windowSoftInputMode="adjustPan|stateHidden" />
+126-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:123:13-64
+127        <activity
+127-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:124:9-127:67
+128            android:name="com.one.tomato.mvp.ui.login.view.RegisterActivity"
+128-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:125:13-77
+129            android:screenOrientation="portrait"
+129-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:126:13-49
+130            android:windowSoftInputMode="adjustPan|stateHidden" />
+130-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:127:13-64
+131        <activity
+131-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:128:9-130:52
+132            android:name="com.one.tomato.mvp.ui.login.view.ForgetPsActivity"
+132-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:129:13-77
+133            android:screenOrientation="portrait" />
+133-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:130:13-49
+134        <activity
+134-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:131:9-134:67
+135            android:name="com.one.tomato.mvp.ui.login.view.RegisterUpdateActivity"
+135-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:132:13-83
+136            android:screenOrientation="portrait"
+136-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:133:13-49
+137            android:windowSoftInputMode="adjustPan|stateHidden" />
+137-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:134:13-64
+138        <activity
+138-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:135:9-137:52
+139            android:name="com.one.tomato.ui.login.ModifyPSActivity"
+139-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:136:13-68
+140            android:screenOrientation="portrait" />
+140-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:137:13-49
+141        <activity
+141-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:138:9-141:73
+142            android:name="com.one.tomato.mvp.ui.login.view.CountryCodeActivity"
+142-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:139:13-80
+143            android:screenOrientation="portrait"
+143-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:140:13-49
+144            android:windowSoftInputMode="adjustPan|stateAlwaysHidden" />
+144-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:141:13-70
+145        <activity
+145-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:142:9-144:52
+146            android:name="com.one.tomato.mvp.ui.login.view.UserProtocolActivity"
+146-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:143:13-81
+147            android:screenOrientation="portrait" />
+147-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:144:13-49
+148        <activity
+148-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:145:9-147:52
+149            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackEnterActivity"
+149-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:146:13-85
+150            android:screenOrientation="portrait" />
+150-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:147:13-49
+151        <activity
+151-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:148:9-151:67
+152            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackActionActivity"
+152-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:149:13-86
+153            android:screenOrientation="portrait"
+153-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:150:13-49
+154            android:windowSoftInputMode="adjustPan|stateHidden" />
+154-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:151:13-64
+155        <activity
+155-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:152:9-154:52
+156            android:name="com.one.tomato.ui.webview.HtmlShowActivity"
+156-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:153:13-70
+157            android:screenOrientation="portrait" />
+157-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:154:13-49
+158        <activity
+158-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:155:9-157:52
+159            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackHistoryDetailActivity"
+159-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:156:13-93
+160            android:screenOrientation="portrait" />
+160-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:157:13-49
+161        <activity
+161-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:158:9-160:52
+162            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackHistoryListActivity"
+162-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:159:13-91
+163            android:screenOrientation="portrait" />
+163-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:160:13-49
+164        <activity
+164-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:161:9-164:52
+165            android:name="com.one.tomato.ui.income.IncomeCenterActivity"
+165-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:162:13-73
+166            android:launchMode="singleTop"
+166-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:163:13-43
+167            android:screenOrientation="portrait" />
+167-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:164:13-49
+168        <activity
+168-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:165:9-168:52
+169            android:name="com.one.tomato.ui.income.IncomeActivity"
+169-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:166:13-67
+170            android:launchMode="singleTop"
+170-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:167:13-43
+171            android:screenOrientation="portrait" />
+171-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:168:13-49
+172        <activity
+172-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:169:9-172:52
+173            android:name="com.one.tomato.ui.income.InspectRecordActivity"
+173-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:170:13-74
+174            android:launchMode="singleTop"
+174-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:171:13-43
+175            android:screenOrientation="portrait" />
+175-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:172:13-49
+176        <activity
+176-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:173:9-176:52
+177            android:name="com.one.tomato.ui.income.IncomeDetailActivity"
+177-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:174:13-73
+178            android:launchMode="singleTop"
+178-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:175:13-43
+179            android:screenOrientation="portrait" />
+179-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:176:13-49
+180        <activity
+180-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:177:9-180:52
+181            android:name="com.one.tomato.ui.income.CashActivity"
+181-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:178:13-65
+182            android:launchMode="singleTop"
+182-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:179:13-43
+183            android:screenOrientation="portrait" />
+183-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:180:13-49
+184        <activity
+184-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:181:9-184:52
+185            android:name="com.one.tomato.ui.income.CashApplyCompeledActivity"
+185-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:182:13-78
+186            android:launchMode="singleTop"
+186-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:183:13-43
+187            android:screenOrientation="portrait" />
+187-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:184:13-49
+188        <activity
+188-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:185:9-188:52
+189            android:name="com.one.tomato.ui.income.VeritifyIdentityActivity"
+189-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:186:13-77
+190            android:launchMode="singleTop"
+190-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:187:13-43
+191            android:screenOrientation="portrait" />
+191-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:188:13-49
+192        <activity
+192-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:189:9-192:52
+193            android:name="com.one.tomato.ui.income.TradePwdSettingActivity"
+193-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:190:13-76
+194            android:launchMode="singleTop"
+194-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:191:13-43
+195            android:screenOrientation="portrait" />
+195-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:192:13-49
+196        <activity
+196-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:193:9-196:52
+197            android:name="com.one.tomato.ui.income.CashProgressDetailActivity"
+197-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:194:13-79
+198            android:launchMode="singleTop"
+198-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:195:13-43
+199            android:screenOrientation="portrait" />
+199-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:196:13-49
+200        <activity
+200-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:197:9-200:52
+201            android:name="com.one.tomato.ui.income.IncomeAndCashActivity"
+201-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:198:13-74
+202            android:launchMode="singleTop"
+202-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:199:13-43
+203            android:screenOrientation="portrait" />
+203-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:200:13-49
+204        <activity
+204-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:201:9-204:52
+205            android:name="com.one.tomato.ui.income.CashListActivity"
+205-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:202:13-69
+206            android:launchMode="singleTop"
+206-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:203:13-43
+207            android:screenOrientation="portrait" />
+207-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:204:13-49
+208        <activity
+208-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:205:9-207:52
+209            android:name="com.one.tomato.ui.income.AlipayBindSuccessActivity"
+209-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:206:13-78
+210            android:screenOrientation="portrait" />
+210-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:207:13-49
+211        <activity
+211-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:208:9-210:52
+212            android:name="com.one.tomato.ui.income.BankBindActivity"
+212-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:209:13-69
+213            android:screenOrientation="portrait" />
+213-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:210:13-49
+214        <activity
+214-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:211:9-214:67
+215            android:name="com.one.tomato.ui.income.BankSelectListActivity"
+215-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:212:13-75
+216            android:screenOrientation="portrait"
+216-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:213:13-49
+217            android:windowSoftInputMode="adjustPan|stateHidden" />
+217-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:214:13-64
+218        <activity
+218-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:215:9-217:52
+219            android:name="com.one.tomato.ui.recharge.RechargeRecordActivity"
+219-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:216:13-77
+220            android:screenOrientation="portrait" />
+220-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:217:13-49
+221        <activity
+221-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:218:9-220:52
+222            android:name="com.one.tomato.ui.income.AlipayBindActivity"
+222-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:219:13-71
+223            android:screenOrientation="portrait" />
+223-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:220:13-49
+224        <activity
+224-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:221:9-223:52
+225            android:name="com.one.tomato.ui.mine.LocationPickActivity"
+225-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:222:13-71
+226            android:screenOrientation="portrait" />
+226-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:223:13-49
+227        <activity
+227-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:224:9-226:52
+228            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeIssuesActivity"
+228-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:225:13-94
+229            android:screenOrientation="portrait" />
+229-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:226:13-49
+230        <activity
+230-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:227:9-229:63
+231            android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeActivity"
+231-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:228:13-88
+232            android:windowSoftInputMode="stateAlwaysHidden" />
+232-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:229:13-60
+233        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackOrderActivity" />
+233-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:230:9-94
+233-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:230:19-91
+234        <activity
+234-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:231:9-233:52
+235            android:name="com.one.tomato.ui.mine.LanguageSwitchActivity"
+235-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:232:13-73
+236            android:screenOrientation="portrait" />
+236-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:233:13-49
+237        <activity
+237-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:234:9-236:52
+238            android:name="com.one.tomato.ui.messge.ui.MessageEnterActivity"
+238-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:235:13-76
+239            android:screenOrientation="portrait" />
+239-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:236:13-49
+240        <activity
+240-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:237:9-239:52
+241            android:name="com.one.tomato.ui.mine.MyShareActivity"
+241-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:238:13-66
+242            android:screenOrientation="portrait" />
+242-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:239:13-49
+243        <activity
+243-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:240:9-242:52
+244            android:name="com.one.tomato.ui.mine.MyShareListActivity"
+244-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:241:13-70
+245            android:screenOrientation="portrait" />
+245-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:242:13-49
+246        <activity
+246-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:243:9-245:52
+247            android:name="com.one.tomato.ui.messge.ui.MessageFeedBackActivity"
+247-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:244:13-79
+248            android:screenOrientation="portrait" />
+248-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:245:13-49
+249        <activity
+249-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:246:9-248:52
+250            android:name="com.one.tomato.ui.messge.ui.MessageFeedBackDetailActivity"
+250-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:247:13-85
+251            android:screenOrientation="portrait" />
+251-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:248:13-49
+252        <activity
+252-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:249:9-251:52
+253            android:name="com.one.tomato.ui.messge.ui.MessageSystemActivity"
+253-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:250:13-77
+254            android:screenOrientation="portrait" />
+254-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:251:13-49
+255        <activity
+255-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:252:9-254:52
+256            android:name="com.one.tomato.ui.messge.ui.MessageSystemDetailActivity"
+256-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:253:13-83
+257            android:screenOrientation="portrait" />
+257-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:254:13-49
+258        <activity
+258-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:255:9-258:52
+259            android:name="com.one.tomato.mvp.ui.download.view.VideoDownloadActivity"
+259-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:256:13-85
+260            android:configChanges="screenSize|orientation|keyboardHidden"
+260-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:257:13-74
+261            android:screenOrientation="portrait" />
+261-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:258:13-49
+262        <activity
+262-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:259:9-261:52
+263            android:name="com.one.tomato.ui.recharge.RechargeActivity"
+263-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:260:13-71
+264            android:screenOrientation="portrait" />
+264-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:261:13-49
+265        <activity
+265-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:262:9-278:20
+266            android:name="com.one.tomato.mvp.ui.vip.ui.VipActivity"
+266-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:263:13-68
+267            android:exported="true"
+267-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:264:13-36
+268            android:launchMode="singleTask"
+268-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:265:13-44
+269            android:screenOrientation="portrait" >
+269-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:266:13-49
+270            <intent-filter>
+270-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:267:13-277:29
+271                <action android:name="android.intent.action.VIEW" />
+271-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:71:17-69
+271-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:71:25-66
+272
+273                <category android:name="android.intent.category.DEFAULT" />
+273-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:270:17-76
+273-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:270:27-73
+274                <category android:name="android.intent.category.BROWSABLE" />
+274-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:271:17-78
+274-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:271:27-75
+275
+276                <data
+276-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:273:17-276:48
+277                    android:host="pt"
+277-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:274:21-38
+278                    android:path="/recharge/vip"
+278-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:275:21-49
+279                    android:scheme="totlive" />
+279-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:276:21-45
+280            </intent-filter>
+281        </activity>
+282        <activity
+282-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:279:9-281:52
+283            android:name="com.one.tomato.mvp.ui.vip.ui.VipHistoryActivity"
+283-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:280:13-75
+284            android:screenOrientation="portrait" />
+284-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:281:13-49
+285        <activity
+285-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:282:9-284:52
+286            android:name="com.one.tomato.mvp.ui.vip.ui.VipRightActivity"
+286-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:283:13-73
+287            android:screenOrientation="portrait" />
+287-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:284:13-49
+288        <activity
+288-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:285:9-287:52
+289            android:name="com.one.tomato.mvp.base.view.BaseHtmlActivity"
+289-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:286:13-73
+290            android:screenOrientation="portrait" />
+290-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:287:13-49
+291        <activity
+291-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:288:9-290:52
+292            android:name="com.one.tomato.mvp.ui.login.view.AprealResultActivity"
+292-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:289:13-81
+293            android:screenOrientation="portrait" />
+293-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:290:13-49
+294        <activity
+294-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:291:9-293:52
+295            android:name="com.one.tomato.mvp.ui.login.view.LoginVerifyAct"
+295-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:292:13-75
+296            android:screenOrientation="portrait" />
+296-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:293:13-49
+297        <activity
+297-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:294:9-296:52
+298            android:name="com.one.tomato.ui.recharge.RechargeExGameActivity"
+298-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:295:13-77
+299            android:screenOrientation="portrait" />
+299-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:296:13-49
+300        <activity
+300-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:297:9-300:52
+301            android:name="com.one.tomato.mvp.ui.game.view.GameWebActivity"
+301-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:298:13-75
+302            android:configChanges="screenSize|orientation|keyboardHidden"
+302-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:299:13-74
+303            android:screenOrientation="portrait" />
+303-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:300:13-49
+304        <activity
+304-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:301:9-303:52
+305            android:name="com.one.tomato.ui.messge.ui.PostReviewMessageActivity"
+305-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:302:13-81
+306            android:screenOrientation="portrait" />
+306-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:303:13-49
+307        <activity
+307-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:304:9-306:52
+308            android:name="com.one.tomato.mvp.ui.peripheral.view.PeripheralDetailActivity"
+308-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:305:13-90
+309            android:screenOrientation="portrait" />
+309-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:306:13-49
+310        <activity
+310-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:307:9-309:52
+311            android:name="com.one.tomato.mvp.ui.peripheral.view.PeriCollectActivity"
+311-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:308:13-85
+312            android:screenOrientation="portrait" />
+312-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:309:13-49
+313        <activity
+313-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:310:9-312:52
+314            android:name="com.one.tomato.mvp.ui.peripheral.view.PeripheralActivity"
+314-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:311:13-84
+315            android:screenOrientation="portrait" />
+315-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:312:13-49
+316        <activity
+316-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:313:9-315:52
+317            android:name="com.one.tomato.mvp.ui.peripheral.view.CityChooseActivity"
+317-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:314:13-84
+318            android:screenOrientation="portrait" />
+318-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:315:13-49
+319        <activity
+319-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:316:9-318:52
+320            android:name="com.one.tomato.mvp.ui.peripheral.view.PostAndMemberReportActivity"
+320-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:317:13-93
+321            android:screenOrientation="portrait" />
+321-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:318:13-49
+322        <activity
+322-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:319:9-321:52
+323            android:name="com.one.tomato.mvp.ui.mine.view.AppMarketHtmlActivity"
+323-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:320:13-81
+324            android:screenOrientation="portrait" />
+324-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:321:13-49
+325        <activity
+325-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:322:9-325:67
+326            android:name="com.one.tomato.mvp.ui.mine.view.MyExchangeActivity"
+326-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:323:13-78
+327            android:screenOrientation="portrait"
+327-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:324:13-49
+328            android:windowSoftInputMode="adjustPan|stateHidden" />
+328-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:325:13-64
+329        <activity
+329-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:326:9-329:67
+330            android:name="com.one.tomato.mvp.ui.mine.view.MyExchangeListActivity"
+330-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:327:13-82
+331            android:screenOrientation="portrait"
+331-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:328:13-49
+332            android:windowSoftInputMode="adjustPan|stateHidden" />
+332-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:329:13-64
+333        <activity
+333-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:330:9-334:70
+334            android:name="com.one.tomato.mvp.ui.cinema.view.CinemaDetailActivity"
+334-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:331:13-82
+335            android:configChanges="screenSize|orientation|keyboardHidden"
+335-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:332:13-74
+336            android:theme="@style/ActivityTranction"
+336-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:333:13-53
+337            android:windowSoftInputMode="adjustResize|stateHidden" />
+337-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:334:13-67
+338        <activity
+338-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:335:9-337:52
+339            android:name="com.one.tomato.mvp.ui.cinema.view.CinemaHotCompilationDetailActivity"
+339-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:336:13-96
+340            android:screenOrientation="portrait" />
+340-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:337:13-49
+341        <activity
+341-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:338:9-340:52
+342            android:name="com.one.tomato.mvp.ui.cinema.view.CinemaHotCompilationActivity"
+342-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:339:13-90
+343            android:screenOrientation="portrait" />
+343-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:340:13-49
+344        <activity android:name="com.one.tomato.mvp.ui.cinema.view.PostCommentReplyActivity" />
+344-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:341:9-95
+344-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:341:19-92
+345        <activity
+345-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:342:9-344:52
+346            android:name="com.one.tomato.mvp.ui.cinema.view.MyCinnemaCollectActivity"
+346-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:343:13-86
+347            android:screenOrientation="portrait" />
+347-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:344:13-49
+348        <activity
+348-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:345:9-347:52
+349            android:name="com.one.tomato.mvp.ui.agent.view.AgentIncomeRankActivity"
+349-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:346:13-84
+350            android:screenOrientation="portrait" />
+350-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:347:13-49
+351        <activity
+351-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:348:9-350:52
+352            android:name="com.one.tomato.mvp.ui.agent.view.AgentRecordActivity"
+352-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:349:13-80
+353            android:screenOrientation="portrait" />
+353-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:350:13-49
+354        <activity
+354-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:351:9-353:52
+355            android:name="com.one.tomato.mvp.ui.agent.view.AgentPerformanceActivity"
+355-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:352:13-85
+356            android:screenOrientation="portrait" />
+356-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:353:13-49
+357        <activity
+357-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:354:9-356:52
+358            android:name="com.one.tomato.mvp.ui.cinema.view.LfHtmlActivity"
+358-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:355:13-76
+359            android:screenOrientation="portrait" />
+359-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:356:13-49
+360        <activity
+360-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:357:9-359:52
+361            android:name="com.one.tomato.mvp.ui.agent.view.AgentHtmlActivity"
+361-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:358:13-78
+362            android:screenOrientation="portrait" />
+362-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:359:13-49
+363
+364        <meta-data
+364-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:361:9-363:40
+365            android:name="CHANNEL_KEY"
+365-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:362:13-39
+366            android:value="016_A016" />
+366-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:363:13-37
+367        <meta-data
+367-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:364:9-366:36
+368            android:name="android.notch_support"
+368-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:365:13-49
+369            android:value="true" />
+369-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:366:13-33
+370        <meta-data
+370-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:367:9-369:38
+371            android:name="com.pm.liquidlink.APP_KEY"
+371-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:368:13-53
+372            android:value="splc6v" />
+372-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:369:13-35
+373        <meta-data
+373-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:370:9-372:43
+374            android:name="com.bumptech.glide.integration.okhttp.OkHttpGlideModule"
+374-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:371:13-83
+375            android:value="GlideModule" />
+375-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:372:13-40
+376        <meta-data
+376-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:373:9-375:35
+377            android:name="android.max_aspect"
+377-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:374:13-46
+378            android:value="2.4" />
+378-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:375:13-32
+379        <meta-data
+379-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:364:9-366:36
+380            android:name="android.notch_support"
+380-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:365:13-49
+381            android:value="true" />
+381-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:366:13-33
+382        <meta-data
+382-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:379:9-381:50
+383            android:name="notch.config"
+383-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:380:13-40
+384            android:value="portrait|landscape" />
+384-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:381:13-47
+385
+386        <provider
+386-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:383:9-391:20
+387            android:name="com.one.tomato.provider.ImgProvider"
+387-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:384:13-63
+388            android:authorities="com.totfq.liverr.imgProvider"
+388-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:385:13-63
+389            android:exported="false"
+389-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:386:13-37
+390            android:grantUriPermissions="true" >
+390-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:387:13-47
+391            <meta-data
+391-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+392                android:name="android.support.FILE_PROVIDER_PATHS"
+392-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+393                android:resource="@xml/img_path" />
+393-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+394        </provider>
+395        <provider
+395-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:392:9-400:20
+396            android:name="com.one.tomato.provider.ApkProvider"
+396-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:393:13-63
+397            android:authorities="com.totfq.liverr.apkProvider"
+397-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:394:13-63
+398            android:exported="false"
+398-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:395:13-37
+399            android:grantUriPermissions="true" >
+399-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:396:13-47
+400            <meta-data
+400-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+401                android:name="android.support.FILE_PROVIDER_PATHS"
+401-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+402                android:resource="@xml/apk_path" />
+402-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+403        </provider>
+404        <provider
+404-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:401:9-409:20
+405            android:name="com.gen.mh.webapp_extensions.utils.WebSdkFileProvider"
+405-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:402:13-81
+406            android:authorities="com.totfq.liverr.websdk.fileprovider"
+406-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:403:13-71
+407            android:exported="false"
+407-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:404:13-37
+408            android:grantUriPermissions="true" >
+408-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:405:13-47
+409            <meta-data
+409-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+410                android:name="android.support.FILE_PROVIDER_PATHS"
+410-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+411                android:resource="@xml/file_webapp_paths" />
+411-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+412        </provider>
+413
+414        <activity
+414-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:411:9-416:60
+415            android:name="com.gen.mh.webapp_extensions.activities.WebAppActivity"
+415-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:412:13-82
+416            android:configChanges="screenSize|orientation"
+416-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:413:13-59
+417            android:screenOrientation="locked"
+417-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:414:13-47
+418            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+418-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:415:13-69
+419            android:windowSoftInputMode="stateUnchanged" />
+419-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:416:13-57
+420        <activity
+420-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:417:9-422:58
+421            android:name="com.gen.mh.webapp_extensions.activities.OpenWebActivity"
+421-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:418:13-83
+422            android:configChanges="screenSize|orientation"
+422-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:419:13-59
+423            android:screenOrientation="portrait"
+423-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:420:13-49
+424            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+424-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:421:13-69
+425            android:windowSoftInputMode="adjustResize" />
+425-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:422:13-55
+426        <activity
+426-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:423:9-425:72
+427            android:name="com.gen.mh.webapp_extensions.matisse.ui.WebSdkMatisseActivity"
+427-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:424:13-89
+428            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+428-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:425:13-69
+429        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.AlbumPreviewActivity" />
+429-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:426:9-106
+429-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:426:19-103
+430        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.SelectedPreviewActivity" />
+430-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:427:9-109
+430-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:427:19-106
+431        <activity
+431-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:428:9-431:72
+432            android:name="com.gen.mh.webapp_extensions.activities.TakePhotoActivity"
+432-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:429:13-85
+433            android:screenOrientation="portrait"
+433-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:430:13-49
+434            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+434-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:431:13-69
+435        <activity
+435-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:432:9-434:77
+436            android:name="cn.bertsir.zbar.QRActivity"
+436-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:433:13-54
+437            android:configChanges="screenSize|orientation|keyboardHidden" />
+437-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:434:13-74
+438        <activity
+438-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:435:9-437:52
+439            android:name="com.soundcloud.android.crop.CropImageActivity"
+439-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:436:13-73
+440            android:screenOrientation="portrait" />
+440-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:437:13-49
+441        <activity android:name="com.mh.webappStart.test.audio.TestZZBMediaPlayerActivity" />
+441-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:438:9-93
+441-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:438:19-90
+442        <activity
+442-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:439:9-443:72
+443            android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayingDetailActivity"
+443-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:440:13-131
+444            android:configChanges="screenSize|orientation"
+444-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:441:13-59
+445            android:launchMode="singleTask"
+445-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:442:13-44
+446            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+446-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:443:13-69
+447        <activity
+447-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:444:9-447:72
+448            android:name="com.mh.webappStart.test.audio.BackgroundPlayActivity"
+448-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:445:13-80
+449            android:configChanges="screenSize|orientation"
+449-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:446:13-59
+450            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+450-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:447:13-69
+451        <activity
+451-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:448:9-451:72
+452            android:name="com.mh.webappStart.test.audio.ManyAudioPlayActivity"
+452-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:449:13-79
+453            android:configChanges="screenSize|orientation"
+453-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:450:13-59
+454            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+454-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:451:13-69
+455        <activity
+455-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:452:9-455:72
+456            android:name="com.mh.webappStart.test.audio.SingleAudioPlayActivity"
+456-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:453:13-81
+457            android:configChanges="screenSize|orientation"
+457-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:454:13-59
+458            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+458-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:455:13-69
+459        <activity
+459-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:456:9-459:72
+460            android:name="com.mh.webappStart.test.CZTestActivity"
+460-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:457:13-66
+461            android:configChanges="screenSize|orientation"
+461-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:458:13-59
+462            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+462-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:459:13-69
+463
+464        <service android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayService" />
+464-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:461:9-129
+464-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:461:18-126
+465
+466        <provider
+466-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:462:9-470:20
+467            android:name="com.iceteck.silicompressorr.provider.GenericFileProvider"
+467-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:463:13-84
+468            android:authorities="com.totfq.liverr.iceteck.silicompressor.provider"
+468-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:464:13-83
+469            android:exported="false"
+469-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:465:13-37
+470            android:grantUriPermissions="true" >
+470-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:466:13-47
+471            <meta-data
+471-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+472                android:name="android.support.FILE_PROVIDER_PATHS"
+472-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+473                android:resource="@xml/provider_sili_paths" />
+473-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+474        </provider>
+475
+476        <uses-library
+476-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:471:9-473:40
+477            android:name="org.apache.http.legacy"
+477-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:472:13-50
+478            android:required="false" />
+478-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:473:13-37
+479
+480        <activity
+480-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:475:9-478:40
+481            android:name="com.alipay.sdk.app.H5PayActivity"
+481-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:476:13-60
+482            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+482-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:477:13-85
+483            android:exported="false" />
+483-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:478:13-37
+484        <activity
+484-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:479:9-482:40
+485            android:name="com.alipay.sdk.app.H5AuthActivity"
+485-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:480:13-61
+486            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+486-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:481:13-85
+487            android:exported="false" />
+487-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:482:13-37
+488        <activity
+488-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:483:9-492:20
+489            android:name="com.alipay.sdk.app.PayResultActivity"
+489-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:484:13-64
+490            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+490-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:485:13-85
+491            android:exported="true"
+491-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:486:13-36
+492            android:launchMode="singleInstance"
+492-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:487:13-48
+493            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+493-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:488:13-72
+494            <intent-filter>
+494-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:489:13-491:29
+495                <category android:name="android.intent.category.DEFAULT" />
+495-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:270:17-76
+495-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:270:27-73
+496            </intent-filter>
+497        </activity>
+498        <activity
+498-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:493:9-497:75
+499            android:name="com.alipay.sdk.app.AlipayResultActivity"
+499-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:494:13-67
+500            android:exported="true"
+500-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:495:13-36
+501            android:launchMode="singleTask"
+501-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:496:13-44
+502            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+502-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:497:13-72
+503        <activity
+503-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:498:9-503:70
+504            android:name="com.alipay.sdk.app.H5OpenAuthActivity"
+504-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:499:13-65
+505            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+505-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:500:13-85
+506            android:exported="false"
+506-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:501:13-37
+507            android:screenOrientation="behind"
+507-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:502:13-47
+508            android:windowSoftInputMode="adjustResize|stateHidden" />
+508-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:503:13-67
+509
+510        <provider
+510-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:505:9-513:20
+511            android:name="com.luck.picture.lib.PictureFileProvider"
+511-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:506:13-68
+512            android:authorities="com.totfq.liverr.provider"
+512-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:507:13-60
+513            android:exported="false"
+513-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:508:13-37
+514            android:grantUriPermissions="true" >
+514-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:509:13-47
+515            <meta-data
+515-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+516                android:name="android.support.FILE_PROVIDER_PATHS"
+516-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+517                android:resource="@xml/file_paths" />
+517-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+518        </provider>
+519
+520        <activity
+520-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:515:9-517:55
+521            android:name="com.luck.picture.lib.PictureSelectorActivity"
+521-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:516:13-72
+522            android:windowSoftInputMode="adjustPan" />
+522-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:517:13-52
+523        <activity android:name="com.luck.picture.lib.PicturePreviewActivity" />
+523-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:518:9-80
+523-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:518:19-77
+524        <activity
+524-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:519:9-522:50
+525            android:name="com.luck.picture.lib.PictureVideoPlayActivity"
+525-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:520:13-73
+526            android:configChanges="screenSize|orientation|keyboardHidden"
+526-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:521:13-74
+527            android:screenOrientation="sensor" />
+527-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:522:13-47
+528        <activity android:name="com.luck.picture.lib.PictureExternalPreviewActivity" />
+528-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:523:9-88
+528-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:523:19-85
+529        <activity android:name="com.tomato.ucrop.UCropActivity" />
+529-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:524:9-67
+529-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:524:19-64
+530        <activity android:name="com.tomato.ucrop.PictureMultiCuttingActivity" />
+530-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:525:9-81
+530-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:525:19-78
+531        <activity android:name="com.luck.picture.lib.PicturePlayAudioActivity" />
+531-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:526:9-82
+531-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:526:19-79
+532
+533        <provider
+533-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:528:9-536:20
+534            android:name="com.slzhibo.library.utils.PictureFileProvider"
+534-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:529:13-73
+535            android:authorities="com.totfq.liverr.provider"
+535-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:530:13-60
+536            android:exported="false"
+536-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:531:13-37
+537            android:grantUriPermissions="true" >
+537-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:532:13-47
+538            <meta-data
+538-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+539                android:name="android.support.FILE_PROVIDER_PATHS"
+539-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+540                android:resource="@xml/file_paths" />
+540-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+541        </provider>
+542        <provider
+542-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:537:9-541:40
+543            android:name="com.slzhibo.library.analytics.data.SensorsDataContentProvider"
+543-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:538:13-89
+544            android:authorities="com.totfq.liverr.SensorsDataContentProvider"
+544-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:539:13-78
+545            android:enabled="true"
+545-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:540:13-35
+546            android:exported="false" />
+546-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:541:13-37
+547
+548        <service android:name="com.slzhibo.library.service.KickDialogService" />
+548-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:543:9-81
+548-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:543:18-78
+549        <service android:name="com.slzhibo.library.service.TokenDialogService" />
+549-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:544:9-82
+549-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:544:18-79
+550
+551        <activity
+551-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:546:9-548:52
+552            android:name="com.slzhibo.library.ui.view.widget.matisse.ui.MatisseActivity"
+552-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:547:13-89
+553            android:screenOrientation="portrait" />
+553-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:548:13-49
+554        <activity
+554-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:549:9-551:52
+555            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.AlbumPreviewActivity"
+555-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:550:13-103
+556            android:screenOrientation="portrait" />
+556-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:551:13-49
+557        <activity
+557-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:552:9-554:52
+558            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.SelectedPreviewActivity"
+558-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:553:13-106
+559            android:screenOrientation="portrait" />
+559-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:554:13-49
+560        <activity
+560-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:555:9-558:52
+561            android:name="com.slzhibo.library.ui.activity.live.SLLiveActivity"
+561-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:556:13-79
+562            android:launchMode="singleTask"
+562-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:557:13-44
+563            android:screenOrientation="portrait" />
+563-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:558:13-49
+564        <activity
+564-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:559:9-561:52
+565            android:name="com.slzhibo.library.ui.activity.home.SearchActivity"
+565-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:560:13-79
+566            android:screenOrientation="portrait" />
+566-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:561:13-49
+567        <activity
+567-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:562:9-565:72
+568            android:name="com.slzhibo.library.utils.ucrop.UCropActivity"
+568-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:563:13-73
+569            android:screenOrientation="portrait"
+569-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:564:13-49
+570            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+570-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:565:13-69
+571        <activity
+571-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:566:9-570:59
+572            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthActivity"
+572-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:567:13-83
+573            android:label="@string/fq_anchor_identy"
+573-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:568:13-53
+574            android:screenOrientation="portrait"
+574-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:569:13-49
+575            android:windowSoftInputMode="adjustNothing" />
+575-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:570:13-56
+576        <activity
+576-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:571:9-574:52
+577            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity"
+577-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:572:13-89
+578            android:label="@string/fq_anchor_identy"
+578-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:573:13-53
+579            android:screenOrientation="portrait" />
+579-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:574:13-49
+580        <activity
+580-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:575:9-577:52
+581            android:name="com.slzhibo.library.ui.activity.home.WebViewActivity"
+581-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:576:13-80
+582            android:screenOrientation="portrait" />
+582-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:577:13-49
+583        <activity
+583-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:578:9-581:52
+584            android:name="com.slzhibo.library.ui.activity.mylive.MyLiveActivity"
+584-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:579:13-81
+585            android:label="@string/fq_my_live"
+585-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:580:13-47
+586            android:screenOrientation="portrait" />
+586-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:581:13-49
+587        <activity
+587-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:582:9-585:52
+588            android:name="com.slzhibo.library.ui.activity.mylive.MyIncomeActivity"
+588-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:583:13-83
+589            android:label="@string/fq_my_live_my_income"
+589-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:584:13-57
+590            android:screenOrientation="portrait" />
+590-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:585:13-49
+591        <activity
+591-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:586:9-588:52
+592            android:name="com.slzhibo.library.ui.activity.mylive.IncomeRecordActivity"
+592-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:587:13-87
+593            android:screenOrientation="portrait" />
+593-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:588:13-49
+594        <activity
+594-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:589:9-592:52
+595            android:name="com.slzhibo.library.ui.activity.mylive.DedicateTopActivity"
+595-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:590:13-86
+596            android:label="@string/fq_my_live_dedicate"
+596-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:591:13-56
+597            android:screenOrientation="portrait" />
+597-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:592:13-49
+598        <activity
+598-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:593:9-596:52
+599            android:name="com.slzhibo.library.ui.activity.mylive.HouseSettingActivity"
+599-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:594:13-87
+600            android:label="@string/fq_my_live_house_setting"
+600-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:595:13-61
+601            android:screenOrientation="portrait" />
+601-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:596:13-49
+602        <activity
+602-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:597:9-600:52
+603            android:name="com.slzhibo.library.ui.activity.mylive.BannedSettingActivity"
+603-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:598:13-88
+604            android:label="@string/fq_my_live_banned_setting"
+604-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:599:13-62
+605            android:screenOrientation="portrait" />
+605-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:600:13-49
+606        <activity
+606-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:601:9-604:52
+607            android:name="com.slzhibo.library.ui.activity.mylive.WatchRecordActivity"
+607-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:602:13-86
+608            android:label="@string/fq_my_live_watch_record"
+608-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:603:13-60
+609            android:screenOrientation="portrait" />
+609-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:604:13-49
+610        <activity
+610-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:605:9-608:52
+611            android:name="com.slzhibo.library.ui.activity.home.RankingActivity"
+611-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:606:13-80
+612            android:label="@string/fq_home_top"
+612-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:607:13-48
+613            android:screenOrientation="portrait" />
+613-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:608:13-49
+614        <activity
+614-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:609:9-612:52
+615            android:name="com.slzhibo.library.ui.activity.mylive.LivePreNoticeActivity"
+615-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:610:13-88
+616            android:label="@string/fq_my_live_pre_notice"
+616-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:611:13-58
+617            android:screenOrientation="portrait" />
+617-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:612:13-49
+618        <activity
+618-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:613:9-616:52
+619            android:name="com.slzhibo.library.ui.activity.mylive.UserGradeActivity"
+619-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:614:13-84
+620            android:label="@string/fq_my_live_user_grade"
+620-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:615:13-58
+621            android:screenOrientation="portrait" />
+621-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:616:13-49
+622        <activity
+622-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:617:9-620:52
+623            android:name="com.slzhibo.library.ui.activity.mylive.AnchorGradeActivity"
+623-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:618:13-86
+624            android:label="@string/fq_my_live_anchor_grade"
+624-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:619:13-60
+625            android:screenOrientation="portrait" />
+625-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:620:13-49
+626        <activity
+626-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:621:9-624:52
+627            android:name="com.slzhibo.library.ui.activity.mylive.CarMallActivity"
+627-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:622:13-82
+628            android:label="@string/fq_my_live_car_mall"
+628-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:623:13-56
+629            android:screenOrientation="portrait" />
+629-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:624:13-49
+630        <activity
+630-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:625:9-628:52
+631            android:name="com.slzhibo.library.ui.activity.mylive.MyCarActivity"
+631-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:626:13-80
+632            android:label="@string/fq_my_live_my_garage"
+632-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:627:13-57
+633            android:screenOrientation="portrait" />
+633-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:628:13-49
+634        <activity
+634-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:629:9-632:52
+635            android:name="com.slzhibo.library.ui.activity.mylive.CarMallDetailActivity"
+635-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:630:13-88
+636            android:label="@string/fq_my_live_car_mall_detail"
+636-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:631:13-63
+637            android:screenOrientation="portrait" />
+637-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:632:13-49
+638        <activity
+638-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:633:9-635:52
+639            android:name="com.slzhibo.library.ui.activity.mylive.IncomeDetailActivity"
+639-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:634:13-87
+640            android:screenOrientation="portrait" />
+640-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:635:13-49
+641        <activity
+641-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:636:9-638:52
+642            android:name="com.slzhibo.library.ui.activity.live.ReportLiveActivity"
+642-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:637:13-83
+643            android:screenOrientation="portrait" />
+643-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:638:13-49
+644        <activity
+644-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:639:9-641:52
+645            android:name="com.slzhibo.library.ui.activity.noble.NobilityPrivilegeActivity"
+645-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:640:13-91
+646            android:screenOrientation="portrait" />
+646-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:641:13-49
+647        <activity
+647-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:642:9-644:52
+648            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenActivity"
+648-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:643:13-86
+649            android:screenOrientation="portrait" />
+649-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:644:13-49
+650        <activity
+650-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:645:9-647:52
+651            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenOrderActivity"
+651-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:646:13-91
+652            android:screenOrientation="portrait" />
+652-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:647:13-49
+653        <activity
+653-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:648:9-651:52
+654            android:name="com.slzhibo.library.ui.activity.mylive.MyAccountActivity"
+654-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:649:13-84
+655            android:label="@string/fq_my_account"
+655-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:650:13-50
+656            android:screenOrientation="portrait" />
+656-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:651:13-49
+657        <activity
+657-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:652:9-654:52
+658            android:name="com.slzhibo.library.ui.activity.noble.NobleHiddenInRankListActivity"
+658-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:653:13-95
+659            android:screenOrientation="portrait" />
+659-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:654:13-49
+660        <activity
+660-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:655:9-657:52
+661            android:name="com.slzhibo.library.ui.activity.noble.NobleRecommendActivity"
+661-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:656:13-88
+662            android:screenOrientation="portrait" />
+662-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:657:13-49
+663        <activity
+663-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:658:9-660:52
+664            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenRecordActivity"
+664-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:659:13-92
+665            android:screenOrientation="portrait" />
+665-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:660:13-49
+666        <activity
+666-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:661:9-663:52
+667            android:name="com.slzhibo.library.ui.activity.noble.NobilityRecommendHistoryActivity"
+667-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:662:13-98
+668            android:screenOrientation="portrait" />
+668-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:663:13-49
+669        <activity
+669-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:664:9-666:52
+670            android:name="com.slzhibo.library.ui.activity.mylive.MyTicketActivity"
+670-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:665:13-83
+671            android:screenOrientation="portrait" />
+671-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:666:13-49
+672        <activity
+672-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:667:9-669:52
+673            android:name="com.slzhibo.library.ui.activity.mylive.AwardHistoryActivity"
+673-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:668:13-87
+674            android:screenOrientation="portrait" />
+674-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:669:13-49
+675        <activity
+675-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:670:9-672:52
+676            android:name="com.slzhibo.library.ui.activity.mylive.AwardDetailActivity"
+676-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:671:13-86
+677            android:screenOrientation="portrait" />
+677-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:672:13-49
+678        <activity
+678-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:673:9-675:52
+679            android:name="com.slzhibo.library.ui.activity.mylive.SubmitAppealActivity"
+679-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:674:13-87
+680            android:screenOrientation="portrait" />
+680-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:675:13-49
+681        <activity
+681-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:676:9-678:52
+682            android:name="com.slzhibo.library.ui.activity.mylive.AppealHistoryActivity"
+682-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:677:13-88
+683            android:screenOrientation="portrait" />
+683-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:678:13-49
+684        <activity
+684-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:679:9-681:52
+685            android:name="com.slzhibo.library.ui.activity.mylive.AppealDetailActivity"
+685-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:680:13-87
+686            android:screenOrientation="portrait" />
+686-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:681:13-49
+687        <activity
+687-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:682:9-684:52
+688            android:name="com.slzhibo.library.ui.activity.home.RankingNewActivity"
+688-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:683:13-83
+689            android:screenOrientation="portrait" />
+689-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:684:13-49
+690        <activity
+690-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:685:9-687:52
+691            android:name="com.slzhibo.library.ui.activity.home.TargetFragmentActivity"
+691-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:686:13-87
+692            android:screenOrientation="portrait" />
+692-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:687:13-49
+693        <activity
+693-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:688:9-691:57
+694            android:name="com.slzhibo.library.ui.activity.home.TransparentDialogActivity"
+694-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:689:13-90
+695            android:screenOrientation="portrait"
+695-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:690:13-49
+696            android:theme="@style/MyTranslucentTheme" />
+696-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:691:13-54
+697        <activity
+697-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:692:9-694:52
+698            android:name="com.slzhibo.library.ui.activity.live.AnchorImpressionActivity"
+698-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:693:13-89
+699            android:screenOrientation="portrait" />
+699-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:694:13-49
+700        <activity
+700-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:695:9-697:52
+701            android:name="com.slzhibo.library.ui.activity.mylive.WearCenterActivity"
+701-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:696:13-85
+702            android:screenOrientation="portrait" />
+702-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:697:13-49
+703        <activity
+703-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:698:9-700:52
+704            android:name="com.slzhibo.library.ui.activity.mylive.UserIncomeDetailActivity"
+704-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:699:13-91
+705            android:screenOrientation="portrait" />
+705-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:700:13-49
+706        <activity
+706-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:701:9-703:52
+707            android:name="com.slzhibo.library.ui.activity.mylive.MyClanActivity"
+707-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:702:13-81
+708            android:screenOrientation="portrait" />
+708-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:703:13-49
+709        <activity
+709-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:704:9-706:52
+710            android:name="com.slzhibo.library.ui.activity.mylive.BusinessIncomeActivity"
+710-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:705:13-89
+711            android:screenOrientation="portrait" />
+711-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:706:13-49
+712        <activity
+712-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:707:9-709:52
+713            android:name="com.slzhibo.library.ui.activity.home.FastAuthLoginActivity"
+713-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:708:13-86
+714            android:screenOrientation="portrait" />
+714-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:709:13-49
+715        <activity
+715-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:710:9-712:52
+716            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyActivity"
+716-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:711:13-86
+717            android:screenOrientation="portrait" />
+717-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:712:13-49
+718        <activity
+718-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:713:9-715:52
+719            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyDetailActivity"
+719-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:714:13-92
+720            android:screenOrientation="portrait" />
+720-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:715:13-49
+721        <activity
+721-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:716:9-718:52
+722            android:name="com.slzhibo.library.ui.activity.shelf.HJProductDynamicActivity"
+722-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:717:13-90
+723            android:screenOrientation="portrait" />
+723-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:718:13-49
+724        <activity
+724-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:719:9-721:52
+725            android:name="com.slzhibo.library.ui.activity.shelf.HJApplyOpenActivity"
+725-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:720:13-85
+726            android:screenOrientation="portrait" />
+726-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:721:13-49
+727        <activity
+727-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:722:9-724:52
+728            android:name="com.slzhibo.library.ui.activity.shelf.HJProductConfigActivity"
+728-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:723:13-89
+729            android:screenOrientation="portrait" />
+729-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:724:13-49
+730        <activity
+730-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:725:9-727:52
+731            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentActivity"
+731-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:726:13-88
+732            android:screenOrientation="portrait" />
+732-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:727:13-49
+733        <activity
+733-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:728:9-730:52
+734            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentUploadActivity"
+734-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:729:13-94
+735            android:screenOrientation="portrait" />
+735-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:730:13-49
+736        <activity
+736-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:731:9-733:52
+737            android:name="com.slzhibo.library.ui.activity.shelf.HJProductAddActivity"
+737-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:732:13-86
+738            android:screenOrientation="portrait" />
+738-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:733:13-49
+739        <activity
+739-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:734:9-737:52
+740            android:name="com.slzhibo.library.ui.activity.shelf.VodPreviewPlayerActivity"
+740-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:735:13-90
+741            android:launchMode="singleTask"
+741-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:736:13-44
+742            android:screenOrientation="portrait" />
+742-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:737:13-49
+743        <activity
+743-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:738:9-741:47
+744            android:name="com.slzhibo.library.ui.activity.home.VodPlayerActivity"
+744-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:739:13-82
+745            android:configChanges="screenSize|orientation|keyboardHidden"
+745-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:740:13-74
+746            android:launchMode="singleTask" />
+746-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:741:13-44
+747        <activity
+747-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:742:9-747:63
+748            android:name="com.blankj.utilcode.util.PermissionUtils.PermissionActivity"
+748-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:743:13-87
+749            android:configChanges="screenSize|orientation|keyboardHidden"
+749-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:744:13-74
+750            android:multiprocess="true"
+750-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:745:13-40
+751            android:theme="@style/ActivityTranslucent"
+751-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:746:13-55
+752            android:windowSoftInputMode="stateAlwaysHidden" />
+752-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:747:13-60
+753
+754        <provider
+754-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:749:9-758:20
+755            android:name="com.blankj.utilcode.util.Utils.FileProvider4UtilCode"
+755-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:750:13-80
+756            android:authorities="com.totfq.liverr.utilcode.provider"
+756-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:751:13-69
+757            android:exported="false"
+757-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:752:13-37
+758            android:grantUriPermissions="true"
+758-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:753:13-47
+759            android:multiprocess="true" >
+759-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:754:13-40
+760            <meta-data
+760-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:388:13-390:52
+761                android:name="android.support.FILE_PROVIDER_PATHS"
+761-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:389:17-67
+762                android:resource="@xml/util_code_provider_paths" />
+762-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:390:17-49
+763        </provider>
+764
+765        <service android:name="com.blankj.utilcode.util.MessengerUtils.ServerService" >
+765-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:759:9-763:19
+765-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:759:18-86
+766            <intent-filter>
+766-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:760:13-762:29
+767                <action android:name="com.totfq.liverr.messenger" />
+767-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:761:17-69
+767-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:761:25-66
+768            </intent-filter>
+769        </service>
+770
+771        <meta-data
+771-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:765:9-767:43
+772            android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+772-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:766:13-84
+773            android:value="GlideModule" />
+773-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:767:13-40
+774        <meta-data
+774-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:768:9-770:43
+775            android:name="com.bumptech.glide.integration.webp.WebpGlideModule"
+775-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:769:13-79
+776            android:value="GlideModule" />
+776-->C:\Users\Alan\Desktop\新建文件夹\91LiveGradle\app\src\main\AndroidManifest.xml:770:13-40
+777    </application>
+778
+779</manifest>

@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-th-rTH\\values-th-rTH.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-th-rTH\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "57,142,201,262,357",
+                        "endColumns": "83,57,59,93,92",
+                        "endOffsets": "136,195,256,351,445"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,139,197,257,351",
+                        "endColumns": "83,57,59,93,92",
+                        "endOffsets": "134,192,252,346,439"
+                    }
+                }
+            ]
+        }
+    ]
+}

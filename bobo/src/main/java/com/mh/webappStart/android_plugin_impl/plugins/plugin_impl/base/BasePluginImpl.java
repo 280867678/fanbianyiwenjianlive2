@@ -1,0 +1,44 @@
+package com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.base;
+
+import com.gen.mh.webapps.Plugin;
+import com.gen.mh.webapps.listener.IWebFragmentController;
+import java.util.HashMap;
+import java.util.Map;
+
+public abstract class BasePluginImpl<T> {
+    protected final String TAG = getClass().getSimpleName();
+    protected Plugin.Executor executor;
+
+    public abstract void action(IWebFragmentController iWebFragmentController, T t, Plugin.PluginCallback pluginCallback) throws Exception;
+
+    public void setExecutor(Plugin.Executor executor2) {
+        this.executor = executor2;
+    }
+
+    public void responseSuccess(Plugin.PluginCallback pluginCallback) {
+        HashMap hashMap = new HashMap();
+        hashMap.put("success", true);
+        hashMap.put("complete", true);
+        pluginCallback.response(hashMap);
+    }
+
+    public void responseSuccess(Plugin.PluginCallback pluginCallback, Map map) {
+        map.put("success", true);
+        map.put("complete", true);
+        pluginCallback.response(map);
+    }
+
+    public void responseFailure(Plugin.PluginCallback pluginCallback) {
+        HashMap hashMap = new HashMap();
+        hashMap.put("success", false);
+        hashMap.put("complete", true);
+        pluginCallback.response(hashMap);
+    }
+
+    public void responseFailure(Plugin.PluginCallback pluginCallback, Map map) {
+        map.clear();
+        map.put("success", false);
+        map.put("complete", true);
+        pluginCallback.response(map);
+    }
+}

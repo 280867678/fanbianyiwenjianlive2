@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:padding="15dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16sp" android:textColor="@color/tab_select" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all_episodes"/>
+        <TextView android:textSize="14sp" android:textColor="@color/video_detail_selection_sort" android:id="@+id/tv_sort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="5dp" android:layout_marginStart="15dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <TextView android:textSize="14sp" android:textColor="@color/video_detail_selection_sort" android:layout_gravity="right" android:id="@+id/tv_close" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="X"/>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:id="@+id/tv_director" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="导演：黄天仁"/>
+            <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:ellipsize="end" android:id="@+id/tv_starring" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="主演：柯佳嬿/许光汉/施柏宇/颜毓麟" android:lines="1"/>
+            <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:id="@+id/tv_type" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="类型：偶像剧"/>
+            <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:id="@+id/tv_region" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="地区：中国台湾"/>
+            <View android:background="@color/video_detail_grey" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="15dp" android:layout_marginBottom="15dp"/>
+            <TextView android:textSize="16sp" android:textColor="@color/tab_select" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/introduction"/>
+            <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:id="@+id/tv_introduction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="黄雨萱永远记得，当王诠胜第一次跟她告白，跟她说他喜欢她，要她当他女朋友的时候，黄雨萱反问了他一个问题，为什么他会喜欢她，那时的王诠胜，就只是带着一切该是如此的笃定微笑，回答她了一句“因为打从我第一眼看到你的时候，我就知道，我喜欢你” 。黄雨萱，记得很清楚那一天，是2011年的夏末，她升上大学二年级的第一天，那一年的她和他，都是十九岁。 陈韵如永远记得，当李子维第一次跟她开口说话的时候，她坐在唱片行的柜台后，一边顾店，一边准备明年的大学联考，随着旋律，一个人默默地读著书。那一天店内，正在播放的歌曲，是伍佰在1996年所出的专辑爱情的尽头里的第六首歌     。陈韵如记得很清楚，那一天，是1998年的夏天，她的最后一个高中暑假，那一年的她和他，17岁。 2019年的现在，因为走不出王诠胜离开的思念，黄雨萱试图用一款可以找到世界上另一个自己的APP软件，找到另一个与王诠胜相似的男人，不料在照片中，却看到了另一个长得与自己非常相似的陈韵如。1998年的过去，陈韵如从昏迷中醒来，在她昏迷的这几天，她做了一个好长好长的梦，梦里的她，名字叫做黄雨萱。" android:lineSpacingExtra="10dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

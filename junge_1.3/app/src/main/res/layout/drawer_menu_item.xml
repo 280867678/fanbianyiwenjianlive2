@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:id="@+id/about_icon" android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="16dp" android:src="@drawable/ic_developer" android:tint="#999999"/>
+        <TextView android:textSize="14sp" android:gravity="center_vertical" android:id="@+id/about_title" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/title_about"/>
+    </LinearLayout>
+    <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="16dp" android:src="@drawable/ic_ali_replace" android:tint="#999999"/>
+        <TextView android:textSize="14sp" android:gravity="center_vertical" android:id="@+id/update_title" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/title_checkUpdate" android:layout_centerVertical="true"/>
+    </LinearLayout>
+    <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="16dp" android:src="@drawable/ic_ali_group" android:tint="#999999"/>
+        <TextView android:textSize="14sp" android:gravity="center_vertical" android:id="@+id/group_title" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/title_group" android:layout_centerVertical="true"/>
+    </LinearLayout>
+    <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="16dp" android:src="@drawable/ic_ali_agreement" android:tint="#999999"/>
+        <TextView android:textSize="14sp" android:gravity="center_vertical" android:id="@+id/agreement_title" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/title_agreement" android:layout_centerVertical="true"/>
+    </LinearLayout>
+    <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="16dp" android:src="@drawable/ic_ali_web" android:tint="#999999"/>
+        <TextView android:textSize="14sp" android:gravity="center_vertical" android:id="@+id/web_title" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/title_web" android:layout_centerVertical="true"/>
+    </LinearLayout>
+</LinearLayout>

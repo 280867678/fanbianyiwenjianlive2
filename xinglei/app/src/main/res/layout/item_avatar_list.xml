@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@drawable/tv_avatar_bg" android:layout_width="match_parent" android:layout_height="109dp" android:layout_marginLeft="6dp" android:layout_marginTop="12dp" android:layout_marginRight="6dp">
+    <RelativeLayout android:id="@+id/rl_avatar" android:layout_width="match_parent" android:layout_height="109dp">
+        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/cv_avatar" android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/iv_my_grey_bg" android:layout_centerInParent="true" app:civ_border_color="@color/color_ee" app:civ_border_width="2dp"/>
+        <ImageView android:id="@+id/iv_using" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/my_profile_sel" android:layout_alignParentRight="true"/>
+        <ImageView android:id="@+id/iv_select" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginTop="6dp" android:layout_marginRight="6dp" android:src="@mipmap/common_tick_sel" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_album" android:visibility="gone" android:layout_width="match_parent" android:layout_height="109dp">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/common_tag_svip"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:src="@mipmap/commu_post_attachment" android:layout_centerHorizontal="true"/>
+        <TextView android:textAppearance="@style/text_btn_13_regular" android:gravity="center" android:background="@drawable/tv_avater_add_bg" android:layout_width="match_parent" android:layout_height="24dp" android:text="上传头像" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</RelativeLayout>

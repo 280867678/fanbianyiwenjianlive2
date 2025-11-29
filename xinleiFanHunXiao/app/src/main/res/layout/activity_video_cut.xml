@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.seven.movie.lvideo.mvp.view.CutVideoView android:id="@+id/videoView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <RelativeLayout android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginLeft="40dp" android:layout_marginRight="40dp">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rlList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp"/>
+            <com.seven.movie.lvideo.mvp.view.rangeseek.RangeSeekBar android:id="@+id/rsbVideo" android:layout_width="match_parent" android:layout_height="50dp" app:leftThumbDrawable="@mipmap/iv_upload_crop_left" app:leftThumbIndex="0" app:lineColor="@color/theme2" app:lineHeight="2dp" app:maskColor="@color/black_transparent_50" app:progressThumb="@mipmap/progress_thumb" app:rightThumbDrawable="@mipmap/iv_upload_crop_right" app:thumbWidth="10dp" app:tickCount="100"/>
+        </RelativeLayout>
+        <ImageView android:id="@+id/ivBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="47dp" android:src="@mipmap/common_nav_back_white_shadow"/>
+    </FrameLayout>
+    <FrameLayout android:background="@color/lv_background" android:layout_width="match_parent" android:layout_height="96dp">
+        <TextView android:textSize="13sp" android:textColor="@color/public_white" android:id="@+id/tvCutTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="30dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/text_title" android:layout_gravity="right" android:id="@+id/tvComplete" android:background="@drawable/tv_complete_bg" android:paddingLeft="@dimen/public_mar_right_12dp" android:paddingTop="4dp" android:paddingRight="@dimen/public_mar_right_12dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginRight="16dp" android:text="完成"/>
+    </FrameLayout>
+</LinearLayout>

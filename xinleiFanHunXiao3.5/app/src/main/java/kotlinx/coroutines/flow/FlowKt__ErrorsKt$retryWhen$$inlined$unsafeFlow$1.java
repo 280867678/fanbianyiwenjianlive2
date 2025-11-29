@@ -1,0 +1,193 @@
+package kotlinx.coroutines.flow;
+
+import androidx.exifinterface.media.ExifInterface;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.Boxing;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.jvm.functions.Function4;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(m106bv = {1, 0, 3}, m105d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u001f\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005H\u0096@ø\u0001\u0000¢\u0006\u0002\u0010\u0006\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006\u0007¸\u0006\u0000"}, m104d2 = {"kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1", "Lkotlinx/coroutines/flow/Flow;", "collect", "", "collector", "Lkotlinx/coroutines/flow/FlowCollector;", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, m103k = 1, m102mv = {1, 1, 16})
+/* loaded from: classes12.dex */
+public final class FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 implements Flow<T> {
+    final /* synthetic */ Function4 $predicate$inlined;
+    final /* synthetic */ Flow $this_retryWhen$inlined;
+
+    @Metadata(m106bv = {1, 0, 3}, m105d1 = {"\u0000\u001e\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\u00022\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006H\u0096@¨\u0006\b"}, m104d2 = {"collect", "", ExifInterface.GPS_DIRECTION_TRUE, "collector", "Lkotlinx/coroutines/flow/FlowCollector;", "continuation", "Lkotlin/coroutines/Continuation;", "", "kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1$collect$1"}, m103k = 3, m102mv = {1, 1, 16})
+    @DebugMetadata(m96c = "kotlinx.coroutines.flow.FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1", m95f = "Errors.kt", m94i = {0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1}, m93l = {117, 119}, m92m = "collect", m91n = {"this", "collector", "continuation", "$receiver", "attempt", "shallRetry", "this", "collector", "continuation", "$receiver", "attempt", "cause"}, m90s = {"L$0", "L$1", "L$2", "L$3", "J$0", "I$0", "L$0", "L$1", "L$2", "L$3", "J$0", "L$4"})
+    /* renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1$1 */
+    /* loaded from: classes12.dex */
+    public static final class C94361 extends ContinuationImpl {
+        int I$0;
+        long J$0;
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        Object L$4;
+        int label;
+        /* synthetic */ Object result;
+
+        public C94361(Continuation continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Nullable
+        public final Object invokeSuspend(@NotNull Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1.this.collect(null, this);
+        }
+    }
+
+    public FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1(Flow flow, Function4 function4) {
+        this.$this_retryWhen$inlined = flow;
+        this.$predicate$inlined = function4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0087 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00bd  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00c7  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:24:0x00ab -> B:26:0x00ae). Please submit an issue!!! */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x00be -> B:31:0x00c0). Please submit an issue!!! */
+    @Override // kotlinx.coroutines.flow.Flow
+    @Nullable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+        C94361 r0;
+        Object coroutine_suspended;
+        int i;
+        FlowCollector flowCollector2;
+        int i2;
+        long j;
+        Object obj;
+        FlowCollector flowCollector3;
+        FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1;
+        Throwable th;
+        Object catchImpl;
+        if (continuation instanceof C94361) {
+            r0 = (C94361) continuation;
+            int i3 = r0.label;
+            if ((i3 & Integer.MIN_VALUE) != 0) {
+                r0.label = i3 - Integer.MIN_VALUE;
+                Object obj2 = r0.result;
+                coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                i = r0.label;
+                if (i != 0) {
+                    ResultKt.throwOnFailure(obj2);
+                    j = 0;
+                    flowCollector2 = flowCollector;
+                    obj = r0;
+                    coroutine_suspended = coroutine_suspended;
+                    flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 = this;
+                    flowCollector3 = flowCollector2;
+                    Flow flow = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1.$this_retryWhen$inlined;
+                    r0.L$0 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1;
+                    r0.L$1 = flowCollector3;
+                    r0.L$2 = obj;
+                    r0.L$3 = flowCollector2;
+                    r0.J$0 = j;
+                    r0.I$0 = 0;
+                    r0.label = 1;
+                    catchImpl = FlowKt.catchImpl(flow, flowCollector2, r0);
+                    if (catchImpl != coroutine_suspended) {
+                    }
+                } else if (i == 1) {
+                    i2 = r0.I$0;
+                    j = r0.J$0;
+                    flowCollector2 = (FlowCollector) r0.L$3;
+                    obj = (Continuation) r0.L$2;
+                    flowCollector3 = (FlowCollector) r0.L$1;
+                    flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 = (FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1) r0.L$0;
+                    ResultKt.throwOnFailure(obj2);
+                    th = (Throwable) obj2;
+                    if (th == null) {
+                    }
+                } else if (i == 2) {
+                    th = (Throwable) r0.L$4;
+                    j = r0.J$0;
+                    flowCollector2 = (FlowCollector) r0.L$3;
+                    obj = (Continuation) r0.L$2;
+                    flowCollector3 = (FlowCollector) r0.L$1;
+                    flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 = (FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1) r0.L$0;
+                    ResultKt.throwOnFailure(obj2);
+                    Object obj3 = obj2;
+                    if (!((Boolean) obj3).booleanValue()) {
+                        j++;
+                        i2 = 1;
+                        if (i2 != 0) {
+                            return Unit.INSTANCE;
+                        }
+                        Flow flow2 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1.$this_retryWhen$inlined;
+                        r0.L$0 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1;
+                        r0.L$1 = flowCollector3;
+                        r0.L$2 = obj;
+                        r0.L$3 = flowCollector2;
+                        r0.J$0 = j;
+                        r0.I$0 = 0;
+                        r0.label = 1;
+                        catchImpl = FlowKt.catchImpl(flow2, flowCollector2, r0);
+                        if (catchImpl != coroutine_suspended) {
+                            return coroutine_suspended;
+                        }
+                        flowCollector3 = flowCollector3;
+                        coroutine_suspended = coroutine_suspended;
+                        obj = obj;
+                        flowCollector2 = flowCollector2;
+                        obj2 = catchImpl;
+                        flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1;
+                        i2 = 0;
+                        th = (Throwable) obj2;
+                        if (th == null) {
+                            Function4 function4 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1.$predicate$inlined;
+                            Long boxLong = Boxing.boxLong(j);
+                            r0.L$0 = flowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1;
+                            r0.L$1 = flowCollector3;
+                            r0.L$2 = obj;
+                            r0.L$3 = flowCollector2;
+                            r0.J$0 = j;
+                            r0.L$4 = th;
+                            r0.label = 2;
+                            obj3 = function4.invoke(flowCollector2, th, boxLong, r0);
+                            if (obj3 == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                            if (!((Boolean) obj3).booleanValue()) {
+                                throw th;
+                            }
+                        } else {
+                            flowCollector2 = flowCollector2;
+                            obj = obj;
+                            if (i2 != 0) {
+                            }
+                        }
+                    }
+                } else {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+            }
+        }
+        r0 = new C94361(continuation);
+        Object obj22 = r0.result;
+        coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        i = r0.label;
+        if (i != 0) {
+        }
+    }
+}

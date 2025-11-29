@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/space" android:background="@color/background" android:layout_width="match_parent" android:layout_height="@dimen/dp_10"/>
+    <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rank_movie" android:layout_below="@+id/space" android:layout_marginStart="@dimen/dimen_10" style="@style/title1"/>
+    <ImageView android:id="@+id/iv_more" android:paddingLeft="@dimen/dp_11" android:paddingRight="@dimen/dp_11" android:paddingBottom="@dimen/dp_19" android:layout_width="@dimen/dp_37" android:layout_height="@dimen/dimen_35" android:src="@drawable/common_icon_more_right" android:layout_below="@+id/space" android:layout_alignParentRight="true"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/iv_more" app:layoutManager="android.support.v7.widget.LinearLayoutManager"/>
+</RelativeLayout>

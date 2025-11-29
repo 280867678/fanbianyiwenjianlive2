@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resource>
+    <paths>
+        <external-path name="external" path=""/>
+    </paths>
+    <paths>
+        <external-path name="rc_external_path" path="."/>
+        <root-path name="rc_root_path" path=""/>
+    </paths>
+</resource>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/shape_30_layer" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20" android:text="提示" style="@style/title2"/>
+    <TextView android:gravity="center" android:id="@+id/tv_scan_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_15" android:text="二维码错误，请访问http://www.xxx.com网页进行扫描登录" android:paddingStart="@dimen/dp_19" android:paddingEnd="@dimen/dp_19" style="@style/subtitle2"/>
+    <TextView android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dimen_1" android:layout_marginTop="@dimen/dimen_15"/>
+    <TextView android:textColor="#0994ff" android:gravity="center" android:id="@+id/tv_sure" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:text="@string/sure" style="@style/title2"/>
+</LinearLayout>

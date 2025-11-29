@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <include
+        android:id="@+id/rl_title_bg"
+        layout="@layout/merge_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/common_tab_height"
+        app:layout_constraintLeft_toLeftOf="0"
+        app:layout_constraintRight_toRightOf="0"
+        app:layout_constraintTop_toTopOf="0" />
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:paddingBottom="@dimen/dimen_60"
+        app:layout_constraintBottom_toBottomOf="0"
+        app:layout_constraintTop_toBottomOf="@+id/rl_title_bg" />
+
+    <TextView
+        android:id="@+id/tv_space"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_50"
+        android:background="@color/app_bg_grey"
+        android:gravity="center"
+        android:textSize="@dimen/text_sma"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="0" />
+
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/cl_action"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_50"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="0">
+
+        <View
+            android:id="@+id/view_divider"
+            android:layout_width="@dimen/common_divider"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/dimen_15"
+            android:layout_marginBottom="@dimen/dimen_15"
+            android:background="@color/divider"
+            app:layout_constraintEnd_toEndOf="0"
+            app:layout_constraintStart_toStartOf="0" />
+
+        <TextView
+            android:id="@+id/tv_is_select"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/common_select_all"
+            android:textColor="@color/text_middle"
+            android:textSize="@dimen/text_subtitle"
+            app:layout_constraintLeft_toLeftOf="0"
+            app:layout_constraintRight_toLeftOf="@+id/view_divider" />
+
+        <TextView
+            android:id="@+id/tv_delete"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/common_delete"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/text_subtitle"
+            app:layout_constraintLeft_toRightOf="@+id/view_divider"
+            app:layout_constraintRight_toRightOf="0" />
+    </android.support.constraint.ConstraintLayout>
+
+    <com.one.tomato.mvp.ui.download.video.VideoDownloadView
+        android:id="@+id/ijkVideoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</android.support.constraint.ConstraintLayout>

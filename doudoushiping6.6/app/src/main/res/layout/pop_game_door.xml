@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_dialog_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="20sp" android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_open_game" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:text="进入游戏" style="@style/title2"/>
+    <View style="@style/DivideLineGray"/>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_free_open_game" android:layout_width="match_parent" android:layout_height="@dimen/dimen_50">
+        <TextView android:textSize="20sp" android:textColor="@color/dd_black_title" android:gravity="center_horizontal" android:id="@+id/tv_choice_album" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_1" android:text="免费试玩" style="@style/title2"/>
+        <TextView android:textColor="@color/remind" android:gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_2" android:text="免费试玩金额不计入真实金额" style="@style/subtitle2"/>
+    </LinearLayout>
+    <View android:layout_height="@dimen/dp_8" style="@style/DivideLineGray"/>
+    <TextView android:textSize="20sp" android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:text="@string/cancel" style="@style/title2"/>
+</LinearLayout>

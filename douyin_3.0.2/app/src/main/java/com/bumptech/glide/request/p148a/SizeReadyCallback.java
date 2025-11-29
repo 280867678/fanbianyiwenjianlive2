@@ -1,0 +1,8 @@
+package com.bumptech.glide.request.p148a;
+
+/* renamed from: com.bumptech.glide.request.a.o */
+/* loaded from: classes.dex */
+public interface SizeReadyCallback {
+    /* renamed from: a */
+    void mo24161a(int i, int i2);
+}

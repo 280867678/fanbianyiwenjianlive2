@@ -1,0 +1,10 @@
+package kotlin.jvm.functions;
+
+import kotlin.Function;
+
+/* compiled from: Functions.kt */
+/* loaded from: classes.dex */
+public interface Function3<P1, P2, P3, R> extends Function<R> {
+    /* renamed from: a */
+    R mo3941a(P1 p1, P2 p2, P3 p3);
+}

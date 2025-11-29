@@ -1,0 +1,156 @@
+package d.a.a.a;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.Display;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import com.bumptech.glide.load.resource.drawable.ResourceDrawableDecoder;
+
+/* compiled from: BGAQRCodeUtil.java */
+/* loaded from: classes.dex */
+public class a {
+
+    /* renamed from: a  reason: collision with root package name */
+    public static boolean f7494a;
+
+    public static boolean a() {
+        return f7494a;
+    }
+
+    public static void b(String str) {
+        if (f7494a) {
+            Log.e("BGAQRCode", str);
+        }
+    }
+
+    public static boolean c(Context context) {
+        Point a2 = a(context);
+        return a2.y > a2.x;
+    }
+
+    public static void a(String str) {
+        a("BGAQRCode", str);
+    }
+
+    public static void a(String str, Rect rect) {
+        a("BGAQRCodeFocusArea", str + " centerX：" + rect.centerX() + " centerY：" + rect.centerY() + " width：" + rect.width() + " height：" + rect.height() + " rectHalfWidth：" + (rect.width() / 2) + " rectHalfHeight：" + (rect.height() / 2) + " left：" + rect.left + " top：" + rect.top + " right：" + rect.right + " bottom：" + rect.bottom);
+    }
+
+    public static int b(Context context) {
+        int identifier;
+        TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(new int[]{16843277});
+        boolean z = obtainStyledAttributes.getBoolean(0, false);
+        obtainStyledAttributes.recycle();
+        if (!z && (identifier = context.getResources().getIdentifier("status_bar_height", "dimen", ResourceDrawableDecoder.ANDROID_PACKAGE_NAME)) > 0) {
+            return context.getResources().getDimensionPixelSize(identifier);
+        }
+        return 0;
+    }
+
+    public static Bitmap c(String str) {
+        try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            int i2 = 1;
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(str, options);
+            int i3 = options.outHeight / 400;
+            if (i3 > 0) {
+                i2 = i3;
+            }
+            options.inSampleSize = i2;
+            options.inJustDecodeBounds = false;
+            return BitmapFactory.decodeFile(str, options);
+        } catch (Exception e2) {
+            e2.printStackTrace();
+            return null;
+        }
+    }
+
+    public static void a(String str, String str2) {
+        if (f7494a) {
+            Log.d(str, str2);
+        }
+    }
+
+    public static Point a(Context context) {
+        Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+        Point point = new Point();
+        defaultDisplay.getSize(point);
+        return point;
+    }
+
+    public static int b(Context context, float f2) {
+        return (int) TypedValue.applyDimension(2, f2, context.getResources().getDisplayMetrics());
+    }
+
+    public static Bitmap b(Bitmap bitmap, int i2) {
+        if (bitmap == null) {
+            return null;
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig());
+        Canvas canvas = new Canvas(createBitmap);
+        Paint paint = new Paint();
+        paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        return createBitmap;
+    }
+
+    public static int a(Context context, float f2) {
+        return (int) TypedValue.applyDimension(1, f2, context.getResources().getDisplayMetrics());
+    }
+
+    public static Bitmap a(Bitmap bitmap, int i2) {
+        float f2;
+        float f3;
+        if (bitmap == null) {
+            return null;
+        }
+        Matrix matrix = new Matrix();
+        matrix.setRotate(i2, bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
+        if (i2 == 90) {
+            f2 = bitmap.getHeight();
+            f3 = 0.0f;
+        } else {
+            f2 = bitmap.getHeight();
+            f3 = bitmap.getWidth();
+        }
+        float[] fArr = new float[9];
+        matrix.getValues(fArr);
+        matrix.postTranslate(f2 - fArr[2], f3 - fArr[5]);
+        Bitmap createBitmap = Bitmap.createBitmap(bitmap.getHeight(), bitmap.getWidth(), Bitmap.Config.ARGB_8888);
+        new Canvas(createBitmap).drawBitmap(bitmap, matrix, new Paint());
+        return createBitmap;
+    }
+
+    public static Rect a(float f2, float f3, float f4, int i2, int i3, int i4, int i5) {
+        int i6 = (int) ((i2 * f2) / 2.0f);
+        int i7 = (int) ((i3 * f2) / 2.0f);
+        int i8 = (int) (((f3 / i4) * 2000.0f) - 1000.0f);
+        int i9 = (int) (((f4 / i5) * 2000.0f) - 1000.0f);
+        RectF rectF = new RectF(a(i8 - i6, -1000, 1000), a(i9 - i7, -1000, 1000), a(i8 + i6, -1000, 1000), a(i9 + i7, -1000, 1000));
+        return new Rect(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+    }
+
+    public static int a(int i2, int i3, int i4) {
+        return Math.min(Math.max(i2, i3), i4);
+    }
+
+    public static float a(MotionEvent motionEvent) {
+        float x = motionEvent.getX(0) - motionEvent.getX(1);
+        float y = motionEvent.getY(0) - motionEvent.getY(1);
+        return (float) Math.sqrt((x * x) + (y * y));
+    }
+}

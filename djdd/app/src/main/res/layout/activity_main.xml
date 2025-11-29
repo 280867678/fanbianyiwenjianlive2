@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:duoduo="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/main_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/content_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@+id/bottom_tab_layout" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:layout_alignParentRight="true"/>
+    <FrameLayout android:id="@+id/bottom_tab_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true">
+        <LinearLayout android:gravity="center_horizontal" android:background="@color/bottom_tab_color" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:id="@+id/tab_layout_home" style="@style/TabItemContainer">
+                <ImageView android:id="@+id/tab_img_home" android:src="@drawable/tab_home_selector" style="@style/TabImageItem"/>
+                <TextView android:id="@+id/tab_title_home" android:text="@string/tab_name_home" style="@style/TabTextItem"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tab_layout_mv" style="@style/TabItemContainer">
+                <ImageView android:id="@+id/tab_img_mv" android:src="@drawable/tab_mv_selector" style="@style/TabImageItem"/>
+                <TextView android:id="@+id/tab_title_mv" android:text="@string/tab_name_mv" style="@style/TabTextItem"/>
+            </LinearLayout>
+            <LinearLayout style="@style/TabItemContainer"/>
+            <LinearLayout android:id="@+id/tab_layout_cat" style="@style/TabItemContainer">
+                <ImageView android:id="@+id/tab_img_cat" android:src="@drawable/tab_category_selector" style="@style/TabImageItem"/>
+                <TextView android:id="@+id/tab_title_cat" android:text="@string/tab_name_musiclib" style="@style/TabTextItem"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/tab_layout_mine" style="@style/TabItemContainer">
+                <ImageView android:id="@+id/tab_img_mine" android:src="@drawable/tab_user_selector" style="@style/TabImageItem"/>
+                <TextView android:id="@+id/tab_title_mine" android:text="@string/tab_name_mine" style="@style/TabTextItem"/>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <ImageView android:layout_width="66dp" android:layout_height="66dp" android:src="@drawable/tab_playing_bg" android:scaleType="centerCrop" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:contentDescription="@string/cd_play_control"/>
+    <LinearLayout android:id="@+id/layout_linear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+        <com.duoduo.ui.widgets.RoundImageView android:id="@+id/toggle_playing_btn" android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/tab_playing_selector" android:scaleType="centerCrop" android:contentDescription="@string/cd_play_control" duoduo:borderRadius="30dp" duoduo:type="radial"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/player_buffering" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignLeft="@+id/layout_linear" android:layout_alignTop="@+id/layout_linear" android:layout_alignRight="@+id/layout_linear" android:layout_alignBottom="@+id/layout_linear"/>
+</RelativeLayout>

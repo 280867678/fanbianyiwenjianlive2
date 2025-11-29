@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/pay_list_layout" android:layout_width="@dimen/dp_102" android:layout_height="67dp" android:layout_marginLeft="@dimen/dp_12" android:layout_marginBottom="20dp">
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:layout_centerHorizontal="true">
+        <TextView android:gravity="center" android:id="@+id/price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" style="@style/tab_title"/>
+        <RelativeLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <TextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/lie_price" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle3"/>
+            <ImageView android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="4dp" android:src="@drawable/mine_coin" android:layout_toRightOf="@+id/lie_price" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

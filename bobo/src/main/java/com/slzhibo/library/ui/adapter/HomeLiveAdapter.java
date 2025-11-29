@@ -1,0 +1,25 @@
+package com.slzhibo.library.ui.adapter;
+
+import android.support.v4.app.Fragment;
+import com.slzhibo.library.model.LiveEntity;
+import com.slzhibo.library.utils.adapter.BaseQuickAdapter;
+import com.slzhibo.library.utils.adapter.BaseViewHolder;
+import com.slzhibo.library.utils.live.HomeLiveAdapterUtils;
+
+public class HomeLiveAdapter extends BaseQuickAdapter<LiveEntity, BaseViewHolder> {
+    private Fragment fragment = null;
+
+    public HomeLiveAdapter(int i) {
+        super(i);
+    }
+
+    public HomeLiveAdapter(Fragment fragment2, int i) {
+        super(i);
+        this.fragment = fragment2;
+    }
+
+    /* access modifiers changed from: protected */
+    public void convert(BaseViewHolder baseViewHolder, LiveEntity liveEntity) {
+        HomeLiveAdapterUtils.convert(this.mContext, baseViewHolder, liveEntity, null);
+    }
+}

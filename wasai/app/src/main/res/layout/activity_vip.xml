@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p025v4.view.ViewPager android:id="@+id/content_vp" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.wasai.apk.view.tab.TabPagerLayout android:layout_gravity="center_horizontal" android:id="@+id/vip_tab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="80dp"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="35dp">
+        <ImageView android:id="@+id/finish_btn" android:layout_width="wrap_content" android:layout_height="18dp" android:layout_marginLeft="15dp" android:src="@drawable/icon_arrow_black"/>
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <ImageView android:id="@+id/head_iv" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginRight="20dp" android:src="@drawable/default_head_img"/>
+    </LinearLayout>
+</FrameLayout>

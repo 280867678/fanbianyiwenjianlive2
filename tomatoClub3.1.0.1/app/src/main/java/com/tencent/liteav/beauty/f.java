@@ -1,0 +1,13 @@
+package com.tencent.liteav.beauty;
+
+import com.tencent.liteav.basic.g.c;
+
+/* compiled from: TXIVideoPreprocessorListenerEx.java */
+/* loaded from: classes2.dex */
+public interface f {
+    int a(c cVar);
+
+    void a(c cVar, long j);
+
+    void a(byte[] bArr, int i, int i2, int i3, long j);
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_empty" android:background="@color/white" android:paddingBottom="75dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_status_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20" android:src="@drawable/no_data_net"/>
+            <TextView android:textSize="14sp" android:textColor="@color/text_middle" android:gravity="center" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_5" android:text="@string/loading_net_error" android:drawablePadding="16dp"/>
+            <TextView android:textSize="14sp" android:textColor="@color/colorPrimary" android:gravity="center" android:id="@+id/tv_refresh" android:background="@drawable/shape_reload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="@string/circle_reload"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.one.tomato.widget.NoScrollGridView android:id="@+id/gridView" android:padding="@dimen/dimen_15" android:layout_width="match_parent" android:layout_height="wrap_content" android:horizontalSpacing="@dimen/dimen_8" android:verticalSpacing="@dimen/dimen_8" android:numColumns="3"/>
+            <View android:background="@color/color_f5f5f7" android:layout_width="match_parent" android:layout_height="@dimen/dimen_6" android:layout_marginTop="6dp"/>
+            <RelativeLayout android:id="@+id/relative_order" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.one.tomato.widget.MineCustomItemLayout android:id="@+id/rl_recharge" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" app:leftImage="@drawable/icon_my_wllat_order" app:leftText="@string/recharge_menu" app:showLeftImage="true" app:showRightImage="true" app:showRightSubImage="true" app:showRightSubText="false"/>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/liner_show_have_message_and_order" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_50" android:layout_marginLeft="@dimen/dimen_45" android:layout_marginRight="@dimen/dimen_45" android:layout_alignParentRight="true">
+                    <View android:background="@drawable/common_shape_red_crile" android:layout_width="@dimen/dimen_8" android:layout_height="@dimen/dimen_8"/>
+                    <TextView android:textSize="@dimen/sp_14" android:textColor="@color/red_ff5252" android:id="@+id/text_have_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_3" android:lines="1" android:singleLine="true"/>
+                </LinearLayout>
+            </RelativeLayout>
+            <View android:background="@color/color_f5f5f7" android:layout_width="match_parent" android:layout_height="@dimen/dimen_6"/>
+            <TextView android:textStyle="bold" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_16" android:text="@string/agent_order_tip_title" style="@style/Text_color_dark_size_content"/>
+            <TextView android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_8" android:layout_marginBottom="@dimen/dimen_30" android:text="@string/agent_order_tip_desc" style="@style/Text_color_middle_size_content"/>
+        </LinearLayout>
+    </LinearLayout>
+</android.support.v4.widget.NestedScrollView>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/aurora_fl_conv_root" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/aurora_rl_conv_container" android:background="?attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <p477jc.imui.view.RoundImageView android:id="@+id/aurora_cir_conv_avatar" android:layout_width="@dimen/jccore_aurora_width_conv_avatar" android:layout_height="@dimen/jccore_aurora_height_conv_avatar" android:layout_margin="16dp" android:contentDescription="@string/jccore_aurora_avatar_desc"/>
+        <TextView android:ellipsize="end" android:id="@+id/aurora_tv_conv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:layout_marginRight="16dp" android:maxLines="1" android:includeFontPadding="false" android:layout_toLeftOf="@+id/aurora_tv_conv_date" android:layout_toRightOf="@+id/aurora_cir_conv_avatar" android:fontFamily="@string/jccore_aurora_font_fontFamily_medium"/>
+        <TextView android:ellipsize="end" android:id="@+id/aurora_tv_conv_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginRight="16dp" android:maxLines="1" android:layout_alignParentRight="true"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:layout_marginRight="16dp" android:layout_toRightOf="@+id/aurora_cir_conv_avatar" android:layout_below="@+id/aurora_tv_conv_title">
+            <TextView android:ellipsize="end" android:gravity="top" android:id="@+id/aurora_tv_conv_last_msg" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <TextView android:ellipsize="end" android:gravity="center" android:id="@+id/aurora_tv_conv_count" android:background="@drawable/jccore_aurora_bg_conv_msg_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-5dp" android:layout_marginRight="-5dp" android:lines="1" android:layout_alignTop="@+id/aurora_cir_conv_avatar" android:layout_alignRight="@+id/aurora_cir_conv_avatar" android:fontFamily="@string/jccore_aurora_font_fontFamily_medium"/>
+        <FrameLayout android:id="@+id/aurora_fl_conv_divider_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_alignParentBottom="true">
+            <View android:id="@+id/aurora_v_conv_divider" android:background="@color/jccore_aurora_conv_divider" android:layout_width="match_parent" android:layout_height="1dp"/>
+        </FrameLayout>
+    </RelativeLayout>
+</FrameLayout>

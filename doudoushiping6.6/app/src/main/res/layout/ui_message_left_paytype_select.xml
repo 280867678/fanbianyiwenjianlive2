@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/container" android:background="#f8f8f8" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/avatar" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginLeft="12dp" android:src="@drawable/ui_photo_left" android:scaleType="fitXY" app:jccore_riv_corner_radius="22dp"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/messageBubble" android:background="@drawable/jccore_qipao_duifangfasong" android:layout_width="256dp" android:layout_height="wrap_content" android:layout_marginLeft="12dp">
+            <RelativeLayout android:id="@+id/layout_item" android:background="@drawable/ui_shape_item_payitem_bg" android:layout_width="match_parent" android:layout_height="60dp">
+                <TextView android:textSize="15sp" android:textColor="@color/white" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="6dp" android:text="支付宝二维码：¥ 298.00" android:drawableRight="@drawable/ui_icon_going_small" android:layout_centerVertical="true"/>
+                <ImageView android:id="@+id/iv_logo" android:background="@drawable/ui_grid_paytype_aliayewm" android:layout_width="76dp" android:layout_height="76dp" android:layout_marginRight="14dp" android:layout_marginBottom="-24dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:alpha="0.2"/>
+            </RelativeLayout>
+            <FrameLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="28dp">
+                <TextView android:textSize="10sp" android:textColor="#ff999999" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="点击开始充值"/>
+                <TextView android:textSize="12sp" android:textColor="#999999" android:layout_gravity="center" android:id="@+id/messageMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp"/>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

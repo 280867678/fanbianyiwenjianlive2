@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:focusableInTouchMode="true" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipeRefreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.core.widget.NestedScrollView android:id="@+id/nested_scroll_view" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <com.stx.xhb.androidx.XBanner android:id="@+id/x_banner" android:layout_width="match_parent" android:layout_height="175dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp" app:AutoPlayTime="3000" app:clipChildrenLeftMargin="0dp" app:clipChildrenRightMargin="0dp" app:isClipChildrenMode="true" app:isHandLoop="true" app:isShowIndicatorOnlyOne="true" app:isShowNumberIndicator="false" app:isShowTips="true" app:pointNormal="@mipmap/banner_point_normal" app:pointSelect="@mipmap/banner_point_selected" app:pointsContainerBackground="@color/float_transparent" app:pointsPosition="2" app:pointsVisibility="true" app:tipTextColor="@color/white" app:tipTextSize="17sp"/>
+                    <LinearLayout android:orientation="vertical" android:id="@+id/ll_recent_play" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp">
+                            <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/tab_select" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recent_play" android:layout_weight="1"/>
+                            <TextView android:textSize="14sp" android:textColor="@color/tab_un_select" android:id="@+id/tv_recent_play_look_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/look_all"/>
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recent_play_recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:overScrollMode="never" android:layout_marginStart="15dp" android:layout_marginEnd="10dp"/>
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/video_recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+            <include android:id="@+id/empty_view" android:visibility="gone" layout="@layout/empty_view"/>
+        </LinearLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</RelativeLayout>

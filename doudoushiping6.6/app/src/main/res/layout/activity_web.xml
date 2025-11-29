@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/dd_page_bg_white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height" app:layout_constraintTop_toTopOf="0"/>
+    <WebView android:id="@+id/web_view" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/fake_status_bar"/>
+    <ProgressBar android:id="@+id/pb_load_progress" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" android:max="100" android:progress="0" android:progressDrawable="@drawable/drawable_web_progress_bar" app:layout_constraintTop_toTopOf="0" style="?android:attr/progressBarStyleHorizontal"/>
+    <FrameLayout android:id="@+id/custom_view_container" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</android.support.constraint.ConstraintLayout>

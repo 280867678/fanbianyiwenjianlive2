@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="恭喜"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:id="@+id/tv_item_win_info_name" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="在"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:id="@+id/tv_item_win_info_game" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="中出大奖"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/money_tag"/>
+    <TextView android:textSize="@dimen/sp_13" android:textColor="#9d9db0" android:id="@+id/tv_item_win_info_money" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</LinearLayout>

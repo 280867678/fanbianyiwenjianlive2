@@ -1,0 +1,19 @@
+package com.slzhibo.library.p115ui.view.widget.danmu.master.flame.danmaku.danmaku.model.android;
+
+import com.slzhibo.library.p115ui.view.widget.danmu.master.flame.danmaku.danmaku.model.objectpool.PoolableManager;
+
+/* renamed from: com.slzhibo.library.ui.view.widget.danmu.master.flame.danmaku.danmaku.model.android.DrawingCachePoolManager */
+/* loaded from: classes6.dex */
+public class DrawingCachePoolManager implements PoolableManager<DrawingCache> {
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // com.slzhibo.library.p115ui.view.widget.danmu.master.flame.danmaku.danmaku.model.objectpool.PoolableManager
+    public DrawingCache newInstance() {
+        return null;
+    }
+
+    public void onAcquired(DrawingCache drawingCache) {
+    }
+
+    public void onReleased(DrawingCache drawingCache) {
+    }
+}

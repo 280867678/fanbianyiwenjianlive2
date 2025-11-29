@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="12sp" android:textColor="@color/color_33" android:ellipsize="end" android:gravity="center" android:id="@+id/tvTag" android:background="@drawable/shape_tag_flow3" android:layout_width="match_parent" android:layout_height="30dp" android:layout_margin="2dp" android:maxLines="1" android:maxLength="6"/>

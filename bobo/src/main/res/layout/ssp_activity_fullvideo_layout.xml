@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@android:color/black" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.gg.ssp.ui.view.SspVideoView android:layout_gravity="center" android:id="@+id/ssp_ad_video_videoview" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <View android:id="@+id/ssp_ad_video_bgview" android:background="#88000000" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:id="@+id/ssp_ad_video_closeview" android:padding="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp">
+            <ImageView android:background="@drawable/ssp_shape_bt_oval_bg" android:padding="5dp" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ssp_white_close"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="right" android:orientation="horizontal" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <FrameLayout android:id="@+id/ssp_ad_video_volumeview" android:background="@drawable/ssp_shape_bt_oval_bg" android:visibility="gone" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginRight="16dp">
+                <ImageView android:background="@drawable/ssp_shape_menu_volume_bg" android:padding="6.5dp" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ssp_selector_volume_state"/>
+            </FrameLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="55dp" android:layout_height="36dp">
+                <FrameLayout android:layout_gravity="center" android:id="@+id/ssp_ad_video_progress_layout" android:visibility="gone" android:layout_width="28dp" android:layout_height="28dp">
+                    <com.gg.ssp.ui.widget.SspRoundProgressBar android:id="@+id/ssp_ad_video_timer_progressbar" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                    <TextView android:textSize="13sp" android:textColor="#ffffff" android:layout_gravity="center" android:id="@+id/ssp_ad_video_timer_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </FrameLayout>
+                <TextView android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/ssp_ad_video_timer_skipview" android:background="@drawable/ssp_shape_bt_rectangle_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/ssp_skip_bt_txt"/>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/full_video_bottom_layout" android:background="@drawable/ssp_shape_white_bg" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="80dp" android:layout_margin="10dp" android:alpha="0.9">
+        <ImageView android:id="@+id/full_video_bottom_img" android:layout_width="50dp" android:layout_height="50dp"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:layout_weight="1">
+            <TextView android:textSize="14sp" android:textColor="#000000" android:id="@+id/full_video_bottom_title_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="title" android:singleLine="true"/>
+            <TextView android:textSize="13sp" android:textColor="#333333" android:id="@+id/full_video_bottom_desc_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="content" android:maxLines="2"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:background="@drawable/ssp_selector_download_bg" android:layout_width="80dp" android:layout_height="30dp" android:text="@string/ssp_download_txt"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/full_video_last_info_layout" android:padding="20dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/full_video_last_info_img" android:layout_width="80dp" android:layout_height="80dp"/>
+        <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@+id/full_video_last_info_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="title"/>
+        <TextView android:textSize="14sp" android:textColor="#ffffff" android:id="@+id/full_video_last_info_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="content"/>
+        <TextView android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:background="@drawable/ssp_selector_download_bg" android:layout_width="150dp" android:layout_height="43dp" android:layout_marginTop="30dp" android:text="@string/ssp_click_download_txt"/>
+    </LinearLayout>
+</FrameLayout>

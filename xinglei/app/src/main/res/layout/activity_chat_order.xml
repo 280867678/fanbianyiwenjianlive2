@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_chat_top_line" android:background="@color/color_e5e5e5" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+    <com.seven.movie.commonres.recyclerview.PullToRefreshRecyclerView android:id="@+id/ptr_recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/ll_chat_comment_reply_container"/>
+    <LinearLayout android:id="@+id/ll_chat_comment_reply_container" android:background="@color/white" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="8dp" android:layout_marginRight="12dp" android:layout_marginBottom="8dp">
+            <TextView android:textSize="12dp" android:textColor="@color/text_title" android:textColorHint="@color/text_66" android:gravity="center_vertical" android:id="@+id/tv_chat_comment_reply_input" android:background="@drawable/comment_edit_bg" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="28dp" android:hint="输入消息..." android:singleLine="true" android:maxLength="200" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_add_file" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="10dp" android:src="@mipmap/fb_chat_attachment"/>
+            <TextView android:textAppearance="@style/text_main_12_regular" android:gravity="center" android:id="@+id/tv_chat_comment_reply_send" android:background="@drawable/btn_radius_them_select" android:layout_width="56dp" android:layout_height="28dp" android:layout_marginLeft="10dp" android:text="发送"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

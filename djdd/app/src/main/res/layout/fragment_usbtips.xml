@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/header">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:id="@+id/layout_buy" android:background="@drawable/shape_usbtips_layout" android:paddingLeft="15dp" android:paddingTop="30dp" android:paddingRight="15dp" android:paddingBottom="30dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="20dp" android:layout_marginRight="15dp">
+                <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="#666666" android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <com.duoduo.ui.widgets.WrapperGridView android:id="@+id/data_view" android:paddingTop="10dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:listSelector="@null" android:horizontalSpacing="10dp" android:verticalSpacing="10dp" android:numColumns="2"/>
+                <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="1. 该U盘由淘宝商家发货，售后；"/>
+                <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:gravity="left" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="2. 拷贝到U盘功能仅对VIP用户生效。若您未开通，使用前请先开通VIP；若您已开通，请忽略此项。"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@drawable/shape_usbtips_layout" android:paddingLeft="15dp" android:paddingTop="30dp" android:paddingRight="15dp" android:paddingBottom="30dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="20dp" android:layout_marginRight="15dp" android:layout_marginBottom="30dp" android:layout_below="@+id/layout_buy">
+                <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="#666666" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="“拷贝到U盘”使用方法"/>
+                <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="1. 首先您要有一个手机专用U盘，可以直接插入手机的microUSB或Type-C口；"/>
+                <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="2. 将U盘插入手机的充电口，在弹出对话框中选择同意DJ多多使用U盘；"/>
+                <TextView android:textColor="#666666" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="3. 在“我的”-&gt;“下载”页面点击歌曲右侧的更多按钮，选择“拷贝到U盘”；"/>
+                <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#666666" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="4. 待拷贝完成后，在“我的”-&gt;“下载”页面点击“结束拷贝”按钮，在系统中安全移除U盘，就可以使用U盘听歌啦。"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <include android:id="@+id/state_loading" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+    <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+</RelativeLayout>

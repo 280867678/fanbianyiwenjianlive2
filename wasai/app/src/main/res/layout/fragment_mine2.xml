@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.p025v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/gray_f5f5f5" android:fitsSystemWindows="true" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="300dp">
+            <RelativeLayout android:id="@+id/modify_btn" android:background="@drawable/bg_main" android:layout_width="match_parent" android:layout_height="269dp">
+                <ImageView android:id="@+id/video_chat_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:layout_marginRight="14dp" android:src="@drawable/selector_bother_checked_background" android:layout_alignParentRight="true"/>
+                <FrameLayout android:id="@+id/fl_head_iv" android:layout_width="wrap_content" android:layout_height="80dp" android:layout_marginTop="70dp" android:layout_centerHorizontal="true">
+                    <ImageView android:layout_gravity="bottom" android:id="@+id/head_iv" android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/default_head"/>
+                    <ImageView android:id="@+id/vip_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/mine_vip"/>
+                </FrameLayout>
+                <TextView android:textSize="22sp" android:textStyle="bold" android:textColor="@color/white" android:id="@+id/nick_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="芮娴学妹" android:layout_below="@+id/fl_head_iv" android:layout_centerHorizontal="true"/>
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:id="@+id/id_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="哇塞 ID:13183139" android:layout_below="@+id/nick_name_tv" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+            <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:background="@drawable/bg_item_send_all" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_marginRight="14dp">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/btn_follow_ll" android:paddingTop="12dp" android:paddingBottom="12dp" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="@color/black" android:id="@+id/tv_follow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="关注"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/btn_fans_ll" android:paddingTop="12dp" android:paddingBottom="12dp" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="@color/black" android:id="@+id/tv_fans" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="粉丝"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/btn_visitor_ll" android:paddingTop="12dp" android:paddingBottom="12dp" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="@color/black" android:id="@+id/tv_visitor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="访客"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/btn_footprint_ll" android:paddingTop="12dp" android:paddingBottom="12dp" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="@color/black" android:id="@+id/tv_footprint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="密友"/>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="25dp">
+            <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:gravity="center" android:id="@+id/verify_video_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="视频未认证" android:drawableTop="@drawable/mine_verify_video" android:drawablePadding="6dp" android:layout_weight="1"/>
+            <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:gravity="center" android:id="@+id/verify_phone_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="手机未认证" android:drawableTop="@drawable/mine_verify_phone" android:drawablePadding="6dp" android:layout_weight="1"/>
+            <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:gravity="center" android:id="@+id/verify_id_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="身份未认证" android:drawableTop="@drawable/mine_verify_id" android:drawablePadding="6dp" android:layout_weight="1"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/charge_vip_btn" android:layout_width="match_parent" android:layout_height="63dp" android:layout_marginLeft="14dp" android:layout_marginTop="12dp" android:layout_marginRight="14dp"/>
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/bg_item_send_all" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_marginTop="12dp" android:layout_marginRight="14dp">
+            <RelativeLayout android:paddingBottom="14dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/gold_ll" android:paddingLeft="14dp" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="13sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="余额："/>
+                    <com.robinhood.ticker.TickerView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/gold_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="-1dp" android:text="0" android:shadowColor="@android:color/black" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="1" android:drawableRight="@drawable/mine_arrow" android:layout_weight="1" app:ticker_animationDuration="1500" app:ticker_defaultCharacterList="1"/>
+                    <ImageView android:layout_width="6dp" android:layout_height="10dp" android:layout_marginRight="17dp" android:src="@drawable/icon_right_arrow"/>
+                </LinearLayout>
+                <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/charge_btn" android:background="@drawable/bg_send_all_btn" android:layout_width="96dp" android:layout_height="32dp" android:layout_marginTop="17dp" android:layout_marginRight="16dp" android:text="充值" android:layout_below="@+id/gold_ll" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+            <View android:background="@color/gray_f5f5f5" android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginTop="14dp" android:layout_marginBottom="14dp"/>
+            <RelativeLayout android:paddingBottom="14dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/gold_get_ll" android:paddingLeft="14dp" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="13sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="收益："/>
+                    <com.robinhood.ticker.TickerView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/gold_get_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="-1dp" android:text="0" android:shadowColor="@android:color/black" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="1" android:drawableRight="@drawable/mine_arrow" android:layout_weight="1" app:ticker_animationDuration="1500" app:ticker_defaultCharacterList="1"/>
+                    <ImageView android:layout_width="6dp" android:layout_height="10dp" android:layout_marginRight="17dp" android:src="@drawable/icon_right_arrow"/>
+                </LinearLayout>
+                <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/with_draw_btn" android:background="@drawable/bg_send_all_btn" android:layout_width="96dp" android:layout_height="32dp" android:layout_marginTop="17dp" android:layout_marginRight="16dp" android:text="提现" android:layout_below="@+id/gold_get_ll" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_item_send_all" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_marginTop="12dp" android:layout_marginRight="14dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/verify_btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_anchor" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:id="@+id/verify_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="申请女神"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/share_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_invitation" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="邀请赚钱"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/user_help" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_help" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="帮助指南"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/beauty_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_beauty" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="美颜设置"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="12dp">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/violation_cion_ll" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/violation_cion" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="违规公告"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/wx_ll" android:visibility="gone" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_wx" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="微信公众号"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/young_mode_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_young_mode" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="青少年模式"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/set_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/icon_setting" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="设置"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/kefu_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:background="@drawable/kefu" android:layout_width="40dp" android:layout_height="40dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="客服"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</android.support.p025v4.widget.NestedScrollView>

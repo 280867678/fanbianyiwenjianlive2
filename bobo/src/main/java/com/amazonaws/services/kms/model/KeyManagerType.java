@@ -1,0 +1,35 @@
+package com.amazonaws.services.kms.model;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum KeyManagerType {
+    AWS("AWS"),
+    CUSTOMER("CUSTOMER");
+    
+    private static final Map<String, KeyManagerType> enumMap = new HashMap();
+    private String value;
+
+    static {
+        enumMap.put("AWS", AWS);
+        enumMap.put("CUSTOMER", CUSTOMER);
+    }
+
+    private KeyManagerType(String str) {
+        this.value = str;
+    }
+
+    public String toString() {
+        return this.value;
+    }
+
+    public static KeyManagerType fromValue(String str) {
+        if (str == null || str.isEmpty()) {
+            throw new IllegalArgumentException("Value cannot be null or empty!");
+        } else if (enumMap.containsKey(str)) {
+            return enumMap.get(str);
+        } else {
+            throw new IllegalArgumentException("Cannot create enum from " + str + " value!");
+        }
+    }
+}

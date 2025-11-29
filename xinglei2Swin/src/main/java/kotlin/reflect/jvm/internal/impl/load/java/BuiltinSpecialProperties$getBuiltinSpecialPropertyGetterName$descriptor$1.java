@@ -1,0 +1,20 @@
+package kotlin.reflect.jvm.internal.impl.load.java;
+
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.reflect.jvm.internal.impl.descriptors.CallableMemberDescriptor;
+import org.jetbrains.annotations.NotNull;
+
+final class BuiltinSpecialProperties$getBuiltinSpecialPropertyGetterName$descriptor$1 extends Lambda implements Function1<CallableMemberDescriptor, Boolean> {
+    public static final BuiltinSpecialProperties$getBuiltinSpecialPropertyGetterName$descriptor$1 INSTANCE = new BuiltinSpecialProperties$getBuiltinSpecialPropertyGetterName$descriptor$1();
+
+    BuiltinSpecialProperties$getBuiltinSpecialPropertyGetterName$descriptor$1() {
+        super(1);
+    }
+
+    public final boolean invoke(@NotNull CallableMemberDescriptor callableMemberDescriptor) {
+        Intrinsics.checkNotNullParameter(callableMemberDescriptor, "it");
+        return BuiltinSpecialProperties.INSTANCE.hasBuiltinSpecialPropertyFqName(callableMemberDescriptor);
+    }
+}

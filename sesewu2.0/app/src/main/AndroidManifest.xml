@@ -1,0 +1,1074 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.qq.ssw6"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    android:versionCode="510"
+    android:versionName="2.0">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <application
+        android:name="com.fanchen.imovie.IMovieAppliction"
+        android:allowBackup="true"
+        android:appComponentFactory="@string/app_name"
+        android:extractNativeLibs="true"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:resizeableActivity="false"
+        android:screenOrientation="portrait"
+        android:supportsRtl="true"
+        android:theme="@style/SelfAppTheme"
+        android:usesCleartextTraffic="true">
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="2.4" />
+        <meta-data
+            android:name="android.notch_support"
+            android:value="true" />
+
+        <activity
+            android:name="com.qq.ssw.v2.splash.SplashActivityV2"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.qq.ssw.v2.main.MainActivityV2"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.videoplay.VideoDetailsActivityV2"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppThemeVideo" />
+        <activity
+            android:name="com.qq.ssw.v2.recharge.RechargeActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.main.MMMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.collection.MMCollectionDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangjiao.main.XJMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangjiao.search.XJSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangjiao.collection.XJPinDaoContentActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.novel.MMNovelActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lutube.LTMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lutube.p013av.LTAVActorVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lutube.category.LTCategoryDetailMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lutube.search.LTSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yabo.YaBoActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yabo.search.YaBoSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.aiqu.main.AiQuMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.aiqu.collection.AiQuCollectionActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.aiqu.search.AiQuSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaozhu.main.XiaoZhuMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaozhu.collection.XiaoZhuCollectionDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaozhu.search.XiaoZhuSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bale.main.BaLeMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bale.category.BLCategoryTabActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bale.search.BLSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wowo.main.WoWoMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wowo.search.WoWoSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.hongxing.main.HXMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.hongxing.search.HXSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiukui.main.QiuKuiMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiukui.search.QiuKuiSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p009hg.launch.HGLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p009hg.main.HGMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p009hg.search.HGSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p009hg.collection.HGCollectionActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.launch.KHLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.main.KHMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.collection.KHCollectionActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.label.KHLabelsActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.p011pd.KHPDActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p010kh.search.KHSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.zhibo.platform.KuaiGouZBPlatformActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.zhibo.actor.KuaiGouZhiBoActorActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lutube.launch.LTLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.fiftygrey.launch.FGLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.fiftygrey.FGMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.fiftygrey.search.FGSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.fiftygrey.style.FGStyleDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xfb.main.XFBMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xfb.search.XFBSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p016sg.main.SGMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p014mt.main.MTMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p014mt.search.MTSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.zyd.launch.ZYDLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.zyd.main.ZYDMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.zyd.category.ZYDCategoryDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.zyd.search.ZYDSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tom.launch.TomLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tom.video.TomVideosTabActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tom.search.TomSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yaojing.main.YJMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lsj.launch.LSJLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lsj.main.LSJMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lsj.video.LSJVideoMainTabActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lsj.video.LSJVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lsj.search.LSJSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.madou.launch.MDLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.madou.main.MDMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.madou.collection.MDCollectionActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.madou.search.MDSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.launch.KSLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.main.KSMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.search.KSSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p007cl.main.CLMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p007cl.video.CLVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yingtao.launch.YTLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yingtao.main.YTMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yingtao.search.YTSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.smt.launch.SMTLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.smt.main.SMTMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.smt.video.SMTVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.smt.search.SMTSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wqsq.launch.WQSQLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wqsq.main.WQSQMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wqsq.search.WQSQSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.wqsq.video.WQSQVideoActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p014mt.video.MTVideoActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.daxiaojie.main.DXJMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.ningmeng.launch.NingMengLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.ningmeng.main.NingMengMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.ningmeng.style.NingMengStyleDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.ningmeng.search.NingMengSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.avfan.launch.AVFLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.avfan.main.AVFMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.avfan.yuanchuang.AVFVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.avfan.search.AVFSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.shanque.main.ShanQueMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.shanque.video.ShanQueVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.shanque.search.ShanQueSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiyou.launch.QiYouLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiyou.main.QiYouMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiyou.video.QiYouVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.qiyou.search.QiYouSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.youshou.launch.YouShouLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.youshou.main.YouShouMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.youshou.category.YouShouCategoryDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.youshou.search.YouShouSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.riye.main.RiYeMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.riye.launch.RiYeLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.riye.category.RiYeCategoryDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.riye.search.RiYeSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.launch.XiongMaoLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.dsp.play.XiongMaoDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.dsp.video_list.XiongMaoDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.dsp.main.XiongMaoDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.dsp.search.XiongMaoDSPSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.p018av.main.XiongMaoMainTabActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.p018av.zhuanti.XiongMaoAVZhuanTiDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiongmao.p018av.search.XiongMaoAVSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tianmei_fake.launch.TianMeiFakeLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tianmei_fake.dsp.TianMeiFakeDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tianmei_fake.video.main.TianMeiFakeMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tianmei_fake.video.videolist.TianMeiFakeVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.tianmei_fake.video.search.TianMeiFakeSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.dsp.dsp_main.KSDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.dsp.videos.KSDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.dsp.play.KSDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p012ks.dsp.search.KSDSPSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lailiao.launch.LaiLiaoLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lailiao.main.LaiLiaoDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lailiao.video_list.LaiLiaoDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.lailiao.search.LaiLiaoDSPSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangyao.launch.XiangYaoLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangyao.main.XiangYaoDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangyao.video_list.XiangYaoDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangyao.video.XiangYaoDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiangyao.search.XiangYaoDSPSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.launch.ManManLuLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/BaseAppTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.main.ManManLuMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.detail.ManManLuDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.comic_reader.ComicReaderActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.comics.ManManLuComicsActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.search.ManManLuSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaohuangshu.launch.XiaoHuangShuLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaohuangshu.dsp.main.XiaoHuangShuDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaohuangshu.dsp.video_list.XiaoHuangShuDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaohuangshu.dsp.video.XiaoHuangShuDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.xiaohuangshu.dsp.search.XiaoHuangShuDSPSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.manmanlu.novel.ManManLuNovelActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.novel_reader.NovelReaderActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.launch.ReGouLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.dsp.main.ReGouDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.dsp.video_list.ReGouDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.dsp.video.ReGouDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.video.video_list.ReGouVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.video.main.ReGouGuoNeiMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.regou.video.search.ReGouSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.account.AccountActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.kefu.KeFuActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bangbangtang.main.BangBangTangMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bangbangtang.launch.BangBangTangLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.launch.KuaiGouLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.style.KuaiGouStyleListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.video.KuaiGouVideosActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.search.KuaiGouSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.p016sg.search.SGSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.daxiaojie.search.DXJSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.bale.launch.BLLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.yaojing.dsp.YJDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.migu.launch.MiGuLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.migu.main.MiGuMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.migu.search.MiGuSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.invite.InviteActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.invite.InviteResultActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.invite.BindInviteCodeActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.giftcard.GiftCardActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.invite.InviteUserListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.papa51.launch.PaPaLaunchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.papa51.main.PaPaMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.papa51.category.PaPa51CategoryTabActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.papa51.search.PaPaSearchActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.papa51.dsp.main.PaPa51DSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.dsp.main.MaoMiDSPMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.dsp.video_list.MaoMiDSPVideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.maomi.dsp.video.MaoMiDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.kuai_gou.dsp.KuaiGouDSPActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+        <activity
+            android:name="com.qq.ssw.v2.nidongde.miehuoguan.main.MieHuoGuanMainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/CommonActivityTheme" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.qq.ssw6.file.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_apk_paths" />
+        </provider>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.qq.ssw6.androidx-startup"
+            android:exported="false">
+            <meta-data
+                android:name="com.zackratos.ultimatebarx.ultimatebarx.UltimateBarXInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <activity
+            android:name="com.bifan.txtreaderlib.p001ui.HwTxtPlayActivity"
+            android:theme="@style/HwTxtFullScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+            android:value="GlideModule" />
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:directBootAware="true"
+            android:exported="false" />
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementService"
+            android:enabled="true"
+            android:exported="false" />
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+            android:enabled="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:directBootAware="true"
+            android:exported="false">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+        </service>
+
+        <provider
+            android:name="com.flurry.android.agent.FlurryContentProvider"
+            android:authorities="com.qq.ssw6.FlurryContentProvider"
+            android:exported="false" />
+        <provider
+            android:name="pl.aprilapps.easyphotopicker.EasyImageFileProvider"
+            android:authorities="com.qq.ssw6.easyphotopicker.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/easyimage_filepaths" />
+        </provider>
+
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                android:value="cct" />
+        </service>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false" />
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="com.qq.ssw6.firebaseinitprovider"
+            android:directBootAware="true"
+            android:exported="false"
+            android:initOrder="100" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+    </application>
+</manifest>

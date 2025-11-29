@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <TextView android:textSize="15sp" android:textColor="@color/black_text" android:id="@+id/see_des_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:layout_marginBottom="30dp" android:text="@string/thanks_for_you_opinion" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+        <View android:background="@color/gray_divine_color" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/blue_006bff" android:gravity="center" android:id="@+id/ok_tv" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/ok"/>
+    </LinearLayout>
+</RelativeLayout>

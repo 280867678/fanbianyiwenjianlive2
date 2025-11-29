@@ -1,0 +1,379 @@
+package com.airbnb.lottie.animation.content;
+
+import android.graphics.Path;
+import android.graphics.PointF;
+import androidx.annotation.Nullable;
+import com.airbnb.lottie.LottieDrawable;
+import com.airbnb.lottie.LottieProperty;
+import com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation;
+import com.airbnb.lottie.model.KeyPath;
+import com.airbnb.lottie.model.content.PolystarShape;
+import com.airbnb.lottie.model.content.ShapeTrimPath;
+import com.airbnb.lottie.model.layer.BaseLayer;
+import com.airbnb.lottie.utils.MiscUtils;
+import com.airbnb.lottie.utils.Utils;
+import com.airbnb.lottie.value.LottieValueCallback;
+import java.util.List;
+
+/* loaded from: classes.dex */
+public class PolystarContent implements PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
+    private static final float POLYGON_MAGIC_NUMBER = 0.25f;
+    private static final float POLYSTAR_MAGIC_NUMBER = 0.47829f;
+    @Nullable
+    private final BaseKeyframeAnimation<?, Float> innerRadiusAnimation;
+    @Nullable
+    private final BaseKeyframeAnimation<?, Float> innerRoundednessAnimation;
+    private boolean isPathValid;
+    private final LottieDrawable lottieDrawable;
+    private final String name;
+    private final BaseKeyframeAnimation<?, Float> outerRadiusAnimation;
+    private final BaseKeyframeAnimation<?, Float> outerRoundednessAnimation;
+    private final Path path = new Path();
+    private final BaseKeyframeAnimation<?, Float> pointsAnimation;
+    private final BaseKeyframeAnimation<?, PointF> positionAnimation;
+    private final BaseKeyframeAnimation<?, Float> rotationAnimation;
+    @Nullable
+    private TrimPathContent trimPath;
+    private final PolystarShape.Type type;
+
+    public PolystarContent(LottieDrawable lottieDrawable, BaseLayer baseLayer, PolystarShape polystarShape) {
+        this.lottieDrawable = lottieDrawable;
+        this.name = polystarShape.getName();
+        this.type = polystarShape.getType();
+        this.pointsAnimation = polystarShape.getPoints().createAnimation();
+        this.positionAnimation = polystarShape.getPosition().createAnimation();
+        this.rotationAnimation = polystarShape.getRotation().createAnimation();
+        this.outerRadiusAnimation = polystarShape.getOuterRadius().createAnimation();
+        this.outerRoundednessAnimation = polystarShape.getOuterRoundedness().createAnimation();
+        if (this.type == PolystarShape.Type.Star) {
+            this.innerRadiusAnimation = polystarShape.getInnerRadius().createAnimation();
+            this.innerRoundednessAnimation = polystarShape.getInnerRoundedness().createAnimation();
+        } else {
+            this.innerRadiusAnimation = null;
+            this.innerRoundednessAnimation = null;
+        }
+        baseLayer.addAnimation(this.pointsAnimation);
+        baseLayer.addAnimation(this.positionAnimation);
+        baseLayer.addAnimation(this.rotationAnimation);
+        baseLayer.addAnimation(this.outerRadiusAnimation);
+        baseLayer.addAnimation(this.outerRoundednessAnimation);
+        if (this.type == PolystarShape.Type.Star) {
+            baseLayer.addAnimation(this.innerRadiusAnimation);
+            baseLayer.addAnimation(this.innerRoundednessAnimation);
+        }
+        this.pointsAnimation.addUpdateListener(this);
+        this.positionAnimation.addUpdateListener(this);
+        this.rotationAnimation.addUpdateListener(this);
+        this.outerRadiusAnimation.addUpdateListener(this);
+        this.outerRoundednessAnimation.addUpdateListener(this);
+        if (this.type == PolystarShape.Type.Star) {
+            this.innerRadiusAnimation.addUpdateListener(this);
+            this.innerRoundednessAnimation.addUpdateListener(this);
+        }
+    }
+
+    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    public void onValueChanged() {
+        invalidate();
+    }
+
+    private void invalidate() {
+        this.isPathValid = false;
+        this.lottieDrawable.invalidateSelf();
+    }
+
+    @Override // com.airbnb.lottie.animation.content.Content
+    public void setContents(List<Content> list, List<Content> list2) {
+        for (int i = 0; i < list.size(); i++) {
+            Content content = list.get(i);
+            if (content instanceof TrimPathContent) {
+                TrimPathContent trimPathContent = (TrimPathContent) content;
+                if (trimPathContent.getType() == ShapeTrimPath.Type.Simultaneously) {
+                    this.trimPath = trimPathContent;
+                    this.trimPath.addListener(this);
+                }
+            }
+        }
+    }
+
+    @Override // com.airbnb.lottie.animation.content.PathContent
+    public Path getPath() {
+        if (this.isPathValid) {
+            return this.path;
+        }
+        this.path.reset();
+        int i = C08581.$SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type[this.type.ordinal()];
+        if (i == 1) {
+            createStarPath();
+        } else if (i == 2) {
+            createPolygonPath();
+        }
+        this.path.close();
+        Utils.applyTrimPathIfNeeded(this.path, this.trimPath);
+        this.isPathValid = true;
+        return this.path;
+    }
+
+    /* renamed from: com.airbnb.lottie.animation.content.PolystarContent$1 */
+    /* loaded from: classes.dex */
+    static /* synthetic */ class C08581 {
+        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type = new int[PolystarShape.Type.values().length];
+
+        static {
+            try {
+                $SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type[PolystarShape.Type.Star.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                $SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type[PolystarShape.Type.Polygon.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+        }
+    }
+
+    @Override // com.airbnb.lottie.animation.content.Content
+    public String getName() {
+        return this.name;
+    }
+
+    private void createStarPath() {
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation;
+        double d;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        double d2;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        float floatValue = this.pointsAnimation.getValue().floatValue();
+        double radians = Math.toRadians((this.rotationAnimation == null ? 0.0d : baseKeyframeAnimation.getValue().floatValue()) - 90.0d);
+        double d3 = floatValue;
+        Double.isNaN(d3);
+        float f10 = (float) (6.283185307179586d / d3);
+        float f11 = f10 / 2.0f;
+        float f12 = floatValue - ((int) floatValue);
+        if (f12 != 0.0f) {
+            double d4 = (1.0f - f12) * f11;
+            Double.isNaN(d4);
+            radians += d4;
+        }
+        float floatValue2 = this.outerRadiusAnimation.getValue().floatValue();
+        float floatValue3 = this.innerRadiusAnimation.getValue().floatValue();
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation2 = this.innerRoundednessAnimation;
+        float floatValue4 = baseKeyframeAnimation2 != null ? baseKeyframeAnimation2.getValue().floatValue() / 100.0f : 0.0f;
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation3 = this.outerRoundednessAnimation;
+        float floatValue5 = baseKeyframeAnimation3 != null ? baseKeyframeAnimation3.getValue().floatValue() / 100.0f : 0.0f;
+        if (f12 != 0.0f) {
+            float f13 = ((floatValue2 - floatValue3) * f12) + floatValue3;
+            double d5 = f13;
+            double cos = Math.cos(radians);
+            Double.isNaN(d5);
+            d = d3;
+            float f14 = (float) (d5 * cos);
+            double sin = Math.sin(radians);
+            Double.isNaN(d5);
+            float f15 = (float) (d5 * sin);
+            this.path.moveTo(f14, f15);
+            double d6 = (f10 * f12) / 2.0f;
+            Double.isNaN(d6);
+            d2 = radians + d6;
+            f3 = f14;
+            f = f13;
+            f5 = floatValue2;
+            f2 = f15;
+            f4 = f11;
+        } else {
+            d = d3;
+            f5 = floatValue2;
+            double d7 = f5;
+            double cos2 = Math.cos(radians);
+            Double.isNaN(d7);
+            f4 = f11;
+            f3 = (float) (d7 * cos2);
+            double sin2 = Math.sin(radians);
+            Double.isNaN(d7);
+            f2 = (float) (d7 * sin2);
+            this.path.moveTo(f3, f2);
+            double d8 = f4;
+            Double.isNaN(d8);
+            d2 = radians + d8;
+            f = 0.0f;
+        }
+        double ceil = Math.ceil(d) * 2.0d;
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            double d9 = i;
+            if (d9 < ceil) {
+                float f16 = z ? f5 : floatValue3;
+                if (f == 0.0f || d9 != ceil - 2.0d) {
+                    f8 = f16;
+                    f6 = f4;
+                } else {
+                    f6 = (f10 * f12) / 2.0f;
+                    f8 = f16;
+                }
+                if (f == 0.0f || d9 != ceil - 1.0d) {
+                    f10 = f10;
+                    f7 = f5;
+                } else {
+                    f10 = f10;
+                    f7 = f5;
+                    f8 = f;
+                }
+                double d10 = f8;
+                double cos3 = Math.cos(d2);
+                Double.isNaN(d10);
+                float f17 = (float) (d10 * cos3);
+                double sin3 = Math.sin(d2);
+                Double.isNaN(d10);
+                float f18 = (float) (d10 * sin3);
+                if (floatValue4 == 0.0f && floatValue5 == 0.0f) {
+                    this.path.lineTo(f17, f18);
+                    f2 = f18;
+                    f4 = f4;
+                    floatValue3 = floatValue3;
+                    floatValue4 = floatValue4;
+                    floatValue5 = floatValue5;
+                    f9 = f6;
+                } else {
+                    f4 = f4;
+                    floatValue3 = floatValue3;
+                    floatValue4 = floatValue4;
+                    double atan2 = (float) (Math.atan2(f2, f3) - 1.5707963267948966d);
+                    float cos4 = (float) Math.cos(atan2);
+                    float sin4 = (float) Math.sin(atan2);
+                    floatValue5 = floatValue5;
+                    f2 = f18;
+                    double atan22 = (float) (Math.atan2(f18, f17) - 1.5707963267948966d);
+                    float cos5 = (float) Math.cos(atan22);
+                    float sin5 = (float) Math.sin(atan22);
+                    float f19 = z ? floatValue4 : floatValue5;
+                    float f20 = z ? floatValue5 : floatValue4;
+                    float f21 = z ? floatValue3 : f7;
+                    float f22 = z ? f7 : floatValue3;
+                    float f23 = f21 * f19 * POLYSTAR_MAGIC_NUMBER;
+                    float f24 = cos4 * f23;
+                    float f25 = f23 * sin4;
+                    float f26 = f22 * f20 * POLYSTAR_MAGIC_NUMBER;
+                    float f27 = cos5 * f26;
+                    float f28 = f26 * sin5;
+                    if (f12 != 0.0f) {
+                        if (i == 0) {
+                            f24 *= f12;
+                            f25 *= f12;
+                        } else if (d9 == ceil - 1.0d) {
+                            f27 *= f12;
+                            f28 *= f12;
+                        }
+                    }
+                    this.path.cubicTo(f3 - f24, f2 - f25, f17 + f27, f2 + f28, f17, f2);
+                    f9 = f6;
+                }
+                double d11 = f9;
+                Double.isNaN(d11);
+                d2 += d11;
+                z = !z;
+                i++;
+                f3 = f17;
+                f5 = f7;
+            } else {
+                PointF value = this.positionAnimation.getValue();
+                this.path.offset(value.x, value.y);
+                this.path.close();
+                return;
+            }
+        }
+    }
+
+    private void createPolygonPath() {
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation;
+        double d;
+        double d2;
+        int i;
+        int floor = (int) Math.floor(this.pointsAnimation.getValue().floatValue());
+        double radians = Math.toRadians((this.rotationAnimation == null ? 0.0d : baseKeyframeAnimation.getValue().floatValue()) - 90.0d);
+        double d3 = floor;
+        Double.isNaN(d3);
+        float floatValue = this.outerRoundednessAnimation.getValue().floatValue() / 100.0f;
+        float floatValue2 = this.outerRadiusAnimation.getValue().floatValue();
+        double d4 = floatValue2;
+        double cos = Math.cos(radians);
+        Double.isNaN(d4);
+        float f = (float) (cos * d4);
+        double sin = Math.sin(radians);
+        Double.isNaN(d4);
+        float f2 = (float) (sin * d4);
+        this.path.moveTo(f, f2);
+        double d5 = (float) (6.283185307179586d / d3);
+        Double.isNaN(d5);
+        double d6 = radians + d5;
+        double ceil = Math.ceil(d3);
+        int i2 = 0;
+        while (i2 < ceil) {
+            double cos2 = Math.cos(d6);
+            Double.isNaN(d4);
+            float f3 = (float) (cos2 * d4);
+            double sin2 = Math.sin(d6);
+            Double.isNaN(d4);
+            float f4 = (float) (d4 * sin2);
+            if (floatValue != 0.0f) {
+                d4 = d4;
+                i = i2;
+                d2 = d6;
+                double atan2 = (float) (Math.atan2(f2, f) - 1.5707963267948966d);
+                float cos3 = (float) Math.cos(atan2);
+                d = d5;
+                double atan22 = (float) (Math.atan2(f4, f3) - 1.5707963267948966d);
+                float f5 = floatValue2 * floatValue * POLYGON_MAGIC_NUMBER;
+                this.path.cubicTo(f - (cos3 * f5), f2 - (((float) Math.sin(atan2)) * f5), f3 + (((float) Math.cos(atan22)) * f5), f4 + (f5 * ((float) Math.sin(atan22))), f3, f4);
+            } else {
+                d2 = d6;
+                d4 = d4;
+                d = d5;
+                i = i2;
+                this.path.lineTo(f3, f4);
+            }
+            Double.isNaN(d);
+            d6 = d2 + d;
+            i2 = i + 1;
+            f2 = f4;
+            f = f3;
+            ceil = ceil;
+            d5 = d;
+        }
+        PointF value = this.positionAnimation.getValue();
+        this.path.offset(value.x, value.y);
+        this.path.close();
+    }
+
+    @Override // com.airbnb.lottie.model.KeyPathElement
+    public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
+        MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
+    }
+
+    @Override // com.airbnb.lottie.model.KeyPathElement
+    public <T> void addValueCallback(T t, @Nullable LottieValueCallback<T> lottieValueCallback) {
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation;
+        BaseKeyframeAnimation<?, Float> baseKeyframeAnimation2;
+        if (t == LottieProperty.POLYSTAR_POINTS) {
+            this.pointsAnimation.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POLYSTAR_ROTATION) {
+            this.rotationAnimation.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POSITION) {
+            this.positionAnimation.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POLYSTAR_INNER_RADIUS && (baseKeyframeAnimation2 = this.innerRadiusAnimation) != null) {
+            baseKeyframeAnimation2.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POLYSTAR_OUTER_RADIUS) {
+            this.outerRadiusAnimation.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POLYSTAR_INNER_ROUNDEDNESS && (baseKeyframeAnimation = this.innerRoundednessAnimation) != null) {
+            baseKeyframeAnimation.setValueCallback(lottieValueCallback);
+        } else if (t == LottieProperty.POLYSTAR_OUTER_ROUNDEDNESS) {
+            this.outerRoundednessAnimation.setValueCallback(lottieValueCallback);
+        }
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/shape_chapter_msg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="20dp" android:layout_centerInParent="true">
+        <TextView android:textSize="@dimen/s_dp_15" android:textColor="@color/color_withe" android:ellipsize="end" android:id="@+id/chapter_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"/>
+        <TextView android:textSize="@dimen/s_dp_12" android:textColor="#99cdcbcb" android:ellipsize="end" android:gravity="right" android:id="@+id/chapter_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/s_dp_5" android:text="@string/zero_percent" android:maxLines="1"/>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</RelativeLayout>

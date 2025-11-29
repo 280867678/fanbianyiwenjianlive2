@@ -1,0 +1,35 @@
+package net.vidageek.mirror.reflect;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Field;
+import net.vidageek.mirror.provider.ReflectionProvider;
+import net.vidageek.mirror.provider.java.PureJavaFieldGenericTypeAccessor;
+import net.vidageek.mirror.reflect.dsl.FieldHandler;
+import net.vidageek.mirror.reflect.dsl.MemberHandler;
+import net.vidageek.mirror.reflect.dsl.ParameterizedElementHandler;
+
+public class DefaultFieldHandler implements FieldHandler {
+    private final Field field;
+    private MemberHandler memberHandler;
+    private final ReflectionProvider provider;
+
+    public DefaultFieldHandler(ReflectionProvider reflectionProvider, Field field2) {
+        if (field2 != null) {
+            this.provider = reflectionProvider;
+            this.field = field2;
+            this.memberHandler = new DefaultMemberHandler(reflectionProvider, field2);
+            return;
+        }
+        throw new IllegalArgumentException("Argument field cannot be null.");
+    }
+
+    @Override // net.vidageek.mirror.reflect.dsl.FieldHandler
+    public <T extends Annotation> T annotation(Class<T> cls) {
+        return (T) this.memberHandler.annotation(cls);
+    }
+
+    @Override // net.vidageek.mirror.reflect.dsl.FieldHandler
+    public ParameterizedElementHandler genericType() {
+        return new DefaultParameterizedElementHandler(this.provider, new PureJavaFieldGenericTypeAccessor(this.field));
+    }
+}

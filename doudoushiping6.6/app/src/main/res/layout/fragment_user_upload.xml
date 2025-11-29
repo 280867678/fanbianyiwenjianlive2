@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_buttons" android:background="@drawable/shape_4_form_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:layout_marginLeft="@dimen/dp_12" android:layout_marginRight="@dimen/dp_12" android:layout_marginBottom="@dimen/dimen_8">
+        <TextView android:textColor="@color/dd_title" android:gravity="center" android:id="@+id/tv_long_video" android:background="@drawable/shape_4_label_bg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dp_4" android:layout_marginBottom="@dimen/dp_4" android:text="@string/long_video" android:layout_weight="1" style="@style/subtitle3"/>
+        <TextView android:gravity="center" android:id="@+id/tv_short_video" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_4" android:layout_marginBottom="@dimen/dp_4" android:text="@string/short_video" android:layout_weight="1" style="@style/subtitle3"/>
+        <TextView android:gravity="center" android:id="@+id/tv_gif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_4" android:layout_marginRight="@dimen/dp_4" android:layout_marginBottom="@dimen/dp_4" android:text="@string/gif" android:layout_weight="1" style="@style/subtitle3"/>
+        <TextView android:gravity="center" android:id="@+id/tv_short_article" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_4" android:layout_marginRight="@dimen/dp_4" android:layout_marginBottom="@dimen/dp_4" android:text="@string/txt_short_article" android:layout_weight="1" style="@style/subtitle3"/>
+    </LinearLayout>
+    <include layout="@layout/recyclerview_layout"/>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#fff" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+    <com.google.android.material.tabs.TabLayout android:layout_gravity="center" android:id="@+id/tabLayout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="46dp" app:tabIndicatorColor="@color/colorAccent" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="@color/colorAccent" app:tabTextColor="#333"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,148 @@
+package kotlinx.coroutines.flow;
+
+import androidx.exifinterface.media.ExifInterface;
+import kotlin.Metadata;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlinx.coroutines.flow.r;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* compiled from: Collect.kt */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u00003\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0004*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u0019\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00028\u0000H\u0096@ø\u0001\u0000¢\u0006\u0002\u0010\u0005\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006\u0006¸\u0006\u0007"}, d2 = {"kotlinx/coroutines/flow/FlowKt__CollectKt$collect$3", "Lkotlinx/coroutines/flow/FlowCollector;", "emit", "", "value", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core", "kotlinx/coroutines/flow/FlowKt__LimitKt$$special$$inlined$collect$4"}, k = 1, mv = {1, 1, 15})
+/* loaded from: classes2.dex */
+public final class FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1 implements f<T> {
+
+    /* renamed from: a  reason: collision with root package name */
+    final /* synthetic */ f f9919a;
+
+    /* renamed from: b  reason: collision with root package name */
+    final /* synthetic */ r.d f9920b;
+
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u00006\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u00022\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005H\u0096@¨\u0006\b"}, d2 = {"emit", "", ExifInterface.d5, "value", "continuation", "Lkotlin/coroutines/Continuation;", "", "kotlinx/coroutines/flow/FlowKt__CollectKt$collect$3$emit$1", "kotlinx/coroutines/flow/FlowKt__LimitKt$$special$$inlined$collect$4$1"}, k = 3, mv = {1, 1, 15})
+    /* renamed from: kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1$1  reason: invalid class name */
+    /* loaded from: classes2.dex */
+    public static final class AnonymousClass1 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        int label;
+        /* synthetic */ Object result;
+
+        public AnonymousClass1(Continuation continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Nullable
+        public final Object invokeSuspend(@NotNull Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1.this.a(null, this);
+        }
+    }
+
+    public FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1(f fVar, r.d dVar) {
+        this.f9919a = fVar;
+        this.f9920b = dVar;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0089  */
+    @Override // kotlinx.coroutines.flow.f
+    @org.jetbrains.annotations.Nullable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public java.lang.Object a(java.lang.Object r7, @org.jetbrains.annotations.NotNull kotlin.coroutines.Continuation r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1.AnonymousClass1
+            if (r0 == 0) goto L_0x0013
+            r0 = r8
+            kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1$1 r0 = (kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1.AnonymousClass1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r3 = r1 & r2
+            if (r3 == 0) goto L_0x0013
+            int r1 = r1 - r2
+            r0.label = r1
+            goto L_0x0018
+        L_0x0013:
+            kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1$1 r0 = new kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1$1
+            r0.<init>(r8)
+        L_0x0018:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L_0x0050
+            if (r2 == r4) goto L_0x0040
+            if (r2 != r3) goto L_0x0038
+            java.lang.Object r7 = r0.L$3
+            java.lang.Object r7 = r0.L$2
+            kotlin.coroutines.Continuation r7 = (kotlin.coroutines.Continuation) r7
+            java.lang.Object r7 = r0.L$1
+            java.lang.Object r7 = r0.L$0
+            kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1 r7 = (kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1) r7
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L_0x0086
+        L_0x0038:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L_0x0040:
+            java.lang.Object r7 = r0.L$3
+            java.lang.Object r2 = r0.L$2
+            kotlin.coroutines.Continuation r2 = (kotlin.coroutines.Continuation) r2
+            java.lang.Object r4 = r0.L$1
+            java.lang.Object r5 = r0.L$0
+            kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1 r5 = (kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L_0x006b
+        L_0x0050:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.flow.r$d r8 = r6.f9920b
+            kotlin.jvm.functions.Function2 r8 = r8.f10139b
+            r0.L$0 = r6
+            r0.L$1 = r7
+            r0.L$2 = r0
+            r0.L$3 = r7
+            r0.label = r4
+            java.lang.Object r8 = r8.invoke(r7, r0)
+            if (r8 != r1) goto L_0x0068
+            return r1
+        L_0x0068:
+            r5 = r6
+            r4 = r7
+            r2 = r0
+        L_0x006b:
+            java.lang.Boolean r8 = (java.lang.Boolean) r8
+            boolean r8 = r8.booleanValue()
+            if (r8 == 0) goto L_0x0089
+            kotlinx.coroutines.flow.f r8 = r5.f9919a
+            r0.L$0 = r5
+            r0.L$1 = r4
+            r0.L$2 = r2
+            r0.L$3 = r7
+            r0.label = r3
+            java.lang.Object r7 = r8.a(r7, r0)
+            if (r7 != r1) goto L_0x0086
+            return r1
+        L_0x0086:
+            kotlin.Unit r7 = kotlin.Unit.INSTANCE
+            return r7
+        L_0x0089:
+            kotlinx.coroutines.flow.internal.AbortFlowException r7 = new kotlinx.coroutines.flow.internal.AbortFlowException
+            r7.<init>()
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__LimitKt$takeWhile$$inlined$unsafeFlow$1$lambda$1.a(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/complain_background" android:layout_width="81dp" android:layout_height="81dp">
+    <TextView android:textSize="14sp" android:textColor="@color/black_text" android:gravity="center_horizontal" android:id="@+id/report_tv" android:paddingTop="7dp" android:paddingBottom="7dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report" android:layout_alignParentBottom="true"/>
+    <View android:id="@+id/line_v" android:visibility="gone" android:layout_above="@+id/report_tv" style="@style/HorizontalDivideLine"/>
+    <TextView android:textSize="14sp" android:textColor="@color/black_text" android:gravity="center_horizontal" android:id="@+id/complain_tv" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/complain" android:layout_above="@+id/line_v"/>
+</LinearLayout>

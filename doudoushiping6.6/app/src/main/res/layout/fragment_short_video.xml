@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_short_video_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.one.cucumber.p292ui.video.CustomScrollViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

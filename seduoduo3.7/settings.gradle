@@ -1,0 +1,2 @@
+include ':app'
+rootProject.name = '色多多3.7'

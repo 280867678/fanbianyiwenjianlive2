@@ -1,0 +1,29 @@
+package com.seven.movie.home.di.module;
+
+import com.seven.movie.home.mvp.contract.NewerHomeContract$View;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+
+public final class NewerHomeModule_ProvideNewerHomeViewFactory implements Factory<NewerHomeContract$View> {
+    private final NewerHomeModule module;
+
+    public NewerHomeModule_ProvideNewerHomeViewFactory(NewerHomeModule newerHomeModule) {
+        this.module = newerHomeModule;
+    }
+
+    public NewerHomeContract$View get() {
+        return provideInstance(this.module);
+    }
+
+    public static NewerHomeContract$View provideInstance(NewerHomeModule newerHomeModule) {
+        return proxyProvideNewerHomeView(newerHomeModule);
+    }
+
+    public static NewerHomeModule_ProvideNewerHomeViewFactory create(NewerHomeModule newerHomeModule) {
+        return new NewerHomeModule_ProvideNewerHomeViewFactory(newerHomeModule);
+    }
+
+    public static NewerHomeContract$View proxyProvideNewerHomeView(NewerHomeModule newerHomeModule) {
+        return (NewerHomeContract$View) Preconditions.checkNotNull(newerHomeModule.provideNewerHomeView(), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

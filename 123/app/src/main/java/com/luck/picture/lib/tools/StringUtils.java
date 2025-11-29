@@ -1,0 +1,68 @@
+package com.luck.picture.lib.tools;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.style.RelativeSizeSpan;
+import android.widget.TextView;
+import com.luck.picture.lib.R;
+import com.luck.picture.lib.config.PictureMimeType;
+import java.util.regex.Pattern;
+
+/* loaded from: classes6.dex */
+public class StringUtils {
+    public static void tempTextFont(TextView textView, int i) {
+        String str;
+        String trim = textView.getText().toString().trim();
+        if (i == PictureMimeType.ofAudio()) {
+            str = textView.getContext().getString(R.string.picture_empty_audio_title);
+        } else {
+            str = textView.getContext().getString(R.string.picture_empty_title);
+        }
+        String str2 = str + trim;
+        SpannableString spannableString = new SpannableString(str2);
+        spannableString.setSpan(new RelativeSizeSpan(0.8f), str.length(), str2.length(), 33);
+        textView.setText(spannableString);
+    }
+
+    public static int stringToInt(String str) {
+        if (Pattern.compile("^[-\\+]?[\\d]+$").matcher(str).matches()) {
+            return Integer.valueOf(str).intValue();
+        }
+        return 0;
+    }
+
+    @SuppressLint({"StringFormatMatches"})
+    public static String getMsg(Context context, String str, int i) {
+        return PictureMimeType.isHasVideo(str) ? context.getString(R.string.picture_message_video_max_num, Integer.valueOf(i)) : PictureMimeType.isHasAudio(str) ? context.getString(R.string.picture_message_audio_max_num, Integer.valueOf(i)) : context.getString(R.string.picture_message_max_num, Integer.valueOf(i));
+    }
+
+    public static String rename(String str) {
+        String substring = str.substring(0, str.lastIndexOf("."));
+        String substring2 = str.substring(str.lastIndexOf("."));
+        return substring + "_" + DateUtils.getCreateFileName() + substring2;
+    }
+
+    public static String renameSuffix(String str, String str2) {
+        String substring = str.substring(0, str.lastIndexOf("."));
+        return substring + str2;
+    }
+
+    public static String getEncryptionValue(String str, int i, int i2) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(str);
+        sb.append("_");
+        sb.append(i);
+        sb.append("x");
+        sb.append(i2);
+        return ValueOf.toString(Integer.valueOf(Math.abs(hash(Integer.valueOf(sb.hashCode())))));
+    }
+
+    public static final int hash(Object obj) {
+        if (obj == null) {
+            return 0;
+        }
+        int hashCode = obj.hashCode();
+        return hashCode ^ (hashCode >>> 16);
+    }
+}

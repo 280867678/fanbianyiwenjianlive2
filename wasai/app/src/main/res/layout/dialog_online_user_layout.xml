@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="420dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="47dp">
+            <FrameLayout android:id="@+id/total_fl" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="15dp">
+                <TextView android:textSize="15sp" android:textColor="@color/gray_868686" android:layout_gravity="center" android:id="@+id/total_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_send"/>
+                <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/black_333333" android:layout_gravity="center" android:id="@+id/total_big_tv" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_send"/>
+                <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/total_v" android:background="@drawable/shape_home_indicator_back" android:visibility="visible" android:layout_width="20dp" android:layout_height="3dp"/>
+            </FrameLayout>
+            <FrameLayout android:id="@+id/online_fl" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="45dp">
+                <TextView android:textSize="15sp" android:textColor="@color/gray_868686" android:layout_gravity="center" android:id="@+id/online_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/online_user_one"/>
+                <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/black_333333" android:layout_gravity="center" android:id="@+id/online_big_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/online_user_one"/>
+                <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/online_v" android:background="@drawable/shape_home_indicator_back" android:visibility="gone" android:layout_width="20dp" android:layout_height="3dp"/>
+            </FrameLayout>
+        </LinearLayout>
+        <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <android.support.p025v4.view.ViewPager android:id="@+id/content_vp" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </LinearLayout>
+</LinearLayout>

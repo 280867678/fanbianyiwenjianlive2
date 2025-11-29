@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:gravity="right" android:id="@+id/tv_photo_picker_preview_choose" android:paddingLeft="@dimen/jccore_bga_pp_size_level2" android:paddingRight="@dimen/jccore_bga_pp_size_level2" android:clickable="true" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="8dp" android:minWidth="80dp" android:singleLine="true" android:drawableRight="@drawable/jccore_checkbox_selected" android:layout_alignParentRight="true" style="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle"/>
+</RelativeLayout>

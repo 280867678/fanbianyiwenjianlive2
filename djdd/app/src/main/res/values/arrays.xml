@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="clock_exit">
+        <item>关闭定时退出</item>
+        <item>10分钟后退出</item>
+        <item>20分钟后退出</item>
+        <item>30分钟后退出</item>
+        <item>45分钟后退出</item>
+        <item>60分钟后退出</item>
+        <item>90分钟后退出</item>
+        <item>2小时后退出</item>
+        <item>3小时后退出</item>
+    </array>
+    <array name="user_sex">
+        <item>男生榜</item>
+        <item>女生榜</item>
+    </array>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="51dp">
+    <LinearLayout android:orientation="horizontal" android:background="?attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_icon" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="12dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/text_title" android:layout_gravity="center" android:id="@+id/tv_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_weight="1"/>
+        <View android:layout_gravity="center" android:id="@+id/v_red_point" android:background="@drawable/message_red_bg" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginRight="9dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/text_9f" android:layout_gravity="center" android:id="@+id/tv_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8dp"/>
+        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp" android:src="@mipmap/common_arrow_12_gray"/>
+    </LinearLayout>
+    <View android:id="@+id/view_line" android:background="@color/underline" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginLeft="44dp" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

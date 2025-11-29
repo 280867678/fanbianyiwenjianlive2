@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="236dp">
+    <ImageView android:id="@+id/topic" android:layout_width="match_parent" android:layout_height="120dp" android:src="@mipmap/mt_base_btn_collection_bg" android:scaleType="fitXY"/>
+    <ImageView android:id="@+id/novel" android:layout_width="174dp" android:layout_height="86dp" android:layout_marginTop="140dp" android:src="@mipmap/mt_base_btn_fiction_bg" android:scaleType="centerCrop"/>
+    <ImageView android:layout_gravity="end" android:id="@+id/actor" android:layout_width="174dp" android:layout_height="86dp" android:layout_marginTop="140dp" android:src="@mipmap/mt_base_btn_actress_bg" android:scaleType="fitXY"/>
+</FrameLayout>

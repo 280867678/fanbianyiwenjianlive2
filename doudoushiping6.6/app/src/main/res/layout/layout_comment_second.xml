@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_details_title" android:layout_centerHorizontal="true" android:layout_centerVertical="true" style="@style/title1"/>
+        <ImageButton android:id="@+id/image_dialog_detail_close" android:background="@drawable/common_icon_close_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:srlEnableFooterFollowWhenLoadFinished="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_comment" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_input" android:background="@color/dd_label" android:paddingTop="@dimen/dp_6" android:paddingBottom="@dimen/dp_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10">
+        <TextView android:textColorHint="@color/dd_desc" android:id="@+id/tv_input" android:background="@drawable/shape_30_background" android:padding="@dimen/dp_10" android:layout_width="0dp" android:layout_height="wrap_content" android:hint="@string/txt_input" android:layout_weight="1" style="@style/subtitle2"/>
+        <TextView android:textColorHint="@color/dd_desc" android:id="@+id/tv_commit" android:background="@drawable/shape_30_background" android:paddingTop="@dimen/dp_10" android:paddingBottom="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="@string/comment_details_dialog_btntext" android:paddingStart="@dimen/dp_20" android:paddingEnd="@dimen/dp_20" android:layout_marginStart="@dimen/dp_10" style="@style/subtitle2"/>
+    </LinearLayout>
+</LinearLayout>

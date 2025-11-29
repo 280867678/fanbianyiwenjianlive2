@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_main" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="bottom" android:orientation="vertical" android:id="@+id/ll_wait" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ProgressBar android:padding="10dp" android:layout_width="50dp" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_status_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20"/>
+        <TextView android:gravity="center" android:id="@+id/tv_content" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_5" android:drawablePadding="16dp" style="@style/title3"/>
+        <TextView android:gravity="center" android:id="@+id/tv_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="重新加载" style="@style/subtitle3"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/fl_no_data" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

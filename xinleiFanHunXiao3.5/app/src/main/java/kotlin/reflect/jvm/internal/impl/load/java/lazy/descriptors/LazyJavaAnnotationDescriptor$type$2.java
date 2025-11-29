@@ -1,0 +1,62 @@
+package kotlin.reflect.jvm.internal.impl.load.java.lazy.descriptors;
+
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.reflect.jvm.internal.impl.builtins.jvm.JavaToKotlinClassMap;
+import kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor;
+import kotlin.reflect.jvm.internal.impl.load.java.lazy.LazyJavaResolverContext;
+import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaAnnotation;
+import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaClass;
+import kotlin.reflect.jvm.internal.impl.name.FqName;
+import kotlin.reflect.jvm.internal.impl.types.ErrorUtils;
+import kotlin.reflect.jvm.internal.impl.types.SimpleType;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: Access modifiers changed from: package-private */
+/* loaded from: classes12.dex */
+public final class LazyJavaAnnotationDescriptor$type$2 extends Lambda implements Function0<SimpleType> {
+    final /* synthetic */ LazyJavaAnnotationDescriptor this$0;
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public LazyJavaAnnotationDescriptor$type$2(LazyJavaAnnotationDescriptor lazyJavaAnnotationDescriptor) {
+        super(0);
+        this.this$0 = lazyJavaAnnotationDescriptor;
+    }
+
+    @Override // kotlin.jvm.functions.Function0
+    @NotNull
+    public final SimpleType invoke() {
+        JavaAnnotation javaAnnotation;
+        LazyJavaResolverContext lazyJavaResolverContext;
+        JavaAnnotation javaAnnotation2;
+        LazyJavaResolverContext lazyJavaResolverContext2;
+        FqName fqName = this.this$0.getFqName();
+        if (fqName != null) {
+            Intrinsics.checkNotNullExpressionValue(fqName, "fqName ?: return@createL…fqName: $javaAnnotation\")");
+            JavaToKotlinClassMap javaToKotlinClassMap = JavaToKotlinClassMap.INSTANCE;
+            lazyJavaResolverContext = this.this$0.f4400c;
+            ClassDescriptor mapJavaToKotlin$default = JavaToKotlinClassMap.mapJavaToKotlin$default(javaToKotlinClassMap, fqName, lazyJavaResolverContext.getModule().getBuiltIns(), null, 4, null);
+            if (mapJavaToKotlin$default == null) {
+                javaAnnotation2 = this.this$0.javaAnnotation;
+                JavaClass resolve = javaAnnotation2.resolve();
+                if (resolve != null) {
+                    lazyJavaResolverContext2 = this.this$0.f4400c;
+                    mapJavaToKotlin$default = lazyJavaResolverContext2.getComponents().getModuleClassResolver().resolveClass(resolve);
+                } else {
+                    mapJavaToKotlin$default = null;
+                }
+            }
+            if (mapJavaToKotlin$default == null) {
+                mapJavaToKotlin$default = this.this$0.createTypeForMissingDependencies(fqName);
+            }
+            return mapJavaToKotlin$default.getDefaultType();
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("No fqName: ");
+        javaAnnotation = this.this$0.javaAnnotation;
+        sb.append(javaAnnotation);
+        return ErrorUtils.createErrorType(sb.toString());
+    }
+}

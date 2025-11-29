@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:focusableInTouchMode="true" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <include android:visibility="gone" layout="@layout/item_title"/>
+    <RelativeLayout android:background="@color/black" android:layout_width="match_parent" android:layout_height="30dp"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.lingrui.app.view.SampleControlVideo android:id="@+id/video_player" android:layout_width="match_parent" android:layout_height="210dp"/>
+        <LinearLayout android:gravity="center" android:id="@+id/ll_video_player" android:background="@color/black" android:visibility="visible" android:layout_width="match_parent" android:layout_height="210dp">
+            <ProgressBar android:layout_width="30dp" android:layout_height="30dp" android:indeterminateDrawable="@drawable/progressbar_style"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_video_ad" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="210dp">
+            <ImageView android:id="@+id/iv_ad_back" android:background="@mipmap/icon_back_white" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginStart="20dp"/>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="-20dp">
+                <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="您需要观看一条广告后才能播放"/>
+                <TextView android:textColor="@color/white" android:id="@+id/tv_look_ad" android:background="@drawable/ad_shape" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="观看广告" android:drawablePadding="5dp" android:drawableStart="@mipmap/icon_video_play" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_no_wifi" android:background="@color/black_40" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="150dp" android:text="@string/no_wifi" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_marginStart="10dp"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_for_screen" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="210dp">
+        <ImageView android:id="@+id/iv_screen_back" android:background="@mipmap/icon_back_white" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="20dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/tv_screen_device" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="@string/please_select_screen_device"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40dp">
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_swap_device" android:background="@mipmap/icon_swap_device" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/swap_device" android:paddingStart="40dp" android:paddingEnd="40dp"/>
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_exit_screen" android:background="@mipmap/icon_exit_screen" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/exit_screen" android:paddingStart="40dp" android:paddingEnd="40dp" android:layout_marginStart="1dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_error" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="210dp">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_error_back" android:background="@mipmap/icon_back_white" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <TextView android:textSize="16sp" android:textColor="@color/white" android:id="@+id/tv_error" android:padding="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/error" android:layout_marginEnd="15dp"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/error_tip"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_source" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/source" android:paddingStart="23dp" android:paddingEnd="23dp"/>
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_retry" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/retry" android:paddingStart="23dp" android:paddingEnd="23dp" android:layout_marginStart="10dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_video_play_error" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="210dp">
+        <ImageView android:id="@+id/iv_video_error_back" android:background="@mipmap/icon_back_white" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/tv_video_error_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_video_error" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/error" android:paddingStart="23dp" android:paddingEnd="23dp"/>
+            <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_video_retry" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/retry" android:paddingStart="23dp" android:paddingEnd="23dp" android:layout_marginStart="10dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:id="@+id/nested_scroll_view" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:paddingTop="20dp" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="15dp">
+            <TextView android:textSize="18sp" android:textColor="@color/tab_select" android:id="@+id/tv_video_name" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginEnd="15dp">
+                <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:ellipsize="end" android:id="@+id/tv_video_type" android:layout_width="0dp" android:layout_height="wrap_content" android:lines="1" android:singleLine="true" android:layout_weight="1"/>
+                <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/play_source_" android:layout_marginStart="15dp"/>
+                <ImageView android:id="@+id/iv_play_source_icon" android:layout_width="15dp" android:layout_height="15dp"/>
+                <TextView android:textSize="14sp" android:textColor="@color/play_source" android:id="@+id/tv_play_source" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="5dp" android:drawableEnd="@mipmap/icon_down_arrow" android:layout_marginStart="5dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="17dp">
+                <TextView android:textSize="12sp" android:textColor="@color/video_detail_grey" android:gravity="center" android:id="@+id/tv_introduction" android:padding="10dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/introduction" android:drawableTop="@mipmap/icon_introduction" android:drawablePadding="8dp" android:layout_weight="1"/>
+                <TextView android:textSize="12sp" android:textColor="@color/video_detail_grey" android:gravity="center" android:id="@+id/tv_push_update" android:padding="10dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/push_update" android:drawableTop="@mipmap/icon_push_update" android:drawablePadding="8dp" android:layout_weight="1"/>
+                <TextView android:textSize="12sp" android:textColor="@color/video_detail_grey" android:gravity="center" android:id="@+id/tv_collection" android:padding="10dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/collection" android:drawableTop="@mipmap/icon_collection" android:drawablePadding="8dp" android:layout_weight="1"/>
+                <TextView android:textSize="12sp" android:textColor="@color/video_detail_grey" android:gravity="center" android:id="@+id/tv_shape" android:padding="10dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/shape" android:drawableTop="@mipmap/icon_detail_shape" android:drawablePadding="8dp" android:layout_weight="1"/>
+                <TextView android:textSize="12sp" android:textColor="@color/video_detail_grey" android:gravity="center" android:id="@+id/tv_feedback" android:padding="10dp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/feedback" android:drawableTop="@mipmap/icon_feedback" android:drawablePadding="8dp" android:layout_weight="1" android:layout_marginEnd="10dp"/>
+            </LinearLayout>
+            <FrameLayout android:id="@+id/adContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginEnd="15dp">
+                <TextView android:textSize="16sp" android:textColor="@color/tab_select" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/selection" android:layout_weight="1"/>
+                <TextView android:textSize="14sp" android:textColor="@color/video_detail_grey" android:id="@+id/tv_update_selection" android:layout_width="wrap_content" android:layout_height="20dp"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/selection_recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:overScrollMode="never"/>
+            <TextView android:textSize="16sp" android:textColor="@color/tab_select" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25dp" android:text="@string/guess_you_like"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/like_recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:overScrollMode="never"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_video_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:background="@mipmap/empty_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:textSize="12sp" android:textColor="@color/tv_empty" android:id="@+id/tv_video_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"/>
+    </LinearLayout>
+</LinearLayout>

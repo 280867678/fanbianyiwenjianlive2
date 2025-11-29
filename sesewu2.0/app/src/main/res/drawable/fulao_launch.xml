@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <size android:height="320dp" android:width="180dp"/>
+            <solid android:color="#f3d3d6"/>
+        </shape>
+    </item>
+    <item android:gravity="center" android:height="356dp" android:width="270dp" android:drawable="@drawable/icon_fulao_launch"/>
+</layer-list>

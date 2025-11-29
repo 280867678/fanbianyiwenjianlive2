@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/layout_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="16sp" android:textColor="#ff727272" android:paddingLeft="24dp" android:paddingRight="24dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="订单交易充值成功，\10请对我们的服务进行评价～"/>
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/ui_shape_bg_2radius" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginLeft="24dp" android:layout_marginTop="12dp" android:layout_marginRight="24dp">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/layout_pingjia" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="12dp">
+            <ImageView android:id="@+id/iv_cai" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="25dp" android:src="@drawable/ui_chat_button_ok_normal_1"/>
+            <ImageView android:id="@+id/iv_zan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="25dp" android:src="@drawable/ui_chat_button_ok_normal"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_cairesult" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="17sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="   +1" android:drawableLeft="@drawable/ui_chat_icon_view_normal"/>
+            <TextView android:textSize="14sp" android:textColor="#727272" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="针对本次服务，我们会进行改善"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_zanresult" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="17sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="   +1" android:drawableLeft="@drawable/ui_chat_icon_view_normal_1"/>
+            <TextView android:textSize="14sp" android:textColor="#727272" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="您的“赞”是我们服务前行的动力！"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

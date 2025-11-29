@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_title_bg" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height">
+    <ImageView android:id="@+id/back" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_15" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/ic_back_brown" android:scaleType="centerInside" android:layout_alignParentLeft="true"/>
+    <TextView android:gravity="center" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_centerInParent="true" style="@style/title1"/>
+    <ImageView android:id="@+id/right_iv" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_10" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="centerInside" android:layout_alignParentRight="true"/>
+    <TextView android:gravity="center" android:id="@+id/right_txt" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_10" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="centerInside" android:layout_alignParentRight="true" style="@style/subtitle2"/>
+</RelativeLayout>

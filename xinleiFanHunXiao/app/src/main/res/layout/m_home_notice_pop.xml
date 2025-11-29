@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="312dp" android:layout_height="wrap_content">
+    <androidx.cardview.widget.CardView android:layout_gravity="center" android:layout_width="284dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/white" app:cardCornerRadius="12dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="284dp" android:layout_height="wrap_content">
+            <ImageView android:layout_width="match_parent" android:layout_height="144dp" android:src="@mipmap/pop_news_bg" android:scaleType="fitXY"/>
+            <com.seven.movie.commonres.widget.PMWebview android:id="@+id/wv_notice" android:layout_width="match_parent" android:layout_height="208dp" android:layout_marginLeft="20dp" android:layout_marginRight="20dp" android:layout_marginBottom="14dp" android:fadeScrollbars="false" android:overScrollMode="never"/>
+            <View android:id="@+id/v_notice_no_button" android:visibility="gone" android:layout_width="1dp" android:layout_height="24dp"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_notice_has_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="20dp" android:layout_marginBottom="14dp">
+                <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_white_16_regular" android:gravity="center" android:id="@+id/rtv_notice_btn_one" android:layout_width="match_parent" android:layout_height="36dp" android:text="按钮" android:layout_weight="1" app:rv_backgroundColor="@color/color_theme1" app:rv_cornerRadius="18dp"/>
+                <View android:id="@+id/v_notice_divide" android:layout_width="16dp" android:layout_height="1dp"/>
+                <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_white_16_regular" android:gravity="center" android:id="@+id/rtv_notice_btn_two" android:layout_width="match_parent" android:layout_height="36dp" android:text="按钮" android:layout_weight="1" app:rv_backgroundColor="@color/color_theme1" app:rv_cornerRadius="18dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_close" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginTop="24dp" android:src="@mipmap/common_pop_close"/>
+</LinearLayout>

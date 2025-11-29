@@ -1,0 +1,9 @@
+package com.seven.movie.lvideo.mvp.view.rangeseek;
+
+public interface Allocator<T> {
+    T allocate(Recycler<T> recycler, T t);
+
+    void recycle(T t);
+
+    void release(T t);
+}

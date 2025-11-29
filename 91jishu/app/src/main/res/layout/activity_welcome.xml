@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/cst" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <ImageView android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/splash_top_icon" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <ImageView android:id="@+id/cstl_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="100dp" android:src="@drawable/splash_middle_icon" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <ImageView android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="70dp" android:src="@drawable/splash_slogan" app:layout_constraintBottom_toBottomOf="@+id/cstl_content" app:layout_constraintEnd_toEndOf="@+id/cstl_content" app:layout_constraintStart_toStartOf="@+id/cstl_content" app:layout_constraintTop_toTopOf="@+id/cstl_content"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_100" android:layout_marginBottom="80dp" app:layout_constraintBottom_toBottomOf="0">
+            <ProgressBar android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/welcome_get_host_hint" android:layout_marginStart="@dimen/dimen_20"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.stx.xhb.xbanner.XBanner android:id="@+id/banner" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:scaleType="centerCrop" android:overScrollMode="never" app:AutoPlayTime="3000" app:isAutoPlay="false" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:pageChangeDuration="2000" app:placeholderDrawable="@drawable/bg_default_no_frame"/>
+    <FrameLayout android:id="@+id/btnSkip" android:background="@drawable/cicle_rect_black_bg" android:visibility="invisible" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginTop="37dp" android:layout_marginEnd="15dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0">
+        <com.limit.cache.p342ui.widget.CircleProgress android:id="@+id/progress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:cp_bg_color="@color/white" app:cp_cur_progress="0" app:cp_fg_color="@color/colorPrimary" app:cp_stroke_width="2dp"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvJump" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/skip"/>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,66 @@
+package com.seven.movie.commonres.adapter;
+
+import androidx.recyclerview.widget.GridLayoutManager.LayoutParams;
+import com.jess.arms.utils.DeviceUtils;
+import com.seven.movie.commonres.R$color;
+import com.seven.movie.commonres.R$id;
+import com.seven.movie.commonres.R$layout;
+import com.seven.movie.commonres.entity.MyListBean;
+import com.seven.movie.commonres.recyclerview.HLWBaseAdapter;
+import com.seven.movie.commonres.recyclerview.HLWBaseViewHolder;
+import com.seven.movie.commonres.widget.PersonalCenterNewView;
+
+public class MyListAdapter extends HLWBaseAdapter<MyListBean, HLWBaseViewHolder> {
+    public static final int STATUS_CREATOR = 3;
+    public static final int STATUS_FEEDBACK = 4;
+    public static final int STATUS_LIST = 1;
+    public static final int STATUS_PERSONAL = 2;
+    private int status;
+
+    public MyListAdapter(int i) {
+        super(R$layout.item_my_list);
+        this.status = i;
+    }
+
+    public void onBindViewHolder(HLWBaseViewHolder hLWBaseViewHolder, int i) {
+        super.onBindViewHolder(hLWBaseViewHolder, i);
+        ((LayoutParams) hLWBaseViewHolder.itemView.getLayoutParams()).height = (int) DeviceUtils.dpToPixel(this.mContext, this.status == 1 ? 112.0f : 88.0f);
+    }
+
+    protected void convert(HLWBaseViewHolder hLWBaseViewHolder, MyListBean myListBean) {
+        PersonalCenterNewView personalCenterNewView = (PersonalCenterNewView) hLWBaseViewHolder.getView(R$id.pcnw_item);
+        int i = this.status;
+        if (i == 1) {
+            setListView(personalCenterNewView);
+        } else if (i == 2) {
+            setPersonalView(personalCenterNewView);
+        } else if (i == 3) {
+            setCreatorView(personalCenterNewView);
+        } else if (i == 4) {
+            setFeedbackView(personalCenterNewView);
+        }
+        personalCenterNewView.setImageResId(myListBean.getResId());
+        personalCenterNewView.setText(myListBean.getName());
+    }
+
+    public void setListView(PersonalCenterNewView personalCenterNewView) {
+        personalCenterNewView.setTextSize(13.0f);
+        personalCenterNewView.setMarginTop(DeviceUtils.dpToPixel(this.mContext, 6.0f));
+    }
+
+    public void setPersonalView(PersonalCenterNewView personalCenterNewView) {
+        personalCenterNewView.setTextSize(12.0f);
+        personalCenterNewView.setMarginTop(DeviceUtils.dpToPixel(this.mContext, 4.0f));
+    }
+
+    public void setCreatorView(PersonalCenterNewView personalCenterNewView) {
+        personalCenterNewView.setTextSize(12.0f);
+        personalCenterNewView.setMarginTop(DeviceUtils.dpToPixel(this.mContext, 6.0f));
+    }
+
+    public void setFeedbackView(PersonalCenterNewView personalCenterNewView) {
+        personalCenterNewView.setTextSize(14.0f);
+        personalCenterNewView.setTextColor(R$color.color_333);
+        personalCenterNewView.setMarginTop(DeviceUtils.dpToPixel(this.mContext, 6.0f));
+    }
+}

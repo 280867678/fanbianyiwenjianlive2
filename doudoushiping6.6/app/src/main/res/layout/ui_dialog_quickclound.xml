@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/layout_root" android:background="#fafafa" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/layout_head" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="56dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentLeft="true">
+            <ImageView android:id="@+id/iv_back" android:background="@drawable/ui_button_common" android:padding="8dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:src="@drawable/jccore_abc_ic_ab_back_material"/>
+            <TextView android:textSize="17sp" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:text="付款"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="#333333" android:id="@+id/tv_help" android:background="@drawable/ui_button_common" android:padding="8dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="7dp" android:text="人工协助" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <ScrollView android:paddingLeft="15dp" android:paddingTop="16dp" android:paddingRight="15dp" android:paddingBottom="15dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:layout_below="@+id/layout_head">
+        <LinearLayout android:orientation="vertical" android:background="@drawable/ui_shape_ewm_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="20sp" android:textColor="#de000000" android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="当前使用云闪付付款"/>
+            <TextView android:textSize="36sp" android:textColor="#ff5224" android:gravity="center" android:id="@+id/tv_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="¥ 0.00"/>
+            <TextView android:textSize="14sp" android:textColor="#999999" android:gravity="center" android:id="@+id/tv_importantNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="复制收款卡号，云闪付[转账]-[转账到银行卡]付款"/>
+            <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginLeft="15dp" android:layout_marginTop="24dp" android:layout_marginRight="15dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_toLeftOf="@+id/tv_copy_bankname" android:layout_alignParentLeft="true">
+                    <TextView android:textSize="14sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开户行："/>
+                    <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_bankname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"/>
+                </LinearLayout>
+                <TextView android:textSize="14sp" android:id="@+id/tv_copy_bankname" android:background="@drawable/ui_button_copytext" android:paddingLeft="4dp" android:paddingTop="2dp" android:paddingRight="4dp" android:paddingBottom="2dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="9dp" android:text="@string/ui_copy" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_toEndOf="@+id/tv_orderno"/>
+            </RelativeLayout>
+            <View android:background="#fafafa" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp"/>
+            <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_toLeftOf="@+id/tv_copy_name" android:layout_alignParentLeft="true">
+                    <TextView android:textSize="14sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="账户名："/>
+                    <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"/>
+                </LinearLayout>
+                <TextView android:textSize="14sp" android:id="@+id/tv_copy_name" android:background="@drawable/ui_button_copytext" android:paddingLeft="4dp" android:paddingTop="2dp" android:paddingRight="4dp" android:paddingBottom="2dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="9dp" android:text="@string/ui_copy" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_toEndOf="@+id/tv_orderno"/>
+            </RelativeLayout>
+            <View android:background="#eeeeee" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp"/>
+            <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40.5dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_toLeftOf="@+id/tv_copy_account" android:layout_alignParentLeft="true">
+                    <TextView android:textSize="14sp" android:textColor="#ff727272" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" 帐   号 ："/>
+                    <TextView android:textSize="14sp" android:textColor="#ff232323" android:id="@+id/tv_accoount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"/>
+                </LinearLayout>
+                <TextView android:textSize="14sp" android:id="@+id/tv_copy_account" android:background="@drawable/ui_button_copytext" android:paddingLeft="4dp" android:paddingTop="2dp" android:paddingRight="4dp" android:paddingBottom="2dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="9dp" android:text="@string/ui_copy" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_toEndOf="@+id/tv_orderno"/>
+            </RelativeLayout>
+            <View android:background="#e3e3e3" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="32dp" android:layout_marginRight="15dp">
+                <View android:background="#eeeeee" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_weight="1"/>
+                <TextView android:textSize="14dp" android:textColor="#ff666666" android:id="@+id/tv_downTitle" android:paddingLeft="10dp" android:paddingRight="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="温馨提示"/>
+                <View android:background="#eeeeee" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_weight="1"/>
+            </LinearLayout>
+            <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_sweetNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="8dp" android:layout_marginRight="15dp" android:layout_marginBottom="20dp" android:text="手机APP商店搜索云闪付银联APP，下载后使用手机号码注册登录后绑定银行卡实名认证。" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

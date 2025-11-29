@@ -1,0 +1,40 @@
+package com.seven.movie.pay.mvp.ui.activity;
+
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.annotation.CallSuper;
+import androidx.annotation.UiThread;
+import butterknife.Unbinder;
+import butterknife.internal.Utils;
+import com.seven.movie.pay.R;
+
+public class NotExistActivity_ViewBinding implements Unbinder {
+    private NotExistActivity target;
+
+    @UiThread
+    public NotExistActivity_ViewBinding(NotExistActivity notExistActivity) {
+        this(notExistActivity, notExistActivity.getWindow().getDecorView());
+    }
+
+    @UiThread
+    public NotExistActivity_ViewBinding(NotExistActivity notExistActivity, View view) {
+        this.target = notExistActivity;
+        notExistActivity.imgEmpty = (ImageView) Utils.findRequiredViewAsType(view, R.id.img_empty, "field 'imgEmpty'", ImageView.class);
+        notExistActivity.tvEmpty = (TextView) Utils.findRequiredViewAsType(view, R.id.tv_empty, "field 'tvEmpty'", TextView.class);
+        notExistActivity.tvBtnEmpty = (TextView) Utils.findRequiredViewAsType(view, R.id.tv_btn_empty, "field 'tvBtnEmpty'", TextView.class);
+    }
+
+    @CallSuper
+    public void unbind() {
+        NotExistActivity notExistActivity = this.target;
+        if (notExistActivity != null) {
+            this.target = null;
+            notExistActivity.imgEmpty = null;
+            notExistActivity.tvEmpty = null;
+            notExistActivity.tvBtnEmpty = null;
+            return;
+        }
+        throw new IllegalStateException("Bindings already cleared.");
+    }
+}

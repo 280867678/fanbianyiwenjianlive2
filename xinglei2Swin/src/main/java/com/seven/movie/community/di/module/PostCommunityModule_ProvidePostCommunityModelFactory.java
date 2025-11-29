@@ -1,0 +1,33 @@
+package com.seven.movie.community.di.module;
+
+import com.seven.movie.community.mvp.contract.PostCommunityContract$Model;
+import com.seven.movie.community.mvp.model.PostCommunityModel;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+
+public final class PostCommunityModule_ProvidePostCommunityModelFactory implements Factory<PostCommunityContract$Model> {
+    private final Provider<PostCommunityModel> modelProvider;
+    private final PostCommunityModule module;
+
+    public PostCommunityModule_ProvidePostCommunityModelFactory(PostCommunityModule postCommunityModule, Provider<PostCommunityModel> provider) {
+        this.module = postCommunityModule;
+        this.modelProvider = provider;
+    }
+
+    public PostCommunityContract$Model get() {
+        return provideInstance(this.module, this.modelProvider);
+    }
+
+    public static PostCommunityContract$Model provideInstance(PostCommunityModule postCommunityModule, Provider<PostCommunityModel> provider) {
+        return proxyProvidePostCommunityModel(postCommunityModule, (PostCommunityModel) provider.get());
+    }
+
+    public static PostCommunityModule_ProvidePostCommunityModelFactory create(PostCommunityModule postCommunityModule, Provider<PostCommunityModel> provider) {
+        return new PostCommunityModule_ProvidePostCommunityModelFactory(postCommunityModule, provider);
+    }
+
+    public static PostCommunityContract$Model proxyProvidePostCommunityModel(PostCommunityModule postCommunityModule, PostCommunityModel postCommunityModel) {
+        return (PostCommunityContract$Model) Preconditions.checkNotNull(postCommunityModule.providePostCommunityModel(postCommunityModel), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_feedback_time" android:background="@drawable/shape_feedback_ques_sel" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_marginBottom="@dimen/dp_10" android:text="反馈时间"/>
+    <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_shadows" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/color_969696" android:id="@+id/tv_feedback_type_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="反馈类型:"/>
+        <TextView android:id="@+id/tv_feedback_type" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="反馈类型" android:layout_toRightOf="@+id/tv_feedback_type_label" android:layout_alignBaseline="@+id/tv_feedback_type_label"/>
+        <TextView android:textColor="@color/color_969696" android:id="@+id/tv_feedback_content_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="反馈内容:" android:layout_below="@+id/tv_feedback_type_label"/>
+        <TextView android:id="@+id/tv_feedback_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_10" android:text="反馈内容" android:layout_toRightOf="@+id/tv_feedback_content_label" android:layout_below="@+id/tv_feedback_type" android:layout_alignBaseline="@+id/tv_feedback_content_label"/>
+    </RelativeLayout>
+</LinearLayout>

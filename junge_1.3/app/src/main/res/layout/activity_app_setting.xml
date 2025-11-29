@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:layout_constraintTop_toTopOf="0" app:popupTheme="@style/AppTheme.PopupOverlay" app:title="应用设置" app:titleTextColor="@color/white"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_ali_warning"/>
+                <TextView android:textSize="14sp" android:textColor="@color/red" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_tip"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_appSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/app_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_digestSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/digest_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_macSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/mac_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_cipherSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/cipher_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_dialogSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/dialog_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_logSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/log_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_exitSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/exit_switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_justTrustMePlushSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/justTrustMePlush_Switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:background="?attr/selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="10dp" android:src="@drawable/ic_service_green" android:tint="#999999"/>
+                <TextView android:textSize="14sp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/title_fileSwitch"/>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/file_Switch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
+            <TextView android:background="@color/ghostwhite" android:layout_width="match_parent" android:layout_height="5dp"/>
+            <Button android:textColor="@color/white" android:gravity="center" android:id="@+id/addClass" android:background="@drawable/button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="20dp" android:layout_marginRight="20dp" android:layout_marginBottom="20dp" android:text="添加自定义Hoook"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

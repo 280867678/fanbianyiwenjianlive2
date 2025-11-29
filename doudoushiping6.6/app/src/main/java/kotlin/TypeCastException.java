@@ -1,0 +1,15 @@
+package kotlin;
+
+import io.fabric.sdk.android.services.settings.C17720u;
+import org.jetbrains.annotations.AbstractC21187e;
+
+@AbstractC19741t(m10024a = 1, m10023b = {1, 1, 15}, m10022c = {1, 0, 3}, m10021d = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0016\u0018\u00002\u00060\u0001j\u0002`\u0002B\u0007\b\u0016¢\u0006\u0002\u0010\u0003B\u0011\b\u0016\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, m10020e = {"Lkotlin/TypeCastException;", "Ljava/lang/ClassCastException;", "Lkotlin/ClassCastException;", "()V", C17720u.f56325aw, "", "(Ljava/lang/String;)V", "kotlin-stdlib"})
+/* loaded from: classes.dex */
+public class TypeCastException extends ClassCastException {
+    public TypeCastException() {
+    }
+
+    public TypeCastException(@AbstractC21187e String str) {
+        super(str);
+    }
+}

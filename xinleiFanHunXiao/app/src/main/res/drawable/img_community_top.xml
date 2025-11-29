@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/dp20" android:width="@dimen/dp30">
+        <shape>
+            <solid android:color="@color/transparent"/>
+        </shape>
+    </item>
+    <item android:height="16dp" android:width="@dimen/dp30">
+        <bitmap android:src="@mipmap/commu_info_top"/>
+    </item>
+</layer-list>

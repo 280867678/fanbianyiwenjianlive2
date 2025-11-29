@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.github.piasy.biv.indicator.progresspie.ProgressPieView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:textSize="14sp" android:textColor="@android:color/white" android:layout_gravity="center" android:layout_width="50dp" android:layout_height="50dp" app:ppvBackgroundColor="@android:color/transparent" app:ppvProgress="0" app:ppvProgressColor="#80ffffff" app:ppvProgressFillType="0" app:ppvStrokeColor="#80ffffff" app:ppvStrokeWidth="5dp"/>

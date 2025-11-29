@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/lly_item_recharge_money" android:background="@drawable/bg_recharge_money_corner" android:paddingTop="@dimen/dp_20" android:paddingBottom="@dimen/dp_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_3">
+        <TextView android:textSize="13sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/money_tag"/>
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/black" android:id="@+id/tv_money" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <TextView android:textSize="12sp" android:textColor="@color/black" android:gravity="center" android:layout_gravity="end|top" android:id="@+id/tv_benefit" android:background="@drawable/icon_recharge_money_check" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_3"/>
+</FrameLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:id="@+id/adContainer" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <View android:id="@+id/v_clickad_above" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tv_clickAd"/>
+        <View android:id="@+id/v_clickad_bottom" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="-30dp" android:layout_below="@+id/tv_jump"/>
+        <View android:id="@+id/v_clickad_left1" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="-30dp" android:layout_toLeftOf="@+id/tv_clickAd" android:layout_alignTop="@+id/tv_clickAd" android:layout_marginEnd="-30dp" android:layout_toStartOf="@+id/tv_clickAd"/>
+        <View android:id="@+id/v_clickad_right1" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="-30dp" android:layout_toRightOf="@+id/tv_clickAd" android:layout_alignTop="@+id/tv_clickAd" android:layout_marginStart="-30dp" android:layout_toEndOf="@+id/tv_clickAd"/>
+        <View android:id="@+id/v_clickad_left2" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toLeftOf="@+id/ll_jump_layout" android:layout_alignTop="@+id/ll_jump_layout" android:layout_alignBottom="@+id/ll_jump_layout" android:layout_marginEnd="-77dp" android:layout_toStartOf="@+id/ll_jump_layout"/>
+        <View android:id="@+id/v_clickad_right2" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toRightOf="@+id/ll_jump_layout" android:layout_alignTop="@+id/ll_jump_layout" android:layout_alignBottom="@+id/ll_jump_layout" android:translationX="77dp" android:layout_toEndOf="@+id/ll_jump_layout"/>
+        <RelativeLayout android:id="@+id/tv_clickAd" android:background="@drawable/adsdk_shape_splash_ad" android:clipChildren="false" android:clipToPadding="false" android:layout_width="283dp" android:layout_height="68dp" android:layout_above="@+id/tv_jump" android:layout_centerHorizontal="true" android:layout_marginStart="30dp" android:layout_marginEnd="30dp">
+            <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                <TextView android:textSize="15sp" android:textColor="#fff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="点击跳转详情页面或第三方应用" android:paddingEnd="2dp"/>
+                <ImageView android:layout_width="8dp" android:layout_height="13.5dp" android:src="@drawable/adsdk_right" android:layout_marginStart="7dp"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <TextView android:textSize="13sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_jump" android:background="@drawable/adsdk_shape_splash_jump" android:layout_width="69dp" android:layout_height="29dp" android:layout_marginTop="4dp" android:layout_marginBottom="30dp" android:text="跳过 5" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:translationX="77dp"/>
+        <LinearLayout android:gravity="bottom|center_horizontal" android:id="@+id/ll_jump_layout" android:layout_width="69dp" android:layout_height="35dp" android:layout_alignBottom="@+id/tv_jump" android:translationX="77dp" android:layout_alignStart="@+id/tv_jump">
+            <View android:id="@+id/v_jump" android:clickable="false" android:layout_width="69dp" android:layout_height="35dp"/>
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

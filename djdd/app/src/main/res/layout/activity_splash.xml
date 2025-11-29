@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ViewStub android:id="@+id/stub_ad_layout_dd" android:layout="@layout/layout_splash_ad_dd" android:inflatedId="@+id/ad_layout_dd" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <ViewStub android:id="@+id/stub_ad_layout_extra" android:layout="@layout/layout_splash_feed_ad_gdt" android:inflatedId="@+id/ad_layout_extra" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <ViewStub android:id="@+id/stub_tt_feed_ad_layout" android:layout="@layout/layout_splash_feed_ad_tt" android:inflatedId="@+id/tt_feed_ad_layout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <FrameLayout android:id="@+id/single_ad_layout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <View android:id="@+id/bottom_layout" android:layout_width="match_parent" android:layout_height="@dimen/splash_bottom_height"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_root" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

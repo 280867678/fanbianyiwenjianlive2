@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/flBg" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@+id/llDialog" android:background="@drawable/dl_jump_bg" android:visibility="visible" android:layout_width="280dp" android:layout_height="258dp">
+        <TextView android:textAppearance="@style/text_main_16_bold" android:gravity="center" android:layout_gravity="center" android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="54dp" android:text="打赏" android:singleLine="true"/>
+        <LinearLayout android:orientation="vertical" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp">
+            <RelativeLayout android:id="@+id/rlInput" android:background="@drawable/tv_reward_et_bg" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="8dp">
+                <EditText android:textAppearance="@style/text_theme1_16_bold" android:textColorHint="@color/color_theme1" android:id="@+id/tvInput" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="请输入打赏金额(元)" android:singleLine="true" android:maxLength="10" android:drawableLeft="@mipmap/commu_info_reward" android:drawablePadding="8dp" android:layout_centerVertical="true" android:inputType="number"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rlComment" android:background="@drawable/tv_reward_comment_bg" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="20dp" android:paddingHorizontal="16dp">
+                <EditText android:textAppearance="@style/text_main_14_regular" android:textColorHint="@color/text_66" android:id="@+id/tvCommentInput" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="看官请留言鼓励一下楼主！" android:singleLine="true" android:maxLength="60" android:layout_centerVertical="true" android:inputType="text"/>
+            </RelativeLayout>
+        </LinearLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@+id/llTwoBtn" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginLeft="20dp" android:layout_marginTop="32dp" android:layout_marginRight="20dp" android:layout_marginHorizontal="20dp">
+            <com.flyco.roundview.RoundTextView android:textSize="14dp" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tvLeft" android:layout_width="96dp" android:layout_height="match_parent" android:text="取消" app:rv_cornerRadius="22dp" app:rv_strokeColor="@color/text_title" app:rv_strokeWidth="0.5dp"/>
+            <com.flyco.roundview.RoundTextView android:textSize="14dp" android:textColor="@color/text_button_change" android:gravity="center" android:id="@+id/tvRight" android:layout_width="96dp" android:layout_height="match_parent" android:text="打赏" android:layout_alignParentRight="true" app:rv_backgroundColor="@color/theme2" app:rv_cornerRadius="22dp"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="80dp"/>
+</LinearLayout>

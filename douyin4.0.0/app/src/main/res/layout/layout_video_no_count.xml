@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/llNoCountContainer" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="15sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/play_tip" android:visibility="visible" android:layout_width="200dp" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="您的观看次数已经用完了赶快去充值/分享吧!" android:includeFontPadding="false" android:lineSpacingMultiplier="1.2"/>
+    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tvTryAgagin" android:background="@drawable/btn_update_new" android:visibility="visible" android:layout_width="98.5dp" android:layout_height="31dp" android:layout_marginTop="30dp" android:text="点击重试" android:layout_marginStart="0dp"/>
+    <LinearLayout android:gravity="center_horizontal" android:id="@+id/llErrorBtnContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp">
+        <TextView android:textSize="15sp" android:textColor="@color/brightBlue" android:gravity="center" android:layout_gravity="center" android:id="@+id/tvGoVip" android:background="@drawable/btn_update_new_web" android:visibility="visible" android:layout_width="98.5dp" android:layout_height="38dp" android:text="去充值VIP" android:layout_marginEnd="9dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tvGoShare" android:background="@drawable/btn_update_new" android:visibility="visible" android:layout_width="98.5dp" android:layout_height="38dp" android:text="去分享視頻" android:layout_marginStart="9dp"/>
+    </LinearLayout>
+</LinearLayout>

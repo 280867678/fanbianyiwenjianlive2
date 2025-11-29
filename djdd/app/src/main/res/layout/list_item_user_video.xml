@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/playlist_item_bg_selector" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/list_video_cover" android:clickable="false" android:layout_width="100dp" android:layout_height="100dp" android:scaleType="centerCrop" android:contentDescription="@string/song_playing"/>
+</RelativeLayout>

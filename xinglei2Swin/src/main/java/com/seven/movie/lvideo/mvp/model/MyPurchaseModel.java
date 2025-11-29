@@ -1,0 +1,15 @@
+package com.seven.movie.lvideo.mvp.model;
+
+import com.jess.arms.di.scope.ActivityScope;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.common.model.HBaseModel;
+import com.seven.movie.lvideo.mvp.contract.MyPurchaseContract$Model;
+import javax.inject.Inject;
+
+@ActivityScope
+public class MyPurchaseModel extends HBaseModel implements MyPurchaseContract$Model {
+    @Inject
+    public MyPurchaseModel(IRepositoryManager iRepositoryManager) {
+        super(iRepositoryManager);
+    }
+}

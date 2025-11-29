@@ -1,0 +1,23 @@
+package p067e.p304t.p305a.p316h.p325d.p326q;
+
+import com.slzhibo.library.model.MyAccountEntity;
+import p067e.p304t.p305a.p316h.p325d.OnHJProductCallback;
+
+/* renamed from: e.t.a.h.d.q.f */
+/* loaded from: classes2.dex */
+public class SimpleOnHJProductCallback implements OnHJProductCallback {
+    @Override // p067e.p304t.p305a.p316h.p325d.OnHJProductCallback
+    /* renamed from: a */
+    public void mo4253a() {
+    }
+
+    @Override // p067e.p304t.p305a.p316h.p325d.OnHJProductCallback
+    /* renamed from: a */
+    public void mo4252a(int i) {
+    }
+
+    @Override // p067e.p304t.p305a.p316h.p325d.OnHJProductCallback
+    /* renamed from: a */
+    public void mo4251a(MyAccountEntity myAccountEntity) {
+    }
+}

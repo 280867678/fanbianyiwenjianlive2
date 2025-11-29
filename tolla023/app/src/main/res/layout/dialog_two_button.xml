@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:background="#99000000" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/dialog_corner" android:layout_width="@dimen/dp_300" android:layout_height="@dimen/dp_209">
+        <TextView android:textSize="@dimen/dp_18" android:textStyle="bold" android:textColor="@color/color_121213" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:text="兑换失败"/>
+        <TextView android:textSize="@dimen/dp_14" android:textColor="@color/color_969696" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_24" android:layout_marginRight="@dimen/dp_24"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/white" android:gravity="center" android:background="@drawable/dialog_button_ash" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:layout_marginLeft="@dimen/dp_20" android:layout_marginTop="@dimen/dp_40" android:text="取消"/>
+            <TextView android:textColor="@color/white" android:gravity="center" android:background="@drawable/dialog_button" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_40" android:layout_marginRight="@dimen/dp_20" android:text="重新兑换"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

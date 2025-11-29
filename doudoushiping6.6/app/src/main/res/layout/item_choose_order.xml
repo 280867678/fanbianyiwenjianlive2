@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10">
+    <TextView android:gravity="center_vertical" android:id="@+id/tv_number" android:layout_width="wrap_content" android:layout_height="@dimen/dp_45" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle3"/>
+    <ImageView android:id="@+id/img_state" android:visibility="gone" android:layout_width="@dimen/dp_14" android:layout_height="@dimen/dp_45" android:layout_marginRight="@dimen/dp_5" android:src="@drawable/icon_agent_state_invalid" android:layout_toLeftOf="@+id/tv_status"/>
+    <TextView android:gravity="center" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="@dimen/dp_45" android:layout_marginRight="@dimen/dp_12" android:text="处理中" android:layout_alignParentRight="true" style="@style/subtitle2"/>
+    <TextView android:id="@+id/line" android:layout_height="@dimen/dimen_1" android:layout_below="@+id/tv_number" style="@style/DivideLine"/>
+    <RelativeLayout android:id="@+id/cl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line">
+        <ImageView android:id="@+id/iv_img" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/mine_coin" android:layout_centerVertical="true" android:layout_marginStart="12dp"/>
+        <TextView android:gravity="center" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="12dp" android:layout_alignParentEnd="true" style="@style/title2"/>
+        <TextView android:id="@+id/tv_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_16" android:layout_toStartOf="@+id/tv_price" android:layout_toEndOf="@+id/iv_img" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="@dimen/dp_20" android:layout_below="@+id/tv_content" android:layout_alignStart="@+id/tv_content" android:layout_alignEnd="@+id/tv_content" style="@style/desc3"/>
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,35 @@
+package com.seven.movie.common.app;
+
+import android.app.Application;
+import android.content.Context;
+import androidx.annotation.NonNull;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.model.GlideUrl;
+import com.github.piasy.biv.BigImageViewer;
+import com.jess.arms.base.delegate.AppLifecycles;
+import com.jess.arms.http.OkHttpUrlLoader.Factory;
+import com.jess.arms.http.imageloader.glide.ProgressInterceptor;
+import com.seven.movie.commonres.image.HGlideImageLoader;
+import com.squareup.leakcanary.LeakCanary;
+import java.io.InputStream;
+import okhttp3.OkHttpClient.Builder;
+
+public class AppLifecyclesImpl implements AppLifecycles {
+    public void attachBaseContext(@NonNull Context context) {
+    }
+
+    public void onTerminate(@NonNull Application application) {
+    }
+
+    public void onCreate(@NonNull Application application) {
+        if (!LeakCanary.isInAnalyzerProcess(application)) {
+            BigImageViewer.initialize(HGlideImageLoader.with(application));
+        }
+    }
+
+    private void initGlide(Context context) {
+        Builder builder = new Builder();
+        builder.addInterceptor(new ProgressInterceptor());
+        Glide.get(context).getRegistry().replace(GlideUrl.class, InputStream.class, new Factory(builder.build()));
+    }
+}

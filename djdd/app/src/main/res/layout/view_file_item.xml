@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:id="@+id/rootFileItemView" android:background="@color/transparent" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="center_vertical" android:id="@+id/image_file_icon" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="10dp" android:layout_marginTop="8dp" android:layout_marginRight="10dp" android:layout_marginBottom="8dp" android:src="@drawable/format_folder" android:scaleType="centerInside"/>
+    <TextView android:textColor="@color/file_dialog_item_title_color" android:gravity="center_vertical" android:id="@+id/text_file_title" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:text="@string/song_name" android:layout_weight="1"/>
+    <CheckBox android:layout_gravity="center_vertical" android:id="@+id/checkbox_file_item_select" android:padding="8dp" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</LinearLayout>

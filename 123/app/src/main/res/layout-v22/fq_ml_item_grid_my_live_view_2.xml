@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="15dp">
+    <RelativeLayout android:layout_width="24dp" android:layout_height="24dp">
+        <ImageView android:id="@+id/iv_img" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <ImageView android:layout_gravity="right" android:id="@+id/iv_dot" android:visibility="invisible" android:layout_width="5dp" android:layout_height="5dp" android:src="@drawable/fq_view_pager_red_dot" android:layout_alignParentRight="true"/>
+        <RelativeLayout android:id="@+id/rl_gradle_bg" android:background="@drawable/fq_ml_gradle_circle_bg" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="10dp" android:textColor="@color/fq_colorRed" android:id="@+id/tv_gradle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+        </RelativeLayout>
+    </RelativeLayout>
+    <TextView android:textSize="12dp" android:textColor="@color/fq_ml_text_black" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:singleLine="true"/>
+</LinearLayout>

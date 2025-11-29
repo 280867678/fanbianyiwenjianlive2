@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="@null" android:layout_width="66dp" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/tiImageIV" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginTop="32dp" android:contentDescription="@null"/>
+    <TextView android:id="@+id/tiTextTV" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/TiTextView"/>
+</LinearLayout>

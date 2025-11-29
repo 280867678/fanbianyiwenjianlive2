@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="104dp" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_horizontal" android:layout_width="36dp" android:layout_height="wrap_content">
+        <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/tiTitleTV" android:background="@drawable/bg_ti_category" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="44dp" android:ems="1" android:includeFontPadding="false"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@null" android:layout_width="68dp" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="60dp" android:layout_height="60dp" android:layout_marginTop="20dp">
+            <ImageView android:id="@+id/tiImageIV" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null"/>
+            <ImageView android:id="@+id/tiCover" android:background="@drawable/color_ti_filter_item_cover_selector" android:padding="19dp" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_ti_filter_selector" android:contentDescription="@null"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/tiShadow" android:background="@android:color/transparent" android:layout_width="60dp" android:layout_height="16dp" android:layout_marginBottom="2dp" android:elevation="2dp">
+            <TextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tiTextTV" android:background="@drawable/color_ti_filter_item_text_selector" android:layout_width="60dp" android:layout_height="16dp" android:includeFontPadding="false" style="@style/TiFilterTextView"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

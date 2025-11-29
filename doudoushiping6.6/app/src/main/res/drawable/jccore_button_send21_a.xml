@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#cccccc"/>
+                    <size android:height="44dp" android:width="44dp"/>
+                </shape>
+            </item>
+            <item android:gravity="center" android:drawable="@drawable/jccore_chat_btn_send_a" android:left="7dp" android:top="7dp" android:right="7dp" android:bottom="7dp"/>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#e6ffac48"/>
+                    <size android:height="44dp" android:width="44dp"/>
+                </shape>
+            </item>
+            <item android:gravity="center" android:drawable="@drawable/jccore_chat_btn_send_a" android:left="7dp" android:top="7dp" android:right="7dp" android:bottom="7dp"/>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#ffac48"/>
+                    <size android:height="44dp" android:width="44dp"/>
+                </shape>
+            </item>
+            <item android:gravity="center" android:drawable="@drawable/jccore_chat_btn_send_a" android:left="7dp" android:top="7dp" android:right="7dp" android:bottom="7dp"/>
+        </layer-list>
+    </item>
+</selector>

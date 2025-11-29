@@ -1,0 +1,922 @@
+package io.agora.rtc.internal;
+
+import android.annotation.TargetApi;
+import android.app.Application;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.AudioManager;
+import android.net.DhcpInfo;
+import android.net.NetworkInfo;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.telephony.CellInfo;
+import android.telephony.CellInfoCdma;
+import android.telephony.CellInfoGsm;
+import android.telephony.CellInfoLte;
+import android.telephony.CellInfoWcdma;
+import android.telephony.CellSignalStrengthCdma;
+import android.telephony.CellSignalStrengthGsm;
+import android.telephony.CellSignalStrengthLte;
+import android.telephony.CellSignalStrengthWcdma;
+import android.telephony.PhoneStateListener;
+import android.telephony.SignalStrength;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.Display;
+import android.view.OrientationEventListener;
+import android.view.WindowManager;
+import com.bumptech.glide.manager.DefaultConnectivityMonitorFactory;
+import io.agora.rtc.internal.RtcEngineMessage;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+/* loaded from: classes2.dex */
+public class CommonUtility {
+    public static final String TAG = "CommonUtility";
+    public static final int VIDEO_SOURCE_TYPE_CUSTOMIZED = 2;
+    public static final int VIDEO_SOURCE_TYPE_DEFAULT = 1;
+    public static final int VIDEO_SOURCE_TYPE_EXTERNAL_DEPRECATED = 3;
+    public static final int VIDEO_SOURCE_TYPE_NULL = 0;
+    public static WeakReference<Application> mApplication;
+    public volatile boolean mAccessible;
+    public long mBridgeHandle;
+    public WeakReference<Context> mContext;
+    public AgoraPhoneStateListener mPhoneStateListener;
+    public ConnectionChangeBroadcastReceiver mConnectionBroadcastReceiver = null;
+    public BroadcastReceiver mOrientationObserver = null;
+    public PowerConnectionReceiver mPowerConnectionReceiver = null;
+    public int mMobileType = -1;
+    public int batteryPercentage = 255;
+    public int mOrientation = -1;
+    public boolean mLocalVideoEnabled = false;
+    public int mVideoSourceType = 1;
+    public OrientationEventListener mOrientationListener = null;
+
+    /* loaded from: classes2.dex */
+    public class AgoraPhoneStateListener extends PhoneStateListener {
+        public SignalStrength mSignalStrenth;
+        public boolean phoneStatusNeedResume = false;
+
+        public AgoraPhoneStateListener() {
+        }
+
+        private int invokeMethod(String str) {
+            Method declaredMethod;
+            try {
+                if (!(this.mSignalStrenth == null || (declaredMethod = this.mSignalStrenth.getClass().getDeclaredMethod(str, new Class[0])) == null)) {
+                    return ((Integer) declaredMethod.invoke(this.mSignalStrenth, new Object[0])).intValue();
+                }
+            } catch (Exception unused) {
+            }
+            return 0;
+        }
+
+        public int getAsuLevel() {
+            if (Build.VERSION.SDK_INT <= 28) {
+                return invokeMethod("getAsuLevel");
+            }
+            return 0;
+        }
+
+        public int getLevel() {
+            return invokeMethod("getLevel");
+        }
+
+        public int getRssi() {
+            if (Build.VERSION.SDK_INT <= 28) {
+                return invokeMethod("getDbm");
+            }
+            return 0;
+        }
+
+        @Override // android.telephony.PhoneStateListener
+        public void onCallStateChanged(int i2, String str) {
+            if (((Context) CommonUtility.this.mContext.get()) != null && CommonUtility.this.mAccessible) {
+                super.onCallStateChanged(i2, str);
+                if (i2 != 0) {
+                    if (i2 == 1) {
+                        Logging.i(CommonUtility.TAG, "system phone call ring");
+                        this.phoneStatusNeedResume = true;
+                        CommonUtility.this.onPhoneStateChanged(false, 22, 1);
+                    } else if (i2 == 2) {
+                        Logging.i(CommonUtility.TAG, "system phone call start");
+                        this.phoneStatusNeedResume = true;
+                        CommonUtility.this.onPhoneStateChanged(false, 22, 2);
+                    }
+                } else if (this.phoneStatusNeedResume) {
+                    this.phoneStatusNeedResume = false;
+                    Logging.i(CommonUtility.TAG, "system phone call end delay 1000ms");
+                    new Handler().postDelayed(new Runnable() { // from class: io.agora.rtc.internal.CommonUtility.AgoraPhoneStateListener.1
+                        @Override // java.lang.Runnable
+                        public void run() {
+                            try {
+                                CommonUtility.this.onPhoneStateChanged(true, 22, 0);
+                            } catch (Exception e2) {
+                                Logging.e(CommonUtility.TAG, "fail to resume ", e2);
+                            }
+                        }
+                    }, 1000L);
+                }
+            }
+        }
+
+        @Override // android.telephony.PhoneStateListener
+        public void onSignalStrengthsChanged(SignalStrength signalStrength) {
+            if (((Context) CommonUtility.this.mContext.get()) != null && CommonUtility.this.mAccessible) {
+                super.onSignalStrengthsChanged(signalStrength);
+                this.mSignalStrenth = signalStrength;
+            }
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    public static class MobileType {
+        public static final int Cdma = 1;
+        public static final int Gsm = 0;
+        public static final int Lte = 3;
+        public static final int Unknown = -1;
+        public static final int Wcdma = 2;
+    }
+
+    public CommonUtility(Context context, long j) {
+        this.mAccessible = false;
+        this.mPhoneStateListener = null;
+        this.mBridgeHandle = 0L;
+        this.mContext = new WeakReference<>(context);
+        this.mBridgeHandle = j;
+        try {
+            this.mPhoneStateListener = new AgoraPhoneStateListener();
+            ((TelephonyManager) context.getSystemService("phone")).listen(this.mPhoneStateListener, 288);
+        } catch (Exception e2) {
+            Logging.e(TAG, "Unable to create PhoneStateListener, ", e2);
+        }
+        monitorConnectionEvent(true);
+        monitorPowerChange(true);
+        monitorOrientationChange(context, true);
+        this.mAccessible = true;
+        Logging.i(TAG, "[init] done!");
+    }
+
+    public static boolean canGetDefaultContext() {
+        return Looper.myLooper() == Looper.getMainLooper() || Build.VERSION.SDK_INT >= 18;
+    }
+
+    public static boolean checkAccessNetworkState(Context context) {
+        return context != null && context.checkPermission(DefaultConnectivityMonitorFactory.NETWORK_PERMISSION, Process.myPid(), Process.myUid()) == 0;
+    }
+
+    public static boolean checkAccessWifiState(Context context) {
+        return context != null && context.checkPermission("android.permission.ACCESS_WIFI_STATE", Process.myPid(), Process.myUid()) == 0;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void checkOrientation(int i2) {
+        if (i2 != -1 && this.mAccessible) {
+            if (i2 > 340 || i2 < 20 || ((i2 > 70 && i2 < 110) || ((i2 > 160 && i2 < 200) || (i2 > 250 && i2 < 290)))) {
+                updateViewOrientation();
+            }
+        }
+    }
+
+    private void checkVoipPermissions(Context context, String str) throws SecurityException {
+        if (context == null || context.checkPermission(str, Process.myPid(), Process.myUid()) != 0) {
+            throw new SecurityException(str + " is not granted");
+        }
+    }
+
+    private void disableOrientationListener() {
+        OrientationEventListener orientationEventListener = this.mOrientationListener;
+        if (orientationEventListener != null) {
+            orientationEventListener.disable();
+            this.mOrientationListener = null;
+            Logging.i(TAG, "[disableOrientationListener] done!");
+            return;
+        }
+        Logging.e(TAG, "[disableOrientationListener] mOrientationListener is null!");
+    }
+
+    private RtcEngineMessage.MediaNetworkInfo doGetNetworkInfo(Context context) {
+        InetAddress intToInetAddress;
+        if (context == null || !this.mAccessible) {
+            return null;
+        }
+        RtcEngineMessage.MediaNetworkInfo mediaNetworkInfo = new RtcEngineMessage.MediaNetworkInfo();
+        if (!checkAccessNetworkState(context)) {
+            mediaNetworkInfo.ssid = "";
+            mediaNetworkInfo.bssid = "";
+            mediaNetworkInfo.rssi = 0;
+            mediaNetworkInfo.signalLevel = 0;
+            mediaNetworkInfo.frequency = 0;
+            mediaNetworkInfo.linkspeed = 0;
+            return mediaNetworkInfo;
+        }
+        String localHost = getLocalHost();
+        if (localHost != null) {
+            mediaNetworkInfo.localIp4 = localHost;
+        }
+        NetworkInfo networkInfo = Connectivity.getNetworkInfo(context);
+        mediaNetworkInfo.networkType = Connectivity.getNetworkType(networkInfo);
+        if (networkInfo != null) {
+            mediaNetworkInfo.networkSubtype = networkInfo.getSubtype();
+        }
+        mediaNetworkInfo.dnsList = Connectivity.getDnsList();
+        if (mediaNetworkInfo.networkType != 2) {
+            AgoraPhoneStateListener agoraPhoneStateListener = this.mPhoneStateListener;
+            if (agoraPhoneStateListener != null) {
+                mediaNetworkInfo.rssi = agoraPhoneStateListener.getRssi();
+                mediaNetworkInfo.signalLevel = this.mPhoneStateListener.getLevel();
+                mediaNetworkInfo.asu = this.mPhoneStateListener.getAsuLevel();
+            } else if (context.checkPermission("android.permission.ACCESS_COARSE_LOCATION", Process.myPid(), Process.myUid()) == 0) {
+                getSignalStrength(context, mediaNetworkInfo);
+            }
+        } else if (!checkAccessWifiState(context)) {
+            mediaNetworkInfo.ssid = "";
+            mediaNetworkInfo.bssid = "";
+            mediaNetworkInfo.rssi = 0;
+            mediaNetworkInfo.signalLevel = 0;
+            mediaNetworkInfo.frequency = 0;
+            mediaNetworkInfo.linkspeed = 0;
+            return mediaNetworkInfo;
+        } else {
+            WifiManager wifiManager = (WifiManager) context.getSystemService("wifi");
+            DhcpInfo dhcpInfo = wifiManager.getDhcpInfo();
+            if (!(dhcpInfo == null || (intToInetAddress = intToInetAddress(dhcpInfo.gateway)) == null)) {
+                mediaNetworkInfo.gatewayIp4 = intToInetAddress.getHostAddress();
+            }
+            WifiInfo connectionInfo = wifiManager.getConnectionInfo();
+            if (connectionInfo != null) {
+                mediaNetworkInfo.ssid = "";
+                mediaNetworkInfo.bssid = "";
+                mediaNetworkInfo.rssi = connectionInfo.getRssi();
+                mediaNetworkInfo.signalLevel = WifiManager.calculateSignalLevel(mediaNetworkInfo.rssi, 5);
+                mediaNetworkInfo.linkspeed = connectionInfo.getLinkSpeed();
+                if (Build.VERSION.SDK_INT >= 21) {
+                    int frequency = connectionInfo.getFrequency();
+                    mediaNetworkInfo.frequency = frequency;
+                    if (frequency >= 5000) {
+                        mediaNetworkInfo.networkSubtype = 101;
+                    } else if (frequency >= 2400) {
+                        mediaNetworkInfo.networkSubtype = 100;
+                    }
+                }
+            }
+        }
+        return mediaNetworkInfo;
+    }
+
+    private void enableOrientationListener(Context context) {
+        try {
+            if (this.mOrientationListener == null) {
+                this.mOrientationListener = new OrientationEventListener(context, 2) { // from class: io.agora.rtc.internal.CommonUtility.1
+                    @Override // android.view.OrientationEventListener
+                    public void onOrientationChanged(int i2) {
+                        if (i2 != -1) {
+                            CommonUtility.this.checkOrientation(i2);
+                        }
+                    }
+                };
+            }
+            this.mOrientationListener.enable();
+            Logging.i(TAG, "[enableOrientationListener] done!");
+        } catch (Exception e2) {
+            Logging.e(TAG, "Unable to create OrientationEventListener, ", e2);
+        }
+    }
+
+    public static String getAndroidID(Context context) {
+        return "";
+    }
+
+    public static String getAppPrivateStorageDir(Context context) {
+        File externalFilesDir;
+        if (!"mounted".equals(Environment.getExternalStorageState()) || (externalFilesDir = context.getExternalFilesDir(null)) == null) {
+            return context.getFilesDir().getAbsolutePath();
+        }
+        return externalFilesDir.getAbsolutePath();
+    }
+
+    public static String getAppStorageDir(Context context) {
+        if (context == null) {
+            return null;
+        }
+        if (context.checkPermission("android.permission.READ_EXTERNAL_STORAGE", Process.myPid(), Process.myUid()) == 0) {
+            return "/sdcard/" + context.getApplicationInfo().packageName;
+        }
+        Logging.w(TAG, "read external storage is not granted");
+        return null;
+    }
+
+    private String getAssetsCacheFile(Context context, String str) {
+        String str2 = TAG;
+        Logging.i(str2, "getAssetsCacheFile filePath: " + str);
+        try {
+            File file = new File(context.getCacheDir(), "wm_" + str.replace(File.separator, "_"));
+            if (file.exists()) {
+                file.delete();
+            }
+            InputStream open = context.getAssets().open(str);
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                byte[] bArr = new byte[1024];
+                while (true) {
+                    int read = open.read(bArr);
+                    if (read > 0) {
+                        fileOutputStream.write(bArr, 0, read);
+                    } else {
+                        open.close();
+                        return file.getAbsolutePath();
+                    }
+                }
+            } finally {
+                fileOutputStream.close();
+            }
+        } catch (IOException e2) {
+            e2.printStackTrace();
+            return null;
+        }
+    }
+
+    private AudioManager getAudioManager(Context context) {
+        if (context == null) {
+            return null;
+        }
+        return (AudioManager) context.getSystemService("audio");
+    }
+
+    public static byte[] getContextInfo(Context context) {
+        if (context == null) {
+            return null;
+        }
+        RtcEngineMessage.PAndroidContextInfo pAndroidContextInfo = new RtcEngineMessage.PAndroidContextInfo();
+        pAndroidContextInfo.device = DeviceUtils.getDeviceId();
+        pAndroidContextInfo.deviceInfo = DeviceUtils.getDeviceInfo();
+        pAndroidContextInfo.systemInfo = DeviceUtils.getSystemInfo();
+        pAndroidContextInfo.configDir = getAppPrivateStorageDir(context);
+        pAndroidContextInfo.dataDir = context.getCacheDir().getAbsolutePath();
+        pAndroidContextInfo.pluginDir = context.getApplicationInfo().nativeLibraryDir;
+        pAndroidContextInfo.androidID = "";
+        if (TextUtils.isEmpty(pAndroidContextInfo.device)) {
+            pAndroidContextInfo.device = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.deviceInfo)) {
+            pAndroidContextInfo.deviceInfo = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.systemInfo)) {
+            pAndroidContextInfo.systemInfo = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.configDir)) {
+            pAndroidContextInfo.configDir = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.dataDir)) {
+            pAndroidContextInfo.dataDir = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.pluginDir)) {
+            pAndroidContextInfo.pluginDir = "";
+        }
+        if (TextUtils.isEmpty(pAndroidContextInfo.androidID)) {
+            pAndroidContextInfo.androidID = "";
+        }
+        return pAndroidContextInfo.marshall();
+    }
+
+    public static String getLocalHost() {
+        try {
+            for (NetworkInterface networkInterface : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!networkInterface.getName().startsWith("usb")) {
+                    for (InetAddress inetAddress : Collections.list(networkInterface.getInetAddresses())) {
+                        String inetAddressToIpAddress = inetAddressToIpAddress(inetAddress);
+                        if (!(inetAddressToIpAddress == null || inetAddressToIpAddress.isEmpty())) {
+                            return inetAddressToIpAddress;
+                        }
+                    }
+                    continue;
+                }
+            }
+            return null;
+        } catch (Exception unused) {
+            return null;
+        }
+    }
+
+    public static String[] getLocalHostList() {
+        try {
+            ArrayList<NetworkInterface> list = Collections.list(NetworkInterface.getNetworkInterfaces());
+            ArrayList<String> arrayList = new ArrayList();
+            for (NetworkInterface networkInterface : list) {
+                if (!networkInterface.getName().startsWith("usb")) {
+                    for (InetAddress inetAddress : Collections.list(networkInterface.getInetAddresses())) {
+                        String inetAddressToIpAddress = inetAddressToIpAddress(inetAddress);
+                        if (inetAddressToIpAddress != null) {
+                            arrayList.add(inetAddressToIpAddress);
+                        }
+                    }
+                }
+            }
+            if (arrayList.isEmpty()) {
+                return null;
+            }
+            String[] strArr = new String[arrayList.size()];
+            int i2 = 0;
+            for (String str : arrayList) {
+                strArr[i2] = str;
+                i2++;
+            }
+            return strArr;
+        } catch (Exception unused) {
+            return null;
+        }
+    }
+
+    public static String getRandomUUID() {
+        return UUID.randomUUID().toString().replace("-", "").toUpperCase();
+    }
+
+    @TargetApi(17)
+    private boolean getSignalStrength(Context context, RtcEngineMessage.MediaNetworkInfo mediaNetworkInfo) {
+        CellInfo cellInfo;
+        CellSignalStrengthLte cellSignalStrength;
+        CellSignalStrengthCdma cellSignalStrength2;
+        CellSignalStrengthGsm cellSignalStrength3;
+        if (context == null || Build.VERSION.SDK_INT < 17) {
+            this.mMobileType = -1;
+            return false;
+        }
+        List<CellInfo> allCellInfo = ((TelephonyManager) context.getSystemService("phone")).getAllCellInfo();
+        if (allCellInfo == null || allCellInfo.isEmpty() || (cellInfo = allCellInfo.get(0)) == null) {
+            return false;
+        }
+        try {
+            if ((this.mMobileType == -1 || this.mMobileType == 0) && (cellSignalStrength3 = ((CellInfoGsm) cellInfo).getCellSignalStrength()) != null) {
+                this.mMobileType = 0;
+                mediaNetworkInfo.rssi = cellSignalStrength3.getDbm();
+                mediaNetworkInfo.signalLevel = cellSignalStrength3.getLevel();
+                mediaNetworkInfo.asu = cellSignalStrength3.getAsuLevel();
+                return true;
+            }
+        } catch (Exception unused) {
+            this.mMobileType = -1;
+        }
+        try {
+            if ((this.mMobileType == -1 || this.mMobileType == 1) && (cellSignalStrength2 = ((CellInfoCdma) cellInfo).getCellSignalStrength()) != null) {
+                this.mMobileType = 1;
+                mediaNetworkInfo.rssi = cellSignalStrength2.getDbm();
+                mediaNetworkInfo.signalLevel = cellSignalStrength2.getLevel();
+                mediaNetworkInfo.asu = cellSignalStrength2.getAsuLevel();
+                return true;
+            }
+        } catch (Exception unused2) {
+            this.mMobileType = -1;
+        }
+        try {
+            if (this.mMobileType == -1 || this.mMobileType == 2) {
+                if (Build.VERSION.SDK_INT < 18) {
+                    return false;
+                }
+                CellSignalStrengthWcdma cellSignalStrength4 = ((CellInfoWcdma) cellInfo).getCellSignalStrength();
+                if (cellSignalStrength4 != null) {
+                    this.mMobileType = 2;
+                    mediaNetworkInfo.rssi = cellSignalStrength4.getDbm();
+                    mediaNetworkInfo.signalLevel = cellSignalStrength4.getLevel();
+                    mediaNetworkInfo.asu = cellSignalStrength4.getAsuLevel();
+                    return true;
+                }
+            }
+        } catch (Exception unused3) {
+            this.mMobileType = -1;
+        }
+        try {
+            if ((this.mMobileType == -1 || this.mMobileType == 3) && (cellSignalStrength = ((CellInfoLte) cellInfo).getCellSignalStrength()) != null) {
+                this.mMobileType = 3;
+                mediaNetworkInfo.rssi = cellSignalStrength.getDbm();
+                mediaNetworkInfo.signalLevel = cellSignalStrength.getLevel();
+                mediaNetworkInfo.asu = cellSignalStrength.getAsuLevel();
+                return true;
+            }
+        } catch (Exception unused4) {
+            this.mMobileType = -1;
+        }
+        return false;
+    }
+
+    public static String getSystemProperty(String str) throws Exception {
+        Class<?> cls = Class.forName("android.os.SystemProperties");
+        return (String) cls.getMethod("get", String.class).invoke(cls, str);
+    }
+
+    public static String inetAddressToIpAddress(InetAddress inetAddress) {
+        if (inetAddress.isLoopbackAddress()) {
+            return null;
+        }
+        if (inetAddress instanceof Inet4Address) {
+            return ((Inet4Address) inetAddress).getHostAddress();
+        }
+        boolean z = inetAddress instanceof Inet6Address;
+        return null;
+    }
+
+    public static InetAddress intToInetAddress(int i2) {
+        try {
+            return InetAddress.getByAddress(new byte[]{(byte) (i2 & 255), (byte) ((i2 >> 8) & 255), (byte) ((i2 >> 16) & 255), (byte) ((i2 >> 24) & 255)});
+        } catch (UnknownHostException unused) {
+            return null;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x001a, code lost:
+        if (r1.toLowerCase().equals("intel") != false) goto L_0x001c;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x015b A[ORIG_RETURN, RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:58:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private boolean isSimulatorProperty() {
+        /*
+            Method dump skipped, instructions count: 349
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.agora.rtc.internal.CommonUtility.isSimulatorProperty():boolean");
+    }
+
+    private void monitorOrientationChange(Context context, boolean z) {
+        if (z) {
+            enableOrientationListener(context);
+            regiseterBroadcaster(context);
+            return;
+        }
+        disableOrientationListener();
+        unregisterBroadcaster(context);
+    }
+
+    private native void nativeAudioRoutingPhoneChanged(long j, boolean z, int i2, int i3);
+
+    private native int nativeNotifyNetworkChange(long j, byte[] bArr);
+
+    private native int nativeNotifyOrientationChange(long j, int i2);
+
+    private void regiseterBroadcaster(Context context) {
+        if (context != null) {
+            this.mOrientationObserver = new BroadcastReceiver() { // from class: io.agora.rtc.internal.CommonUtility.2
+                @Override // android.content.BroadcastReceiver
+                public void onReceive(Context context2, Intent intent) {
+                    if (intent.getAction().equals("android.intent.action.CONFIGURATION_CHANGED") && CommonUtility.this.mAccessible) {
+                        CommonUtility.this.updateViewOrientation();
+                    }
+                }
+            };
+            IntentFilter intentFilter = new IntentFilter();
+            intentFilter.addAction("android.intent.action.CONFIGURATION_CHANGED");
+            context.registerReceiver(this.mOrientationObserver, intentFilter);
+            Logging.i(TAG, "[regiseterBroadcaster] done!");
+        }
+    }
+
+    private void unregisterBroadcaster(Context context) {
+        BroadcastReceiver broadcastReceiver;
+        if (context != null && (broadcastReceiver = this.mOrientationObserver) != null) {
+            context.unregisterReceiver(broadcastReceiver);
+            Logging.i(TAG, "[unregisterBroadcaster] done!");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void updateViewOrientation() {
+        if (this.mContext.get() == null || !this.mAccessible) {
+            Logging.e(TAG, "[updateViewOrientation] mContext is null or mAccessible is false!");
+            return;
+        }
+        Display defaultDisplay = ((WindowManager) this.mContext.get().getSystemService("window")).getDefaultDisplay();
+        if (defaultDisplay == null) {
+            Logging.e(TAG, "[updateViewOrientation] display is null!");
+            return;
+        }
+        int rotation = defaultDisplay.getRotation();
+        if (rotation != this.mOrientation) {
+            if (rotation == 0) {
+                this.mOrientation = 0;
+                nativeNotifyOrientationChange(this.mBridgeHandle, this.mOrientation);
+            } else if (rotation == 1) {
+                this.mOrientation = 1;
+                nativeNotifyOrientationChange(this.mBridgeHandle, this.mOrientation);
+            } else if (rotation == 2) {
+                this.mOrientation = 2;
+                nativeNotifyOrientationChange(this.mBridgeHandle, this.mOrientation);
+            } else if (rotation == 3) {
+                this.mOrientation = 3;
+                nativeNotifyOrientationChange(this.mBridgeHandle, this.mOrientation);
+            }
+        }
+    }
+
+    public void destroy() {
+        this.mAccessible = false;
+        Context context = this.mContext.get();
+        if (!(this.mPhoneStateListener == null || context == null)) {
+            ((TelephonyManager) context.getSystemService("phone")).listen(this.mPhoneStateListener, 0);
+            this.mPhoneStateListener = null;
+        }
+        monitorConnectionEvent(false);
+        monitorPowerChange(false);
+        monitorOrientationChange(context, false);
+        this.mContext.clear();
+        Logging.i(TAG, "[destroy] done!");
+    }
+
+    public int getAndroidVersion() {
+        return Build.VERSION.SDK_INT;
+    }
+
+    public int getBatteryLifePercent() {
+        if (this.mContext.get() == null || !this.mAccessible) {
+            return 255;
+        }
+        return this.batteryPercentage;
+    }
+
+    public int getFrontCameraIndex() {
+        return DeviceUtils.selectFrontCamera();
+    }
+
+    public byte[] getNetworkInfo() {
+        RtcEngineMessage.MediaNetworkInfo doGetNetworkInfo;
+        Context context = this.mContext.get();
+        if (context == null || !this.mAccessible || (doGetNetworkInfo = doGetNetworkInfo(context)) == null) {
+            return null;
+        }
+        return doGetNetworkInfo.marshall();
+    }
+
+    public int getNetworkType() {
+        Context context = this.mContext.get();
+        if (context == null || !this.mAccessible || !checkAccessNetworkState(context)) {
+            return -1;
+        }
+        return Connectivity.getNetworkType(context);
+    }
+
+    public int getNumberOfCameras() {
+        return DeviceUtils.getNumberOfCameras();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0060 A[Catch: Exception -> 0x0079, TryCatch #1 {Exception -> 0x0079, blocks: (B:19:0x0052, B:21:0x0060, B:22:0x0062), top: B:50:0x0052 }] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x008e  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00b8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public int isSimulator() {
+        /*
+            r10 = this;
+            java.lang.String r0 = "unknown"
+            java.lang.String r1 = ""
+            r2 = 28
+            r3 = 0
+            r4 = 1
+            int r5 = android.os.Build.VERSION.SDK_INT     // Catch: Exception -> 0x0049
+            r6 = 26
+            if (r5 >= r6) goto L_0x0011
+            java.lang.String r5 = android.os.Build.SERIAL     // Catch: Exception -> 0x0049
+            goto L_0x001b
+        L_0x0011:
+            int r5 = android.os.Build.VERSION.SDK_INT     // Catch: Exception -> 0x0049
+            if (r5 > r2) goto L_0x001a
+            java.lang.String r5 = android.os.Build.getSerial()     // Catch: Exception -> 0x0049
+            goto L_0x001b
+        L_0x001a:
+            r5 = r1
+        L_0x001b:
+            java.lang.String r6 = r5.toLowerCase()     // Catch: Exception -> 0x004a
+            boolean r6 = r6.equals(r0)     // Catch: Exception -> 0x004a
+            if (r6 == 0) goto L_0x0047
+            java.lang.String r6 = io.agora.rtc.internal.CommonUtility.TAG     // Catch: Exception -> 0x0045
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder     // Catch: Exception -> 0x0045
+            r7.<init>()     // Catch: Exception -> 0x0045
+            java.lang.String r8 = "serial = "
+            r7.append(r8)     // Catch: Exception -> 0x0045
+            r7.append(r5)     // Catch: Exception -> 0x0045
+            java.lang.String r8 = ", suspectCount = "
+            r7.append(r8)     // Catch: Exception -> 0x0045
+            r7.append(r4)     // Catch: Exception -> 0x0045
+            java.lang.String r7 = r7.toString()     // Catch: Exception -> 0x0045
+            io.agora.rtc.internal.Logging.i(r6, r7)     // Catch: Exception -> 0x0045
+            r6 = 1
+            goto L_0x0052
+        L_0x0045:
+            r6 = 1
+            goto L_0x004b
+        L_0x0047:
+            r6 = 0
+            goto L_0x0052
+        L_0x0049:
+            r5 = r1
+        L_0x004a:
+            r6 = 0
+        L_0x004b:
+            java.lang.String r7 = io.agora.rtc.internal.CommonUtility.TAG
+            java.lang.String r8 = "get serial info fail."
+            io.agora.rtc.internal.Logging.e(r7, r8)
+        L_0x0052:
+            java.lang.String r1 = android.os.Build.MANUFACTURER     // Catch: Exception -> 0x0079
+            java.lang.String r7 = r1.toLowerCase()     // Catch: Exception -> 0x0079
+            java.lang.String r8 = "netease"
+            boolean r7 = r7.contains(r8)     // Catch: Exception -> 0x0079
+            if (r7 == 0) goto L_0x0062
+            int r6 = r6 + 1
+        L_0x0062:
+            java.lang.String r7 = io.agora.rtc.internal.CommonUtility.TAG     // Catch: Exception -> 0x0079
+            java.lang.StringBuilder r8 = new java.lang.StringBuilder     // Catch: Exception -> 0x0079
+            r8.<init>()     // Catch: Exception -> 0x0079
+            java.lang.String r9 = "manufacturer = "
+            r8.append(r9)     // Catch: Exception -> 0x0079
+            r8.append(r1)     // Catch: Exception -> 0x0079
+            java.lang.String r8 = r8.toString()     // Catch: Exception -> 0x0079
+            io.agora.rtc.internal.Logging.i(r7, r8)     // Catch: Exception -> 0x0079
+            goto L_0x0080
+        L_0x0079:
+            java.lang.String r7 = io.agora.rtc.internal.CommonUtility.TAG
+            java.lang.String r8 = "get manufacturer info fail."
+            io.agora.rtc.internal.Logging.e(r7, r8)
+        L_0x0080:
+            boolean r7 = r10.isSimulatorProperty()
+            if (r7 == 0) goto L_0x0088
+            int r6 = r6 + 1
+        L_0x0088:
+            int r7 = android.os.Build.VERSION.SDK_INT
+            java.lang.String r8 = "welldo"
+            if (r7 <= r2) goto L_0x00b8
+            java.lang.String r0 = "nokia"
+            boolean r0 = r0.equalsIgnoreCase(r1)
+            if (r0 == 0) goto L_0x00ab
+            java.lang.String r0 = android.os.Build.DEVICE
+            java.lang.String r2 = "Nokia_N1"
+            boolean r0 = r2.equalsIgnoreCase(r0)
+            if (r0 != 0) goto L_0x00aa
+            java.lang.String r0 = android.os.Build.MODEL
+            java.lang.String r2 = "N1"
+            boolean r0 = r2.equalsIgnoreCase(r0)
+            if (r0 == 0) goto L_0x00ab
+        L_0x00aa:
+            return r3
+        L_0x00ab:
+            if (r6 <= 0) goto L_0x00cf
+            java.lang.String r0 = r1.toLowerCase()
+            boolean r0 = r0.contains(r8)
+            if (r0 != 0) goto L_0x00cf
+            return r4
+        L_0x00b8:
+            java.lang.String r2 = r5.toLowerCase()
+            boolean r0 = r2.equals(r0)
+            if (r0 != 0) goto L_0x00c4
+            if (r6 <= 0) goto L_0x00cf
+        L_0x00c4:
+            java.lang.String r0 = r1.toLowerCase()
+            boolean r0 = r0.contains(r8)
+            if (r0 != 0) goto L_0x00cf
+            return r4
+        L_0x00cf:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.agora.rtc.internal.CommonUtility.isSimulator():int");
+    }
+
+    public int isSpeakerphoneEnabled(Context context) {
+        if (context == null) {
+            return 0;
+        }
+        return getAudioManager(context).isSpeakerphoneOn() ? 1 : 0;
+    }
+
+    public void monitorConnectionEvent(boolean z) {
+        if (!z) {
+            try {
+                Context context = this.mContext.get();
+                if (!(context == null || this.mConnectionBroadcastReceiver == null)) {
+                    context.unregisterReceiver(this.mConnectionBroadcastReceiver);
+                }
+            } catch (IllegalArgumentException unused) {
+            }
+            this.mConnectionBroadcastReceiver = null;
+        } else if (this.mConnectionBroadcastReceiver == null) {
+            try {
+                this.mConnectionBroadcastReceiver = new ConnectionChangeBroadcastReceiver(this);
+                Context context2 = this.mContext.get();
+                if (context2 != null && this.mConnectionBroadcastReceiver != null) {
+                    context2.registerReceiver(this.mConnectionBroadcastReceiver, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+                }
+            } catch (Exception e2) {
+                Logging.e(TAG, "Unable to create ConnectionChangeBroadcastReceiver, ", e2);
+            }
+        }
+    }
+
+    public void monitorPowerChange(boolean z) {
+        if (!z) {
+            try {
+                Context context = this.mContext.get();
+                if (!(context == null || this.mPowerConnectionReceiver == null)) {
+                    context.unregisterReceiver(this.mPowerConnectionReceiver);
+                }
+            } catch (IllegalArgumentException unused) {
+            }
+            this.mPowerConnectionReceiver = null;
+        } else if (this.mPowerConnectionReceiver == null) {
+            try {
+                this.mPowerConnectionReceiver = new PowerConnectionReceiver(this);
+                Context context2 = this.mContext.get();
+                if (context2 != null && this.mPowerConnectionReceiver != null) {
+                    IntentFilter intentFilter = new IntentFilter();
+                    intentFilter.addAction("android.intent.action.BATTERY_CHANGED");
+                    context2.registerReceiver(this.mPowerConnectionReceiver, intentFilter);
+                }
+            } catch (Exception e2) {
+                Logging.e(TAG, "Unable to create PowerConnectionReceiver, ", e2);
+            }
+        }
+    }
+
+    public void notifyNetworkChange() {
+        byte[] networkInfo;
+        if (this.mContext.get() != null && this.mAccessible && (networkInfo = getNetworkInfo()) != null && this.mAccessible) {
+            nativeNotifyNetworkChange(this.mBridgeHandle, networkInfo);
+        }
+    }
+
+    public void onPhoneStateChanged(boolean z, int i2, int i3) {
+        if (this.mBridgeHandle != 0 && this.mAccessible) {
+            nativeAudioRoutingPhoneChanged(this.mBridgeHandle, z, i2, i3);
+        }
+    }
+
+    public void onPowerChange(int i2) {
+        if (this.mContext.get() != null && this.mAccessible) {
+            this.batteryPercentage = i2;
+        }
+    }
+
+    public void updateLocalVideoEnableState(boolean z) {
+        String str = TAG;
+        Logging.d(str, "updateLocalVideoEnableState: " + z);
+        this.mLocalVideoEnabled = z;
+    }
+
+    public void updateVideoSourceType(int i2) {
+        String str = TAG;
+        Logging.d(str, "updateVideoSourceType: " + i2);
+        this.mVideoSourceType = i2;
+    }
+
+    private void checkVoipPermissions(Context context) throws SecurityException {
+        checkVoipPermissions(context, "android.permission.INTERNET");
+        checkVoipPermissions(context, "android.permission.RECORD_AUDIO");
+        checkVoipPermissions(context, "android.permission.MODIFY_AUDIO_SETTINGS");
+        if (this.mVideoSourceType == 1 && this.mLocalVideoEnabled) {
+            checkVoipPermissions(context, "android.permission.CAMERA");
+        }
+    }
+
+    private int checkVoipPermissions(Context context, int i2) {
+        if (i2 == 1) {
+            try {
+                checkVoipPermissions(context);
+                return 0;
+            } catch (SecurityException e2) {
+                Logging.e(TAG, "Do not have enough permission! ", e2);
+                return -9;
+            }
+        } else if (i2 != 2) {
+            return -2;
+        } else {
+            try {
+                checkVoipPermissions(context, "android.permission.INTERNET");
+                return 0;
+            } catch (SecurityException unused) {
+                Logging.e(TAG, "Do not have Internet permission!");
+                return -9;
+            }
+        }
+    }
+}

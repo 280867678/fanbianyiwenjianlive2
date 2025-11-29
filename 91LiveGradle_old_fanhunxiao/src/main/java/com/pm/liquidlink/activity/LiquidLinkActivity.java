@@ -1,0 +1,65 @@
+package com.pm.liquidlink.activity;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import com.pm.liquidlink.LiquidLink;
+import com.pm.liquidlink.listener.AppWakeUpAdapter;
+import com.pm.liquidlink.model.AppData;
+
+/* renamed from: com.pm.liquidlink.activity.LiquidLinkActivity */
+public abstract class LiquidLinkActivity extends Activity {
+    Intent liquidlinkIntent;
+    AppWakeUpAdapter liquidlinkWakeUpAdapter;
+
+    /* access modifiers changed from: protected */
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.liquidlinkWakeUpAdapter = new AppWakeUpAdapter() {
+            /* class com.p086pm.liquidlink.activity.LiquidLinkActivity.C27081 */
+
+            @Override // com.p086pm.liquidlink.listener.AppWakeUpAdapter
+            public void onWakeUp(AppData appData) {
+                LiquidLinkActivity.this.wakeup(appData);
+            }
+        };
+        this.liquidlinkIntent = getIntent();
+    }
+
+    /* access modifiers changed from: protected */
+    public void onDestroy() {
+        super.onDestroy();
+        this.liquidlinkIntent = null;
+        this.liquidlinkWakeUpAdapter = null;
+    }
+
+    /* access modifiers changed from: protected */
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        this.liquidlinkIntent = intent;
+    }
+
+    /* access modifiers changed from: protected */
+    public void onStart() {
+        super.onStart();
+        LiquidLink.getWakeUpYYB(this.liquidlinkIntent, this.liquidlinkWakeUpAdapter);
+    }
+
+    /* access modifiers changed from: protected */
+    public void onStop() {
+        super.onStop();
+        getIntent().removeExtra("liquidlink_intent");
+    }
+
+    public void startActivity(Intent intent) {
+        super.startActivity(intent);
+    }
+
+    public void startActivityForResult(Intent intent, int i, Bundle bundle) {
+        intent.putExtra("liquidlink_intent", true);
+        super.startActivityForResult(intent, i, bundle);
+    }
+
+    /* access modifiers changed from: protected */
+    public abstract void wakeup(AppData appData);
+}

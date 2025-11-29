@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.seven.movie.commonres.widget.SquareCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_live" android:layout_width="match_parent" android:layout_height="match_parent" app:cardCornerRadius="0dp" app:cardElevation="0dp">
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_community_image" android:background="@color/color_e5e5e5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+</com.seven.movie.commonres.widget.SquareCardView>

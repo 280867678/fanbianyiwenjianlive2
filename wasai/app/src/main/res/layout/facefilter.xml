@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/facefilterlayout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RadioGroup android:id="@+id/faceFilterGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="80dp" android:layout_alignParentRight="true" android:layout_centerInParent="true">
+        <RadioButton android:textColor="@color/white" android:id="@+id/eye" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="大眼"/>
+        <RadioButton android:textColor="@color/white" android:id="@+id/thinFace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="瘦脸"/>
+    </RadioGroup>
+    <SeekBar android:id="@+id/faceFilterSeekbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="40dp" android:layout_marginRight="40dp" android:layout_marginBottom="160dp" android:max="100" android:layout_alignParentBottom="true" style="?android:attr/progressBarStyleHorizontal"/>
+</RelativeLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:background="@color/skin_bg" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentBottom="true">
+        <android.support.v7.widget.RecyclerView android:orientation="vertical" android:id="@+id/data_view" android:scrollbars="none" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:listSelector="#00000000" android:horizontalSpacing="0dp" android:verticalSpacing="0dp"/>
+        <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_place_holder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

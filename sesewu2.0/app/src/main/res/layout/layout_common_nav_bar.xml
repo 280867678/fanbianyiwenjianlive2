@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/linelayout_head" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize">
+        <LinearLayout android:id="@+id/LinearLayoutimg_back" android:layout_width="50dp" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:id="@+id/img_back" android:background="@drawable/selector_toolbar_common_background" android:paddingLeft="18dp" android:paddingRight="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_fanhui2"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/img_left" android:background="@drawable/selector_toolbar_common_background" android:paddingLeft="18dp" android:paddingTop="18dp" android:paddingRight="18dp" android:paddingBottom="18dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="20dp"/>
+        <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="marquee" android:gravity="center" android:id="@+id/txt_title" android:focusable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:maxEms="12" android:scrollHorizontally="true" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever"/>
+        <RelativeLayout android:layout_width="100dp" android:layout_height="40dp" android:layout_marginLeft="-80dp" android:layout_marginTop="30dp" android:layout_toEndOf="@+id/txt_title">
+            <ImageView android:layout_gravity="center" android:id="@+id/img_right" android:background="@drawable/selector_toolbar_common_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp"/>
+            <TextView android:textSize="14sp" android:textColor="@color/cc0855d" android:layout_gravity="center" android:id="@+id/txt_right" android:visibility="gone" android:layout_width="100dp" android:layout_height="40dp" android:layout_marginLeft="5dp" android:layout_marginRight="18dp"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,12 @@
+package org.bouncycastle.jcajce.provider.symmetric;
+
+import org.bouncycastle.crypto.engines.DSTU7624Engine;
+import org.bouncycastle.crypto.macs.KGMac;
+import org.bouncycastle.crypto.modes.KGCMBlockCipher;
+import org.bouncycastle.jcajce.provider.symmetric.util.BaseMac;
+
+public class DSTU7624$GMAC extends BaseMac {
+    public DSTU7624$GMAC() {
+        super(new KGMac(new KGCMBlockCipher(new DSTU7624Engine(128)), 128));
+    }
+}

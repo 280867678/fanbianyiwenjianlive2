@@ -1,0 +1,32 @@
+package com.one.tomato.mvp.ui.post.controller;
+
+import com.one.tomato.mvp.ui.post.impl.NewPostItemOnClickCallBack;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Lambda;
+
+/* compiled from: PostEvenOneTabVideoListManger.kt */
+/* loaded from: classes3.dex */
+public final class PostEvenOneTabVideoListManger$initVideoCommonManger$3 extends Lambda implements Function1<Integer, Unit> {
+    final /* synthetic */ PostEvenOneTabVideoListManger this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public PostEvenOneTabVideoListManger$initVideoCommonManger$3(PostEvenOneTabVideoListManger postEvenOneTabVideoListManger) {
+        super(1);
+        this.this$0 = postEvenOneTabVideoListManger;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ Unit invoke(Integer num) {
+        invoke(num.intValue());
+        return Unit.INSTANCE;
+    }
+
+    public final void invoke(int i) {
+        NewPostItemOnClickCallBack newPostItemOnClickCallBack;
+        newPostItemOnClickCallBack = this.this$0.newPostItemCallBack;
+        if (newPostItemOnClickCallBack != null) {
+            newPostItemOnClickCallBack.jumpPostDetailActivity(i);
+        }
+    }
+}

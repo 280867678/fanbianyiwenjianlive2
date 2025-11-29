@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="1dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <TextView android:textSize="12dp" android:textColor="@color/text_blue" android:id="@+id/tv_max_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="@string/promotion_max_desc"/>
+        <RelativeLayout android:id="@+id/rl_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp">
+            <ProgressBar android:id="@+id/pb_user" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginLeft="4dp" android:max="100" android:progress="10" android:progressDrawable="@drawable/promotion_progress_bg" android:layout_centerVertical="true" style="@android:style/Widget.ProgressBar.Horizontal"/>
+            <RelativeLayout android:orientation="vertical" android:id="@+id/rl_seek" android:layout_width="wrap_content" android:layout_height="72dp">
+                <TextView android:textSize="10dp" android:textColor="@color/text_button_change" android:id="@+id/tv_vip_days" android:background="@drawable/tv_recharge_bg" android:paddingLeft="5dp" android:paddingRight="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="已获得8天" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" android:paddingHorizontal="5dp"/>
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/tv_vip_days" android:layout_centerHorizontal="true"/>
+                <TextView android:textSize="10dp" android:textColor="@color/text_title" android:gravity="center" android:background="@drawable/promotion_vip_bg" android:layout_width="32dp" android:layout_height="32dp" android:text="VIP" android:layout_centerInParent="true"/>
+                <TextView android:textSize="12dp" android:textColor="@color/text_9f" android:id="@+id/tv_invitation_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4人" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:orientation="vertical" android:id="@+id/rl_max" android:layout_width="wrap_content" android:layout_height="72dp" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+                <TextView android:textSize="10dp" android:textColor="@color/text_title" android:gravity="center" android:background="@drawable/promotion_vip_bg2" android:layout_width="32dp" android:layout_height="32dp" android:text="VIP" android:layout_centerInParent="true"/>
+                <TextView android:textSize="12dp" android:textColor="@color/text_9f" android:id="@+id/tv_max_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12人" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="72dp" android:layout_marginLeft="4dp" android:layout_marginTop="6dp">
+        <TextView android:textSize="12dp" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tv_more_add" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_more_days" android:lineHeight="17dp"/>
+    </LinearLayout>
+</LinearLayout>

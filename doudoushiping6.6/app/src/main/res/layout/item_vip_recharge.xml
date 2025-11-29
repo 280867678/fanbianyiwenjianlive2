@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_q" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginLeft="14dp" android:layout_marginTop="16dp" android:src="@drawable/icon_vip_recharge_q"/>
+    <TextView android:id="@+id/tv_q" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="14dp" android:layout_marginRight="14dp" android:layout_toRightOf="@+id/iv_q" style="@style/subtitle1"/>
+    <ImageView android:id="@+id/iv_a" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginLeft="14dp" android:layout_marginTop="16dp" android:src="@drawable/icon_vip_recharge_a" android:layout_below="@+id/tv_q"/>
+    <TextView android:id="@+id/tv_a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="14dp" android:layout_marginRight="14dp" android:layout_toRightOf="@+id/iv_a" android:layout_below="@+id/tv_q" style="@style/subtitle3"/>
+    <View android:layout_width="match_parent" android:layout_marginTop="16dp" android:layout_below="@+id/tv_a" style="@style/DivideLine"/>
+</RelativeLayout>

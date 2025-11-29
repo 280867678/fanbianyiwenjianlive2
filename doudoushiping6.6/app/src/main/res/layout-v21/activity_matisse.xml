@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:theme="?attr/toolbar" android:id="@+id/toolbar" android:background="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:elevation="4dp">
+        <ImageView android:id="@+id/close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:src="@drawable/ic_dialog_close"/>
+        <TextView android:textSize="20sp" android:textColor="#40320d" android:gravity="center" android:id="@+id/selected_album" android:paddingLeft="8dp" android:layout_width="wrap_content" android:layout_height="?attr/actionBarSize" android:foreground="?attr/selectableItemBackground" android:drawableRight="@drawable/ic_arrow_drop_down_white_24dp"/>
+        <TextView android:textSize="16sp" android:textColor="#333333" android:layout_gravity="right" android:id="@+id/button_apply" android:padding="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:foreground="?attr/selectableItemBackground" android:text="@string/button_preview"/>
+    </android.support.p022v7.widget.Toolbar>
+    <FrameLayout android:id="@+id/bottom_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:elevation="4dp">
+        <TextView android:textSize="16sp" android:layout_gravity="start" android:id="@+id/button_apply1" android:padding="16dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:foreground="?attr/selectableItemBackground" android:text="@string/button_preview"/>
+        <TextView android:textSize="16sp" android:layout_gravity="end" android:id="@+id/button_preview" android:padding="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:foreground="?attr/selectableItemBackground" android:text="@string/button_preview"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/bottom_toolbar" android:layout_below="@+id/toolbar"/>
+    <FrameLayout android:id="@+id/empty_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/bottom_toolbar" android:layout_below="@+id/toolbar">
+        <TextView android:textSize="16sp" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/empty_text" android:drawablePadding="8dp"/>
+    </FrameLayout>
+</RelativeLayout>

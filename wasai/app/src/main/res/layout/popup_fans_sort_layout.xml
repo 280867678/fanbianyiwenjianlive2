@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <android.support.p036v7.widget.CardView android:background="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" app:cardCornerRadius="8dp" app:cardElevation="5dp">
+        <LinearLayout android:orientation="vertical" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="146dp" android:layout_height="90dp">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_popup_fans_online_btn" android:paddingLeft="12dp" android:paddingRight="13dp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <TextView android:textSize="13sp" android:textColor="@color/main" android:id="@+id/tv_popup_fans_online" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="在线男神"/>
+                <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                <ImageView android:id="@+id/iv_popup_fans_online" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_checked"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_popup_fans_pay_btn" android:paddingLeft="12dp" android:paddingRight="13dp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <TextView android:textSize="13sp" android:textColor="@color/black_333333" android:id="@+id/tv_popup_fans_pay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="付费男神"/>
+                <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                <ImageView android:id="@+id/iv_popup_fans_pay" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_checked"/>
+            </LinearLayout>
+        </LinearLayout>
+    </android.support.p036v7.widget.CardView>
+</RelativeLayout>

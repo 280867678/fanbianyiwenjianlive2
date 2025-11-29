@@ -1,0 +1,8 @@
+package com.slzhibo.library.ui.view.widget;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.SOURCE)
+public @interface StateView$ViewType {
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.weipa.p298ui.hot_video.SampleCoverVideo android:id="@+id/detailVideoPlayer" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.niming.framework.widget.XTextView android:textSize="16sp" android:textColor="@android:color/white" android:id="@+id/titletv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_above="@+id/tv_ad_remark" android:layout_marginStart="15dp" android:layout_marginEnd="80dp"/>
+    <com.niming.framework.widget.XTextView android:textSize="14sp" android:textColor="#fff5f5f5" android:id="@+id/tv_ad_remark" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_above="@+id/go_to_ad" android:layout_marginStart="15dp" android:layout_marginEnd="80dp"/>
+    <com.niming.weipa.widget.ResizableImageView android:id="@+id/ivAdImage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+    <com.niming.framework.widget.XTextView android:textSize="16sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/go_to_ad" android:background="@drawable/shape_blue2a20_r24" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginBottom="32dp" android:text="立即查看" android:layout_alignParentBottom="true" android:layout_marginStart="60dp" android:layout_marginEnd="60dp"/>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="23.5dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:layout_marginEnd="8dp">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp">
+            <FrameLayout android:id="@+id/flAvatarContainer" android:background="@drawable/shape_white_circle" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginBottom="11.25dp">
+                <com.niming.weipa.widget.CircleImageView android:layout_gravity="center" android:id="@+id/iv_avatar" android:layout_width="43dp" android:layout_height="43dp" android:src="@drawable/ic_avatar"/>
+            </FrameLayout>
+            <ImageView android:id="@+id/ivQuickAttention" android:visibility="visible" android:layout_width="23dp" android:layout_height="23dp" android:layout_marginBottom="-11.25dp" android:src="@drawable/icon_home_add_blue" android:layout_alignBottom="@+id/flAvatarContainer" android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp">
+            <com.like.LikeButton android:layout_gravity="center" android:id="@+id/like_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:anim_scale_factor="2" app:circle_end_color="@color/colorAccent" app:circle_start_color="@color/colorPrimary" app:dots_primary_color="@color/colorAccent" app:dots_secondary_color="@color/colorPrimary" app:icon_size="34dp" app:is_enabled="true" app:like_drawable="@drawable/home_praise_icon" app:liked="true" app:unlike_drawable="@drawable/home_unpraise_icon"/>
+            <com.niming.framework.widget.XTextView android:textSize="12sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/tv_like_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="0" android:includeFontPadding="false"/>
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_home_comment2"/>
+            <com.niming.framework.widget.XTextView android:textSize="12sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="0" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/ll_share" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp">
+            <ImageView android:layout_gravity="center" android:layout_width="31dp" android:layout_height="31dp" android:src="@drawable/icon_home_share2"/>
+            <com.niming.framework.widget.XTextView android:textSize="12sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="分享" android:includeFontPadding="false"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

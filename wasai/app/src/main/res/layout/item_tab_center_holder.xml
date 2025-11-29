@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="12sp" android:textColor="@drawable/selector_navigation_text_color" android:gravity="bottom|center_horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="0dp" android:layout_height="match_parent" android:text="一键打招呼" android:layout_weight="1.3"/>

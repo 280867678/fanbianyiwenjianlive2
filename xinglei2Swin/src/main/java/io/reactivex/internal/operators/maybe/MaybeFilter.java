@@ -1,0 +1,70 @@
+package io.reactivex.internal.operators.maybe;
+
+import io.reactivex.MaybeObserver;
+import io.reactivex.MaybeSource;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.exceptions.Exceptions;
+import io.reactivex.functions.Predicate;
+import io.reactivex.internal.disposables.DisposableHelper;
+
+public final class MaybeFilter<T> extends AbstractMaybeWithUpstream<T, T> {
+    final Predicate<? super T> predicate;
+
+    static final class FilterMaybeObserver<T> implements MaybeObserver<T>, Disposable {
+        final MaybeObserver<? super T> downstream;
+        final Predicate<? super T> predicate;
+        Disposable upstream;
+
+        FilterMaybeObserver(MaybeObserver<? super T> maybeObserver, Predicate<? super T> predicate) {
+            this.downstream = maybeObserver;
+            this.predicate = predicate;
+        }
+
+        public void dispose() {
+            Disposable disposable = this.upstream;
+            this.upstream = DisposableHelper.DISPOSED;
+            disposable.dispose();
+        }
+
+        public boolean isDisposed() {
+            return this.upstream.isDisposed();
+        }
+
+        public void onSubscribe(Disposable disposable) {
+            if (DisposableHelper.validate(this.upstream, disposable)) {
+                this.upstream = disposable;
+                this.downstream.onSubscribe(this);
+            }
+        }
+
+        public void onSuccess(T t) {
+            try {
+                if (this.predicate.test(t)) {
+                    this.downstream.onSuccess(t);
+                } else {
+                    this.downstream.onComplete();
+                }
+            } catch (T t2) {
+                Exceptions.throwIfFatal(t2);
+                this.downstream.onError(t2);
+            }
+        }
+
+        public void onError(Throwable th) {
+            this.downstream.onError(th);
+        }
+
+        public void onComplete() {
+            this.downstream.onComplete();
+        }
+    }
+
+    public MaybeFilter(MaybeSource<T> maybeSource, Predicate<? super T> predicate) {
+        super(maybeSource);
+        this.predicate = predicate;
+    }
+
+    protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
+        this.source.subscribe(new FilterMaybeObserver(maybeObserver, this.predicate));
+    }
+}

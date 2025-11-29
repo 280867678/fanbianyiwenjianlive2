@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/navigation_bar_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:background="@color/input_title_line_color" android:layout_width="match_parent" android:layout_height="1px"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="10dp">
+        <ImageView android:id="@+id/voice_input_switch" android:visibility="gone" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/icon_yuyin" android:layout_weight="1"/>
+        <ImageView android:id="@+id/btn_picture" android:visibility="gone" android:layout_width="0dp" android:layout_height="36dp" android:src="@drawable/icon_paizao" android:layout_weight="1"/>
+        <ImageView android:id="@+id/face_btn" android:layout_width="0dp" android:layout_height="36dp" android:src="@drawable/icon_biaoqin" android:layout_weight="1"/>
+        <ImageView android:id="@+id/btn_gift" android:layout_width="0dp" android:layout_height="36dp" android:src="@drawable/icon_liwu" android:layout_weight="1"/>
+        <ImageView android:id="@+id/im_protect" android:layout_width="0dp" android:layout_height="36dp" android:src="@drawable/actor_chat_protect1" android:layout_weight="1"/>
+        <ImageView android:id="@+id/btn_video" android:layout_width="0dp" android:layout_height="36dp" android:src="@drawable/icon_shiping" android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-15dp" android:minHeight="50dp">
+        <RelativeLayout android:id="@+id/chat_message_input_rl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <EditText android:textSize="15sp" android:id="@+id/chat_message_input" android:background="@drawable/msg_editor_border" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="5dp" android:minHeight="36dp" android:maxLines="3" android:textCursorDrawable="@drawable/my_cursor"/>
+            <Button android:id="@+id/send_btn" android:background="@drawable/icon_fasong" android:padding="10dp" android:visibility="visible" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginRight="24dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <Button android:textColor="@color/text_color_gray" android:id="@+id/chat_voice_input" android:background="@drawable/msg_editor_border" android:visibility="gone" android:layout_width="0dp" android:layout_height="36dp" android:layout_margin="5dp" android:text="按住说话" android:layout_weight="1" style="?android:attr/borderlessButtonStyle"/>
+        <ImageView android:id="@+id/more_btn" android:visibility="gone" android:layout_width="30dp" android:layout_height="30dp" android:layout_margin="5dp" android:src="@drawable/action_more_selector" android:scaleType="fitXY"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/more_groups" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

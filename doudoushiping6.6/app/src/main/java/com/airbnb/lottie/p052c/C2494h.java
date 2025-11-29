@@ -1,0 +1,30 @@
+package com.airbnb.lottie.p052c;
+
+/* JADX INFO: Access modifiers changed from: package-private */
+/* renamed from: com.airbnb.lottie.c.h */
+/* loaded from: classes2.dex */
+public class C2494h {
+    private C2494h() {
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00b2, code lost:
+        if (r2.equals("gs") != false) goto L65;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0037  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0042 A[SYNTHETIC] */
+    @android.support.annotation.AbstractC0209ag
+    /* renamed from: a */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public static com.airbnb.lottie.model.content.AbstractC2579b m67617a(android.util.JsonReader r9, com.airbnb.lottie.C2535f r10) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 416
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.p052c.C2494h.m67617a(android.util.JsonReader, com.airbnb.lottie.f):com.airbnb.lottie.model.content.b");
+    }
+}

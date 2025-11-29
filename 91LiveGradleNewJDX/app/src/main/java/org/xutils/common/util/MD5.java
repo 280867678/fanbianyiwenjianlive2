@@ -1,0 +1,81 @@
+package org.xutils.common.util;
+
+import com.bumptech.glide.load.Key;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.nio.channels.FileChannel;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+/* loaded from: classes.dex */
+public final class MD5 {
+    private static final char[] hexDigits = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+
+    private MD5() {
+    }
+
+    public static String toHexString(byte[] bArr) {
+        if (bArr == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(bArr.length * 2);
+        for (byte b2 : bArr) {
+            sb.append(hexDigits[(b2 >> 4) & 15]);
+            sb.append(hexDigits[b2 & 15]);
+        }
+        return sb.toString();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static String md5(File file) throws IOException {
+        NoSuchAlgorithmException e;
+        FileChannel fileChannel = null;
+        try {
+            MessageDigest instance = MessageDigest.getInstance("MD5");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                fileChannel = fileInputStream.getChannel();
+                instance.update(fileChannel.map(FileChannel.MapMode.READ_ONLY, 0L, file.length()));
+                byte[] digest = instance.digest();
+                IOUtil.closeQuietly(fileInputStream);
+                IOUtil.closeQuietly(fileChannel);
+                return toHexString(digest);
+            } catch (NoSuchAlgorithmException e2) {
+                e = e2;
+                fileChannel = fileInputStream;
+                try {
+                    throw new RuntimeException(e);
+                } catch (Throwable th) {
+                    th = th;
+                    IOUtil.closeQuietly(fileChannel);
+                    IOUtil.closeQuietly(fileChannel);
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                fileChannel = fileInputStream;
+                IOUtil.closeQuietly(fileChannel);
+                IOUtil.closeQuietly(fileChannel);
+                throw th;
+            }
+        } catch (NoSuchAlgorithmException e3) {
+            e = e3;
+            fileChannel = null;
+        } catch (Throwable th3) {
+            th = th3;
+            fileChannel = null;
+        }
+    }
+
+    public static String md5(String str) {
+        try {
+            return toHexString(MessageDigest.getInstance("MD5").digest(str.getBytes(Key.STRING_CHARSET_NAME)));
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException(e);
+        } catch (NoSuchAlgorithmException e2) {
+            throw new RuntimeException(e2);
+        }
+    }
+}

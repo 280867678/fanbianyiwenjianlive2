@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/swipe_refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlFooterTranslationViewId="@+id/viewPager">
+    <com.scwang.smart.refresh.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlAccentColor="@color/kh_subtitle_color" app:srlClassicsSpinnerStyle="1" app:srlPrimaryColor="@color/kh_bg"/>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/root_container" android:background="@color/kh_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:theme="@style/AppTheme_AppBarOverlay" android:id="@+id/app_bar" android:background="@color/kh_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@+id/toolbar_layout" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x3" app:toolbarId="@+id/toolbar">
+                <androidx.constraintlayout.widget.ConstraintLayout android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_marginTop="12dp" android:layout_marginRight="14dp">
+                    <com.hex.wanshiwu.v2.main.view.Menu
+                        android:id="@+id/kh_top_zq" android:layout_width="0dp" android:layout_height="wrap_content" app:icon="@drawable/kh_main_top_zq" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toLeftOf="@+id/kh_top_pd" app:layout_constraintTop_toTopOf="0" app:title="专区"/>
+                    <com.hex.wanshiwu.v2.main.view.Menu
+                        android:id="@+id/kh_top_pd" android:layout_width="0dp" android:layout_height="wrap_content" app:icon="@drawable/kh_main_top_pd" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toRightOf="@+id/kh_top_zq" app:layout_constraintRight_toLeftOf="@+id/kh_top_rw" app:layout_constraintTop_toTopOf="0" app:title="频道"/>
+                    <com.hex.wanshiwu.v2.main.view.Menu
+                        android:id="@+id/kh_top_rw" android:layout_width="0dp" android:layout_height="wrap_content" app:icon="@drawable/kh_main_top_rw" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toRightOf="@+id/kh_top_pd" app:layout_constraintRight_toLeftOf="@+id/kh_top_hj" app:layout_constraintTop_toTopOf="0" app:title="人物"/>
+                    <com.hex.wanshiwu.v2.main.view.Menu
+                        android:id="@+id/kh_top_hj" android:layout_width="0dp" android:layout_height="wrap_content" app:icon="@drawable/kh_main_top_video_notice_txt" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toRightOf="@+id/kh_top_rw" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" app:title="合集"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:focusable="true" android:focusableInTouchMode="true" android:scrollbars="none" android:descendantFocusability="beforeDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

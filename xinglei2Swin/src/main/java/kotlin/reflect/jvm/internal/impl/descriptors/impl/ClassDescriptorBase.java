@@ -1,0 +1,86 @@
+package kotlin.reflect.jvm.internal.impl.descriptors.impl;
+
+import com.slzhibo.library.utils.LogConstants;
+import kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor;
+import kotlin.reflect.jvm.internal.impl.descriptors.SourceElement;
+import kotlin.reflect.jvm.internal.impl.name.Name;
+import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
+import org.jetbrains.annotations.NotNull;
+
+public abstract class ClassDescriptorBase extends AbstractClassDescriptor {
+    private final DeclarationDescriptor containingDeclaration;
+    private final boolean isExternal;
+    private final SourceElement source;
+
+    private static /* synthetic */ void $$$reportNull$$$0(int i) {
+        String str = (i == 4 || i == 5) ? "@NotNull method %s.%s must not return null" : "Argument for @NotNull parameter '%s' of %s.%s must not be null";
+        int i2 = (i == 4 || i == 5) ? 2 : 3;
+        Object[] objArr = new Object[i2];
+        String str2 = "kotlin/reflect/jvm/internal/impl/descriptors/impl/ClassDescriptorBase";
+        if (i == 1) {
+            objArr[0] = "containingDeclaration";
+        } else if (i == 2) {
+            objArr[0] = "name";
+        } else if (i == 3) {
+            objArr[0] = LogConstants.ENTER_SOURCE;
+        } else if (i == 4 || i == 5) {
+            objArr[0] = str2;
+        } else {
+            objArr[0] = "storageManager";
+        }
+        if (i == 4) {
+            objArr[1] = "getContainingDeclaration";
+        } else if (i != 5) {
+            objArr[1] = str2;
+        } else {
+            objArr[1] = "getSource";
+        }
+        if (!(i == 4 || i == 5)) {
+            objArr[2] = "<init>";
+        }
+        str = String.format(str, objArr);
+        IllegalArgumentException illegalStateException = (i == 4 || i == 5) ? new IllegalStateException(str) : new IllegalArgumentException(str);
+        throw illegalStateException;
+    }
+
+    protected ClassDescriptorBase(@NotNull StorageManager storageManager, @NotNull DeclarationDescriptor declarationDescriptor, @NotNull Name name, @NotNull SourceElement sourceElement, boolean z) {
+        if (storageManager == null) {
+            $$$reportNull$$$0(0);
+        }
+        if (declarationDescriptor == null) {
+            $$$reportNull$$$0(1);
+        }
+        if (name == null) {
+            $$$reportNull$$$0(2);
+        }
+        if (sourceElement == null) {
+            $$$reportNull$$$0(3);
+        }
+        super(storageManager, name);
+        this.containingDeclaration = declarationDescriptor;
+        this.source = sourceElement;
+        this.isExternal = z;
+    }
+
+    public boolean isExternal() {
+        return this.isExternal;
+    }
+
+    @NotNull
+    public DeclarationDescriptor getContainingDeclaration() {
+        DeclarationDescriptor declarationDescriptor = this.containingDeclaration;
+        if (declarationDescriptor == null) {
+            $$$reportNull$$$0(4);
+        }
+        return declarationDescriptor;
+    }
+
+    @NotNull
+    public SourceElement getSource() {
+        SourceElement sourceElement = this.source;
+        if (sourceElement == null) {
+            $$$reportNull$$$0(5);
+        }
+        return sourceElement;
+    }
+}

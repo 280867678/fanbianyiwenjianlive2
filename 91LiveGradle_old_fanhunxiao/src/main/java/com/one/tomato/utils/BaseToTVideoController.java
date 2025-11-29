@@ -1,0 +1,104 @@
+package com.one.tomato.utils;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import com.dueeeke.videoplayer.controller.GestureVideoController;
+import com.dueeeke.videoplayer.controller.MediaPlayerControl;
+import com.dueeeke.videoplayer.player.BaseIjkVideoView;
+import com.j256.ormlite.field.DatabaseFieldConfigLoader;
+import java.util.Map;
+import kotlin.TypeCastException;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: BaseToTVideoController.kt */
+public abstract class BaseToTVideoController extends GestureVideoController {
+    static {
+        new Companion(null);
+    }
+
+    public abstract Map<String, Object> getVideoErrorInfo();
+
+    public abstract boolean isReplay();
+
+    /* compiled from: BaseToTVideoController.kt */
+    public static final class Companion {
+        private Companion() {
+        }
+
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+    }
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    public BaseToTVideoController(Context context) {
+        super(context);
+        Intrinsics.checkParameterIsNotNull(context, "context");
+    }
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    public BaseToTVideoController(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        Intrinsics.checkParameterIsNotNull(context, "context");
+    }
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    public BaseToTVideoController(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        Intrinsics.checkParameterIsNotNull(context, "context");
+    }
+
+    @Override // com.dueeeke.videoplayer.controller.BaseVideoController
+    public void setPlayState(int i) {
+        String str;
+        super.setPlayState(i);
+        if (i == -1) {
+            MediaPlayerControl mediaPlayerControl = this.mMediaPlayer;
+            Intrinsics.checkExpressionValueIsNotNull(mediaPlayerControl, "mMediaPlayer");
+            long currentPosition = mediaPlayerControl.getCurrentPosition();
+            MediaPlayerControl mediaPlayerControl2 = this.mMediaPlayer;
+            Intrinsics.checkExpressionValueIsNotNull(mediaPlayerControl2, "mMediaPlayer");
+            if (currentPosition == mediaPlayerControl2.getDuration()) {
+                MediaPlayerControl mediaPlayerControl3 = this.mMediaPlayer;
+                Intrinsics.checkExpressionValueIsNotNull(mediaPlayerControl3, "mMediaPlayer");
+                if (((int) mediaPlayerControl3.getDuration()) != 0) {
+                    if (isReplay()) {
+                        this.mMediaPlayer.replay(true);
+                        return;
+                    }
+                    return;
+                }
+            }
+            Map<String, Object> videoErrorInfo = getVideoErrorInfo();
+            if (videoErrorInfo != null) {
+                Object obj = videoErrorInfo.get("postion");
+                if (obj != null) {
+                    int intValue = ((Integer) obj).intValue();
+                    Object obj2 = videoErrorInfo.get(DatabaseFieldConfigLoader.FIELD_NAME_ID);
+                    if (obj2 != null) {
+                        int intValue2 = ((Integer) obj2).intValue();
+                        Object obj3 = videoErrorInfo.get("type");
+                        if (obj3 != null) {
+                            String str2 = (String) obj3;
+                            MediaPlayerControl mediaPlayerControl4 = this.mMediaPlayer;
+                            if (mediaPlayerControl4 == null || !(mediaPlayerControl4 instanceof BaseIjkVideoView)) {
+                                str = "";
+                            } else if (mediaPlayerControl4 != null) {
+                                str = ((BaseIjkVideoView) mediaPlayerControl4).getUrl();
+                                Intrinsics.checkExpressionValueIsNotNull(str, "(mMediaPlayer as BaseIjkVideoView).url");
+                            } else {
+                                throw new TypeCastException("null cannot be cast to non-null type com.dueeeke.videoplayer.player.BaseIjkVideoView");
+                            }
+                            DataUploadUtil.uploadPlayError(str, intValue2, str2, intValue);
+                            return;
+                        }
+                        throw new TypeCastException("null cannot be cast to non-null type kotlin.String");
+                    }
+                    throw new TypeCastException("null cannot be cast to non-null type kotlin.Int");
+                }
+                throw new TypeCastException("null cannot be cast to non-null type kotlin.Int");
+            }
+        }
+    }
+}

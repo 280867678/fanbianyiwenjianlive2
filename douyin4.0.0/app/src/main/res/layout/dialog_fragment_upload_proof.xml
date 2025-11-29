@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:id="@+id/rl_top" android:background="@drawable/corner_update_white_bg" android:layout_width="311dp" android:layout_height="wrap_content" app:cardCornerRadius="10dp" app:cardElevation="0dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="27dp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true" android:layout_marginStart="25.5dp">
+                        <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/darkFive" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值未到賬時請上傳如下憑證我們會第壹時間為您處理" android:includeFontPadding="false" android:layout_marginStart="35dp" android:layout_marginEnd="35dp"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_gravity="center" android:id="@+id/ivDemo" android:layout_width="162dp" android:layout_height="230dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" android:src="@drawable/proof_example"/>
+                    <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/darkFive" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(示例)"/>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                        <FrameLayout android:id="@+id/flProofContainerOne" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <ImageView android:id="@+id/ivProofOne" android:padding="9dp" android:layout_width="106dp" android:layout_height="106dp" android:src="@drawable/add_image_icon"/>
+                            <ImageView android:layout_gravity="end" android:id="@+id/ivDeleteProofOne" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/icon_find_account_error"/>
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/flProofContainerTwo" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <ImageView android:id="@+id/ivProofTwo" android:padding="9dp" android:layout_width="106dp" android:layout_height="106dp" android:src="@drawable/add_image_icon"/>
+                            <ImageView android:layout_gravity="end" android:id="@+id/ivDeleteProofTwo" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/icon_find_account_error"/>
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/flProofContainerAdd" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <ImageView android:padding="9dp" android:layout_width="106dp" android:layout_height="106dp" android:src="@drawable/add_image_icon"/>
+                        </FrameLayout>
+                    </LinearLayout>
+                    <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvUploadProof" android:background="@drawable/shape_blue_r4" android:layout_width="match_parent" android:layout_height="37dp" android:layout_marginTop="25dp" android:layout_marginBottom="23dp" android:text="上傳支付憑證" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/rl_top">
+            <ImageView android:id="@+id/iv_notice_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_dialog_close"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

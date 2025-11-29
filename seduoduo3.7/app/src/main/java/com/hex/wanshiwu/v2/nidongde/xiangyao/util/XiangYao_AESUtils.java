@@ -1,0 +1,51 @@
+package com.hex.wanshiwu.v2.nidongde.xiangyao.util;
+
+import javax.crypto.Cipher;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+
+/* renamed from: com.hex.wanshiwu.v2.nidongde.xiangyao.util.XiangYao_AESUtils */
+/* loaded from: classes2.dex */
+public class XiangYao_AESUtils {
+    /* renamed from: a */
+    public static byte[] m10155a(byte[] bArr) {
+        if (bArr.length == 16) {
+            return bArr;
+        }
+        byte[] bArr2 = new byte[16];
+        for (int i = 0; i < bArr2.length && i < bArr.length; i++) {
+            bArr2[i] = bArr[i];
+        }
+        return bArr2;
+    }
+
+    /* renamed from: a */
+    public static byte[] m10154a(byte[] bArr, int i) {
+        int i2 = 16;
+        if ((i != 128 || bArr.length == 16) && (i != 256 || bArr.length == 32)) {
+            return bArr;
+        }
+        if (i != 128) {
+            i2 = 32;
+        }
+        byte[] bArr2 = new byte[i2];
+        for (int i3 = 0; i3 < bArr2.length && i3 < bArr.length; i3++) {
+            bArr2[i3] = bArr[i3];
+        }
+        return bArr2;
+    }
+
+    /* renamed from: a */
+    public static String m10157a(String str, byte[] bArr, byte[] bArr2) throws Exception {
+        return m10156a(str, bArr, bArr2, 256);
+    }
+
+    /* renamed from: a */
+    public static String m10156a(String str, byte[] bArr, byte[] bArr2, int i) throws Exception {
+        SecretKeySpec secretKeySpec = new SecretKeySpec(m10154a(bArr, i), "AES");
+        IvParameterSpec ivParameterSpec = new IvParameterSpec(m10155a(bArr2));
+        Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+        cipher.init(2, secretKeySpec, ivParameterSpec);
+        return new String(cipher.doFinal(XiangYao_Base64Utils.m10153a(str)));
+    }
+}

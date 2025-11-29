@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/bg_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="76dp">
+            <RelativeLayout android:layout_gravity="center" android:background="@mipmap/my_redeem_input_bg" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="243dp" android:layout_height="36dp" android:layout_marginLeft="16dp">
+                <EditText android:textSize="14sp" android:textColor="@color/text_title" android:textColorHint="@color/text_cc" android:ellipsize="end" android:id="@+id/et_user_redemption" android:background="@null" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/user_redemption_input_code" android:singleLine="true"/>
+            </RelativeLayout>
+            <TextView android:enabled="false" android:textSize="@dimen/public_font_16sp" android:textColor="@color/public_white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_user_redemption" android:background="@drawable/btn_redemption_selector" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginLeft="20dp" android:layout_marginRight="16dp" android:text="@string/user_redemption" android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="28dp" android:layout_marginTop="16dp" android:layout_marginBottom="12dp" android:paddingHorizontal="16dp">
+            <TextView android:textSize="14dp" android:textColor="@drawable/order_text_color" android:gravity="center" android:id="@+id/tv_exchange_record" android:background="@drawable/order_screen_left" android:layout_width="0dp" android:layout_height="28dp" android:text="兑换记录" android:layout_weight="1"/>
+            <View android:background="@color/theme" android:layout_width="0.5dp" android:layout_height="match_parent"/>
+            <TextView android:textSize="14dp" android:textColor="@drawable/order_text_color" android:gravity="center" android:id="@+id/tv_my_code" android:background="@drawable/order_screen_right" android:layout_width="0dp" android:layout_height="28dp" android:text="我的兑换码" android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/fragment_list" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,118 @@
+package com.slzhibo.library.ui.view.custom;
+
+import android.content.Context;
+import android.support.annotation.Nullable;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
+import com.blankj.utilcode.util.ConvertUtils;
+import com.blankj.utilcode.util.ScreenUtils;
+
+public class VideoSmallWindowView extends RelativeLayout {
+    private float borderXLeft;
+    private float borderXRight;
+    private float borderYBottom;
+    private float borderYTop;
+    private FrameLayout fl;
+    private int lastX;
+    private int lastY;
+    private final int offest;
+
+    public VideoSmallWindowView(Context context) {
+        this(context, null);
+    }
+
+    public VideoSmallWindowView(Context context, @Nullable AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    public VideoSmallWindowView(Context context, @Nullable AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        this.offest = 5;
+        initView(context);
+    }
+
+    private void initView(Context context) {
+        this.fl = new FrameLayout(context);
+        addView(this.fl, new RelativeLayout.LayoutParams(-1, -1));
+    }
+
+    /* access modifiers changed from: protected */
+    public void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.borderYBottom = (float) ((ScreenUtils.getScreenHeight() - i2) - ConvertUtils.dp2px(40.0f));
+        this.borderYTop = (float) ConvertUtils.dp2px(120.0f);
+        this.borderXLeft = 0.0f;
+        this.borderXRight = (float) (ScreenUtils.getAppScreenWidth() - i);
+    }
+
+    /* JADX WARNING: Code restructure failed: missing block: B:6:0x0017, code lost:
+        if (r5 != 3) goto L_0x0087;
+     */
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action == 2) {
+                    int i = x - this.lastX;
+                    int i2 = y - this.lastY;
+                    float y2 = getY();
+                    float f = this.borderYBottom;
+                    if (y2 < f || i2 <= 0) {
+                        float y3 = getY();
+                        float f2 = this.borderYTop;
+                        if (y3 > f2 || i2 >= 0) {
+                            setY(getY() + ((float) i2));
+                        } else {
+                            setY(f2);
+                        }
+                    } else {
+                        setY(f);
+                    }
+                    float x2 = getX();
+                    float f3 = this.borderXRight;
+                    if (x2 < f3 || i <= 0) {
+                        float x3 = getX();
+                        float f4 = this.borderXLeft;
+                        if (x3 > f4 || i >= 0) {
+                            setX(getX() + ((float) i));
+                        } else {
+                            setX(f4);
+                        }
+                    } else {
+                        setX(f3);
+                    }
+                }
+            }
+            getParent().requestDisallowInterceptTouchEvent(false);
+        } else {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            this.lastX = x;
+            this.lastY = y;
+        }
+        return true;
+    }
+
+    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        boolean z = false;
+        if (!(action == 0 || action == 1 || action != 2)) {
+            int i = y - this.lastY;
+            if (Math.abs(x - this.lastX) > 5 || Math.abs(i) > 5) {
+                z = true;
+            }
+        }
+        this.lastX = x;
+        this.lastY = y;
+        return z;
+    }
+
+    public FrameLayout getContainer() {
+        return this.fl;
+    }
+}

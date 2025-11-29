@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_title" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/header">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="标题" style="@style/MineListItemTitle"/>
+        <EditText android:enabled="true" android:id="@+id/et_title" android:background="@null" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:maxLength="20" android:layout_weight="1" style="@style/MineListItemTitle"/>
+    </LinearLayout>
+    <View android:id="@+id/line_1" android:layout_below="@+id/layout_title" style="@style/HorizontalLine"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_private" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line_1">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="设为隐私" style="@style/MineListItemTitle"/>
+        <RadioGroup android:orientation="horizontal" android:id="@+id/rg_private" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp">
+            <RadioButton android:textColor="@color/mine_list_item_title" android:id="@+id/rb_private" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@drawable/btn_song_sel_selector" android:text="是" android:layout_weight="1"/>
+            <RadioButton android:textColor="@color/mine_list_item_title" android:id="@+id/rb_public" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@drawable/btn_song_sel_selector" android:text="否" android:layout_weight="1"/>
+        </RadioGroup>
+    </LinearLayout>
+    <View android:id="@+id/line_2" android:layout_below="@+id/layout_private" style="@style/HorizontalLine"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_cover" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line_2">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="封面" android:layout_weight="1" style="@style/MineListItemTitle"/>
+        <ImageView android:id="@+id/iv_cover" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginLeft="20dp" android:layout_marginRight="5dp" android:src="@drawable/default_song_cover_m"/>
+    </LinearLayout>
+    <View android:id="@+id/line_3" android:visibility="gone" android:layout_below="@+id/layout_cover" style="@style/HorizontalLine"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_tag" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line_3">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="标签" style="@style/MineListItemTitle"/>
+        <TextView android:background="@null" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:text="添加标签" android:layout_weight="1" style="@style/MineListItemTitle"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_arrows_right"/>
+    </LinearLayout>
+    <View android:id="@+id/line_4" android:layout_below="@+id/layout_tag" style="@style/HorizontalLine"/>
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/layout_recommend" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line_4">
+        <TextView android:id="@+id/tv_recommend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="简介" style="@style/MineListItemTitle"/>
+        <EditText android:textColorHint="@color/mine_header_sub_title" android:gravity="top|left" android:id="@+id/et_recommend" android:background="@null" android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginLeft="20dp" android:text="对歌单进行描述" android:hint="暂无歌单介绍" android:maxLength="1000" android:layout_toRightOf="@+id/tv_recommend" style="@style/MineListItemTitle"/>
+    </RelativeLayout>
+    <LinearLayout android:id="@+id/layout_save" android:background="@drawable/playlist_item_bg_selector" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="3dp" android:layout_marginBottom="30dp" android:layout_alignParentBottom="true">
+        <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="@color/five_star_text" android:gravity="center" android:background="@color/five_star_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:text="保存"/>
+    </LinearLayout>
+    <include android:id="@+id/state_loading" android:visibility="gone" layout="@layout/sub_fragment_loading"/>
+</RelativeLayout>

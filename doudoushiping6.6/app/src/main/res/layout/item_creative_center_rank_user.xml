@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_rank" android:layout_width="@dimen/dp_40" android:layout_height="wrap_content" android:scaleType="fitCenter" android:adjustViewBounds="true" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10"/>
+    <TextView android:gravity="center" android:id="@+id/tv_rank" android:layout_width="@dimen/dp_40" android:layout_height="wrap_content" style="@style/subtitle2"/>
+    <ImageView android:id="@+id/iv_avatar" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40" android:src="@drawable/mine_default_head" android:scaleType="centerCrop"/>
+    <TextView android:id="@+id/tv_nickname" android:layout_width="0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1" android:layout_marginStart="@dimen/dp_10" style="@style/desc2"/>
+    <TextView android:textSize="@dimen/description_size" android:textColor="@color/dd_theme" android:id="@+id/tv_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+</LinearLayout>

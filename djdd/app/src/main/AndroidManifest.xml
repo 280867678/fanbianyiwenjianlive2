@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" platformBuildVersionName="9" platformBuildVersionCode="28" package="com.shoujiduoduo.dj" android:versionCode="4402" android:versionName="4.4.2" android:compileSdkVersion="28" android:compileSdkVersionCodename="9">
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="28"/>
+    <supports-screens android:anyDensity="true" android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:resizeable="true" android:xlargeScreens="true"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_LOGS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.shoujiduoduo.dj.permission.MIPUSH_RECEIVE"/>
+    <permission android:name="com.shoujiduoduo.dj.permission.MIPUSH_RECEIVE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <uses-permission android:name="com.heytap.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <uses-permission android:name="android.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+    <uses-permission android:name="android.permission.RUN_INSTRUMENTATION"/>
+    <application android:theme="@style/AppStartLoadTheme" android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:name="com.android.app.Application" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="true" android:resizeableActivity="false" android:appComponentFactory="android.support.v4.app.CoreComponentFactory">
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <activity android:name="com.duoduo.dj.WebViewActivity"/>
+        <activity android:name="tencent.frame.f">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/MainActivityTheme" android:label="@string/app_name" android:name="com.duoduo.dj.MainActivity" android:screenOrientation="portrait" android:configChanges="orientation|keyboardHidden|locale" android:allowTaskReparenting="true" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="djduoduo" android:host="android" android:pathPrefix="/main"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="audio/*" android:scheme="file"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.duoduo.dj.RootActivity" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan"/>
+        <activity android:label="@string/app_name" android:name="com.duoduo.dj.WebVideoActivity" android:launchMode="singleTask" android:screenOrientation="landscape" android:configChanges="smallestScreenSize|screenSize|orientation|navigation|keyboardHidden|keyboard"/>
+        <activity android:name="com.duoduo.dj.CreditActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.duoduo.dj.RootActivity"/>
+        </activity>
+        <activity android:name="com.shoujiduoduo.dj.wxapi.WXPayEntryActivity" android:exported="true" android:launchMode="singleTop"/>
+        <activity android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:name="com.duoduo.dj.AlipayContractNotifyActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="duoduo" android:host="dj" android:pathPrefix="/open"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.yalantis.ucrop.UCropActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.duoduo.dj.DrivingActivity" android:configChanges="screenSize|orientation|keyboardHidden|locale"/>
+        <activity android:theme="@style/LockScreenTheme" android:name="com.duoduo.dj.LockScreenActivity" android:exported="false" android:taskAffinity="com.duoduo.dj.lockscreen" android:excludeFromRecents="true" android:launchMode="singleInstance"/>
+        <service android:name="com.duoduo.service.DDService" android:enabled="true" android:exported="false"/>
+        <receiver android:name="com.duoduo.media.MediaBtnReceiver">
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.MEDIA_BUTTON"/>
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.xiaomi.mipush.sdk.MessageHandleService"/>
+        <service android:name="com.xiaomi.push.service.XMPushService"/>
+        <service android:name="com.xiaomi.mipush.sdk.PushMessageHandler" android:exported="true"/>
+        <service android:name="com.xiaomi.push.service.XMJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="true" android:exported="false"/>
+        <receiver android:name="com.xiaomi.push.service.receivers.NetworkStatusReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.xiaomi.push.service.receivers.PingReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.xiaomi.push.PING_TIMER"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.duoduo.service.XiaomiMsgReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.RECEIVE_MESSAGE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.MESSAGE_ARRIVED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.ERROR"/>
+            </intent-filter>
+        </receiver>
+        <activity android:name="com.tencent.tauth.AuthActivity" android:launchMode="singleTask" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="tencent1103837176"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.tencent.connect.common.AssistActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.shoujiduoduo.dj.wxapi.WXEntryActivity" android:exported="true" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <service android:name="com.heytap.mcssdk.PushService" android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE">
+            <intent-filter>
+                <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.heytap.mcssdk.AppPushService" android:permission="com.heytap.mcs.permission.SEND_MCS_MESSAGE">
+            <intent-filter>
+                <action android:name="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.vivo.push.sdk.service.CommandClientService" android:exported="true"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.vivo.push.sdk.LinkProxyClientActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <receiver android:name="com.duoduo.push.VivoReceiverImpl">
+            <intent-filter>
+                <action android:name="com.vivo.pushclient.action.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="com.vivo.push.api_key" android:value="898e74f0-1d1e-4adb-b98c-ad8bd2d7d5fc"/>
+        <meta-data android:name="com.vivo.push.app_id" android:value="11659"/>
+        <meta-data android:name="client_id" android:value="2b16f6e41cda84fe"/>
+        <meta-data android:name="client_secret" android:value="e76c517daf94b3ea9250da300e8c2ee8"/>
+        <meta-data android:name="UMENG_APPKEY" android:value="54758f27fd98c50e5c00097b"/>
+        <meta-data android:name="UMENG_CHANNEL" android:value="Wandoujia"/>
+        <meta-data android:name="UMENG_MESSAGE_SECRET" android:value="43be12690ce544221246d2f9b90902f5"/>
+        <provider android:name="android.support.v4.content.FileProvider" android:exported="false" android:authorities="com.shoujiduoduo.dj.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <meta-data android:name="android.max_aspect" android:value="2.1"/>
+        <service android:name="com.ss.android.socialbase.downloader.notification.DownloadNotificationService"/>
+        <service android:name="com.ss.android.socialbase.downloader.downloader.DownloadService"/>
+        <service android:name="com.ss.android.socialbase.downloader.downloader.IndependentProcessDownloadService" android:process=":downloader">
+            <intent-filter>
+                <action android:name="com.ss.android.socialbase.downloader.remote"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.ss.android.socialbase.downloader.impls.DownloadHandleService"/>
+        <service android:name="com.ss.android.socialbase.appdownloader.DownloadHandlerService"/>
+        <activity android:theme="@android:style/Theme.Dialog" android:name="com.ss.android.socialbase.appdownloader.view.DownloadSizeLimitActivity" android:launchMode="singleTask"/>
+        <activity android:theme="@android:style/Theme.Dialog" android:name="com.ss.android.socialbase.appdownloader.view.DownloadTaskDeleteActivity" android:launchMode="singleTask"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.ss.android.downloadlib.activity.TTDelegateActivity" android:launchMode="singleTask"/>
+        <receiver android:name="com.ss.android.downloadlib.core.download.DownloadReceiver"/>
+        <provider android:name="com.duoduo.dynamicdex.fileprovider.BdFileProvider" android:exported="false" android:authorities="com.shoujiduoduo.dj.bd.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/bd_file_paths"/>
+        </provider>
+        <provider android:name="com.duoduo.dynamicdex.fileprovider.GdtFileProvider" android:exported="false" android:authorities="com.shoujiduoduo.dj.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/gdt_file_path"/>
+        </provider>
+        <activity android:name="com.alipay.sdk.app.H5PayActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="orientation|navigation|keyboardHidden"/>
+        <activity android:name="com.alipay.sdk.app.H5AuthActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="orientation|navigation|keyboardHidden"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.alipay.sdk.app.PayResultActivity" android:exported="true" android:launchMode="singleInstance" android:configChanges="orientation|navigation|keyboardHidden">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.alipay.sdk.app.AlipayResultActivity" android:exported="true" android:launchMode="singleTask"/>
+        <activity android:theme="@style/Permission.Theme" android:name="com.yanzhenjie.permission.bridge.BridgeActivity"/>
+        <provider android:name="com.yanzhenjie.permission.FileProvider" android:exported="false" android:authorities="com.shoujiduoduo.dj.file.path.share" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/permission_file_paths"/>
+        </provider>
+        <activity android:name="com.alibaba.wireless.security.open.middletier.fc.ui.ContainerActivity">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Light.NoTitleBar" android:name="com.ali.auth.third.ui.webview.BaseWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@android:style/Theme.Light.NoTitleBar" android:name="com.ali.auth.third.ui.LoginWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.ali.auth.third.ui.LoginActivity" android:configChanges="orientation|navigation|keyboardHidden"/>
+        <activity android:name="com.ali.auth.third.ui.QrLoginConfirmActivity"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.ali.auth.third.ui.QrLoginActivity"/>
+        <activity android:name="com.alibaba.alibclinkpartner.smartlink.ALPEntranceActivity" android:configChanges="screenSize|orientation|navigation|keyboardHidden">
+            <intent-filter>
+                <action android:name="com.alibaba.intent.action.GETWAY"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tbopen" android:host="linkpartner" android:pathPrefix="/entrance"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent" android:name="com.alibaba.baichuan.trade.biz.auth.AlibcAuthActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.alibaba.baichuan.android.trade.ui.AlibcWebViewActivity" android:exported="false">
+            <intent-filter>
+                <action android:name="COM_TAOBAO_TAE_SDK_TRADE_WEB_VIEW_ACTION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.alibaba.baichuan.android.trade.ui.AlibcBackActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="alisdk"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.alipay.sdk.auth.AuthActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="orientation|navigation|keyboardHidden"/>
+        <uses-library android:name="android.test.runner"/>
+    </application>
+</manifest>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12" android:layout_marginBottom="@dimen/dimen_8">
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/text_969696" android:gravity="center" android:id="@+id/text_promote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/agent_promote_recod_1" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/text_969696" android:gravity="center" android:id="@+id/text_income" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/agent_promote_recod_2" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/text_969696" android:gravity="center" android:id="@+id/text_income_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/agent_promote_recod_3" android:layout_weight="1"/>
+    </LinearLayout>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnableScrollContentWhenLoaded="true">
+        <com.one.tomato.thirdpart.recyclerview.PullToRefreshHeader android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p005v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

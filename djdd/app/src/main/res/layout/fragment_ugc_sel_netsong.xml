@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/search_layout" android:background="@color/header_title_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp">
+        <EditText android:textSize="14sp" android:textColorHint="@color/search_hint_color" android:layout_gravity="center" android:id="@+id/ev_search_query" android:background="@drawable/search_input_selector" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:hint="@string/text_search_hint" android:singleLine="true" android:layout_centerVertical="true" android:imeOptions="actionSearch"/>
+        <ImageView android:id="@+id/iv_right_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/search_white" android:scaleType="center" android:layout_alignRight="@+id/ev_search_query" android:layout_centerVertical="true" android:contentDescription="@string/app_name"/>
+    </RelativeLayout>
+    <ListView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/search_layout" style="@style/MineListView"/>
+    <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+</RelativeLayout>

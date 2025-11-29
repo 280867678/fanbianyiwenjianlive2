@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_graphic" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_community_user_info"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_graphic_list" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginRight="10dp"/>
+    <TextView android:textColor="@color/dd_title" android:id="@+id/tv_short_essay_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:text="烟花寂寞" style="@style/qr_btn_unselect"/>
+    <TextView android:ellipsize="end" android:id="@+id/tv_short_essay_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="12dp" android:layout_marginRight="10dp" android:text="@string/pay_txt_use_cloud_flash_payment_des" android:maxLines="10" style="@style/title2"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_video" layout="@layout/layout_labels_and_topics"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_tag_name" layout="@layout/layout_community_item_bottom"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_community_item_bottom" layout="@layout/layout_bottom_recommend_attention_userlist"/>
+</LinearLayout>

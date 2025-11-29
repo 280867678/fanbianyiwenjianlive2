@@ -1,0 +1,307 @@
+package com.slzhibo.library.p115ui.activity.home;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.DrawableRes;
+import com.slzhibo.library.C6134R;
+import com.slzhibo.library.base.BaseActivity;
+import com.slzhibo.library.model.AnchorEntity;
+import com.slzhibo.library.model.LiveHelperAppConfigEntity;
+import com.slzhibo.library.p115ui.presenter.AnchorAuthResultPresenter;
+import com.slzhibo.library.p115ui.view.dialog.CommonRuleTipsDialog;
+import com.slzhibo.library.p115ui.view.iview.IAnchorAuthResultView;
+import com.slzhibo.library.utils.AppUtils;
+import com.slzhibo.library.utils.ConstantUtils;
+import io.reactivex.Observable;
+import io.reactivex.Observer;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.annotations.NonNull;
+import io.reactivex.disposables.Disposable;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+/* renamed from: com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity */
+/* loaded from: classes6.dex */
+public class AnchorAuthResultActivity extends BaseActivity<AnchorAuthResultPresenter> implements IAnchorAuthResultView {
+    private String androidPackageName;
+    private List<LiveHelperAppConfigEntity.ChannelConfigEntity> configChannelEntityList;
+    private ImageView ivAuthLogo;
+    private ImageView ivContactLogo;
+    private ImageView ivContactLogo2;
+    private ImageView ivContactLogo3;
+    private LinearLayout llContactBg;
+    private LinearLayout llContactItemBg1;
+    private LinearLayout llContactItemBg2;
+    private LinearLayout llContactItemBg3;
+    private String startLiveAppDownloadUrl;
+    private TextView tvContactTitle;
+    private TextView tvContactTitle2;
+    private TextView tvContactTitle3;
+    private TextView tvDownloadTips;
+    private TextView tvReAuth;
+    private TextView tvResultInfo;
+    private TextView tvResultTips;
+    private TextView tvStartLive;
+    private int type;
+    private final int TYPE_QQ_INDEX = 0;
+    private final int TYPE_WECHAT_INDEX = 1;
+    private final int TYPE_POTATO_INDEX = 2;
+
+    @Override // com.slzhibo.library.p115ui.view.iview.IAnchorAuthResultView
+    public void onCustomerServiceFail() {
+    }
+
+    @Override // com.slzhibo.library.base.BaseView
+    public void onResultError(int i) {
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.slzhibo.library.base.BaseActivity
+    public AnchorAuthResultPresenter createPresenter() {
+        return new AnchorAuthResultPresenter(this.mContext, this);
+    }
+
+    @Override // com.slzhibo.library.base.BaseActivity
+    protected int getLayoutId() {
+        return C6134R.C6141layout.fq_activity_identy_result;
+    }
+
+    @Override // com.slzhibo.library.base.BaseActivity
+    public void initView(Bundle bundle) {
+        setActivityTitle(C6134R.string.fq_anchor_identy);
+        this.ivAuthLogo = (ImageView) findViewById(C6134R.C6139id.iv_auth_logo);
+        this.tvResultInfo = (TextView) findViewById(C6134R.C6139id.tv_result_info);
+        this.tvResultTips = (TextView) findViewById(C6134R.C6139id.tv_fail_info);
+        this.tvStartLive = (TextView) findViewById(C6134R.C6139id.tv_start_live);
+        this.tvReAuth = (TextView) findViewById(C6134R.C6139id.tv_re_auth);
+        this.llContactBg = (LinearLayout) findViewById(C6134R.C6139id.ll_contact_bg);
+        this.tvDownloadTips = (TextView) findViewById(C6134R.C6139id.tv_download_tips);
+        this.llContactItemBg1 = (LinearLayout) findViewById(C6134R.C6139id.ll_contact_item_bg_1);
+        this.ivContactLogo = (ImageView) findViewById(C6134R.C6139id.iv_contact_logo);
+        this.tvContactTitle = (TextView) findViewById(C6134R.C6139id.tv_contact_title);
+        this.llContactItemBg2 = (LinearLayout) findViewById(C6134R.C6139id.ll_contact_item_bg_2);
+        this.ivContactLogo2 = (ImageView) findViewById(C6134R.C6139id.iv_contact_logo_2);
+        this.tvContactTitle2 = (TextView) findViewById(C6134R.C6139id.tv_contact_title_2);
+        this.llContactItemBg3 = (LinearLayout) findViewById(C6134R.C6139id.ll_contact_item_bg_3);
+        this.ivContactLogo3 = (ImageView) findViewById(C6134R.C6139id.iv_contact_logo_3);
+        this.tvContactTitle3 = (TextView) findViewById(C6134R.C6139id.tv_contact_title_3);
+        this.type = getIntent().getIntExtra(ConstantUtils.AUTH_TYPE, 0);
+        showCheckResult();
+        if (this.type == 0) {
+            ((AnchorAuthResultPresenter) this.mPresenter).onAnchorAuth();
+        }
+        if (this.type != 1) {
+            ((AnchorAuthResultPresenter) this.mPresenter).onCustomerService();
+            CommonRuleTipsDialog.newInstance(ConstantUtils.APP_PARAM_AUTH_PROMPT, getString(C6134R.string.fq_contact_warm_tips), true, 0.32d).show(getSupportFragmentManager());
+        }
+        this.tvStartLive.setOnClickListener(new View.OnClickListener() { // from class: com.slzhibo.library.ui.activity.home.-$$Lambda$AnchorAuthResultActivity$1eHpTgxrxE7M3NKGV5QBYfgygao
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                AnchorAuthResultActivity.this.lambda$initView$0$AnchorAuthResultActivity(view);
+            }
+        });
+        this.tvReAuth.setOnClickListener(new View.OnClickListener() { // from class: com.slzhibo.library.ui.activity.home.-$$Lambda$AnchorAuthResultActivity$EKrVaR9UAhZ-2IGSzsVpkfgTf8g
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                AnchorAuthResultActivity.this.lambda$initView$1$AnchorAuthResultActivity(view);
+            }
+        });
+        this.llContactItemBg1.setOnClickListener(new View.OnClickListener() { // from class: com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity.1
+            @Override // android.view.View.OnClickListener
+            public void onClick(View view) {
+                AnchorAuthResultActivity.this.toJumpContactUrl(0);
+            }
+        });
+        this.llContactItemBg2.setOnClickListener(new View.OnClickListener() { // from class: com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity.2
+            @Override // android.view.View.OnClickListener
+            public void onClick(View view) {
+                AnchorAuthResultActivity.this.toJumpContactUrl(1);
+            }
+        });
+        this.llContactItemBg3.setOnClickListener(new View.OnClickListener() { // from class: com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity.3
+            @Override // android.view.View.OnClickListener
+            public void onClick(View view) {
+                AnchorAuthResultActivity.this.toJumpContactUrl(2);
+            }
+        });
+    }
+
+    public /* synthetic */ void lambda$initView$0$AnchorAuthResultActivity(View view) {
+        AppUtils.toLiveHelperApp(this.mContext, this.androidPackageName, this.startLiveAppDownloadUrl, getSupportFragmentManager());
+    }
+
+    public /* synthetic */ void lambda$initView$1$AnchorAuthResultActivity(View view) {
+        startActivity(AnchorAuthActivity.class);
+        finish();
+    }
+
+    private void showCheckResult() {
+        int i = this.type;
+        int i2 = 4;
+        if (i == -1) {
+            this.ivAuthLogo.setImageResource(C6134R.C6138drawable.fq_identy_failure);
+            this.tvResultInfo.setText(C6134R.string.fq_complete_identy);
+            this.tvResultTips.setVisibility(0);
+            this.tvResultTips.setText(C6134R.string.fq_identity_information_does_not_match);
+            this.tvReAuth.setVisibility(0);
+            this.llContactBg.setVisibility(0);
+            this.tvStartLive.setVisibility(4);
+            this.tvDownloadTips.setVisibility(4);
+        } else if (i == 0) {
+            this.ivAuthLogo.setImageResource(C6134R.C6138drawable.fq_anchor_identy);
+            this.tvResultInfo.setText(C6134R.string.fq_complete_identy);
+            this.tvResultTips.setVisibility(0);
+            this.tvResultTips.setText(C6134R.string.fq_wait_identy);
+            this.tvReAuth.setVisibility(4);
+            this.llContactBg.setVisibility(0);
+            this.tvStartLive.setVisibility(4);
+            this.tvDownloadTips.setVisibility(4);
+        } else if (i == 1) {
+            this.ivAuthLogo.setImageResource(C6134R.C6138drawable.fq_identy_succ);
+            this.tvResultInfo.setText(C6134R.string.fq_already_identy);
+            this.tvResultTips.setVisibility(0);
+            this.tvResultTips.setText(C6134R.string.fq_anchor_auth_success_tips);
+            this.tvReAuth.setVisibility(4);
+            this.llContactBg.setVisibility(4);
+            this.tvStartLive.setVisibility(0);
+            TextView textView = this.tvDownloadTips;
+            if (AppUtils.isEnableLiveHelperJump()) {
+                i2 = 0;
+            }
+            textView.setVisibility(i2);
+        }
+    }
+
+    @Override // com.slzhibo.library.p115ui.view.iview.IAnchorAuthResultView
+    public void onAnchorAuthSuccess(AnchorEntity anchorEntity) {
+        this.type = anchorEntity.isChecked;
+        showCheckResult();
+        int i = this.type;
+        if (i != 1 && i != -1) {
+            starTimer();
+        }
+    }
+
+    private void starTimer() {
+        Observable.timer(5L, TimeUnit.SECONDS).compose(bindToLifecycle()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<Long>() { // from class: com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity.4
+            @Override // io.reactivex.Observer
+            public void onComplete() {
+            }
+
+            @Override // io.reactivex.Observer
+            public void onError(@NonNull Throwable th) {
+            }
+
+            @Override // io.reactivex.Observer
+            public void onSubscribe(@NonNull Disposable disposable) {
+            }
+
+            public void onNext(@NonNull Long l) {
+                ((AnchorAuthResultPresenter) ((BaseActivity) AnchorAuthResultActivity.this).mPresenter).onAnchorAuth();
+            }
+        });
+    }
+
+    @Override // com.slzhibo.library.p115ui.view.iview.IAnchorAuthResultView
+    public void onLiveListFail() {
+        starTimer();
+    }
+
+    @Override // com.slzhibo.library.p115ui.view.iview.IAnchorAuthResultView
+    public void onCustomerServiceSuccess(LiveHelperAppConfigEntity liveHelperAppConfigEntity) {
+        if (liveHelperAppConfigEntity == null) {
+            this.llContactBg.setVisibility(4);
+            return;
+        }
+        this.startLiveAppDownloadUrl = liveHelperAppConfigEntity.startLiveAppDownloadUrl;
+        this.androidPackageName = liveHelperAppConfigEntity.androidPackageName;
+        this.configChannelEntityList = liveHelperAppConfigEntity.customerChannelConfigs;
+        List<LiveHelperAppConfigEntity.ChannelConfigEntity> list = this.configChannelEntityList;
+        if (list == null || list.isEmpty()) {
+            this.llContactBg.setVisibility(4);
+            return;
+        }
+        this.llContactBg.setVisibility(0);
+        if (this.configChannelEntityList.size() >= 3) {
+            this.llContactItemBg1.setVisibility(0);
+            this.tvContactTitle.setText(getChannelName(0));
+            this.ivContactLogo.setImageResource(getLogoResId(0));
+            this.llContactItemBg2.setVisibility(0);
+            this.tvContactTitle2.setText(getChannelName(1));
+            this.ivContactLogo2.setImageResource(getLogoResId(1));
+            this.llContactItemBg3.setVisibility(0);
+            this.tvContactTitle3.setText(getChannelName(2));
+            this.ivContactLogo3.setImageResource(getLogoResId(2));
+        } else if (this.configChannelEntityList.size() >= 2) {
+            this.llContactItemBg1.setVisibility(0);
+            this.tvContactTitle.setText(getChannelName(0));
+            this.ivContactLogo.setImageResource(getLogoResId(0));
+            this.llContactItemBg2.setVisibility(0);
+            this.tvContactTitle2.setText(getChannelName(1));
+            this.ivContactLogo2.setImageResource(getLogoResId(1));
+            this.llContactItemBg3.setVisibility(8);
+        } else {
+            this.llContactItemBg1.setVisibility(0);
+            this.tvContactTitle.setText(getChannelName(0));
+            this.ivContactLogo.setImageResource(getLogoResId(0));
+            this.llContactItemBg2.setVisibility(8);
+            this.llContactItemBg3.setVisibility(8);
+        }
+    }
+
+    private LiveHelperAppConfigEntity.ChannelConfigEntity getChannelConfigEntity(int i) {
+        List<LiveHelperAppConfigEntity.ChannelConfigEntity> list = this.configChannelEntityList;
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
+        return this.configChannelEntityList.get(i);
+    }
+
+    private String getChannelName(int i) {
+        LiveHelperAppConfigEntity.ChannelConfigEntity channelConfigEntity = getChannelConfigEntity(i);
+        return channelConfigEntity == null ? "" : channelConfigEntity.channelName;
+    }
+
+    @DrawableRes
+    private int getLogoResId(int i) {
+        LiveHelperAppConfigEntity.ChannelConfigEntity channelConfigEntity = getChannelConfigEntity(i);
+        if (channelConfigEntity == null) {
+            return C6134R.C6138drawable.fq_ic_placeholder_avatar;
+        }
+        String str = channelConfigEntity.channelType;
+        char c = 65535;
+        int hashCode = str.hashCode();
+        if (hashCode != -982438873) {
+            if (hashCode != -792723642) {
+                if (hashCode == 3616 && str.equals("qq")) {
+                    c = 1;
+                }
+            } else if (str.equals("weChat")) {
+                c = 0;
+            }
+        } else if (str.equals("potato")) {
+            c = 2;
+        }
+        if (c == 0) {
+            return C6134R.C6138drawable.fq_ic_contact_logo_wechat;
+        }
+        if (c == 1) {
+            return C6134R.C6138drawable.fq_ic_contact_logo_qq;
+        }
+        if (c != 2) {
+            return C6134R.C6138drawable.fq_ic_placeholder_avatar;
+        }
+        return C6134R.C6138drawable.fq_ic_contact_logo_potato;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void toJumpContactUrl(int i) {
+        LiveHelperAppConfigEntity.ChannelConfigEntity channelConfigEntity = getChannelConfigEntity(i);
+        if (channelConfigEntity != null) {
+            AppUtils.onSysWebView(this.mContext, channelConfigEntity.channelUrl);
+        }
+    }
+}

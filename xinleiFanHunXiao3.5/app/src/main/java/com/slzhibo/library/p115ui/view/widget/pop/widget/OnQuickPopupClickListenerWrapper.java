@@ -1,0 +1,17 @@
+package com.slzhibo.library.p115ui.view.widget.pop.widget;
+
+import android.view.View;
+
+/* renamed from: com.slzhibo.library.ui.view.widget.pop.widget.OnQuickPopupClickListenerWrapper */
+/* loaded from: classes6.dex */
+public abstract class OnQuickPopupClickListenerWrapper implements View.OnClickListener {
+    QuickPopup mQuickPopup;
+
+    public abstract void onClick(QuickPopup quickPopup, View view);
+
+    @Override // android.view.View.OnClickListener
+    @Deprecated
+    public void onClick(View view) {
+        onClick(this.mQuickPopup, view);
+    }
+}

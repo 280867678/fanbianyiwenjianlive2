@@ -1,0 +1,146 @@
+package com.gen.mh.webapps.pugins;
+
+import android.net.Uri;
+import android.support.v4.app.NotificationCompat;
+import com.gen.mh.webapps.Plugin;
+import com.gen.mh.webapps.server.worker.Worker;
+import com.gen.mh.webapps.utils.Logger;
+import com.google.gson.Gson;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+
+public class WorkPlugin extends Plugin {
+    public static int workId = 100001;
+    public static Map<Integer, WorkerEntity> workerMap = new HashMap();
+    Worker worker;
+
+    public static class WorkerEntity {
+        public String handlerKey;
+        public Worker worker;
+    }
+
+    public WorkPlugin() {
+        super("worker");
+    }
+
+    /* JADX WARNING: Removed duplicated region for block: B:17:0x0051  */
+    /* JADX WARNING: Removed duplicated region for block: B:21:0x005e  */
+    @Override // com.gen.mh.webapps.Plugin
+    public void process(String str, Plugin.PluginCallback pluginCallback) {
+        char c;
+        Logger.i(str);
+        Map map = (Map) new Gson().fromJson(str, Map.class);
+        String valueOf = String.valueOf(map.get("action"));
+        int hashCode = valueOf.hashCode();
+        if (hashCode != -1352294148) {
+            if (hashCode != 1490029383) {
+                if (hashCode == 2035990113 && valueOf.equals("terminate")) {
+                    c = 1;
+                    if (c != 0) {
+                        createWorker(map, pluginCallback);
+                        return;
+                    } else if (c == 1) {
+                        terminateWorker(map, pluginCallback);
+                        return;
+                    } else if (c == 2) {
+                        postMessage(map, pluginCallback);
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+            } else if (valueOf.equals("postMessage")) {
+                c = 2;
+                if (c != 0) {
+                }
+            }
+        } else if (valueOf.equals("create")) {
+            c = 0;
+            if (c != 0) {
+            }
+        }
+        c = 65535;
+        if (c != 0) {
+        }
+    }
+
+    private void postMessage(Map map, Plugin.PluginCallback pluginCallback) {
+        if (map.get("id") != null) {
+            int intValue = ((Number) map.get("id")).intValue();
+            if (workerMap.containsKey(Integer.valueOf(intValue))) {
+                workerMap.get(Integer.valueOf(intValue)).worker.postMessage(workerMap.get(Integer.valueOf(intValue)).handlerKey, (Map) map.get("data"));
+                HashMap hashMap = new HashMap();
+                hashMap.put("success", true);
+                pluginCallback.response(hashMap);
+                return;
+            }
+            HashMap hashMap2 = new HashMap();
+            hashMap2.put("success", false);
+            hashMap2.put(NotificationCompat.CATEGORY_MESSAGE, "can not find worker with this id");
+            pluginCallback.response(hashMap2);
+            return;
+        }
+        HashMap hashMap3 = new HashMap();
+        hashMap3.put("success", false);
+        hashMap3.put(NotificationCompat.CATEGORY_MESSAGE, "worker_id is empty");
+        pluginCallback.response(hashMap3);
+    }
+
+    private void createWorker(Map map, Plugin.PluginCallback pluginCallback) {
+        int i = workId;
+        workId = i + 1;
+        if (map.get("src") != null) {
+            Uri parse = Uri.parse(String.valueOf(map.get("src")));
+            File file = new File(getWebViewFragment().getWorkPath() + parse.getPath());
+            if (file.exists()) {
+                this.worker = new Worker(getWebViewFragment());
+                this.worker.start(file);
+                WorkerEntity workerEntity = new WorkerEntity();
+                workerEntity.handlerKey = map.get("handler_key").toString();
+                workerEntity.worker = this.worker;
+                workerMap.put(Integer.valueOf(i), workerEntity);
+                HashMap hashMap = new HashMap();
+                hashMap.put("success", true);
+                hashMap.put("id", Integer.valueOf(i));
+                pluginCallback.response(hashMap);
+                return;
+            }
+            return;
+        }
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("success", false);
+        pluginCallback.response(hashMap2);
+    }
+
+    private void terminateWorker(Map map, Plugin.PluginCallback pluginCallback) {
+        if (map.get("worker_id") != null) {
+            int intValue = ((Number) map.get("worker_id")).intValue();
+            if (workerMap.containsKey(Integer.valueOf(intValue))) {
+                workerMap.get(Integer.valueOf(intValue)).worker.destroyWorker();
+                HashMap hashMap = new HashMap();
+                hashMap.put("success", true);
+                pluginCallback.response(hashMap);
+                return;
+            }
+            HashMap hashMap2 = new HashMap();
+            hashMap2.put("success", false);
+            hashMap2.put(NotificationCompat.CATEGORY_MESSAGE, "can not find worker with this id");
+            pluginCallback.response(hashMap2);
+            return;
+        }
+        HashMap hashMap3 = new HashMap();
+        hashMap3.put("success", false);
+        hashMap3.put(NotificationCompat.CATEGORY_MESSAGE, "worker_id is empty");
+        pluginCallback.response(hashMap3);
+    }
+
+    @Override // com.gen.mh.webapps.Plugin
+    public void unload() {
+        super.unload();
+        Worker worker2 = this.worker;
+        if (worker2 != null) {
+            worker2.destroyWorker();
+        }
+    }
+}

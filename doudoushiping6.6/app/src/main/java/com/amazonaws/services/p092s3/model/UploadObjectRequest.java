@@ -1,0 +1,129 @@
+package com.amazonaws.services.p092s3.model;
+
+import com.amazonaws.services.p092s3.UploadObjectObserver;
+import com.amazonaws.services.p092s3.internal.MultiFileOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.io.Serializable;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+
+/* renamed from: com.amazonaws.services.s3.model.UploadObjectRequest */
+/* loaded from: classes2.dex */
+public class UploadObjectRequest extends AbstractPutObjectRequest implements MaterialsDescriptionProvider, Serializable {
+    static final int MIN_PART_SIZE = 5242880;
+    private static final long serialVersionUID = 1;
+
+    /* renamed from: a */
+    private transient ExecutorService f8848a;
+
+    /* renamed from: b */
+    private transient UploadObjectObserver f8849b;
+
+    /* renamed from: c */
+    private transient MultiFileOutputStream f8850c;
+    private Map<String, String> materialsDescription;
+    private ObjectMetadata uploadPartMetadata;
+    private long partSize = 5242880;
+    private long diskLimit = Long.MAX_VALUE;
+
+    public UploadObjectRequest(String str, String str2, File file) {
+        super(str, str2, file);
+    }
+
+    public UploadObjectRequest(String str, String str2, InputStream inputStream, ObjectMetadata objectMetadata) {
+        super(str, str2, inputStream, objectMetadata);
+    }
+
+    public long getPartSize() {
+        return this.partSize;
+    }
+
+    public UploadObjectRequest withPartSize(long j) {
+        if (j >= 5242880) {
+            this.partSize = j;
+            return this;
+        }
+        throw new IllegalArgumentException("partSize must be at least 5242880");
+    }
+
+    public long getDiskLimit() {
+        return this.diskLimit;
+    }
+
+    public UploadObjectRequest withDiskLimit(long j) {
+        this.diskLimit = j;
+        return this;
+    }
+
+    public ExecutorService getExecutorService() {
+        return this.f8848a;
+    }
+
+    public UploadObjectRequest withExecutorService(ExecutorService executorService) {
+        this.f8848a = executorService;
+        return this;
+    }
+
+    public MultiFileOutputStream getMultiFileOutputStream() {
+        return this.f8850c;
+    }
+
+    public UploadObjectRequest withMultiFileOutputStream(MultiFileOutputStream multiFileOutputStream) {
+        this.f8850c = multiFileOutputStream;
+        return this;
+    }
+
+    public UploadObjectObserver getUploadObjectObserver() {
+        return this.f8849b;
+    }
+
+    public UploadObjectRequest withUploadObjectObserver(UploadObjectObserver uploadObjectObserver) {
+        this.f8849b = uploadObjectObserver;
+        return this;
+    }
+
+    @Override // com.amazonaws.services.p092s3.model.MaterialsDescriptionProvider
+    public Map<String, String> getMaterialsDescription() {
+        return this.materialsDescription;
+    }
+
+    public void setMaterialsDescription(Map<String, String> map) {
+        this.materialsDescription = map == null ? null : Collections.unmodifiableMap(new HashMap(map));
+    }
+
+    public UploadObjectRequest withMaterialsDescription(Map<String, String> map) {
+        setMaterialsDescription(map);
+        return this;
+    }
+
+    public ObjectMetadata getUploadPartMetadata() {
+        return this.uploadPartMetadata;
+    }
+
+    public void setUploadPartMetadata(ObjectMetadata objectMetadata) {
+        this.uploadPartMetadata = objectMetadata;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public <T extends UploadObjectRequest> T withUploadPartMetadata(ObjectMetadata objectMetadata) {
+        setUploadPartMetadata(objectMetadata);
+        return this;
+    }
+
+    @Override // com.amazonaws.services.p092s3.model.AbstractPutObjectRequest, com.amazonaws.AmazonWebServiceRequest
+    public UploadObjectRequest clone() {
+        UploadObjectRequest uploadObjectRequest = (UploadObjectRequest) super.clone();
+        super.copyPutObjectBaseTo(uploadObjectRequest);
+        Map<String, String> materialsDescription = getMaterialsDescription();
+        ObjectMetadata uploadPartMetadata = getUploadPartMetadata();
+        ObjectMetadata objectMetadata = null;
+        UploadObjectRequest withUploadObjectObserver = uploadObjectRequest.withMaterialsDescription(materialsDescription == null ? null : new HashMap(materialsDescription)).withDiskLimit(getDiskLimit()).withExecutorService(getExecutorService()).withPartSize(getPartSize()).withUploadObjectObserver(getUploadObjectObserver());
+        if (uploadPartMetadata != null) {
+            objectMetadata = uploadPartMetadata.clone();
+        }
+        return withUploadObjectObserver.withUploadPartMetadata(objectMetadata);
+    }
+}

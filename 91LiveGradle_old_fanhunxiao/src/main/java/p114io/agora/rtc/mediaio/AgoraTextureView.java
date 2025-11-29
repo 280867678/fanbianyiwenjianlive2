@@ -1,0 +1,139 @@
+package p114io.agora.rtc.mediaio;
+
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.TextureView;
+import java.nio.ByteBuffer;
+import p114io.agora.rtc.mediaio.MediaIO;
+import p114io.agora.rtc.p115gl.EglBase;
+import p114io.agora.rtc.p115gl.RendererCommon;
+import p114io.agora.rtc.utils.ThreadUtils;
+
+/* renamed from: io.agora.rtc.mediaio.AgoraTextureView */
+public class AgoraTextureView extends TextureView implements IVideoSink, TextureView.SurfaceTextureListener {
+    private static final String TAG = TextureView.class.getSimpleName();
+    private int[] mConfigAttributes;
+    private RendererCommon.GlDrawer mDrawer;
+    private EglBase.Context mEglContext;
+    private BaseVideoRenderer mRender = new BaseVideoRenderer(TAG);
+
+    public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+    }
+
+    public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        return true;
+    }
+
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    public AgoraTextureView(Context context) {
+        super(context);
+        this.mRender.setRenderView(this, this);
+    }
+
+    public AgoraTextureView(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.mRender.setRenderView(this, this);
+    }
+
+    public void init(EglBase.Context context) {
+        this.mEglContext = context;
+    }
+
+    public void init(EglBase.Context context, int[] iArr, RendererCommon.GlDrawer glDrawer) {
+        this.mEglContext = context;
+        this.mConfigAttributes = iArr;
+        this.mDrawer = glDrawer;
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public long getEGLContextHandle() {
+        return this.mRender.getEGLContextHandle();
+    }
+
+    public void setBufferType(MediaIO.BufferType bufferType) {
+        this.mRender.setBufferType(bufferType);
+    }
+
+    public void setPixelFormat(MediaIO.PixelFormat pixelFormat) {
+        this.mRender.setPixelFormat(pixelFormat);
+    }
+
+    public void setMirror(boolean z) {
+        this.mRender.getEglRender().setMirror(z);
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public boolean onInitialize() {
+        RendererCommon.GlDrawer glDrawer;
+        int[] iArr = this.mConfigAttributes;
+        if (iArr == null || (glDrawer = this.mDrawer) == null) {
+            this.mRender.init(this.mEglContext);
+            return true;
+        }
+        this.mRender.init(this.mEglContext, iArr, glDrawer);
+        return true;
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public boolean onStart() {
+        return this.mRender.start();
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public void onStop() {
+        this.mRender.stop();
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public void onDispose() {
+        this.mRender.release();
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoFrameConsumer
+    public void consumeTextureFrame(int i, int i2, int i3, int i4, int i5, long j, float[] fArr) {
+        this.mRender.consume(i, i2, i3, i4, i5, j, fArr);
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoFrameConsumer
+    public void consumeByteBufferFrame(ByteBuffer byteBuffer, int i, int i2, int i3, int i4, long j) {
+        this.mRender.consume(byteBuffer, i, i2, i3, i4, j);
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoFrameConsumer
+    public void consumeByteArrayFrame(byte[] bArr, int i, int i2, int i3, int i4, long j) {
+        this.mRender.consume(bArr, i, i2, i3, i4, j);
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public int getBufferType() {
+        int bufferType = this.mRender.getBufferType();
+        if (bufferType != -1) {
+            return bufferType;
+        }
+        throw new IllegalArgumentException("Buffer type is not set");
+    }
+
+    @Override // p114io.agora.rtc.mediaio.IVideoSink
+    public int getPixelFormat() {
+        int pixelFormat = this.mRender.getPixelFormat();
+        if (pixelFormat != -1) {
+            return pixelFormat;
+        }
+        throw new IllegalArgumentException("Pixel format is not set");
+    }
+
+    public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        String str = TAG;
+        Log.e(str, "onSurfaceTextureSizeChanged: width- " + i + ", height: " + i2);
+    }
+
+    /* access modifiers changed from: protected */
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ThreadUtils.checkIsOnMainThread();
+        this.mRender.getEglRender().setLayoutAspectRatio(((float) (i3 - i)) / ((float) (i4 - i2)));
+    }
+}

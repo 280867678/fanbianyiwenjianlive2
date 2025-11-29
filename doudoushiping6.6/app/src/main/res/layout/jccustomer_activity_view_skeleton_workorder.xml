@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app1="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="17dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="58dp"/>
+                <View android:background="#f5f5f5" android:layout_width="42dp" android:layout_height="match_parent" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="31dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="30dp" android:layout_height="30dp"/>
+                <View android:layout_gravity="center_vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="38dp"/>
+            </FrameLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="31dp" android:layout_marginBottom="15dp">
+                <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:background="#f5f5f5" android:layout_width="145dp" android:layout_height="30dp">
+                    <View android:background="#e4e4e4" android:layout_width="121dp" android:layout_height="20dp" android:layout_centerInParent="true"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="17dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="58dp"/>
+                <View android:background="#f5f5f5" android:layout_width="42dp" android:layout_height="match_parent" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="31dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="30dp" android:layout_height="30dp"/>
+                <View android:layout_gravity="center_vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="38dp"/>
+            </FrameLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="31dp" android:layout_marginBottom="15dp">
+                <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:background="#f5f5f5" android:layout_width="145dp" android:layout_height="30dp">
+                    <View android:background="#e4e4e4" android:layout_width="121dp" android:layout_height="20dp" android:layout_centerInParent="true"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="17dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="58dp"/>
+                <View android:background="#f5f5f5" android:layout_width="42dp" android:layout_height="match_parent" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="31dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="30dp" android:layout_height="30dp"/>
+                <View android:layout_gravity="center_vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="38dp"/>
+            </FrameLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="31dp" android:layout_marginBottom="15dp">
+                <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:background="#f5f5f5" android:layout_width="145dp" android:layout_height="30dp">
+                    <View android:background="#e4e4e4" android:layout_width="121dp" android:layout_height="20dp" android:layout_centerInParent="true"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="17dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="58dp"/>
+                <View android:background="#f5f5f5" android:layout_width="42dp" android:layout_height="match_parent" android:layout_alignParentRight="true"/>
+            </RelativeLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="31dp" android:layout_marginRight="30dp">
+                <View android:background="#f5f5f5" android:layout_width="30dp" android:layout_height="30dp"/>
+                <View android:layout_gravity="center_vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="38dp"/>
+            </FrameLayout>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="31dp" android:layout_marginBottom="15dp">
+                <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:background="#f5f5f5" android:layout_width="145dp" android:layout_height="30dp">
+                    <View android:background="#e4e4e4" android:layout_width="121dp" android:layout_height="20dp" android:layout_centerInParent="true"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="8dp"/>
+    </LinearLayout>
+</LinearLayout>

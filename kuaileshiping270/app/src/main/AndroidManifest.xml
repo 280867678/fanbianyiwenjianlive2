@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="270" android:versionName="2.7.0" android:compileSdkVersion="29" android:compileSdkVersionCodename="10" package="com.cxw.happyvideo" platformBuildVersionCode="29" platformBuildVersionName="10">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <application android:theme="@style/AppTheme" android:label="@string/app_name" android:icon="@mipmap/ic_app" android:name="bin.p005mt.apksignaturekillerplus.HookApplication" android:allowBackup="true" android:supportsRtl="true" android:networkSecurityConfig="@xml/jz_network_security_config" android:roundIcon="@mipmap/ic_app" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:requestLegacyExternalStorage="true">
+        <activity android:theme="@style/full_screen" android:name="com.cxw.hv_launch.OpenScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.cxw.hv_launch.ModuleActivity"/>
+        <service android:label="dexopt" android:name="com.tencent.smtt.export.external.DexClassLoaderProviderService" android:process=":dexopt"/>
+        <meta-data android:name="design_width_in_dp" android:value="375"/>
+        <meta-data android:name="design_height_in_dp" android:value="667"/>
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-6643150985989435~1032563183"/>
+        <activity android:name="com.cxw.hv_yxfm.p026ui.activity.AuthorDetailActivity"/>
+        <activity android:name="com.cxw.hv_yxfm.p026ui.activity.RadioDetailActivity"/>
+        <activity android:name="com.cxw.hv_yxfm.p026ui.MainActivity"/>
+        <activity android:name="com.cxw.hv_yxfm.p026ui.activity.PlayRadioActivity"/>
+        <activity android:name="com.cxw.hv_lusir.p015ui.activity.AuthorDetailActivity"/>
+        <activity android:name="com.cxw.hv_lusir.p015ui.activity.SortDetailActivity"/>
+        <activity android:name="com.cxw.hv_lusir.p015ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_lusir.p015ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_lusir.p015ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_ng.MainActivity"/>
+        <activity android:name="com.cxw.hv_livebox.MainActivity"/>
+        <activity android:name="com.cxw.hv_livebox.LivesActivity"/>
+        <activity android:name="com.cxw.hv_livebox.LivePlayActivity"/>
+        <activity android:name="com.cxw.hv_hjt.ActorDetailActivity"/>
+        <activity android:name="com.cxw.hv_hjt.MainActivity"/>
+        <activity android:name="com.cxw.hv_hjt.SearchActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.NavClassifyActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.ColumnActorVodActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.ColumnActorActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.NavTypeMoreActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.TopicDetailActivity"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_mhsp.p017ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.ReadNovelActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.MovesActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.SectionDetailActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.ReadPictureActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.PicAndNovelDetailsActivity"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_aq.p006ui.activity.MainActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_km.MainActivity"/>
+        <activity android:name="com.cxw.hv_km.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.TopicDetailActivity"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.ChoicesTopicsActivity"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.PopularActressActivity"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.SectionMoreActivity"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.MainActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_mt.p020ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.BaseSearchActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.BaseClassifyActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.ReadComicActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.BaseMoreActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.ReadNovelActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.BaseDetailActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_hhlz.p011ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.BoutiqueRecActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.ZoneActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.ChannelActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.ActorActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.InfoFlowActivity"/>
+        <activity android:name="com.cxw.hv_khsp.p012ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.V6MoreActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.ReadImageActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.ImageMoreActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.NewVideoActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.LabelDetailActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.ActorVodListActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.StationMoreActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.PlayVideoActivity" android:launchMode="singleTask" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.GifMoreActivity"/>
+        <activity android:name="com.cxw.hv_lsj.p014ui.activity.PlayVideoLongActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.HotRankTopicMoreActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.PlayShortVideoActivity"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.SearchActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.HotRankTopicDetailsActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.HotRankNavMenuClassifyActivity"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.HotRankAlbumDetailActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.ActressVideosActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.VideosInTagActivity" android:exported="true"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.ActressDetailActivity"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_zlt.p027ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_m91porn.MainActivity"/>
+        <activity android:name="com.cxw.hv_m91porn.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.BaseClassifyActivity"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.ReadNovelActivity"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.ReadComicActivity"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_mmmh.p018ui.activity.PlayAnimActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_lf.p013ui.InfoActivity"/>
+        <activity android:name="com.cxw.hv_lf.p013ui.ActorActivity"/>
+        <activity android:name="com.cxw.hv_xj.p023ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_xj.p023ui.activity.ClassifyActivity"/>
+        <activity android:name="com.cxw.hv_xj.p023ui.activity.ChannelSectionMoreActivity"/>
+        <activity android:name="com.cxw.hv_xj.p023ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_xj.p023ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_dxj.p009ui.ReadPictureActivity"/>
+        <activity android:name="com.cxw.hv_dxj.p009ui.MainActivity"/>
+        <activity android:name="com.cxw.hv_dxj.p009ui.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_sgp.p022ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_sgp.p022ui.activity.AnchorDetailActivity"/>
+        <activity android:name="com.cxw.hv_sgp.p022ui.activity.LabelDetailActivity"/>
+        <activity android:name="com.cxw.hv_sgp.p022ui.activity.ArticleActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_sgp.p022ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_xz.p025ui.activity.TopicVideosActivity"/>
+        <activity android:name="com.cxw.hv_xz.p025ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_xz.p025ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_xz.p025ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_xz.p025ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_sg.p021ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_sg.p021ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_sg.p021ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_sg.p021ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_bl.p007ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_bl.p007ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_bl.p007ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_bl.p007ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_xrk.p024ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_xrk.p024ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_xrk.p024ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_xrk.p024ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_cm.p008ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_cm.p008ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_cm.p008ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_cm.p008ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.MainActivity"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.ChoiceTopicActivity"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.FilmActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.BelongToVideoActivity"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.ActressActivity"/>
+        <activity android:name="com.cxw.hv_zy.p028ui.SearchActivity"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.VideoCategoryDetailActivity"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.ActorVideosActivity"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_fulao2.p010ui.activity.FindRankDetailActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.AvSortActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.LabelsActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.SectionMoreVideosActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.ActressVideosActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.LabelByIdVideosActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.UserVideosActivity"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.PlayShortVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.cxw.hv_m91.p016ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.LabelActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.TikTokActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.AuthorVideosActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.MainActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.AvRecSectionMoreActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.SearchActivity"/>
+        <activity android:name="com.cxw.hv_mmsh.p019ui.activity.PlayVideoActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <provider android:name="com.cxw.comment.base.Ktx" android:exported="false" android:authorities="com.cxw.happyvideo.KtxInstaller"/>
+        <meta-data android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule" android:value="GlideModule"/>
+        <activity android:name="com.lljjcoder.style.citylist.CityListSelectActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing|stateUnchanged"/>
+        <activity android:name="com.lljjcoder.style.citythreelist.ProvinceActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing|stateUnchanged"/>
+        <activity android:name="com.lljjcoder.style.citythreelist.CityActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing|stateUnchanged"/>
+        <activity android:name="com.lljjcoder.style.citythreelist.AreaActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing|stateUnchanged"/>
+        <provider android:name="com.didi.drouter.store.LoadProvider" android:exported="false" android:multiprocess="true" android:authorities="com.cxw.happyvideo.drouter.init.provider"/>
+        <activity android:theme="@android:style/Theme.Translucent" android:name="com.google.android.gms.ads.AdActivity" android:exported="false" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <provider android:name="com.google.android.gms.ads.MobileAdsInitProvider" android:exported="false" android:authorities="com.cxw.happyvideo.mobileadsinitprovider" android:initOrder="100"/>
+        <service android:name="com.google.android.gms.ads.AdService" android:enabled="true" android:exported="false"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:exported="false"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.cxw.happyvideo.androidx-startup">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <service android:name="androidx.work.impl.background.systemalarm.SystemAlarmService" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:directBootAware="false"/>
+        <service android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="@bool/enable_system_job_service_default" android:exported="true" android:directBootAware="false"/>
+        <service android:name="androidx.work.impl.foreground.SystemForegroundService" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:directBootAware="false"/>
+        <receiver android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver" android:enabled="true" android:exported="false" android:directBootAware="false"/>
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver" android:enabled="false" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <provider android:name="androidx.lifecycle.ProcessLifecycleOwnerInitializer" android:exported="false" android:multiprocess="true" android:authorities="com.cxw.happyvideo.lifecycle-process"/>
+        <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+        <provider android:name="com.noober.background.BackgroundContentProvider" android:exported="false" android:multiprocess="true" android:authorities="com.cxw.happyvideo.backgroundLibrary"/>
+        <provider android:name="com.flurry.android.agent.FlurryContentProvider" android:exported="false" android:authorities="com.cxw.happyvideo.FlurryContentProvider"/>
+        <provider android:name="me.jessyan.autosize.InitProvider" android:exported="false" android:multiprocess="true" android:authorities="com.cxw.happyvideo.autosize-init-provider"/>
+    </application>
+</manifest>

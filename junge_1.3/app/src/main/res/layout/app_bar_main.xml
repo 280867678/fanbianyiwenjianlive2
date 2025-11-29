@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:popupTheme="@style/AppTheme.PopupOverlay" app:title="@string/app_name" app:titleTextColor="@color/white"/>
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.tabs.TabLayout android:id="@+id/tablayout" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" app:tabIndicatorColor="#ffffffff" app:tabMode="1" app:tabSelectedTextColor="@color/white" app:tabTextColor="@color/ghostwhite">
+            <com.google.android.material.tabs.TabItem android:id="@+id/navigation_lua" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/title_package"/>
+            <com.google.android.material.tabs.TabItem android:id="@+id/navigation_log" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/title_log"/>
+            <com.google.android.material.tabs.TabItem android:id="@+id/navigation_api" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/title_setting"/>
+            <com.google.android.material.tabs.TabItem android:id="@+id/navigation_demo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/title_about"/>
+        </com.google.android.material.tabs.TabLayout>
+    </androidx.viewpager.widget.ViewPager>
+</LinearLayout>

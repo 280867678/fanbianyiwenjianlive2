@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.noober.background.view.BLTextView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:ellipsize="end" android:gravity="center" android:id="@+id/name" android:layout_width="match_parent" android:layout_height="50dp" android:maxLength="4" app:bl_corners_radius="8dp" app:bl_solid_color="#f9f9f9"/>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/relativeLayout" android:paddingTop="@dimen/dp_5" android:paddingBottom="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0">
+        <ImageView android:id="@+id/iv_back" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_back" android:layout_centerVertical="true"/>
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_my_download" android:layout_centerInParent="true" style="@style/tab_title"/>
+        <TextView android:id="@+id/tv_edit" android:padding="@dimen/dp_10" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/nestedScrollView" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintBottom_toTopOf="@+id/tv_storage" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/relativeLayout" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnableScrollContentWhenLoaded="true">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/lv_download" android:layout_width="match_parent" android:layout_height="match_parent" android:nestedScrollingEnabled="false"/>
+    </android.support.p019v4.widget.NestedScrollView>
+    <TextView android:gravity="center" android:id="@+id/tv_storage" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="已使用 82.5M，可用空间12.4G" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" style="@style/subtitle2"/>
+    <View android:layout_gravity="bottom" android:id="@+id/view_all" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" app:layout_constraintBottom_toTopOf="@+id/ll_edit"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_edit" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0">
+        <TextView android:gravity="center" android:id="@+id/tv_check_all" android:paddingTop="@dimen/dp_12" android:paddingBottom="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/txt_check_all" android:layout_weight="1" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_delete" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/txt_delete" android:layout_weight="1" style="@style/subtitle3"/>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

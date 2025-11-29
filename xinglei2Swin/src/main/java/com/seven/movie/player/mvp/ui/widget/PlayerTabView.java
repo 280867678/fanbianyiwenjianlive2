@@ -1,0 +1,109 @@
+package com.seven.movie.player.mvp.ui.widget;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.widget.TextViewCompat;
+import com.common.use.delayclick.HOnClickListener;
+import com.seven.movie.player.R;
+
+public class PlayerTabView extends FrameLayout {
+    private boolean isLoadComment;
+    private LinearLayout llTabComment;
+    private LinearLayout llTabVideo;
+    private OnSelectContent mOnSelectContent;
+    private TextView tvCommentCount;
+    private TextView tvTabComment;
+    private TextView tvTabVideo;
+    private View vTabComment;
+    private View vTabVideo;
+
+    public interface OnSelectContent {
+        void selectComment(boolean z);
+
+        void selectVideo();
+    }
+
+    public PlayerTabView(@NonNull Context context) {
+        super(context);
+        initView();
+    }
+
+    public PlayerTabView(@NonNull Context context, @Nullable AttributeSet attributeSet) {
+        super(context, attributeSet);
+        initView();
+    }
+
+    private void initView() {
+        LayoutInflater.from(getContext()).inflate(R.layout.view_player_tab, this, true);
+        this.llTabVideo = (LinearLayout) findViewById(R.id.ll_player_tab_video);
+        this.tvTabVideo = (TextView) findViewById(R.id.tv_player_tab_video);
+        this.vTabVideo = findViewById(R.id.v_player_tab_video);
+        this.llTabComment = (LinearLayout) findViewById(R.id.ll_player_tab_comment);
+        this.tvTabComment = (TextView) findViewById(R.id.tv_player_tab_comment);
+        this.vTabComment = findViewById(R.id.v_player_tab_comment);
+        this.tvCommentCount = (TextView) findViewById(R.id.tv_player_tab_comment_count);
+        showTabVideo();
+        this.llTabVideo.setOnClickListener(new HOnClickListener() {
+            public void onMultiClick(View view) {
+                PlayerTabView.this.showTabVideo();
+            }
+        });
+        this.llTabComment.setOnClickListener(new HOnClickListener() {
+            public void onMultiClick(View view) {
+                PlayerTabView.this.showTabComment();
+            }
+        });
+    }
+
+    public void initData() {
+        showCommentCount(-1);
+        this.isLoadComment = false;
+    }
+
+    public void showCommentCount(int i) {
+        if (i == -1) {
+            this.tvCommentCount.setText("");
+            return;
+        }
+        TextView textView = this.tvCommentCount;
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("(");
+        stringBuilder.append(String.valueOf(i));
+        stringBuilder.append(")");
+        textView.setText(stringBuilder.toString());
+    }
+
+    public void showTabVideo() {
+        TextViewCompat.setTextAppearance(this.tvTabVideo, R.style.text_main_13_bold);
+        TextViewCompat.setTextAppearance(this.tvTabComment, R.style.text_66_13_regular);
+        this.vTabVideo.setVisibility(0);
+        this.vTabComment.setVisibility(8);
+        OnSelectContent onSelectContent = this.mOnSelectContent;
+        if (onSelectContent != null) {
+            onSelectContent.selectVideo();
+        }
+    }
+
+    public void showTabComment() {
+        TextViewCompat.setTextAppearance(this.tvTabVideo, R.style.text_66_13_regular);
+        TextViewCompat.setTextAppearance(this.tvTabComment, R.style.text_main_13_bold);
+        this.vTabVideo.setVisibility(8);
+        this.vTabComment.setVisibility(0);
+        OnSelectContent onSelectContent = this.mOnSelectContent;
+        if (onSelectContent != null) {
+            onSelectContent.selectComment(this.isLoadComment);
+            this.isLoadComment = true;
+        }
+    }
+
+    public void setmOnSelectContent(OnSelectContent onSelectContent) {
+        this.mOnSelectContent = onSelectContent;
+    }
+}

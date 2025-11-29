@@ -1,0 +1,45 @@
+package p067e.p304t.p305a.p432i;
+
+import android.text.TextUtils;
+import com.slzhibo.library.http.RequestParams;
+import java.util.Map;
+import java.util.TreeMap;
+import okhttp3.Request;
+
+/* renamed from: e.t.a.i.y */
+/* loaded from: classes2.dex */
+public class SignRequestUtils {
+    /* renamed from: a */
+    public static String m1092a(Request request, TreeMap<String, Object> treeMap, String str) {
+        TreeMap treeMap2 = new TreeMap(C5980e.f20062b);
+        treeMap2.putAll(treeMap);
+        treeMap2.put("timeStampStr", request.header("timeStampStr"));
+        treeMap2.put("randomStr", request.header("randomStr"));
+        treeMap2.put("deviceId", request.header("deviceId"));
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : treeMap2.entrySet()) {
+            String str2 = (String) entry.getKey();
+            Object value = entry.getValue();
+            if (!TextUtils.equals(RequestParams.PAGE_SIZE, str2) && !TextUtils.equals(RequestParams.PAGE_NUMBER, str2) && value != null) {
+                sb.append(str2);
+                sb.append("=");
+                sb.append(value);
+                sb.append("&");
+            }
+        }
+        if (sb.indexOf("&") != -1) {
+            sb.deleteCharAt(sb.lastIndexOf("&"));
+        }
+        return MD5Utils.m1143b(CommonTransferUtils.m1583a().f20070a + "_" + sb.toString().toUpperCase());
+    }
+
+    /* renamed from: b */
+    public static String m1091b() {
+        return String.valueOf(System.currentTimeMillis() / 1000);
+    }
+
+    /* renamed from: a */
+    public static String m1093a() {
+        return C5970b0.m1626a(16);
+    }
+}

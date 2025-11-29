@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="WheelArrayDefault">
+        <item>AigeStudio</item>
+        <item>Aige</item>
+        <item>爱哥</item>
+        <item>الحب  اخي</item>
+        <item>jeg elsker</item>
+        <item>사랑해요 형</item>
+        <item>Amor de irmão</item>
+        <item>armastan</item>
+        <item>愛の兄</item>
+        <item>обичам те</item>
+        <item>любовь - братa</item>
+        <item>miłość bracie</item>
+        <item>Liebe</item>
+        <item>Lamour</item>
+        <item>rakastan sinua</item>
+        <item>láska..</item>
+        <item>dragostea.</item>
+        <item>jag älskar</item>
+        <item>ljubezen, brat.</item>
+        <item>愛哥</item>
+        <item>ชอบพี่</item>
+        <item>αγάπη μου</item>
+        <item>a szerelem.</item>
+        <item>Amore, fratello.</item>
+    </array>
+    <array name="WheelArrayWeek">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </array>
+    <array name="banned_text">
+        <item>15分钟</item>
+        <item>30分钟</item>
+        <item>1个小时</item>
+        <item>8个小时</item>
+        <item>1天</item>
+        <item>3天</item>
+        <item>7天</item>
+        <item>30天</item>
+    </array>
+    <array name="fq_gift_desc_array">
+        <item>(一生一世)</item>
+        <item>(我爱你)</item>
+        <item>(要抱抱)</item>
+        <item>(一切顺利)</item>
+        <item>(想你)</item>
+        <item>(十全十美)</item>
+        <item>(一心一意)</item>
+    </array>
+    <array name="fq_gift_num_array">
+        <item>1314</item>
+        <item>520</item>
+        <item>188</item>
+        <item>66</item>
+        <item>30</item>
+        <item>10</item>
+        <item>1</item>
+    </array>
+    <array name="fq_search_tab_menu">
+        <item>全部</item>
+        <item>主播</item>
+        <item>直播</item>
+    </array>
+    <array name="level_description_content">
+        <item>浏览海量帖子</item>
+        <item>圈子中找到真爱</item>
+        <item>和水友一起嗨聊</item>
+        <item>和大家分享独家</item>
+        <item>保存视频到本地</item>
+    </array>
+    <array name="level_description_title">
+        <item>看帖权益</item>
+        <item>圈子特权</item>
+        <item>评论权益</item>
+        <item>发帖权益</item>
+        <item>下载视频</item>
+    </array>
+    <array name="live_more_menu_title">
+        <item>美化</item>
+        <item>麦克风</item>
+        <item>闪光灯</item>
+        <item>大字幕</item>
+        <item>镜像</item>
+        <item>发言设置</item>
+        <item>修改主题</item>
+        <item>贴片控件</item>
+    </array>
+    <array name="phone_country_code_key">
+        <item>82</item>
+        <item>86</item>
+        <item>81</item>
+        <item>66</item>
+        <item>1</item>
+    </array>
+    <array name="phone_country_code_value">
+        <item>韩国（+82）</item>
+        <item>中国大陆（+86）</item>
+        <item>日本（+81）</item>
+        <item>泰国（+66）</item>
+        <item>美国（+1）</item>
+    </array>
+    <array name="pullToRefresh_head_text">
+        <item>你的心也会讲道理，只是你的脑袋不知道</item>
+        <item>哪有人喜欢孤独，不过是不喜欢失望罢了</item>
+        <item>带不走的留不下，留不下的莫牵挂</item>
+        <item>这里没有末路，你从不曾孤独</item>
+        <item>恋爱不是用谈的，是坠入的</item>
+        <item>不要让你的梦想只是想想而已</item>
+        <item>如果余生都是你，晚到一点没关系</item>
+        <item>要么庸俗，要么孤独</item>
+        <item>在最深的绝望里,遇见最美丽的风景</item>
+        <item>除非黄土白骨,我守你百岁无忧</item>
+        <item>一厢情愿,就得愿赌服输</item>
+        <item>有些面具戴得太久,就摘不下来了</item>
+        <item>山有木兮木有枝，心悦君兮君不知</item>
+        <item>有生之年能遇见你,竟花光我所有运气</item>
+        <item>你不曾给我一次回眸，我却始终在对你微笑</item>
+        <item>你以为的极限，弄不好只是别人的起点</item>
+        <item>喜欢就会放肆，但爱就是克制</item>
+        <item>我渐渐意会到，深刻并不等于接近事实</item>
+    </array>
+    <array name="report_member_content">
+        <item>乱发广告</item>
+        <item>违法犯罪</item>
+        <item>涉嫌欺诈</item>
+        <item>侮辱谩骂</item>
+        <item>造谣传谣</item>
+        <item>其他</item>
+    </array>
+    <array name="report_papa_item_content1">
+        <item>政治敏感</item>
+        <item>血腥暴力、违法违规</item>
+        <item>垃圾广告</item>
+        <item>造谣传谣、涉嫌欺诈</item>
+        <item>侮辱谩骂</item>
+    </array>
+    <array name="report_papa_item_content2">
+        <item>盗用TA人作品</item>
+        <item>侵犯TA人隐私</item>
+    </array>
+    <array name="report_papa_item_content3">
+        <item>儿童色情</item>
+    </array>
+    <array name="report_papa_item_content4">
+        <item>引人不适</item>
+        <item>标题党</item>
+        <item>标签不对</item>
+        <item>其他</item>
+    </array>
+    <array name="report_post_content">
+        <item>垃圾广告</item>
+        <item>欺骗信息</item>
+        <item>有害信息</item>
+        <item>人身攻击</item>
+    </array>
+    <array name="take_photo_text">
+        <item>拍照</item>
+        <item>本地获取</item>
+    </array>
+</resources>

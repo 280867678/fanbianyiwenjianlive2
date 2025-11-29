@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <RelativeLayout android:id="@+id/rl_top" android:background="@drawable/bg_dialog_fragment_find_account_result_success" android:layout_width="245dp" android:layout_height="265dp">
+            <ImageView android:layout_gravity="top|center_horizontal" android:id="@+id/iv_status" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginTop="33.5dp" android:src="@drawable/icon_find_account_error" android:layout_centerHorizontal="true"/>
+            <TextView android:textSize="21sp" android:textColor="#ff222222" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:text="很遗憾找回失败" android:includeFontPadding="false" android:layout_below="@+id/iv_status" android:layout_centerHorizontal="true"/>
+            <TextView android:textSize="13sp" android:textColor="#ffacacac" android:id="@+id/tv_status_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="该手机号未绑定过抖阴\10请输入曾绑定的手机号码" android:includeFontPadding="false" android:layout_below="@+id/tv_status" android:layout_centerHorizontal="true" android:layout_marginStart="25dp" android:layout_marginEnd="25dp"/>
+            <TextView android:textSize="16sp" android:textColor="#ff161824" android:gravity="center" android:id="@+id/tv_sure" android:background="@drawable/btn_find_account_submit" android:paddingTop="8.5dp" android:paddingBottom="8.5dp" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="29dp" android:text="重新找回" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:paddingStart="25dp" android:paddingEnd="25dp" android:layout_marginStart="20.5dp" android:layout_marginEnd="20.5dp"/>
+        </RelativeLayout>
+    </LinearLayout>
+</FrameLayout>

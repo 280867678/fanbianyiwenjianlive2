@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:background="@drawable/back_shadow" android:layout_width="match_parent" android:layout_height="@dimen/dp_15"/>
+            <GridView android:id="@+id/grid_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RelativeLayout android:id="@+id/search_empty_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <ImageView android:id="@+id/search_empty_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/empty" android:layout_centerHorizontal="true" android:layout_centerVertical="true"/>
+                <TextView android:id="@+id/search_label_top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignBottom="@+id/search_empty_image" android:layout_centerHorizontal="true" style="@style/subtitle3"/>
+                <TextView android:id="@+id/search_label_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/search_label_top" android:layout_centerHorizontal="true" style="@style/subtitle3"/>
+            </RelativeLayout>
+        </LinearLayout>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

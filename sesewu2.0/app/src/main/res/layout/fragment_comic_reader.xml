@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.qq.ssw.v2.nidongde.comic_reader.p008ui.ComicOnlyReceiveTouchEventRecyclerView
+        android:id="@+id/comic_content" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@+id/comic_content_tip" android:background="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="加载中" android:alpha="0.5" android:paddingHorizontal="15dp" android:paddingVertical="5dp" app:layout_constraintBottom_toTopOf="@+id/guideline3" app:layout_constraintLeft_toLeftOf="0"/>
+    <ImageView android:id="@+id/comic_directory_btn" android:visibility="invisible" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/icon_comic_directory" app:layout_constraintBottom_toTopOf="@+id/guideline3" app:layout_constraintRight_toRightOf="0"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/comic_directory" android:background="@color/fg_action_bar_bg" android:visibility="invisible" android:layout_width="200dp" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <androidx.constraintlayout.widget.Guideline android:orientation="horizontal" android:id="@+id/guideline3" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintGuide_end="24dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="入款额度" android:layout_weight="1"/>
+        <TextView android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="稽核额度" android:layout_weight="1"/>
+        <TextView android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="已稽核" android:layout_weight="1"/>
+        <TextView android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="稽核状态" android:layout_weight="1"/>
+    </LinearLayout>
+    <include android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" layout="@layout/recyclerview_layout"/>
+</LinearLayout>

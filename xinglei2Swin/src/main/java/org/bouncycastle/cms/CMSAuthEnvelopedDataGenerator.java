@@ -1,0 +1,63 @@
+package org.bouncycastle.cms;
+
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.util.HashMap;
+import org.bouncycastle.asn1.ASN1EncodableVector;
+import org.bouncycastle.asn1.ASN1Encoding;
+import org.bouncycastle.asn1.ASN1Object;
+import org.bouncycastle.asn1.ASN1OctetString;
+import org.bouncycastle.asn1.ASN1Set;
+import org.bouncycastle.asn1.BEROctetString;
+import org.bouncycastle.asn1.DEROctetString;
+import org.bouncycastle.asn1.DERSet;
+import org.bouncycastle.asn1.DLSet;
+import org.bouncycastle.asn1.cms.AuthEnvelopedData;
+import org.bouncycastle.asn1.cms.CMSObjectIdentifiers;
+import org.bouncycastle.asn1.cms.ContentInfo;
+import org.bouncycastle.asn1.cms.EncryptedContentInfo;
+import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
+import org.bouncycastle.operator.GenericKey;
+import org.bouncycastle.operator.OutputAEADEncryptor;
+
+public class CMSAuthEnvelopedDataGenerator extends CMSAuthEnvelopedGenerator {
+    private CMSAuthEnvelopedData doGenerate(CMSTypedData cMSTypedData, OutputAEADEncryptor outputAEADEncryptor) throws CMSException {
+        ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector();
+        OutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            ASN1Object dERSet;
+            OutputStream outputStream = outputAEADEncryptor.getOutputStream(byteArrayOutputStream);
+            cMSTypedData.write(outputStream);
+            ASN1Set aSN1Set = null;
+            if (this.authAttrsGenerator != null) {
+                dERSet = new DERSet(this.authAttrsGenerator.getAttributes(new HashMap()).toASN1EncodableVector());
+                outputAEADEncryptor.getAADStream().write(dERSet.getEncoded(ASN1Encoding.DER));
+            } else {
+                dERSet = null;
+            }
+            outputStream.close();
+            byte[] toByteArray = byteArrayOutputStream.toByteArray();
+            AlgorithmIdentifier algorithmIdentifier = outputAEADEncryptor.getAlgorithmIdentifier();
+            ASN1OctetString bEROctetString = new BEROctetString(toByteArray);
+            GenericKey key = outputAEADEncryptor.getKey();
+            for (RecipientInfoGenerator generate : this.recipientInfoGenerators) {
+                aSN1EncodableVector.add(generate.generate(key));
+            }
+            EncryptedContentInfo encryptedContentInfo = new EncryptedContentInfo(cMSTypedData.getContentType(), algorithmIdentifier, bEROctetString);
+            CMSAttributeTableGenerator cMSAttributeTableGenerator = this.unauthAttrsGenerator;
+            if (cMSAttributeTableGenerator != null) {
+                aSN1Set = new DLSet(cMSAttributeTableGenerator.getAttributes(new HashMap()).toASN1EncodableVector());
+            }
+            return new CMSAuthEnvelopedData(new ContentInfo(CMSObjectIdentifiers.authEnvelopedData, new AuthEnvelopedData(this.originatorInfo, new DERSet(aSN1EncodableVector), encryptedContentInfo, dERSet, new DEROctetString(outputAEADEncryptor.getMAC()), aSN1Set)));
+        } catch (Exception e) {
+            StringBuilder stringBuilder = new StringBuilder();
+            stringBuilder.append("unable to process authenticated content: ");
+            stringBuilder.append(e.getMessage());
+            throw new CMSException(stringBuilder.toString(), e);
+        }
+    }
+
+    public CMSAuthEnvelopedData generate(CMSTypedData cMSTypedData, OutputAEADEncryptor outputAEADEncryptor) throws CMSException {
+        return doGenerate(cMSTypedData, outputAEADEncryptor);
+    }
+}

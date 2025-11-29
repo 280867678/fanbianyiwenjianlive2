@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginStart="15dp" android:layout_marginEnd="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_464646" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/apply_name_des"/>
+            <EditText android:textSize="15sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_bfbfbf" android:id="@+id/apply_name_et" android:background="@drawable/shape_apply_text_background" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_apply_name" android:paddingStart="23dp" android:paddingEnd="2dp" android:layout_marginStart="92dp"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="15dp" android:layout_marginEnd="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_464646" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/card_number"/>
+            <EditText android:textSize="15sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_bfbfbf" android:id="@+id/id_card_et" android:background="@drawable/shape_apply_text_background" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_card_number" android:maxLength="20" android:paddingStart="23dp" android:paddingEnd="2dp" android:layout_marginStart="92dp"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="15dp" android:layout_marginEnd="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_464646" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/contact_way_des"/>
+            <EditText android:textSize="15sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_bfbfbf" android:id="@+id/contact_et" android:background="@drawable/shape_apply_text_background" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_apply_contact" android:maxLength="20" android:inputType="number" android:paddingStart="23dp" android:paddingEnd="2dp" android:layout_marginStart="92dp"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="15dp" android:layout_marginEnd="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_464646" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/company_name_des"/>
+            <EditText android:textSize="15sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_bfbfbf" android:id="@+id/company_name_et" android:background="@drawable/shape_apply_text_background" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_company_name" android:paddingStart="23dp" android:paddingEnd="2dp" android:layout_marginStart="92dp"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="15dp" android:layout_marginEnd="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_464646" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/apply_count_des"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="92dp">
+                <EditText android:textSize="15sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_bfbfbf" android:id="@+id/apply_count_et" android:background="@drawable/shape_apply_text_background" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_apply_count" android:inputType="number" android:paddingStart="23dp" android:paddingEnd="2dp"/>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_marginStart="3dp">
+                    <TextView android:textSize="10sp" android:textColor="@color/red_f31269" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notice_one"/>
+                    <TextView android:textSize="10sp" android:textColor="@color/red_f31269" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notice_two" android:lineSpacingExtra="2dp" android:layout_marginStart="5dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@+id/upload_head_img_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <ImageView android:id="@+id/head_img_iv" android:background="@drawable/upload_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+            <TextView android:textSize="12sp" android:textColor="@color/gray_666666" android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/click_upload_head_image"/>
+        </LinearLayout>
+        <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="14sp" android:textColor="@color/gray_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/upload_head_image_notice" android:lineSpacingExtra="8dp"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                <TextView android:textSize="14sp" android:textColor="@color/gray_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notice_three"/>
+                <TextView android:textSize="14sp" android:textColor="@color/red_f31269" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notice_pink"/>
+                <TextView android:textSize="14sp" android:textColor="@color/gray_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ju"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <ImageView android:id="@+id/agree_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/selector_agree_checked_background" android:contentDescription="@null" android:paddingStart="10dp" android:paddingEnd="10dp"/>
+            <TextView android:textSize="12sp" android:textColor="@color/gray_666666" android:id="@+id/agree_tv" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/agree_des"/>
+        </LinearLayout>
+        <TextView android:textSize="18sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/share_now_tv" android:background="@drawable/shape_share_button_background" android:layout_width="250dp" android:layout_height="50dp" android:layout_marginTop="2dp" android:layout_marginBottom="60dp" android:text="@string/confirm_apply"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/srl" android:padding="6dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:id="@+id/one" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="12dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="100dp" android:src="@mipmap/fl2_ic_1" android:scaleType="fitXY"/>
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#fff" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="十大看片指南"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/two" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="12dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="100dp" android:src="@mipmap/fl2_ic_2" android:scaleType="fitXY"/>
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#fff" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="本周十大新片"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/three" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="12dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="100dp" android:src="@mipmap/fl2_ic_3" android:scaleType="fitXY"/>
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#fff" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="本周十大原创"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/fore" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="12dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="100dp" android:src="@mipmap/fl2_ic_4" android:scaleType="fitXY"/>
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#fff" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="本周十大无码"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/five" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="12dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="100dp" android:src="@mipmap/fl2_ic_1" android:scaleType="fitXY"/>
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#fff" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="本周十大有码"/>
+        </FrameLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/shape_white_r10" android:layout_width="286dp" android:layout_height="193dp">
+        <TextView android:textSize="17sp" android:textColor="@color/color_text_black" android:id="@+id/tvTips" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:textColor="@color/white" android:gravity="center" android:id="@+id/tvMakeSure" android:background="@drawable/shape_blue2_r24" android:layout_width="158dp" android:layout_height="42dp" android:layout_marginTop="36dp" android:text="充值钻石"/>
+    </LinearLayout>
+</FrameLayout>

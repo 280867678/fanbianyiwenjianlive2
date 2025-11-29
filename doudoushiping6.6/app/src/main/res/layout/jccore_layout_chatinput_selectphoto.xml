@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/aurora_recyclerview_selectphoto" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ProgressBar android:layout_gravity="center" android:id="@+id/aurora_progressbar_selectphoto" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageButton android:layout_gravity="bottom|right" android:id="@+id/aurora_imagebtn_selectphoto_album" android:background="@drawable/jccore_aurora_selectphoto_album" android:visibility="visible" android:layout_width="@dimen/jccore_aurora_size_album_button" android:layout_height="@dimen/jccore_aurora_size_album_button" android:layout_marginRight="16dp" android:layout_marginBottom="16dp"/>
+</FrameLayout>

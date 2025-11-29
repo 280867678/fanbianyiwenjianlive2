@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_top" android:layout_width="match_parent" android:layout_height="54dp"/>
+    <RelativeLayout android:id="@+id/rl_graphic_title" android:visibility="gone" android:layout_width="match_parent" android:layout_height="54dp">
+        <ImageView android:id="@+id/img_graphic_back" android:layout_width="40dp" android:layout_height="44dp" android:src="@drawable/common_icon_back_white" android:scaleType="centerInside"/>
+        <TextView android:gravity="center" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="44dp" android:text="详情" android:layout_centerHorizontal="true" style="@style/tab_title"/>
+    </RelativeLayout>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/easy_common" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/ll_bottom" android:layout_below="@+id/view_top">
+        <LinearLayout android:orientation="vertical" android:id="@+id/full_detail" android:visibility="visible" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10">
+            <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_community_user_info"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_graphic_list" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginRight="10dp"/>
+            <TextView android:textSize="@dimen/textSize_18" android:id="@+id/tv_short_essay_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" style="@style/title2"/>
+            <com.one.cucumber.widget.CustomWebView android:ellipsize="end" android:id="@+id/tv_short_essay_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginTop="12dp" android:layout_marginRight="4dp" android:maxLength="3600" android:textIsSelectable="true" style="@style/title2"/>
+            <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_detail_labels_and_topics"/>
+            <View android:id="@+id/view_comment" android:background="@color/line" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginLeft="10dp" android:layout_marginRight="10dp"/>
+            <include layout="@layout/layout_comment"/>
+        </LinearLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+    <RelativeLayout android:orientation="vertical" android:id="@+id/rl_mov_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.one.cucumber.video.VideoPlayer android:id="@+id/video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+        <com.one.cucumber.video.HeadVideoPlayer android:id="@+id/head_video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/video_ad" android:background="@color/transparent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp">
+        <ImageView android:id="@+id/ad_image" android:background="#393939" android:layout_width="match_parent" android:layout_height="240dp"/>
+        <TextView android:gravity="center" android:id="@+id/know_detail" android:layout_width="@dimen/dp_76" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_11" android:layout_marginRight="@dimen/dp_10" android:text="@string/click_details" android:layout_alignParentRight="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/tv_jump_ad" android:background="@color/black_50" android:layout_width="120dp" android:layout_height="@dimen/dp_30" android:layout_marginBottom="2dp" android:text="跳过广告（5）" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/ad_count_down" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_26" android:layout_marginTop="@dimen/dp_12" android:layout_marginRight="@dimen/dp_10" android:text="1" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" style="@style/pic_desc"/>
+        <ImageView android:id="@+id/img_ad_back" style="@style/VideoBackImg"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_bottom" android:layout_width="match_parent" android:layout_height="55dp" android:layout_alignParentBottom="true">
+        <ImageView android:id="@+id/img_shadow" android:background="@drawable/view_yinying" android:layout_width="match_parent" android:layout_height="5dp"/>
+        <include android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true" layout="@layout/layout_community_detail_bottom"/>
+    </LinearLayout>
+    <View android:id="@+id/temp" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+    <TextView android:gravity="center" android:id="@+id/common_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableLeft="@drawable/video_comment_icon" android:drawablePadding="10dp" android:layout_centerInParent="true" style="@style/desc3"/>
+</RelativeLayout>

@@ -1,0 +1,103 @@
+package com.alipay.sdk.encrypt;
+
+import com.alipay.sdk.util.c;
+import com.bumptech.glide.load.Key;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
+import java.security.PublicKey;
+import java.security.spec.X509EncodedKeySpec;
+import javax.crypto.Cipher;
+
+/* loaded from: classes2.dex */
+public class e {
+    private static PublicKey b(String str, String str2) throws NoSuchAlgorithmException, Exception {
+        return KeyFactory.getInstance(str).generatePublic(new X509EncodedKeySpec(a.a(str2)));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed. Error: jadx.core.utils.exceptions.JadxRuntimeException: TypeSearchVarInfo not found in map for var: r0v3 java.lang.Object
+    	at jadx.core.dex.visitors.typeinference.TypeSearchState.getVarInfo(TypeSearchState.java:34)
+    	at jadx.core.dex.visitors.typeinference.TypeSearch.lambda$resolveIndependentVariables$1(TypeSearch.java:174)
+    	at java.util.stream.MatchOps$1MatchSink.accept(MatchOps.java:90)
+    	at java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1382)
+    	at java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:580)
+    	at java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:270)
+    	at java.util.ArrayList$ArrayListSpliterator.tryAdvance(ArrayList.java:1359)
+    	at java.util.stream.ReferencePipeline.forEachWithCancel(ReferencePipeline.java:126)
+    	at java.util.stream.AbstractPipeline.copyIntoWithCancel(AbstractPipeline.java:498)
+    	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:485)
+    	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:471)
+    	at java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:230)
+    	at java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:196)
+    	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+    	at java.util.stream.ReferencePipeline.allMatch(ReferencePipeline.java:454)
+    	at jadx.core.dex.visitors.typeinference.TypeSearch.resolveIndependentVariables(TypeSearch.java:174)
+    	at java.util.ArrayList.forEach(ArrayList.java:1257)
+    	at jadx.core.dex.visitors.typeinference.TypeSearch.run(TypeSearch.java:63)
+    	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.runMultiVariableSearch(TypeInferenceVisitor.java:158)
+    	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:109)
+     */
+    /* JADX WARN: Not initialized variable reg: 2, insn: 0x0055: MOVE  (r0 I:??[OBJECT, ARRAY]) = (r2 I:??[OBJECT, ARRAY]), block:B:25:0x0055 */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0058 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r2v0 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] a(String str, String str2) {
+        Throwable th;
+        Exception e;
+        ByteArrayOutputStream byteArrayOutputStream;
+        byte[] bArr = null;
+        bArr = null;
+        bArr = null;
+        ByteArrayOutputStream byteArrayOutputStream2 = null;
+        try {
+            try {
+                try {
+                    PublicKey b2 = b("RSA", str2);
+                    Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
+                    cipher.init(1, b2);
+                    byte[] bytes = str.getBytes(Key.STRING_CHARSET_NAME);
+                    int blockSize = cipher.getBlockSize();
+                    byteArrayOutputStream = new ByteArrayOutputStream();
+                    for (int i = 0; i < bytes.length; i += blockSize) {
+                        try {
+                            byteArrayOutputStream.write(cipher.doFinal(bytes, i, bytes.length - i < blockSize ? bytes.length - i : blockSize));
+                        } catch (Exception e2) {
+                            e = e2;
+                            c.a(e);
+                            if (byteArrayOutputStream != null) {
+                                byteArrayOutputStream.close();
+                            }
+                            return bArr;
+                        }
+                    }
+                    bArr = byteArrayOutputStream.toByteArray();
+                    byteArrayOutputStream.close();
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (byteArrayOutputStream2 != null) {
+                        try {
+                            byteArrayOutputStream2.close();
+                        } catch (IOException e3) {
+                            c.a(e3);
+                        }
+                    }
+                    throw th;
+                }
+            } catch (Exception e4) {
+                e = e4;
+                byteArrayOutputStream = null;
+            } catch (Throwable th3) {
+                th = th3;
+                if (byteArrayOutputStream2 != null) {
+                }
+                throw th;
+            }
+        } catch (IOException e5) {
+            c.a(e5);
+        }
+        return bArr;
+    }
+}

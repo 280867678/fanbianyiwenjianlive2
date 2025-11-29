@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:paddingLeft="@dimen/dp_15" android:paddingRight="@dimen/dp_15" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:orientation="vertical" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/title_size" android:textColor="@color/colorBlackText" android:id="@+id/tv_all_common" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all_common"/>
+        <TextView android:textSize="@dimen/title_size" android:textColor="@color/colorBlackText" android:id="@+id/tv_common_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignTop="@+id/tv_all_common" android:layout_alignBottom="@+id/tv_all_common" android:layout_marginStart="10dp" android:layout_toEndOf="@+id/tv_all_common"/>
+        <RadioGroup android:orientation="horizontal" android:id="@+id/rg_common" android:background="@drawable/bg_gray_corner" android:padding="1dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+            <RadioButton android:textSize="12dp" android:textColor="@color/radio_text_color2_new" android:id="@+id/rb_hot" android:background="@drawable/btn_selector" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="wrap_content" android:layout_height="27dp" android:checked="true" android:button="@null" android:text="@string/hotest"/>
+            <RadioButton android:textSize="12dp" android:textColor="@color/radio_text_color2_new" android:id="@+id/rb_new" android:background="@drawable/btn_selector" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_25" android:button="@null" android:text="@string/newest"/>
+        </RadioGroup>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/mRefresh" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="22dp" app:srlEnableRefresh="false">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_common" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="8dp" android:layout_below="@+id/rg_common"/>
+            <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading"/>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </RelativeLayout>
+</RelativeLayout>

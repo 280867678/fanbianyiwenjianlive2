@@ -1,0 +1,70 @@
+package com.seven.movie.commonservice.live.bean;
+
+public class LiveItem {
+    public String appId;
+    public String avatar;
+    public String leftPendantUrl;
+    public String liveCoverUrl;
+    public String liveId;
+    public String liveStatus;
+    public String markerUrl;
+    public String nickname;
+    public String openId;
+    public String popularity;
+    public String rightPendantUrl;
+    public String sex;
+    public String tag;
+    public String topic;
+    public String userId;
+
+    public String toString() {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("\nLiveItem{appId='");
+        stringBuilder.append(this.appId);
+        stringBuilder.append('\'');
+        stringBuilder.append(", openId='");
+        stringBuilder.append(this.openId);
+        stringBuilder.append('\'');
+        stringBuilder.append(", userId='");
+        stringBuilder.append(this.userId);
+        stringBuilder.append('\'');
+        stringBuilder.append(", liveId='");
+        stringBuilder.append(this.liveId);
+        stringBuilder.append('\'');
+        stringBuilder.append(", nickname='");
+        stringBuilder.append(this.nickname);
+        stringBuilder.append('\'');
+        stringBuilder.append(", avatar='");
+        stringBuilder.append(this.avatar);
+        stringBuilder.append('\'');
+        stringBuilder.append(", sex='");
+        stringBuilder.append(this.sex);
+        stringBuilder.append('\'');
+        stringBuilder.append(", liveCoverUrl='");
+        stringBuilder.append(this.liveCoverUrl);
+        stringBuilder.append('\'');
+        stringBuilder.append(", tag='");
+        stringBuilder.append(this.tag);
+        stringBuilder.append('\'');
+        stringBuilder.append(", topic='");
+        stringBuilder.append(this.topic);
+        stringBuilder.append('\'');
+        stringBuilder.append(", popularity='");
+        stringBuilder.append(this.popularity);
+        stringBuilder.append('\'');
+        stringBuilder.append(", rightPendantUrl='");
+        stringBuilder.append(this.rightPendantUrl);
+        stringBuilder.append('\'');
+        stringBuilder.append(", leftPendantUrl='");
+        stringBuilder.append(this.leftPendantUrl);
+        stringBuilder.append('\'');
+        stringBuilder.append(", markerUrl='");
+        stringBuilder.append(this.markerUrl);
+        stringBuilder.append('\'');
+        stringBuilder.append(", liveStatus='");
+        stringBuilder.append(this.liveStatus);
+        stringBuilder.append('\'');
+        stringBuilder.append('}');
+        return stringBuilder.toString();
+    }
+}

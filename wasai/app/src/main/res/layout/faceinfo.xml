@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.wasai.apk.bdar.ar.basedemo.view.FaceBoxView android:id="@+id/face_box" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.wasai.apk.bdar.ar.basedemo.view.FacePointView android:id="@+id/face_points" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

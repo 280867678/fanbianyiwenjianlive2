@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_user_banner" android:background="#ff0000" android:layout_width="match_parent" android:layout_height="188dp" android:src="@drawable/ad_bg" android:scaleType="fitXY"/>
+        <ImageView android:id="@+id/iv_back" android:padding="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/common_icon_back_black"/>
+        <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_bottom_sheet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-20dp" android:layout_below="@+id/iv_user_banner">
+            <TextView android:gravity="center" android:background="@drawable/bg_btn_edit_intr" android:paddingLeft="@dimen/dp_12" android:paddingTop="4dp" android:paddingRight="@dimen/dp_12" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginRight="@dimen/dimen_15" android:text="编辑资料" android:layout_alignParentRight="true" style="@style/desc2"/>
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_user_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:layout_below="@+id/iv_head">
+            <TextView android:id="@+id/tv_name" android:layout_width="0dp" android:layout_height="wrap_content" android:text="用户名" android:layout_weight="1" android:layout_marginStart="@dimen/dp_16" style="@style/title2"/>
+            <TextView android:id="@+id/tv_follow" android:background="@drawable/shape_30_theme" android:paddingLeft="@dimen/dimen_12" android:paddingTop="@dimen/dimen_3" android:paddingRight="@dimen/dimen_12" android:paddingBottom="@dimen/dimen_3" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle2"/>
+            <View android:layout_width="@dimen/dimen_12" android:layout_height="@dimen/dp_0"/>
+        </LinearLayout>
+        <TextView android:id="@+id/tv_intro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:text="个人简介" android:layout_below="@+id/ll_user_info" style="@style/desc3"/>
+        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_head" android:layout_width="@dimen/dp_80" android:layout_height="@dimen/dp_80" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="-60dp" android:src="@drawable/mine_default_head" android:layout_below="@+id/iv_user_banner"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/tv_intro">
+            <TextView android:id="@+id/tv_like_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+            <TextView android:id="@+id/tv_like" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="收藏" style="@style/desc3"/>
+            <TextView android:id="@+id/tv_follow_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+            <TextView android:id="@+id/tv_follow_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="关注" style="@style/desc3"/>
+            <TextView android:id="@+id/tv_fans_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+            <TextView android:id="@+id/tv_fans_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="粉丝" style="@style/desc3"/>
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

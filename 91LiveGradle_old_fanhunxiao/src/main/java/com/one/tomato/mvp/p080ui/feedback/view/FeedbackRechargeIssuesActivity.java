@@ -1,0 +1,148 @@
+package com.one.tomato.mvp.p080ui.feedback.view;
+
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+import android.widget.TextView;
+import com.one.tomato.R$id;
+import com.one.tomato.entity.C2388Ad;
+import com.one.tomato.entity.RechargeFeedbackIssues;
+import com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity;
+import com.one.tomato.mvp.p080ui.feedback.adapter.FeedbackIssuesAdapter;
+import com.one.tomato.mvp.p080ui.feedback.impl.IFeedbackIssuesContact$IFeedbackIssuesView;
+import com.one.tomato.mvp.p080ui.feedback.presenter.FeedbackIssuesPresenter;
+import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import com.slzhibo.library.http.RequestParams;
+import com.totfq.liverr.R;
+import java.util.ArrayList;
+import java.util.HashMap;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* renamed from: com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeIssuesActivity */
+/* compiled from: FeedbackRechargeIssuesActivity.kt */
+public final class FeedbackRechargeIssuesActivity extends MvpBaseRecyclerViewActivity<IFeedbackIssuesContact$IFeedbackIssuesView, FeedbackIssuesPresenter, FeedbackIssuesAdapter, RechargeFeedbackIssues> implements IFeedbackIssuesContact$IFeedbackIssuesView {
+    public static final Companion Companion = new Companion(null);
+    private HashMap _$_findViewCache;
+    private int type = 1;
+
+    public View _$_findCachedViewById(int i) {
+        if (this._$_findViewCache == null) {
+            this._$_findViewCache = new HashMap();
+        }
+        View view = (View) this._$_findViewCache.get(Integer.valueOf(i));
+        if (view != null) {
+            return view;
+        }
+        View findViewById = findViewById(i);
+        this._$_findViewCache.put(Integer.valueOf(i), findViewById);
+        return findViewById;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseActivity
+    public int createLayoutView() {
+        return R.layout.activity_feedback_issues;
+    }
+
+    /* renamed from: com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeIssuesActivity$Companion */
+    /* compiled from: FeedbackRechargeIssuesActivity.kt */
+    public static final class Companion {
+        private Companion() {
+        }
+
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        public final void startActivity(Context context, int i) {
+            Intrinsics.checkParameterIsNotNull(context, "context");
+            Intent intent = new Intent();
+            intent.putExtra("type", i);
+            intent.setClass(context, FeedbackRechargeIssuesActivity.class);
+            context.startActivity(intent);
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseActivity
+    public FeedbackIssuesPresenter createPresenter() {
+        return new FeedbackIssuesPresenter();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity, com.one.tomato.mvp.base.view.MvpBaseActivity
+    public void initView() {
+        super.initView();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseActivity
+    public void initData() {
+        Intent intent = getIntent();
+        Intrinsics.checkExpressionValueIsNotNull(intent, "intent");
+        this.type = intent.getExtras().getInt("type");
+        initTitleBar();
+        TextView titleTV = getTitleTV();
+        if (titleTV != null) {
+            titleTV.setText(R.string.recharge_issues);
+        }
+        TextView rightTV = getRightTV();
+        if (rightTV != null) {
+            rightTV.setVisibility(0);
+        }
+        TextView rightTV2 = getRightTV();
+        if (rightTV2 != null) {
+            rightTV2.setText(R.string.recharge_feedback_online_service);
+        }
+        SmartRefreshLayout refreshLayout = getRefreshLayout();
+        if (refreshLayout != null) {
+            refreshLayout.autoRefresh();
+        }
+        TextView rightTV3 = getRightTV();
+        if (rightTV3 != null) {
+            rightTV3.setOnClickListener(new FeedbackRechargeIssuesActivity$initData$1(this));
+        }
+        ((TextView) _$_findCachedViewById(R$id.tv_feedback)).setOnClickListener(new FeedbackRechargeIssuesActivity$initData$2(this));
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity
+    public FeedbackIssuesAdapter createAdapter() {
+        return new FeedbackIssuesAdapter(this, getRecyclerView());
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity
+    public void refresh() {
+        setState(getGET_LIST_REFRESH());
+        setPageNo(1);
+        requestList();
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity
+    public void loadMore() {
+        setState(getGET_LIST_LOAD());
+        requestList();
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewActivity
+    public void onEmptyRefresh(View view, int i) {
+        Intrinsics.checkParameterIsNotNull(view, "view");
+        refresh();
+    }
+
+    private final void requestList() {
+        HashMap<String, Object> hashMap = new HashMap<>();
+        hashMap.put("pageNo", Integer.valueOf(getPageNo()));
+        hashMap.put(RequestParams.PAGE_SIZE, Integer.valueOf(getPageSize()));
+        hashMap.put("type", Integer.valueOf(this.type));
+        FeedbackIssuesPresenter feedbackIssuesPresenter = (FeedbackIssuesPresenter) getMPresenter();
+        if (feedbackIssuesPresenter != null) {
+            feedbackIssuesPresenter.requestIssues(hashMap);
+        }
+    }
+
+    @Override // com.one.tomato.mvp.p080ui.feedback.impl.IFeedbackIssuesContact$IFeedbackIssuesView
+    public void handleIssues(ArrayList<RechargeFeedbackIssues> arrayList) {
+        Intrinsics.checkParameterIsNotNull(arrayList, C2388Ad.TYPE_LIST);
+        updateData(getState(), arrayList);
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="35dp">
+            <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:layout_gravity="end" android:id="@+id/report_tv" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/report_one" android:layout_marginEnd="7dp"/>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/age_tv" android:background="@drawable/shape_blue_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:paddingEnd="6dp" android:layout_marginStart="5dp"/>
+                <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/job_tv" android:background="@drawable/shape_yellow_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:paddingEnd="6dp" android:layout_marginStart="5dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp">
+                <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/red_fe2947" android:id="@+id/id_card_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:id="@+id/location_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp"/>
+            </LinearLayout>
+            <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:layout_gravity="center_horizontal" android:id="@+id/sign_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp"/>
+            <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_marginBottom="15dp">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/focus_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/black_333333" android:id="@+id/focus_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/focus"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/fan_ll" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/black_333333" android:id="@+id/fan_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/fan"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/gift_ll" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="60dp">
+                    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/black_333333" android:id="@+id/gift_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:id="@+id/gift_des_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/gift"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_gravity="center_horizontal" android:background="@drawable/shape_map_head_back" android:layout_width="70dp" android:layout_height="70dp">
+            <ImageView android:layout_gravity="center" android:id="@+id/head_iv" android:layout_width="65dp" android:layout_height="65dp" android:contentDescription="@null"/>
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

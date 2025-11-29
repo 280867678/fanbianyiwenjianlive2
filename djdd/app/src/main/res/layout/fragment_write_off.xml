@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/rl_cert_phone" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="20dp" android:layout_below="@+id/layout_header">
+        <TextView android:gravity="center_vertical" android:id="@+id/et_cert_input_mobile" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_phone" android:maxLength="11" android:inputType="phone" style="@style/CertEditText"/>
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="30dp" android:src="@drawable/ic_user_login_mobile" android:scaleType="center" android:layout_centerVertical="true"/>
+        <TextView android:enabled="true" android:textSize="14sp" android:textColor="@drawable/user_cert_verify_text_color" android:id="@+id/tv_cert_getCode" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="30dp" android:text="@string/wallet_cert_get_ver_code" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_cert_code" android:background="@drawable/item_bg_selector" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="15dp" android:layout_below="@+id/rl_cert_phone">
+        <EditText android:id="@+id/et_cert_input_code" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_ver_code" android:inputType="number" style="@style/CertEditText"/>
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="30dp" android:src="@drawable/ic_user_login_pwd" android:scaleType="center" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <EditText android:id="@+id/et_fb_content" android:padding="10dp" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginLeft="15dp" android:layout_marginTop="50dp" android:layout_marginRight="15dp" android:hint="请留下注销原因（选填）" android:maxLines="20" android:layout_below="@+id/rl_cert_code" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+    <TextView android:id="@+id/btn_write_off" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="50dp" android:text="注销" android:layout_alignParentBottom="true" style="@style/DefaultButton"/>
+</RelativeLayout>

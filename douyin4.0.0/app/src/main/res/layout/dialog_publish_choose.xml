@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:background="@drawable/shape_white_bg_half_radius_21" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="15dp" android:paddingEnd="15dp">
+        <androidx.constraintlayout.widget.Guideline android:orientation="horizontal" android:id="@+id/guideline" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintGuide_begin="38dp" app:layout_constraintTop_toTopOf="0"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/llPublishContainer" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/guideline">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/llPublishImage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <ImageView android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/publish_image_icon"/>
+                <TextView android:textSize="13sp" android:textColor="@color/color_text_dark2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="发布图文"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/llPublishVideo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <ImageView android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/publish_video_icon"/>
+                <TextView android:textSize="13sp" android:textColor="@color/color_text_dark2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="发布视频"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/llPublishShoot" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <ImageView android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/publish_shoot_icon"/>
+                <TextView android:textSize="13sp" android:textColor="@color/color_text_dark2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="拍摄视频"/>
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="70dp" app:layout_constraintTop_toBottomOf="@+id/llPublishContainer">
+            <ImageView android:layout_gravity="center" android:id="@+id/ivCancel" android:padding="10dp" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/dialog_cancel_icon"/>
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

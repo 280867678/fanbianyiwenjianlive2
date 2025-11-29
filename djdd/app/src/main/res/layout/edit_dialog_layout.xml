@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#eeeeee" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="18sp" android:textColor="#000000" android:gravity="center" android:id="@+id/editDialog_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="音效名称"/>
+    <EditText android:id="@+id/editDialog_name" android:background="#ffffff" android:padding="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="5dp" android:layout_marginRight="15dp" android:hint="请输入音效名称" android:layout_below="@+id/editDialog_title"/>
+    <View android:id="@+id/editDialog_line" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginTop="20dp" android:layout_below="@+id/editDialog_name"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:layout_below="@+id/editDialog_line">
+        <TextView android:textSize="15sp" android:gravity="center" android:id="@+id/editDialog_cancel_tv" android:layout_width="0dp" android:layout_height="match_parent" android:text="取消" android:layout_weight="1"/>
+        <View android:background="#ffffff" android:layout_width="0.5dp" android:layout_height="match_parent"/>
+        <TextView android:textSize="15sp" android:textColor="@color/lrc_normal_text_color" android:gravity="center" android:id="@+id/editDialog_ok_tv" android:layout_width="0dp" android:layout_height="match_parent" android:text="确定" android:layout_weight="1"/>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,333 @@
+[{
+	"热门":[
+		"86,11,China,中国大陆",
+		"852,8,Hong Kong,中国香港",
+		"853,8,Macao,中国澳门",
+		"886,9,Taiwan,中国台湾"
+	],
+	"A":[
+		"93,9,Afghanistan,阿富汗",
+		"358,6,Åland Islands,奥兰群岛",
+		"355,9,Albania,阿尔巴尼亚",
+		"213,9,Algeria,阿尔及利亚",
+		"1684,7,American Samoa,美属萨摩亚",
+		"376,6,Andorra,安道尔",
+		"244,9,Angola,安哥拉",
+		"1264,7,Anguilla,安圭拉",
+		"1268,7,Antigua & Barbuda,安提瓜和巴布达",
+		"54,6,Argentina,阿根廷",
+		"374,8,Armenia,亚美尼亚",
+		"297,7,Aruba,阿鲁巴",
+		"61,9,Australia,澳大利亚",
+		"43,10,Austria,奥地利",
+		"994,9,Azerbaijan,阿塞拜疆"
+		]
+},
+{
+	"B":[
+		"1242,7,Bahamas,巴哈马",
+		"973,8,Bahrain,巴林",
+		"880,9,Bangladesh,孟加拉国",
+		"1246,7,Barbados,巴巴多斯",
+		"375,9,Belarus,白俄罗斯",
+		"32,9,Belgium,比利时",
+		"501,7,Belize,伯利兹",
+		"229,8,Benin,贝宁",
+		"1441,7,Bermuda,百慕大",
+		"975,8,Bhutan,不丹",
+		"591,8,Bolivia,玻利维亚",
+		"387,8,Bosnia & Herzegovina,波斯尼亚和黑塞哥维那",
+		"267,8,Botswana,博茨瓦纳",
+		"55,11,Brazil,巴西",
+		"673,7,Brunei Darussalam,文莱达鲁萨兰国",
+		"359,9,Bulgaria,保加利亚",
+		"226,8,Burkina Faso,布基纳法索",
+		"257,8,Burundi,布隆迪"
+		]
+},
+{
+	"C":[
+		"855,9,Cambodia,柬埔寨",
+		"237,8,Cameroon,喀麦隆",
+		"1,10,Canada,加拿大",
+		"238,7,Cape Verde,佛得角",
+		"1345,7,Cayman Islands,开曼群岛",
+		"236,8,Central African Rep.,中非共和国",
+		"235,8,Chad,乍得",
+		"56,9,Chile,智利",
+		"86,11,China,中国大陆",
+		"57,10,Colombia,哥伦比亚",
+		"269,7,Comoros,科摩罗",
+		"243,9,Congo,刚果",
+		"242,9,Congo,刚果",
+		"682,5,Cook Islands,库克群岛",
+		"506,8,Costa Rica,哥斯达黎加",
+		"225,8,Côte D'Ivoire,象牙海岸",
+		"385,9,Croatia,克罗地亚",
+		"53,8,Cuba,古巴",
+		"357,8,Cyprus,塞浦路斯",
+		"420,9,Czech Republic,捷克共和国"
+		]
+},
+{
+	"D":[
+		"45,8,Denmark,丹麦",
+		"253,8,Djibouti,吉布提",
+		"1767,7,Dominica,多米尼加",
+		"1,10,Dominican Republic,多米尼加共和国"
+		]
+},
+{
+	"E":[
+		"593,9,Ecuador,厄瓜多尔",
+		"20,10,Egypt,埃及",
+		"503,8,El Salvador,萨尔瓦多",
+		"240,9,Equatorial Guinea,赤道几内亚",
+		"291,7,Eritrea,厄立特里亚",
+		"372,8,Estonia,爱沙尼亚",
+		"251,9,Ethiopia,埃塞俄比亚"
+		]
+},
+{
+	"F":[
+		"500,5,Falkland Islands (Malvinas),福克兰群岛（马尔维纳斯群岛）",
+		"298,6,Faroe Islands,法罗群岛",
+		"679,7,Fiji,斐济",
+		"358,10,Finland,芬兰",
+		"33,9,France,法国",
+		"594,9,French Guiana,法属圭亚那",
+		"689,6,French Polynesia,法属波利尼西亚"
+		]
+},
+{
+	"G":[
+		"241,8,Gabon,加蓬",
+		"220,7,Gambia,冈比亚",
+		"995,9,Georgia,格鲁吉亚",
+		"49,11,Germany,德国",
+		"233,9,Ghana,加纳",
+		"350,8,Gibraltar,直布罗陀",
+		"30,10,Greece,希腊",
+		"299,6,Greenland,格陵兰岛",
+		"1473,7,Grenada,格林纳达",
+		"590,9,Guadeloupe,瓜德罗普岛",
+		"1671,7,Guam,关岛",
+		"502,8,Guatemala,危地马拉",
+		"245,7,Guinea-Bissau,几内亚比绍",
+		"224,8,Guinea,几内亚",
+		"592,7,Guyana,圭亚那"
+		]
+},
+{
+	"H":[
+		"509,8,Haiti,海地",
+		"504,8,Honduras,洪都拉斯",
+		"852,8,Hong Kong,中国香港",
+		"36,9,Hungary,匈牙利"
+		]
+},
+{
+	"I":[
+		"354,7,Iceland,冰岛",
+		"91,10,India,印度",
+		"62,9,Indonesia,印度尼西亚",
+		"98,10,Iran,伊朗",
+		"964,10,Iraq,伊拉克",
+		"353,9,Ireland,爱尔兰",
+		"972,9,Israel,以色列",
+		"39,10,Italy,意大利"
+		]
+},
+{
+	"J":[
+		"1876,7,Jamaica,牙买加",
+		"81,10,Japan,日本",
+		"962,9,Jordan,约旦"
+		]
+},
+{
+	"K":[
+		"7,10,Kazakhstan,哈萨克斯坦",
+		"254,9,Kenya,肯尼亚",
+		"686,5,Kiribati,基里巴斯",
+		"82,10,Korea,韩国",
+		"965,8,Kuwait,科威特",
+		"996,9,Kyrgyzstan,吉尔吉斯斯坦"
+		]
+},
+{
+	"L":[
+		"856,10,Lao People's Democratic Rep.,老挝",
+		"371,8,Latvia,拉脱维亚",
+		"961,8,Lebanon,黎巴嫩",
+		"266,8,Lesotho,莱索托",
+		"231,8,Liberia,利比里亚",
+		"218,9,Libyan Arab Jamahiriya,阿拉伯利比亚民众国",
+		"423,7,Liechtenstein,列支敦士登",
+		"370,8,Lithuania,立陶宛",
+		"352,9,Luxembourg,卢森堡"
+		]
+},
+{
+	"M":[
+		"853,8,Macao,中国澳门",
+		"389,8,Macedonia,马其顿",
+		"261,9,Madagascar,马达加斯加",
+		"265,9,Malawi,马拉维",
+		"60,10,Malaysia,马来西亚",
+		"960,7,Maldives,马尔代夫",
+		"223,8,Mali,马里",
+		"356,8,Malta,马耳他",
+		"692,7,Marshall Islands,马绍尔群岛",
+		"596,9,Martinique,马提尼克岛",
+		"222,8,Mauritania,毛里塔尼亚",
+		"230,7,Mauritius,毛里求斯",
+		"269,9,Mayotte,马约特岛",
+		"52,11,Mexico,墨西哥",
+		"691,7,Micronesia,密克罗尼西亚",
+		"373,8,Moldova,摩尔多瓦",
+		"377,9,Monaco,摩纳哥",
+		"976,8,Mongolia,蒙古",
+		"382,8,Montenegro,黑山",
+		"1664,7,Montserrat,蒙特塞拉特",
+		"212,9,Morocco,摩洛哥",
+		"258,9,Mozambique,莫桑比克",
+		"95,8,Myanmar,缅甸"
+		]
+},
+{
+	"N":[
+		"264,9,Namibia,纳米比亚",
+		"674,7,Nauru,瑙鲁",
+		"977,10,Nepal,尼泊尔",
+		"31,9,Netherlands,荷兰",
+		"687,6,New Caledonia,新喀里多尼亚",
+		"64,8,New Zealand,新西兰",
+		"505,8,Nicaragua,尼加拉瓜",
+		"227,8,Niger,尼日尔",
+		"234,10,Nigeria,尼日利亚",
+		"683,4,Niue,纽埃",
+		"672,5,Norfolk Island,诺福克岛",
+		"1670,7,Northern Mariana Islands,北马里亚纳群岛",
+		"47,8,Norway,挪威"
+		]
+},
+{
+	"O":[
+		"968,8,Oman,阿曼"
+		]
+},
+{
+	"P":[
+		"92,10,Pakistan,巴基斯坦",
+		"680,7,Palau,帕劳",
+		"970,9,Palestinian,巴勒斯坦",
+		"507,8,Panama,巴拿马",
+		"675,8,Papua New Guinea,巴布亚新几内亚",
+		"595,9,Paraguay,巴拉圭",
+		"51,9,Peru,秘鲁",
+		"63,10,Philippines,菲律宾",
+		"48,9,Poland,波兰",
+		"351,9,Portugal,葡萄牙",
+		"1,10,Puerto Rico,波多黎各"
+		]
+},
+{
+	"Q":[
+		"974,8,Qatar,卡塔尔"
+		]
+},
+{
+	"R":[
+		"262,9,Réunion,留尼汪",
+		"40,9,Romania,罗马尼亚",
+		"7,10,Russian Federation,俄罗斯",
+		"250,9,Rwanda,卢旺达"
+		]
+},
+{
+	"S":[
+		"290,4,Saint Helena,圣赫勒拿",
+		"1869,7,Saint Kitts & Nevis,圣基茨和尼维斯",
+		"1758,7,Saint Lucia,圣卢西亚",
+		"508,6,Saint Pierre & Miquelon,圣皮埃尔和密克隆",
+		"1784,7,Saint Vincent & The Grenedines,圣文森特和格雷尼丁",
+		"685,7,Samoa,萨摩亚",
+		"378,10,San Marino,圣马力诺",
+		"239,7,Sao Tome & Principe,圣多美和普林西比",
+		"966,9,Saudi Arabia,沙特阿拉伯",
+		"221,9,Senegal,塞内加尔",
+		"381,9,Serbia,塞尔维亚",
+		"248,7,Seychelles,塞舌尔",
+		"232,8,Sierra Leone,塞拉利昂",
+		"65,8,Singapore,新加坡",
+		"1721,7,Sint Maarten,圣马丁岛",
+		"421,9,Slovakia,斯洛伐克",
+		"386,8,Slovenia,斯洛文尼亚",
+		"677,7,Solomon Islands,所罗门群岛",
+		"252,8,Somalia,索马里",
+		"27,9,South Africa,南非",
+		"34,9,Spain,西班牙",
+		"94,9,Sri Lanka,斯里兰卡",
+		"249,9,Sudan,苏丹",
+		"597,7,Suriname,苏里南",
+		"47,8,Svalbard & Jan Mayen,斯瓦巴和扬马延",
+		"46,9,Sweden,瑞典",
+		"41,9,Switzerland,瑞士",
+		"963,9,Syrian Arab Republic,阿拉伯叙利亚共和国"
+		]
+},
+{
+	"T":[
+		"886,9,Taiwan,中国台湾",
+		"992,9,Tajikistan,塔吉克斯坦",
+		"255,9,Tanzania,坦桑尼亚",
+		"66,9,Thailand,泰国",
+		"670,8,Timor-Leste,东帝汶",
+		"228,8,Togo,多哥",
+		"690,4,Tokelau,托克劳",
+		"676,5,Tonga,汤加",
+		"1868,7,Trinidad & Tobago,特立尼达和多巴哥",
+		"216,8,Tunisia,突尼斯",
+		"90,10,Turkey,土耳其",
+		"993,8,Turkmenistan,土库曼斯坦",
+		"1649,7,Turks & Caicos Islands,特克斯和凯科斯群岛",
+		"688,5,Tuvalu,图瓦卢"
+		]
+},
+{
+	"U":[
+		"256,9,Uganda,乌干达",
+		"380,9,Ukraine,乌克兰",
+		"971,9,United Arab Emirates,阿拉伯联合酋长国",
+		"44,10,United Kingdom,英国",
+		"1,10,United States,美国",
+		"598,8,Uruguay,乌拉圭",
+		"998,9,Uzbekistan,乌兹别克斯坦"
+		]
+},
+{
+	"V":[
+		"678,7,Vanuatu,瓦努阿图",
+		"58,10,Venezuela,委内瑞拉",
+		"84,10,Viet Nam,越南",
+		"1284,7,Virgin Islands British,英属维尔京群岛",
+		"1340,7,Virgin Islands U.S.,美属维尔京群岛"
+		]
+},
+{
+	"W":[
+		"681,6,Wallis & Futuna,瓦利斯和富图纳群岛"
+		]
+},
+{
+	"Y":[
+		"967,9,Yemen,也门"
+		]
+},
+{
+	"Z":[
+		"260,9,Zambia,赞比亚",
+		"263,9,Zimbabwe,津巴布韦"
+		]
+}]

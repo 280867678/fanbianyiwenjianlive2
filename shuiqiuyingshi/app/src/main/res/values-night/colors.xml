@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#ffffffff</color>
+    <color name="black_55">#55ffffff</color>
+    <color name="black_80">#80ffffff</color>
+    <color name="progress_white_one">#2c2c2c</color>
+    <color name="progress_white_two">#7f7f7f</color>
+    <color name="white">#ff000000</color>
+</resources>

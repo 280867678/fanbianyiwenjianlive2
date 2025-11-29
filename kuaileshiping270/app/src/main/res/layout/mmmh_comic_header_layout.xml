@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/newest" android:layout_width="0dp" android:layout_height="62dp" android:layout_weight="1">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@mipmap/mmmh_comic_header1"/>
+        <TextView android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/newest"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/rank" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@mipmap/mmmh_comic_header2"/>
+        <TextView android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/rank"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/rec" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@mipmap/mmmh_comic_header4"/>
+        <TextView android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/recommend"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/classify" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@mipmap/mmmh_comic_header3"/>
+        <TextView android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/classify"/>
+    </LinearLayout>
+</LinearLayout>

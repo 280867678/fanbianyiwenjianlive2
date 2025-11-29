@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/dp_80" app:srlEnableFooterFollowWhenLoadFinished="true">
+            <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview_user_message_comment" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+            <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/message_comment_details_input_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_10" android:layout_alignParentBottom="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginRight="@dimen/dp_10">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="0.88">
+                    <ImageView android:id="@+id/image_user_message_detail_user" android:background="@drawable/icon_pay_head" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40"/>
+                </LinearLayout>
+                <TextView android:gravity="center" android:id="@+id/text_user_message_detail_input" android:background="@drawable/shape_30_form_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginLeft="@dimen/dp_10" android:text="我来说两句~" android:layout_weight="0.12" style="@style/subtitle3"/>
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,41 @@
+package com.shuyu.gsyvideoplayer.render.effect;
+
+import android.opengl.GLSurfaceView;
+import com.shuyu.gsyvideoplayer.render.view.GSYVideoGLView;
+
+/* loaded from: classes2.dex */
+public class VignetteEffect implements GSYVideoGLView.ShaderInterface {
+
+    /* renamed from: a */
+    public int f33007a;
+
+    /* renamed from: b */
+    public int f33008b;
+
+    /* renamed from: c */
+    public float f33009c;
+
+    @Override // com.shuyu.gsyvideoplayer.render.view.GSYVideoGLView.ShaderInterface
+    /* renamed from: a */
+    public String mo8341a(GLSurfaceView gLSurfaceView) {
+        m8379b(gLSurfaceView);
+        float[] fArr = new float[2];
+        int i = this.f33007a;
+        int i2 = this.f33008b;
+        if (i > i2) {
+            fArr[0] = 1.0f;
+            fArr[1] = i2 / i;
+        } else {
+            fArr[0] = i / i2;
+            fArr[1] = 1.0f;
+        }
+        String[] strArr = {"scale[0] = " + fArr[0] + ";\n", "scale[1] = " + fArr[1] + ";\n"};
+        return "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nuniform samplerExternalOES sTexture;\n float range;\n float inv_max_dist;\n float shade;\n vec2 scale;\nvarying vec2 vTextureCoord;\nvoid main() {\n" + strArr[0] + strArr[1] + ("inv_max_dist = " + (1.0f / (((float) Math.sqrt((fArr[0] * fArr[0]) + (fArr[1] * fArr[1]))) * 0.5f)) + ";\n") + "shade = 0.85;\n" + ("range = " + (1.3f - (((float) Math.sqrt((double) this.f33009c)) * 0.7f)) + ";\n") + "  const float slope = 20.0;\n  vec2 coord = vTextureCoord - vec2(0.5, 0.5);\n  float dist = length(coord * scale);\n  float lumen = shade / (1.0 + exp((dist * inv_max_dist - range) * slope)) + (1.0 - shade);\n  vec4 color = texture2D(sTexture, vTextureCoord);\n  gl_FragColor = vec4(color.rgb * lumen, color.a);\n}\n";
+    }
+
+    /* renamed from: b */
+    public final void m8379b(GLSurfaceView gLSurfaceView) {
+        this.f33007a = gLSurfaceView.getWidth();
+        this.f33008b = gLSurfaceView.getHeight();
+    }
+}

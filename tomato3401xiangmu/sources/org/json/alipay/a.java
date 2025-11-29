@@ -1,0 +1,110 @@
+package org.json.alipay;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collection;
+
+/* loaded from: classes4.dex */
+public class a {
+
+    /* renamed from: a */
+    private ArrayList f2045a;
+
+    public a() {
+        this.f2045a = new ArrayList();
+    }
+
+    public a(Object obj) {
+        this();
+        if (obj.getClass().isArray()) {
+            int length = Array.getLength(obj);
+            for (int i = 0; i < length; i++) {
+                this.f2045a.add(Array.get(obj, i));
+            }
+            return;
+        }
+        throw new JSONException("JSONArray initial value should be a string or collection or array.");
+    }
+
+    public a(String str) {
+        this(new c(str));
+    }
+
+    public a(Collection collection) {
+        this.f2045a = collection == null ? new ArrayList() : new ArrayList(collection);
+    }
+
+    public a(c cVar) {
+        this();
+        char c;
+        Object obj;
+        ArrayList arrayList;
+        char c2 = cVar.c();
+        if (c2 == '[') {
+            c = ']';
+        } else if (c2 == '(') {
+            c = ')';
+        } else {
+            throw cVar.a("A JSONArray text must start with '['");
+        }
+        if (cVar.c() != ']') {
+            do {
+                cVar.a();
+                char c3 = cVar.c();
+                cVar.a();
+                if (c3 == ',') {
+                    arrayList = this.f2045a;
+                    obj = null;
+                } else {
+                    arrayList = this.f2045a;
+                    obj = cVar.d();
+                }
+                arrayList.add(obj);
+                char c4 = cVar.c();
+                if (c4 != ')') {
+                    if (c4 != ',' && c4 != ';') {
+                        if (c4 != ']') {
+                            throw cVar.a("Expected a ',' or ']'");
+                        }
+                    }
+                }
+                if (c != c4) {
+                    throw cVar.a("Expected a '" + new Character(c) + "'");
+                }
+                return;
+            } while (cVar.c() != ']');
+        }
+    }
+
+    private String a(String str) {
+        int size = this.f2045a.size();
+        StringBuffer stringBuffer = new StringBuffer();
+        for (int i = 0; i < size; i++) {
+            if (i > 0) {
+                stringBuffer.append(str);
+            }
+            stringBuffer.append(b.a(this.f2045a.get(i)));
+        }
+        return stringBuffer.toString();
+    }
+
+    public final int a() {
+        return this.f2045a.size();
+    }
+
+    public final Object a(int i) {
+        Object obj = (i < 0 || i >= this.f2045a.size()) ? null : this.f2045a.get(i);
+        if (obj != null) {
+            return obj;
+        }
+        throw new JSONException("JSONArray[" + i + "] not found.");
+    }
+
+    public String toString() {
+        try {
+            return "[" + a(",") + ']';
+        } catch (Exception unused) {
+            return null;
+        }
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="@dimen/dp_70" android:layout_height="@dimen/dp_80" app:layout_goneMarginBottom="@dimen/dp_12">
+    <RelativeLayout android:orientation="vertical" android:id="@+id/lly_signin_root" android:background="@drawable/my_signin_dairk" android:layout_width="match_parent" android:layout_height="@dimen/dp_70" android:layout_marginLeft="@dimen/dp_3" android:layout_marginRight="@dimen/dp_3" android:layout_weight="1" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0">
+        <TextView android:textSize="6sp" android:id="@+id/tv_signin_day" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_marginStart="@dimen/dp_8"/>
+        <TextView android:textSize="@dimen/sp_13" android:textStyle="bold" android:gravity="center" android:id="@+id/tv_signin_addTime" android:paddingTop="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="4dp"/>
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

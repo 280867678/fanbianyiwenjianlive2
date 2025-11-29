@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#fafafa" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/ui_ToolbarThemeDefault"/>
+    <RelativeLayout android:id="@+id/rootView" android:layout_width="match_parent" android:layout_height="match_parent">
+        <co.tinode.tinodesdk.basic.recycler.AutoSwipeRefreshLayout android:id="@+id/swipe_container" android:layout_width="match_parent" android:layout_height="match_parent">
+            <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </co.tinode.tinodesdk.basic.recycler.AutoSwipeRefreshLayout>
+        <include android:visibility="gone" layout="@layout/jccore_loading"/>
+        <include android:visibility="gone" layout="@layout/jccore_error"/>
+        <include android:visibility="gone" layout="@layout/jccore_empty"/>
+    </RelativeLayout>
+</LinearLayout>

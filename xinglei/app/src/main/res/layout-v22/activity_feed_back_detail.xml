@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.commonres.widget.HLWNestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@color/public_white" android:paddingLeft="12dp" android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <TextView android:textSize="16dp" android:textStyle="bold" android:textColor="@color/text_title" android:gravity="center_vertical" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="您遇到的问题" android:layout_weight="1"/>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_user_problem" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1" android:overScrollMode="never"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@color/public_white" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <TextView android:textSize="16dp" android:textStyle="bold" android:textColor="@color/text_title" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="详细描述（必填）"/>
+                <RelativeLayout android:orientation="vertical" android:background="@color/bg_color" android:layout_width="match_parent" android:layout_height="110dp" android:layout_marginTop="16dp" android:layout_marginBottom="12dp">
+                    <EditText android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_title" android:textColorHint="@color/text_9f" android:gravity="left" android:id="@+id/et_user_feed_back" android:background="@null" android:padding="10dp" android:layout_width="match_parent" android:layout_height="90dp" android:layout_marginBottom="12dp" android:hint="不可为空，上限200字符" android:maxLength="200"/>
+                    <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_9f" android:id="@+id/tv_user_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginRight="10dp" android:layout_marginBottom="10dp" android:text="0/200" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <LinearLayout android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:paddingHorizontal="12dp">
+                    <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="上传反馈图片或视频"/>
+                    <TextView android:textAppearance="@style/text_66_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="（非必填）"/>
+                </LinearLayout>
+            </LinearLayout>
+            <com.seven.movie.commonres.widget.SelectPicOrVideoView android:id="@+id/sv_select" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <View android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="8dp"/>
+            <TextView android:id="@+id/tv_submit" android:layout_marginTop="20dp" android:layout_marginBottom="40dp" android:text="提交" style="@style/btn_nomal"/>
+        </LinearLayout>
+    </com.seven.movie.commonres.widget.HLWNestedScrollView>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/jccore_bga_pp_selector_item_folder" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <p477jc.photopicker.widget.BGAImageView android:id="@+id/iv_item_photo_folder_photo" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginLeft="5dp" android:layout_marginRight="15dp" android:src="@drawable/jccore_bga_pp_ic_holder_light" android:scaleType="centerCrop"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="60dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="59dp">
+            <TextView android:textSize="17sp" android:textColor="#333333" android:ellipsize="end" android:id="@+id/tv_item_photo_folder_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"/>
+            <TextView android:textSize="17sp" android:textColor="#999999" android:ellipsize="end" android:id="@+id/tv_item_photo_folder_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"/>
+        </LinearLayout>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="1dp"/>
+    </LinearLayout>
+</LinearLayout>

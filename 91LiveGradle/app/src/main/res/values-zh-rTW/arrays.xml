@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="banned_text">
+        <item>15分钟</item>
+        <item>30分钟</item>
+        <item>1个小时</item>
+        <item>8个小时</item>
+        <item>1天</item>
+        <item>3天</item>
+        <item>7天</item>
+        <item>30天</item>
+    </array>
+    <array name="fq_search_tab_menu">
+        <item>全部</item>
+        <item>主播</item>
+        <item>直播</item>
+    </array>
+    <array name="inspect_adapter_titles">
+        <item>充值額度</item>
+        <item>稽核額度</item>
+        <item>已稽核</item>
+        <item>狀態</item>
+    </array>
+    <array name="live_more_menu_title">
+        <item>美化</item>
+        <item>麥克風</item>
+        <item>閃光燈</item>
+        <item>大字幕</item>
+        <item>鏡像</item>
+        <item>發言設置</item>
+        <item>修改主題</item>
+        <item>贴片控件</item>
+        <item>屏蔽小礼物</item>
+        <item>人气卡</item>
+        <item>付费设置</item>
+    </array>
+    <array name="phone_country_code_key">
+        <item>82</item>
+        <item>86</item>
+        <item>81</item>
+        <item>66</item>
+        <item>1</item>
+    </array>
+    <array name="phone_country_code_value">
+        <item>韩国（+82）</item>
+        <item>中国大陆（+86）</item>
+        <item>日本（+81）</item>
+        <item>泰国（+66）</item>
+        <item>美国（+1）</item>
+    </array>
+    <array name="pullToRefresh_head_text">
+        <item>哪有人喜歡孤獨，不過是不喜歡失望罷了</item>
+        <item>帶不走的留不下，留不下的莫牽掛</item>
+        <item>這裡沒有末路，你從不曾孤獨</item>
+        <item>戀愛不是用談的，是墜入的</item>
+        <item>想想我們曾經無關，又何必彼此為難</item>
+        <item>如果餘生都是你，晚到一點沒關係</item>
+        <item>要麼庸俗，要麼孤獨</item>
+        <item>在最深的絕望裡,遇見最美麗的風景</item>
+        <item>除非黃土白骨,我守你百歲無憂</item>
+        <item>一廂情願,就得願賭服輸</item>
+        <item>山有木兮木有枝，心悅君兮君不知</item>
+        <item>有有生之年能遇見你,竟花光我所有運氣了</item>
+        <item>山有木兮木有枝，心悦君兮君不知</item>
+        <item>你不曾給我一次回眸，我卻始終在對你微笑</item>
+        <item>你以為的極限，弄不好只是別人的起點</item>
+        <item>喜歡就會放肆，但愛就是克制</item>
+        <item>我漸漸意會到，深刻並不等於接近事實</item>
+        <item>總之歲月漫長，然而值得等待</item>
+    </array>
+    <array name="report_peri">
+        <item>聯繫方式/地址失效</item>
+        <item>虛假欺詐信息</item>
+        <item>垃圾廣告信息</item>
+    </array>
+    <array name="take_photo_text">
+        <item>拍照</item>
+        <item>本地獲取</item>
+    </array>
+    <array name="vip_right_compare_list">
+        <item>權益</item>
+        <item>會員用戶</item>
+        <item>普通用戶</item>
+        <item>視頻觀看</item>
+        <item>無限制</item>
+        <item>限制次數</item>
+        <item>評論/回復</item>
+        <item>無限制</item>
+        <item>等級限制\n次數限制</item>
+        <item>查看完整視頻</item>
+        <item>可查看</item>
+        <item>不可查看</item>
+        <item>會員特殊標識</item>
+        <item>有</item>
+        <item>無</item>
+        <item>解锁楼凤</item>
+        <item>年度會員解锁</item>
+        <item>無</item>
+    </array>
+</resources>

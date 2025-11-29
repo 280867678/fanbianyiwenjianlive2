@@ -1,0 +1,37 @@
+package com.kwad.sdk.core.b.kwai;
+
+import androidx.core.app.NotificationCompat;
+import com.kwad.components.core.webview.jshandler.v;
+import org.json.JSONObject;
+
+/* loaded from: classes6.dex */
+public final class ag implements com.kwad.sdk.core.d<v.a> {
+    /* renamed from: a  reason: avoid collision after fix types in other method */
+    private static void a2(v.a aVar, JSONObject jSONObject) {
+        if (jSONObject == null) {
+            return;
+        }
+        aVar.f2953a = jSONObject.optDouble(NotificationCompat.CATEGORY_PROGRESS);
+        aVar.f2954b = jSONObject.optInt(NotificationCompat.CATEGORY_STATUS);
+    }
+
+    /* renamed from: b  reason: avoid collision after fix types in other method */
+    private static JSONObject b2(v.a aVar, JSONObject jSONObject) {
+        if (jSONObject == null) {
+            jSONObject = new JSONObject();
+        }
+        com.kwad.sdk.utils.r.a(jSONObject, NotificationCompat.CATEGORY_PROGRESS, aVar.f2953a);
+        com.kwad.sdk.utils.r.a(jSONObject, NotificationCompat.CATEGORY_STATUS, aVar.f2954b);
+        return jSONObject;
+    }
+
+    @Override // com.kwad.sdk.core.d
+    public final /* bridge */ /* synthetic */ void a(v.a aVar, JSONObject jSONObject) {
+        a2(aVar, jSONObject);
+    }
+
+    @Override // com.kwad.sdk.core.d
+    public final /* bridge */ /* synthetic */ JSONObject b(v.a aVar, JSONObject jSONObject) {
+        return b2(aVar, jSONObject);
+    }
+}

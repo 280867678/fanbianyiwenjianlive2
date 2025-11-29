@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/merge_title_bar"/>
+    <TextView android:textSize="@dimen/text_subtitle" android:textStyle="bold" android:textColor="@color/text_dark" android:id="@+id/tv_select_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/tag_select_num" android:drawableLeft="@drawable/tag_icon_red_l" android:drawablePadding="@dimen/dimen_4"/>
+    <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_light" android:id="@+id/tv_select_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_15" android:layout_marginRight="@dimen/dimen_15" android:text="@string/tag_select_hint"/>
+    <com.zhy.view.flowlayout.TagFlowLayout android:id="@+id/flowlayout_tag" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_15" android:layout_marginRight="@dimen/dimen_15"/>
+    <View android:background="@color/app_bg_grey" android:layout_width="match_parent" android:layout_height="@dimen/dimen_10" android:layout_marginTop="@dimen/dimen_20"/>
+    <com.one.tomato.widget.PagerSlidingTabStrip android:layout_gravity="center_vertical" android:id="@+id/tab_layout" android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height" android:layout_marginTop="@dimen/dimen_5" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineColor="@color/divider" app:pstsUnderlineHeight="@dimen/common_divider"/>
+    <android.support.v4.view.ViewPager android:id="@+id/viewpager" android:paddingBottom="@dimen/dimen_50" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_feedback" android:layout_width="match_parent" android:layout_height="@dimen/dimen_40">
+        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_light" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tag_feedback_hint1"/>
+        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/tip_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tag_feedback_hint2"/>
+    </LinearLayout>
+</LinearLayout>

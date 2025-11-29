@@ -1,0 +1,35 @@
+package com.amazonaws.services.kms.model;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum KeyUsageType {
+    SIGN_VERIFY("SIGN_VERIFY"),
+    ENCRYPT_DECRYPT("ENCRYPT_DECRYPT");
+    
+    private static final Map<String, KeyUsageType> enumMap = new HashMap();
+    private String value;
+
+    static {
+        enumMap.put("SIGN_VERIFY", SIGN_VERIFY);
+        enumMap.put("ENCRYPT_DECRYPT", ENCRYPT_DECRYPT);
+    }
+
+    private KeyUsageType(String str) {
+        this.value = str;
+    }
+
+    public String toString() {
+        return this.value;
+    }
+
+    public static KeyUsageType fromValue(String str) {
+        if (str == null || str.isEmpty()) {
+            throw new IllegalArgumentException("Value cannot be null or empty!");
+        } else if (enumMap.containsKey(str)) {
+            return enumMap.get(str);
+        } else {
+            throw new IllegalArgumentException("Cannot create enum from " + str + " value!");
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/layout_tem" android:background="@drawable/jcchat_button_common" android:clickable="true" android:layout_width="match_parent" android:layout_height="80dp">
+    <ImageView android:id="@+id/iv_logo" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginLeft="15dp" android:src="@drawable/jcchat_photo_right_circle" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_toLeftOf="@+id/layout_delete" android:layout_toRightOf="@+id/iv_logo" android:layout_centerVertical="true">
+        <TextView android:textSize="16sp" android:textColor="#333333" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:text="/" android:singleLine="true"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+        <TextView android:textSize="16sp" android:textColor="#0ba1f8" android:layout_gravity="center_vertical" android:id="@+id/tv_role" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="角色"/>
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_delete" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="9dp" android:src="@drawable/jcchat_icon_close"/>
+    </LinearLayout>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="85dp" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

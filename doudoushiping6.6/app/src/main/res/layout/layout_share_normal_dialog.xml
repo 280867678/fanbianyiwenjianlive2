@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/rl_comment_empty_layout" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:orientation="vertical" android:id="@+id/rl_comment_empty_show" android:background="@drawable/pay_shape_dialog_white_payment_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="101dp" android:layout_marginLeft="70dp" android:layout_marginRight="70dp" android:layout_centerInParent="true">
+        <ImageView android:id="@+id/img_close" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginRight="5dp" android:src="@drawable/common_icon_close" android:layout_alignParentTop="true" android:layout_alignParentRight="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_show_tip" android:layout_width="match_parent" android:layout_height="50dp" android:text="视频链接已经复制到手机" style="@style/title2"/>
+        <View android:id="@+id/view_center" android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_centerVertical="true"/>
+        <TextView android:textColor="@color/color_149EFF" android:gravity="center" android:id="@+id/tv_jump_platform" android:layout_width="match_parent" android:layout_height="50dp" android:text="去微信发送给好友" android:layout_below="@+id/view_center" android:layout_alignParentBottom="true" style="@style/title2"/>
+    </RelativeLayout>
+</RelativeLayout>

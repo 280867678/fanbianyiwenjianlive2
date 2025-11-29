@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/container" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.lxj.xpopup.widget.BlankView android:id="@+id/placeholderView" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <com.lxj.xpopup.widget.PhotoViewContainer android:id="@+id/photoViewContainer" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="64dp" android:layout_marginBottom="73dp">
+        <com.lxj.xpopup.widget.HackyViewPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.lxj.xpopup.widget.PhotoViewContainer>
+    <TextView android:textSize="16sp" android:textColor="@android:color/white" android:layout_gravity="bottom|right" android:id="@+id/tv_save" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="25dp" android:layout_marginBottom="20dp" android:text="@string/save"/>
+    <com.lxj.xpopup.widget.IndicatorCirclePointsLayout android:layout_gravity="bottom|center_horizontal" android:id="@+id/indicator" android:background="@android:color/transparent" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="30dp"/>
+    <com.lxj.xpopup.core.ImageLoadingView android:layout_gravity="center" android:id="@+id/loading_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/headerContainer" android:background="#ff000000" android:layout_width="match_parent" android:layout_height="64dp">
+        <View android:background="#ff000000" android:layout_width="match_parent" android:layout_height="25dp"/>
+        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ImageView android:id="@+id/ivBack" android:padding="10dp" android:layout_width="38dp" android:layout_height="34dp" android:src="@drawable/icon_arrow_left" android:layout_marginStart="5dp"/>
+            <TextView android:textSize="18sp" android:textColor="@android:color/white" android:ellipsize="end" android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+            <TextView android:textSize="18sp" android:textColor="@android:color/white" android:id="@+id/tv_pager_indicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="20dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_gravity="bottom" android:id="@+id/bottomContainer" android:background="#ff000000" android:layout_width="match_parent" android:layout_height="73dp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/llHeartContainer" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@+id/ivHeart" android:layout_width="34dp" android:layout_height="36dp"/>
+            <TextView android:textSize="14sp" android:textColor="#ffffffff" android:id="@+id/tvHeartNum" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/llEarnVip" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="100dp">
+            <ImageView android:id="@+id/ivHuangguan" android:padding="2dp" android:layout_width="38dp" android:layout_height="36dp" android:src="@drawable/icon_huangguan"/>
+            <TextView android:textSize="14sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="賺會員"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

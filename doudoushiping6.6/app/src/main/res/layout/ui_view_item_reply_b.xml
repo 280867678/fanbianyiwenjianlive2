@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_reply" android:background="#fafafa" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/jccore_chattool_reply_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="12dp" android:layout_marginRight="8dp">
+        <View android:background="@drawable/jccore_shape_repry_line_bg" android:layout_width="3dp" android:layout_height="34dp" android:layout_marginLeft="8dp" android:layout_marginTop="17dp" android:layout_marginBottom="14dp"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/reply_head_logo" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginLeft="8dp" android:scaleType="fitXY" android:layout_alignParentLeft="true" android:layout_centerVertical="true" app:jccore_riv_corner_radius="3dp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="32dp" android:layout_toRightOf="@+id/reply_head_logo">
+                <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="#ff333333" android:id="@+id/reply_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="用户昵称"/>
+                <TextView android:textSize="12sp" android:textColor="#ff999999" android:ellipsize="end" android:id="@+id/reply_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="好的，我先看看我哪个账户有钱多哈！我先看看我…" android:maxLines="2"/>
+            </LinearLayout>
+            <ImageView android:id="@+id/iv_reply_close" android:background="@drawable/jccore_icon_delete_gray" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginRight="8dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

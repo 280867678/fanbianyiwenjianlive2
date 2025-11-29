@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:background="#99000000" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_12_layer_background" android:layout_width="@dimen/dp_311" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/dd_black_title" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:layout_marginBottom="@dimen/dimen_10" android:text="@string/change_success" style="@style/title1"/>
+        <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_level" android:visibility="gone" android:layout_width="@dimen/dp_120" android:layout_height="@dimen/dp_120"/>
+        <TextView android:textColor="@color/dd_black_desc" android:layout_gravity="center_horizontal" android:id="@+id/dialog_one_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dimen_10" android:layout_marginRight="@dimen/dp_24" style="@style/subtitle3"/>
+        <TextView android:id="@+id/dialog_one_confim" android:layout_width="match_parent" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_14" android:layout_marginRight="@dimen/dp_24" android:layout_marginBottom="@dimen/dp_24" android:text="@string/i_know" android:layout_weight="0" style="@style/DialogBtnPositive"/>
+    </LinearLayout>
+</RelativeLayout>

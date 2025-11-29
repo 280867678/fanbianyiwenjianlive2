@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center" android:id="@+id/messageTime" android:background="@drawable/jcchat_shape_message_chat_center_normal" android:paddingLeft="11dp" android:paddingTop="4dp" android:paddingRight="11dp" android:paddingBottom="4dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="21dp" android:text="今天"/>
+    <LinearLayout android:gravity="left" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/avatar" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginLeft="10dp" android:src="@drawable/jcchat_photo_left_circle" android:scaleType="fitXY" app:jccore_riv_corner_radius="6dp"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="5dp">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/jcchat_chat_back_view_normal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="12sp" android:textColor="#ff999999" android:id="@+id/tv_nickname" android:paddingLeft="16dp" android:paddingRight="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="游客"/>
+                <TextView android:textColor="#212121" android:id="@+id/messageText" android:paddingLeft="14dp" android:paddingRight="13dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="270dp" android:minWidth="120dp" android:maxLength="2048"/>
+            </LinearLayout>
+            <TextView android:textSize="12sp" android:textColor="#999999" android:layout_gravity="left" android:id="@+id/messageMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="6dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

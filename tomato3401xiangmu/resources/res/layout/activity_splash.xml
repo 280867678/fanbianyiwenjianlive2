@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/container" android:background="@drawable/layer_start_up_new_year" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_loading" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="60dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0">
+        <com.airbnb.lottie.LottieAnimationView android:id="@+id/iv_loading" android:layout_width="@dimen/dimen_17" android:layout_height="@dimen/dimen_17" android:scaleType="centerCrop" app:lottie_autoPlay="true" app:lottie_loop="true"/>
+        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_4" android:text="@string/splash_init_ing"/>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

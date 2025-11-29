@@ -1,0 +1,151 @@
+package com.kwad.sdk.core.imageloader;
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.widget.ImageView;
+import com.kwad.sdk.api.core.fragment.KsFragment;
+import com.kwad.sdk.b.kwai.a;
+import com.kwad.sdk.core.imageloader.KSImageLoader;
+import com.kwad.sdk.core.imageloader.cache.disc.naming.Md5FileNameGenerator;
+import com.kwad.sdk.core.imageloader.core.DisplayImageOptions;
+import com.kwad.sdk.core.imageloader.core.DisplayImageOptionsCompat;
+import com.kwad.sdk.core.imageloader.core.ImageLoader;
+import com.kwad.sdk.core.imageloader.core.ImageLoaderConfiguration;
+import com.kwad.sdk.core.imageloader.core.assist.QueueProcessingType;
+import com.kwad.sdk.core.imageloader.core.display.BitmapDisplayer;
+import com.kwad.sdk.core.imageloader.core.display.CircleBitmapDisplayer;
+import com.kwad.sdk.core.imageloader.core.display.RoundedBitmapDisplayer;
+import com.kwad.sdk.core.imageloader.core.download.BaseImageDownloader;
+import com.kwad.sdk.core.imageloader.core.listener.ImageLoadingListener;
+import com.kwad.sdk.core.network.n;
+import com.kwad.sdk.core.network.p;
+import com.kwad.sdk.core.response.model.AdTemplate;
+import com.kwad.sdk.core.threads.b;
+import com.kwad.sdk.service.ServiceProvider;
+import com.kwad.sdk.service.kwai.d;
+import com.kwad.sdk.utils.ap;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+/* loaded from: classes6.dex */
+public class ImageLoadImpl implements IImageLoader {
+    private DisplayImageOptions adapter(DisplayImageOptionsCompat displayImageOptionsCompat) {
+        BitmapDisplayer roundedBitmapDisplayer;
+        Context a2 = ((d) ServiceProvider.a(d.class)).a();
+        Resources resources = a2.getResources();
+        DisplayImageOptions.Builder bitmapConfig = new DisplayImageOptions.Builder().showImageOnLoading(displayImageOptionsCompat.getImageOnLoading(resources)).showImageForEmptyUri(displayImageOptionsCompat.getImageForEmptyUri(resources)).showImageOnFail(displayImageOptionsCompat.getImageOnFail(resources)).cacheInMemory(true).cacheOnDisc(true).bitmapConfig(Bitmap.Config.RGB_565);
+        if (displayImageOptionsCompat.getStrokeWidth() <= 0.0f) {
+            if (displayImageOptionsCompat.isCircle()) {
+                bitmapConfig.displayer(new CircleBitmapDisplayer());
+            } else if (displayImageOptionsCompat.getCornerRound() > 0) {
+                roundedBitmapDisplayer = new RoundedBitmapDisplayer(a.a(a2, displayImageOptionsCompat.getCornerRound()));
+            }
+            return bitmapConfig.build();
+        }
+        roundedBitmapDisplayer = new CircleBitmapDisplayer(Integer.valueOf(displayImageOptionsCompat.getStrokeColor()), a.a(a2, displayImageOptionsCompat.getStrokeWidth()));
+        bitmapConfig.displayer(roundedBitmapDisplayer);
+        return bitmapConfig.build();
+    }
+
+    private String parseModel(Object obj) {
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        throw new IllegalArgumentException("unsupport object except String!");
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void clearMemory(Context context) {
+        ImageLoader.getInstance().clearMemoryCache();
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void init(Context context) {
+        ImageLoaderConfiguration.Builder builder = new ImageLoaderConfiguration.Builder(context.getApplicationContext());
+        builder.taskExecutor(b.b());
+        builder.taskExecutorForCachedImages(b.c());
+        builder.setTaskDistributor(b.d());
+        builder.denyCacheImageMultipleSizesInMemory();
+        builder.diskCacheFileNameGenerator(new Md5FileNameGenerator());
+        builder.diskCacheSize(20971520);
+        builder.tasksProcessingOrder(QueueProcessingType.LIFO);
+        builder.cacheParentDir(ap.b(context).getPath());
+        builder.imageDownloader(new BaseImageDownloader(context) { // from class: com.kwad.sdk.core.imageloader.ImageLoadImpl.1
+            @Override // com.kwad.sdk.core.imageloader.core.download.BaseImageDownloader
+            public HttpURLConnection createConnection(String str, Object obj) {
+                HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(Uri.encode(str, "@#&=*+-_.,:!?()/~'%")).openConnection();
+                p.a(httpURLConnection);
+                httpURLConnection.setRequestProperty("User-Agent", n.c());
+                httpURLConnection.setRequestProperty("BrowserUa", n.d());
+                httpURLConnection.setRequestProperty("SystemUa", n.a());
+                httpURLConnection.setConnectTimeout(this.connectTimeout);
+                httpURLConnection.setReadTimeout(this.readTimeout);
+                return httpURLConnection;
+            }
+        });
+        ImageLoader.getInstance().init(builder.build());
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public boolean isInited() {
+        return ImageLoader.getInstance().isInited();
+    }
+
+    @Override // com.kwad.sdk.service.kwai.g
+    public void load(Context context, ImageView imageView, Object obj, int i, int i2) {
+        ImageLoader.getInstance().displayImage(parseModel(obj), imageView, new DisplayImageOptions.Builder().bitmapConfig(Bitmap.Config.ARGB_8888).cacheOnDisk(true).cacheInMemory(true).showImageOnLoading(i2).showImageForEmptyUri(i).showImageOnFail(i).build());
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void load(Context context, String str, ImageView imageView, DisplayImageOptionsCompat displayImageOptionsCompat, ImageLoadingListener imageLoadingListener) {
+        ImageLoader.getInstance().displayImage(str, imageView, adapter(displayImageOptionsCompat), imageLoadingListener);
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void load(Context context, String str, DisplayImageOptionsCompat displayImageOptionsCompat, ImageLoadingListener imageLoadingListener) {
+        ImageLoader.getInstance().loadImage(str, adapter(displayImageOptionsCompat), imageLoadingListener);
+    }
+
+    @Override // com.kwad.sdk.service.kwai.g
+    public void load(ImageView imageView, Object obj) {
+        ImageLoader.getInstance().displayImage(parseModel(obj), imageView);
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void load(ImageView imageView, Object obj, ImageLoadingListener imageLoadingListener) {
+        ImageLoader.getInstance().displayImage(parseModel(obj), imageView, imageLoadingListener);
+    }
+
+    @Override // com.kwad.sdk.service.kwai.g
+    public void load(ImageView imageView, Object obj, AdTemplate adTemplate) {
+        ImageLoader.getInstance().displayImage(parseModel(obj), imageView, new KSImageLoader.InnerImageLoadingListener(adTemplate, null));
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void load(KsFragment ksFragment, Context context, String str, DisplayImageOptionsCompat displayImageOptionsCompat, ImageLoadingListener imageLoadingListener) {
+        ImageLoader.getInstance().loadImage(str, adapter(displayImageOptionsCompat), imageLoadingListener);
+    }
+
+    @Override // com.kwad.sdk.service.kwai.g
+    public void load(KsFragment ksFragment, String str, ImageView imageView, Drawable drawable, Drawable drawable2) {
+        ImageLoader.getInstance().displayImage(str, imageView, new DisplayImageOptions.Builder().bitmapConfig(Bitmap.Config.ARGB_8888).cacheOnDisk(true).cacheInMemory(true).showImageOnLoading(drawable).showImageOnFail(drawable2).build());
+    }
+
+    @Override // com.kwad.sdk.service.kwai.g
+    public void load(KsFragment ksFragment, String str, ImageView imageView, Drawable drawable, Drawable drawable2, float f) {
+        ImageLoader.getInstance().displayImage(str, imageView, new DisplayImageOptions.Builder().bitmapConfig(Bitmap.Config.ARGB_8888).cacheOnDisk(true).cacheInMemory(true).showImageOnLoading(drawable).showImageOnFail(drawable2).displayer(new RoundedBitmapDisplayer(a.a(imageView.getContext(), f))).build());
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void pause() {
+        ImageLoader.getInstance().pause();
+    }
+
+    @Override // com.kwad.sdk.core.imageloader.IImageLoader
+    public void resume() {
+        ImageLoader.getInstance().resume();
+    }
+}

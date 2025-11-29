@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/abc_ic_menu_overflow_material" android:id="@+id/action_more" android:orderInCategory="9998" android:title="详情" app:showAsAction="always"/>
+</menu>

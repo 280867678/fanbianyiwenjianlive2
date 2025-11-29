@@ -1,0 +1,26 @@
+package com.limit.cache.adapter;
+
+import android.widget.ImageView;
+import android.widget.TextView;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+import com.limit.cache.bean.SheetData;
+import com.p486fq.p000x2d5a7ca1.R;
+import p063c.p089d.p090a.p091j.C1427c;
+import p063c.p089d.p090a.p093l.C1464y;
+
+/* loaded from: classes.dex */
+public class SheetAdapter extends BaseQuickAdapter<SheetData.SheetBody.SheetList, BaseViewHolder> {
+    public SheetAdapter() {
+        super((int) R.layout.item_sheet);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.chad.library.adapter.base.BaseQuickAdapter
+    /* renamed from: a */
+    public void convert(BaseViewHolder baseViewHolder, SheetData.SheetBody.SheetList sheetList) {
+        baseViewHolder.setText(R.id.tvNum, C1464y.m7451d(sheetList.getRead_num()));
+        C1427c.m7326c((ImageView) baseViewHolder.getView(R.id.iv_cover), sheetList.getCover());
+        ((TextView) baseViewHolder.getView(R.id.tv_mv_title)).setText(sheetList.getTitle());
+    }
+}

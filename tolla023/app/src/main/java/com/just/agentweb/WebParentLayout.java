@@ -1,0 +1,164 @@
+package com.just.agentweb;
+
+import android.app.Activity;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewStub;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+
+/* loaded from: classes.dex */
+public class WebParentLayout extends FrameLayout implements Provider<AbsAgentWebUIController> {
+    private static final String TAG = WebParentLayout.class.getSimpleName();
+    private AbsAgentWebUIController mAgentWebUIController;
+    private int mClickId;
+    private FrameLayout mErrorLayout;
+    private int mErrorLayoutRes;
+    private View mErrorView;
+    private WebView mWebView;
+
+    public WebParentLayout(Context context) {
+        this(context, null);
+        LogUtils.m8815i(TAG, "WebParentLayout");
+    }
+
+    WebParentLayout(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, -1);
+    }
+
+    WebParentLayout(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        this.mAgentWebUIController = null;
+        this.mClickId = -1;
+        this.mErrorLayout = null;
+        if (context instanceof Activity) {
+            this.mErrorLayoutRes = C5323R.C5325layout.agentweb_error_page;
+            return;
+        }
+        throw new IllegalArgumentException("WebParentLayout context must be activity or activity sub class .");
+    }
+
+    private void createErrorLayout() {
+        final FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setBackgroundColor(-1);
+        frameLayout.setId(C5323R.C5324id.mainframe_error_container_id);
+        View view = this.mErrorView;
+        if (view == null) {
+            LayoutInflater from = LayoutInflater.from(getContext());
+            String str = TAG;
+            LogUtils.m8815i(str, "mErrorLayoutRes:" + this.mErrorLayoutRes);
+            from.inflate(this.mErrorLayoutRes, (ViewGroup) frameLayout, true);
+        } else {
+            frameLayout.addView(view);
+        }
+        View view2 = (ViewStub) findViewById(C5323R.C5324id.mainframe_error_viewsub_id);
+        int indexOfChild = indexOfChild(view2);
+        removeViewInLayout(view2);
+        ViewGroup.LayoutParams layoutParams = getLayoutParams();
+        this.mErrorLayout = frameLayout;
+        if (layoutParams != null) {
+            addView(frameLayout, indexOfChild, layoutParams);
+        } else {
+            addView(frameLayout, indexOfChild);
+        }
+        frameLayout.setVisibility(0);
+        int i = this.mClickId;
+        if (i != -1) {
+            final View findViewById = frameLayout.findViewById(i);
+            if (findViewById != null) {
+                findViewById.setOnClickListener(new View.OnClickListener() { // from class: com.just.agentweb.WebParentLayout.1
+                    {
+                        WebParentLayout.this = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public void onClick(View view3) {
+                        if (WebParentLayout.this.getWebView() != null) {
+                            findViewById.setClickable(false);
+                            WebParentLayout.this.getWebView().reload();
+                        }
+                    }
+                });
+                return;
+            } else if (LogUtils.isDebug()) {
+                LogUtils.m8817e(TAG, "ClickView is null , cannot bind accurate view to refresh or reload .");
+            }
+        }
+        frameLayout.setOnClickListener(new View.OnClickListener() { // from class: com.just.agentweb.WebParentLayout.2
+            {
+                WebParentLayout.this = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public void onClick(View view3) {
+                if (WebParentLayout.this.getWebView() != null) {
+                    frameLayout.setClickable(false);
+                    WebParentLayout.this.getWebView().reload();
+                }
+            }
+        });
+    }
+
+    public void bindController(AbsAgentWebUIController absAgentWebUIController) {
+        this.mAgentWebUIController = absAgentWebUIController;
+        absAgentWebUIController.bindWebParent(this, (Activity) getContext());
+    }
+
+    public void bindWebView(WebView webView) {
+        if (this.mWebView == null) {
+            this.mWebView = webView;
+        }
+    }
+
+    public WebView getWebView() {
+        return this.mWebView;
+    }
+
+    public void hideErrorLayout() {
+        View findViewById = findViewById(C5323R.C5324id.mainframe_error_container_id);
+        if (findViewById != null) {
+            findViewById.setVisibility(8);
+        }
+    }
+
+    @Override // com.just.agentweb.Provider
+    /* renamed from: provide */
+    public AbsAgentWebUIController mo27675provide() {
+        return this.mAgentWebUIController;
+    }
+
+    public void setErrorLayoutRes(int i, int i2) {
+        this.mClickId = i2;
+        if (i2 <= 0) {
+            this.mClickId = -1;
+        }
+        this.mErrorLayoutRes = i;
+        if (i <= 0) {
+            this.mErrorLayoutRes = C5323R.C5325layout.agentweb_error_page;
+        }
+    }
+
+    public void setErrorView(View view) {
+        this.mErrorView = view;
+    }
+
+    public void showPageMainFrameError() {
+        View findViewById;
+        FrameLayout frameLayout = this.mErrorLayout;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(0);
+        } else {
+            createErrorLayout();
+            frameLayout = this.mErrorLayout;
+        }
+        int i = this.mClickId;
+        if (i == -1 || (findViewById = frameLayout.findViewById(i)) == null) {
+            frameLayout.setClickable(true);
+        } else {
+            findViewById.setClickable(true);
+        }
+    }
+}

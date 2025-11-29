@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+    <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/color_33" android:gravity="center" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="@dimen/dp_23" android:text="@string/newest_move" android:drawablePadding="5dp" android:layout_marginStart="@dimen/dp_12_5"/>
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="end" android:id="@+id/tv_more" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="@dimen/dp_23" android:text="@string/more" android:drawableEnd="@drawable/main_more" android:layout_marginEnd="7dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:focusable="false" android:focusableInTouchMode="false" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_28" android:overScrollMode="never" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+</FrameLayout>

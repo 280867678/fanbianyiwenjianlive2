@@ -1,0 +1,59 @@
+package com.hex.wanshiwu.v2.nidongde.avfan.api.model.response;
+
+import java.util.List;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* compiled from: AVFSearchVideosResponse.kt */
+/* renamed from: com.hex.wanshiwu.v2.nidongde.avfan.api.model.response.AVFSearchVideosResponse */
+/* loaded from: classes2.dex */
+public final class AVFSearchVideosResponse {
+    @NotNull
+    public final List<AVFVideo> list;
+
+    public AVFSearchVideosResponse(@NotNull List<AVFVideo> list) {
+        Intrinsics.m3923c(list, "list");
+        this.list = list;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ AVFSearchVideosResponse copy$default(AVFSearchVideosResponse aVFSearchVideosResponse, List list, int i, Object obj) {
+        if ((i & 1) != 0) {
+            list = aVFSearchVideosResponse.list;
+        }
+        return aVFSearchVideosResponse.copy(list);
+    }
+
+    @NotNull
+    public final List<AVFVideo> component1() {
+        return this.list;
+    }
+
+    @NotNull
+    public final AVFSearchVideosResponse copy(@NotNull List<AVFVideo> list) {
+        Intrinsics.m3923c(list, "list");
+        return new AVFSearchVideosResponse(list);
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof AVFSearchVideosResponse) && Intrinsics.m3933a(this.list, ((AVFSearchVideosResponse) obj).list);
+    }
+
+    @NotNull
+    public final List<AVFVideo> getList() {
+        return this.list;
+    }
+
+    public int hashCode() {
+        return this.list.hashCode();
+    }
+
+    @NotNull
+    public String toString() {
+        return "AVFSearchVideosResponse(list=" + this.list + ')';
+    }
+}

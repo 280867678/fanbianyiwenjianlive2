@@ -1,0 +1,85 @@
+package com.seven.movie.im.mvp.model.socket.response;
+
+import android.app.Activity;
+import android.text.TextUtils;
+import com.common.use.util.StringUtils;
+import com.facebook.imagepipeline.producers.HttpUrlConnectionNetworkFetcher;
+import com.google.gson.Gson;
+import com.jess.arms.integration.AppManager;
+import com.seven.movie.commonsdk.core.EventBusHub;
+import com.seven.movie.commonservice.ad.service.NoticeMessageCache;
+import com.seven.movie.commonservice.cache.session.SessionManager;
+import com.seven.movie.commonservice.game.listener.ImMessageListener;
+import com.seven.movie.commonservice.im.bean.NoticeInfo;
+import com.seven.movie.commonservice.im.bean.SendMessageInfo;
+import com.seven.movie.commonservice.im.bean.SocketMessageInfo;
+import com.seven.movie.im.R;
+import com.seven.movie.im.mvp.model.socket.SocketManager;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Ref.ObjectRef;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.simple.eventbus.EventBus;
+import timber.log.Timber;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J.\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000b2\u0016\u0010\f\u001a\u0012\u0012\u0004\u0012\u00020\u000e0\rj\b\u0012\u0004\u0012\u00020\u000e`\u000fJ\u0010\u0010\u0010\u001a\u00020\b2\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012R\u0014\u0010\u0003\u001a\u00020\u0004XD¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0013"}, d2 = {"Lcom/seven/movie/im/mvp/model/socket/response/ResponseReceiveMessage;", "", "()V", "KEY_LF_MESSAGE_TIME", "", "getKEY_LF_MESSAGE_TIME", "()Ljava/lang/String;", "responseData", "", "text", "status", "", "imMessageListeners", "Ljava/util/ArrayList;", "Lcom/seven/movie/commonservice/game/listener/ImMessageListener;", "Lkotlin/collections/ArrayList;", "setNotice", "data", "Lcom/seven/movie/commonservice/im/bean/SocketMessageInfo;", "module_im_hlwRelease"}, k = 1, mv = {1, 4, 0})
+public final class ResponseReceiveMessage {
+    @NotNull
+    private final String KEY_LF_MESSAGE_TIME = "key_lf_message_time";
+
+    @NotNull
+    public final String getKEY_LF_MESSAGE_TIME() {
+        return this.KEY_LF_MESSAGE_TIME;
+    }
+
+    public final void responseData(@NotNull String str, short s, @NotNull ArrayList<ImMessageListener> arrayList) {
+        Intrinsics.checkNotNullParameter(str, "text");
+        Intrinsics.checkNotNullParameter(arrayList, "imMessageListeners");
+        Type type = new ResponseReceiveMessage$responseData$type$1().getType();
+        Intrinsics.checkNotNullExpressionValue(type, "object : TypeToken<SendM…etMessageInfo>>() {}.type");
+        SendMessageInfo sendMessageInfo = (SendMessageInfo) new Gson().fromJson(str, type);
+        ObjectRef objectRef = new ObjectRef();
+        objectRef.element = (SocketMessageInfo) sendMessageInfo.getBody();
+        for (ImMessageListener imMessageListener : arrayList) {
+            AppManager appManager = AppManager.getAppManager();
+            Intrinsics.checkNotNullExpressionValue(appManager, "AppManager.getAppManager()");
+            Activity topActivity = appManager.getTopActivity();
+            if (topActivity != null) {
+                topActivity.runOnUiThread(new ResponseReceiveMessage$responseData$$inlined$forEach$lambda$1(imMessageListener, objectRef));
+            }
+        }
+        str = Timber.tag("kkk");
+        arrayList = new StringBuilder();
+        arrayList.append("response_other_message = ");
+        arrayList.append(StringUtils.emptyString(String.valueOf((SocketMessageInfo) objectRef.element)));
+        str.i(arrayList.toString(), new Object[0]);
+        if (s == SocketManager.RESPONSE_LF_NOTICE_RECEIVE_MESSAGE) {
+            setNotice((SocketMessageInfo) objectRef.element);
+        }
+    }
+
+    public final void setNotice(@Nullable SocketMessageInfo socketMessageInfo) {
+        if (System.currentTimeMillis() - SessionManager.getDefault().getCommonLongCache(this.KEY_LF_MESSAGE_TIME) > ((long) HttpUrlConnectionNetworkFetcher.HTTP_DEFAULT_TIMEOUT)) {
+            SessionManager.getDefault().putCommonCache(this.KEY_LF_MESSAGE_TIME, System.currentTimeMillis());
+            NoticeInfo noticeInfo = new NoticeInfo();
+            noticeInfo.setName("楼凤私信");
+            noticeInfo.setIcon(R.mipmap.home_notice_lf);
+            if (socketMessageInfo != null) {
+                if (!TextUtils.isEmpty(socketMessageInfo.getVodPath())) {
+                    noticeInfo.setContent("[视频]");
+                } else if (!TextUtils.isEmpty(socketMessageInfo.getImgPath())) {
+                    noticeInfo.setContent("[图片]");
+                } else if (!TextUtils.isEmpty(socketMessageInfo.getContent())) {
+                    noticeInfo.setContent(socketMessageInfo.getContent());
+                }
+            }
+            noticeInfo.setStatus(1007);
+            noticeInfo.setFromId(socketMessageInfo != null ? socketMessageInfo.getFromUid() : 0);
+            NoticeMessageCache.INSTANCE.cacheNotice(noticeInfo);
+            EventBus.getDefault().post(Boolean.valueOf(true), EventBusHub.NOTICE_MESSAGE);
+        }
+    }
+}

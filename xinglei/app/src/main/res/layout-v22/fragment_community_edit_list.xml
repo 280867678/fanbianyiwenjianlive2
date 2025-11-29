@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.commonres.recyclerview.PullToRefreshRecyclerView android:id="@+id/ptr_recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1"/>
+    <com.flyco.roundview.RoundTextView android:textSize="16sp" android:textColor="@color/text_button_change" android:gravity="center" android:id="@+id/tv_updata" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginLeft="16dp" android:layout_marginTop="12dp" android:layout_marginRight="16dp" android:layout_marginBottom="12dp" android:text="发布帖子" android:layout_marginHorizontal="16dp" app:rv_backgroundColor="@color/theme2" app:rv_cornerRadius="@dimen/dp20"/>
+    <com.seven.movie.common.view.HEditListView android:id="@+id/helv_edit_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true"/>
+</LinearLayout>

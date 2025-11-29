@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_root" android:background="@drawable/shape_5_layer" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_title" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="@dimen/dp_64">
+            <TextView android:id="@+id/icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_20" style="@style/subtitle2"/>
+            <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_15" style="@style/subtitle2"/>
+        </LinearLayout>
+        <View android:id="@+id/line_title" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/common_divider"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/content" android:padding="@dimen/dimen_15" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/bottom_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@+id/line_bottom_horizontal" android:background="@color/color_dcdcdc" android:layout_width="match_parent" android:layout_height="@dimen/common_divider"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+            <TextView android:gravity="center" android:id="@+id/cancel" android:background="@drawable/dialog_cancel_button_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/cancel" android:layout_weight="1" style="@style/title3"/>
+            <View android:id="@+id/line_bottom_vertical" android:background="@color/line" android:layout_width="@dimen/common_divider" android:layout_height="match_parent"/>
+            <TextView android:gravity="center" android:id="@+id/confirm" android:background="@drawable/dialog_confirm_button_selector" android:layout_width="0dp" android:layout_height="match_parent" android:text="确认" android:layout_weight="1" style="@style/title3"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

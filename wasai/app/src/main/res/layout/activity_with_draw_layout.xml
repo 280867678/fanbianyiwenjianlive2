@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p025v4.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:background="@drawable/shape_with_gold_back" android:layout_width="match_parent" android:layout_height="81dp" android:layout_marginTop="10dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp">
+                <TextView android:textSize="15sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/can_with_draw_one" android:layout_centerVertical="true" android:layout_marginStart="15dp"/>
+                <TextView android:textSize="30sp" android:textColor="@color/white" android:id="@+id/gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero" android:layout_centerVertical="true" android:layout_marginEnd="15dp" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <TextView android:textSize="13sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/please_choose_withdraw_way" android:layout_marginStart="16dp"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:baselineAligned="false">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/alipay_ll" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:layout_gravity="center" android:id="@+id/alipay_iv" android:background="@drawable/alipay_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+                    <View android:id="@+id/alipay_v" android:background="@drawable/shape_home_indicator_back" android:visibility="invisible" android:layout_width="18dp" android:layout_height="3dp" android:layout_marginTop="15dp"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/we_chat_ll" android:visibility="gone" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <ImageView android:layout_gravity="center" android:id="@+id/we_chat_iv" android:background="@drawable/we_chat_with_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+                    <View android:id="@+id/we_chat_v" android:background="@drawable/shape_home_indicator_back" android:visibility="invisible" android:layout_width="18dp" android:layout_height="3dp" android:layout_marginTop="15dp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <View android:background="@color/gray_ebebeb" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+            <RelativeLayout android:background="@color/gray_fafafa" android:layout_width="match_parent" android:layout_height="45dp">
+                <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="15dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:id="@+id/no_account_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_not_bind"/>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/nick_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/real_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp"/>
+                    </LinearLayout>
+                </FrameLayout>
+                <TextView android:textSize="14sp" android:textColor="@color/main" android:id="@+id/bind_tv" android:padding="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bind_now" android:layout_centerVertical="true" android:layout_marginEnd="15dp" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/need_gold" android:layout_centerVertical="true" android:layout_marginStart="15dp"/>
+                <TextView android:textSize="14sp" android:textColor="@color/main" android:id="@+id/need_gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero" android:layout_centerVertical="true" android:layout_marginEnd="15dp" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginTop="15dp"/>
+            <TextView android:textSize="13sp" android:textColor="@color/gray_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="70dp" android:text="@string/with_draw_need_know" android:lineSpacingExtra="6dp" android:layout_marginStart="15dp"/>
+        </LinearLayout>
+    </android.support.p025v4.widget.NestedScrollView>
+    <TextView android:textSize="17sp" android:textColor="@drawable/selector_charge_text_color" android:gravity="center" android:id="@+id/with_draw_tv" android:background="@drawable/corner_gradient_blue_pink" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginLeft="30dp" android:layout_marginRight="30dp" android:layout_marginBottom="15dp" android:text="@string/with_draw_now" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+</RelativeLayout>

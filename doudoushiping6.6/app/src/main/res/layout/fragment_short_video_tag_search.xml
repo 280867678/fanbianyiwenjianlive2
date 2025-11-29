@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_short_video_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/dp_24" android:layout_alignParentTop="true"/>
+    <com.one.cucumber.main.SlidingTabLayout android:id="@+id/sliding_tab_layout" android:background="@color/transparent" android:layout_width="wrap_content" android:layout_height="@dimen/dp_44" android:layout_below="@+id/fake_status_bar" android:layout_centerHorizontal="true" app:tl_indicator_color="@color/theme" app:tl_indicator_corner_radius="@dimen/dp_4" app:tl_indicator_height="@dimen/dp_10" app:tl_indicator_style="3" app:tl_indicator_width="@dimen/dp_15" app:tl_tab_padding="@dimen/dp_36" app:tl_textSelectColor="@color/theme" app:tl_textUnselectColor="@color/color_61white" app:tl_textsize="@dimen/sp_18"/>
+    <com.one.cucumber.p292ui.video.CustomScrollViewPager android:id="@+id/custom_scroll_view_pager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/sliding_tab_layout"/>
+    <ImageView android:id="@+id/iv_back" android:layout_width="@dimen/dp_44" android:layout_height="@dimen/dp_44" android:src="@drawable/video_back" android:scaleType="centerInside" android:layout_below="@+id/fake_status_bar"/>
+</RelativeLayout>

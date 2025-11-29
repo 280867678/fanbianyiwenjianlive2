@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jccustomer_ToolbarThemeDefault"/>
+    <ImageView android:background="@drawable/jccustomer_icon_feedback_success" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginTop="34dp"/>
+    <TextView android:textSize="17sp" android:textColor="#ff22bb43" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="提交成功"/>
+    <TextView android:textSize="14sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="您的反馈已生成工单，稍后客服处理时\10会与您联系，谢谢！"/>
+    <TextView android:textSize="17sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_seeorder" android:background="@drawable/jccustomer_button_yellow" android:clickable="true" android:layout_width="161dp" android:layout_height="44dp" android:layout_marginTop="30dp" android:text="查看工单记录" android:contextClickable="true"/>
+</LinearLayout>

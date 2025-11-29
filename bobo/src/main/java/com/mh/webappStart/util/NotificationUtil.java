@@ -1,0 +1,84 @@
+package com.mh.webappStart.util;
+
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.support.annotation.RequiresApi;
+import android.support.v4.app.NotificationManagerCompat;
+import com.mh.webappStart.util.dialog.SystemDialogFactory;
+
+public class NotificationUtil {
+
+    public interface OnNextLitener {
+        void onNext();
+    }
+
+    @RequiresApi(api = 19)
+    public static void openNotificationSetting(Context context, OnNextLitener onNextLitener) {
+        if (!isNotificationEnabled(context)) {
+            showSettingDialog(context);
+        } else if (onNextLitener != null) {
+            onNextLitener.onNext();
+        }
+    }
+
+    @RequiresApi(api = 19)
+    public static boolean isNotificationEnabled(Context context) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return NotificationManagerCompat.from(context).areNotificationsEnabled();
+        }
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            if (((Integer) cls.getMethod("checkOpNoThrow", Integer.TYPE, Integer.TYPE, String.class).invoke(appOpsManager, Integer.valueOf(((Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class)).intValue()), Integer.valueOf(i), packageName)).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /* access modifiers changed from: private */
+    public static void gotoSet(Context context) {
+        Intent intent = new Intent();
+        if (Build.VERSION.SDK_INT >= 26) {
+            intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("android.provider.extra.APP_PACKAGE", context.getPackageName());
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("app_package", context.getPackageName());
+            intent.putExtra("app_uid", context.getApplicationInfo().uid);
+        } else {
+            intent.setAction("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.fromParts("package", context.getPackageName(), null));
+        }
+        intent.setFlags(268435456);
+        context.startActivity(intent);
+    }
+
+    public static void showSettingDialog(final Context context) {
+        SystemDialogFactory.getConfirmDialog(context, "检测到通知权限没有打开，可能会影响APP正常使用。前去设置一下？", new DialogInterface.OnClickListener() {
+            /* class com.mh.webappStart.util.NotificationUtil.AnonymousClass1 */
+
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.dismiss();
+                NotificationUtil.gotoSet(context);
+            }
+        }, new DialogInterface.OnClickListener() {
+            /* class com.mh.webappStart.util.NotificationUtil.AnonymousClass2 */
+
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.dismiss();
+            }
+        }).show();
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_root" android:background="#f8f8f9" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jcchat_ToolbarThemeDefault"/>
+    <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tv_next" android:layout_below="@+id/toolbar"/>
+    <TextView android:textSize="17sp" android:textColor="#ff5224" android:gravity="center" android:id="@+id/tv_next" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:text="删除并退出该群" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

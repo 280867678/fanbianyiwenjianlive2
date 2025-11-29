@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/title_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:background="@color/main_color" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </com.niming.framework.widget.XRefreshLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="10dp">
+            <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/brightBlue" android:id="@+id/tv_send" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="发送" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_marginStart="12dp" android:layout_marginEnd="20.5dp" android:layout_alignParentEnd="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toRightOf="@+id/et_content" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+            <EditText android:textColor="@color/color_text_warm_grey" android:textColorHint="@color/color_text_warm_grey" android:gravity="start|center_vertical" android:id="@+id/et_content" android:background="@drawable/shape_gray2_r28" android:layout_width="0dp" android:layout_height="56dp" android:hint="说出你想说的" android:layout_centerInParent="true" android:textCursorDrawable="@null" android:paddingStart="15dp" android:paddingEnd="40dp" android:layout_marginStart="15dp" android:layout_marginEnd="8dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintHorizontal_weight="1" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toLeftOf="@+id/tv_send" app:layout_constraintTop_toTopOf="0"/>
+            <ImageView android:id="@+id/iv_photo" android:layout_width="24dp" android:layout_height="21dp" android:src="@drawable/icon_camera" android:layout_centerVertical="true" android:layout_marginEnd="24dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintRight_toRightOf="@+id/et_content" app:layout_constraintTop_toTopOf="0"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</LinearLayout>

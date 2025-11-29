@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jcchat_ToolbarThemeDefault"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <include android:visibility="gone" layout="@layout/jccore_loading"/>
+        <include android:visibility="gone" layout="@layout/jccore_empty"/>
+        <include android:visibility="gone" layout="@layout/jccore_error"/>
+    </RelativeLayout>
+</LinearLayout>

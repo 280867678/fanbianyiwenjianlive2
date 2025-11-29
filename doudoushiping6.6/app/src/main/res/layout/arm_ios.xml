@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.C11221pR xmlns:android="http://schemas.android.com/apk/res/android" android:tag="cardview" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?android:attr/selectableItemBackground">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="#000000" android:gravity="center" android:tag="title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp"/>
+        <TextView android:textSize="16sp" android:textColor="#000000" android:gravity="center" android:tag="msg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" android:lineSpacingMultiplier="1.2"/>
+        <EditText android:gravity="center" android:tag="et" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" android:singleLine="true" android:inputType="text"/>
+        <View android:background="#e5e5e5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginTop="15dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:textSize="16sp" android:textColor="#037bff" android:gravity="center" android:tag="bt1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+            <View android:background="#e5e5e5" android:layout_width="0.5dp" android:layout_height="43dp"/>
+            <Button android:textSize="16sp" android:textColor="#037bff" android:gravity="center" android:tag="bt2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+            <View android:background="#e5e5e5" android:layout_width="0.5dp" android:layout_height="43dp"/>
+            <Button android:textSize="16sp" android:textColor="#037bff" android:gravity="center" android:tag="bt3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.C11221pR>

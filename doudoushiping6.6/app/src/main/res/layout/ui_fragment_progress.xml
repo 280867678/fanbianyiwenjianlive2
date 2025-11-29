@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="26dp">
+    <android.support.p022v7.widget.LinearLayoutCompat android:layout_gravity="start" android:id="@+id/progressPanel" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ProgressBar android:id="@+id/attachmentProgressBar" android:paddingLeft="2dp" android:paddingRight="2dp" android:layout_width="80dp" android:layout_height="12dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" style="@style/ui_ProgressBar"/>
+        <ImageButton android:id="@+id/attachmentProgressCancel" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="0.1" android:contentDescription="@string/action_cancel" android:paddingStart="4sp" android:paddingEnd="8sp" app:srcCompat="@drawable/ui_icon_close_def"/>
+    </android.support.p022v7.widget.LinearLayoutCompat>
+    <TextView android:id="@+id/progressResult" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cancelled"/>
+</FrameLayout>

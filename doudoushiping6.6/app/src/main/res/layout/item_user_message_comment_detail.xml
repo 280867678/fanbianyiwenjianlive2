@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_15">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
+            <ImageView android:id="@+id/image_item_user_message_detail_user" android:background="@drawable/icon_pay_head" android:layout_width="@dimen/dimen_40" android:layout_height="@dimen/dimen_40"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_8">
+                <LinearLayout android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:ellipsize="end" android:id="@+id/text_item_user_message_detail_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="东北小强" android:maxLength="10" style="@style/subtitle2"/>
+                    <com.one.cucumber.widget.UserBadgeView android:id="@+id/view_badge" android:layout_width="wrap_content" android:layout_height="18dp" android:layout_marginLeft="4dp" android:layout_toRightOf="@+id/text_item_user_message_detail_name"/>
+                    <TextView android:id="@+id/text_item_user_message_detail_time_two" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_5" android:text="5小时前" style="@style/desc3"/>
+                </LinearLayout>
+                <TextView android:id="@+id/text_item_user_message_detail_time" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/desc3"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/line_user_message_click_detail_zan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_10" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+            <TextView android:layout_gravity="center_vertical" android:id="@+id/text_item_user_message_detail_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_5" android:text="9007" style="@style/desc2"/>
+            <ImageView android:id="@+id/image_item_user_message_detail_zan" android:background="@drawable/video_comment_like_icon_normal" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <TextView android:id="@+id/text_item_user_message_detail_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="@dimen/dp_8" style="@style/subtitle2"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_50" android:layout_marginBottom="@dimen/dp_12">
+        <TextView android:id="@+id/text_item_user_message_reply_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_5" android:text="@string/comment_content_message_reply_title" style="@style/subtitle3"/>
+        <TextView android:id="@+id/text_item_user_message_detail_content_two" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle3"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/line_user_message_video" android:background="@drawable/shape_8_form_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="@dimen/dp_8" android:layout_marginRight="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_12">
+        <ImageView android:layout_gravity="center_vertical" android:id="@+id/image_user_message_detail_video" android:layout_width="@dimen/dp_44" android:layout_height="@dimen/dp_44" android:layout_marginLeft="@dimen/dp_8"/>
+        <TextView android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@+id/text_user_message_detail_video_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:maxLines="2" style="@style/subtitle2"/>
+    </LinearLayout>
+    <View android:id="@+id/view_bold_line" android:background="@color/line" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/dp_10"/>
+    <View android:id="@+id/view_thin_line" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginLeft="@dimen/dp_10"/>
+</LinearLayout>

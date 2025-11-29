@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height"/>
+    <LinearLayout android:orientation="vertical" android:background="@color/colorPrimaryDark" android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height">
+        <RelativeLayout android:background="@color/colorPrimaryDark" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ImageView android:id="@+id/iv_search" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_15" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/post_search" android:scaleType="centerInside" android:layout_alignParentRight="true"/>
+            <com.one.tomato.widget.PagerSlidingTabStrip android:id="@+id/tab_layout" android:layout_width="wrap_content" android:layout_height="@dimen/common_tab_height" android:layout_centerInParent="true" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineColor="@color/transparent" app:pstsUnderlineHeight="0dp"/>
+        </RelativeLayout>
+        <View android:id="@+id/view_line" android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider"/>
+    </LinearLayout>
+    <android.support.v4.view.ViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/dimen_50"/>
+</LinearLayout>

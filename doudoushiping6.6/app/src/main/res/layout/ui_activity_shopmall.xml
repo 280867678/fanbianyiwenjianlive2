@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#fafafa" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/ui_ToolbarThemeDefault"/>
+    <RelativeLayout android:id="@+id/rootView" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center" android:id="@+id/layout_network" android:background="@color/ui_grey" android:layout_width="match_parent" android:layout_height="32dp">
+                <TextView android:textSize="12sp" android:textColor="#ffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="当前网络不可用，请检查你的网络设置!" android:drawableLeft="@drawable/jccore_network_error" android:drawablePadding="4dp"/>
+            </LinearLayout>
+            <android.support.p019v4.widget.SwipeRefreshLayout android:id="@+id/swipeRefreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+                <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </android.support.p019v4.widget.SwipeRefreshLayout>
+        </LinearLayout>
+        <co.tinode.tindroid.widgets.WaitView android:id="@+id/waitView" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:layout_marginBottom="35dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+        <include android:visibility="gone" layout="@layout/jccore_loading"/>
+        <include android:visibility="gone" layout="@layout/jccore_error"/>
+    </RelativeLayout>
+</LinearLayout>

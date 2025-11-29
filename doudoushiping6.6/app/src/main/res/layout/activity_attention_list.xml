@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:id="@+id/iv_back" android:paddingLeft="@dimen/dimen_12" android:paddingRight="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/common_icon_back_white"/>
+        <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/attention_list" android:layout_centerInParent="true" style="@style/title2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_function" android:paddingLeft="@dimen/dimen_12" android:paddingRight="@dimen/dimen_12" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_centerVertical="true" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/rl_title">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true">
+            <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_attention_list" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    </RelativeLayout>
+</RelativeLayout>

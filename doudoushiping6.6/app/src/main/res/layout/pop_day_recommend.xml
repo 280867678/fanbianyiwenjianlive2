@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.applandeo.materialcalendarview.CalendarView android:id="@+id/calendarView2" android:layout_width="match_parent" android:layout_height="wrap_content" app:datePicker="true" app:forwardButtonSrc="@drawable/common_icon_more_right" app:headerColor="@color/white" app:headerLabelColor="@color/black" app:previousButtonSrc="@drawable/common_icon_more_left" app:selectionColor="@color/theme" app:todayLabelColor="@color/black"/>
+</LinearLayout>

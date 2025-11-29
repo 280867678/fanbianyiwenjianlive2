@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rl_lv_video_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/ll_lv_review_ctl_container">
+        <com.seven.movie.lvideo.mvp.view.LVideoView android:id="@+id/lv_video_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_alignParentBottom="true">
+            <TextView android:textSize="16sp" android:textColor="@color/white" android:id="@+id/tv_lv_pass_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="某某某初审建议通过"/>
+            <TextView android:textSize="16sp" android:textColor="@color/white" android:id="@+id/tv_lv_author" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="唉所森滑轮"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:id="@+id/tv_lv_video_title" android:layout_width="262dp" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="知名模特、艺人、网红嘟噜噜诱惑视频＋流出啪啪啪啪"/>
+            <com.seven.movie.commonres.widget.tag.TagView android:id="@+id/tv_lv_tag" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" app:labelBackground="@drawable/black03_r4" app:labelTextColor="@color/white" app:labelTextPaddingBottom="2dp" app:labelTextPaddingLeft="6dp" app:labelTextPaddingRight="6dp" app:labelTextPaddingTop="2dp" app:labelTextSize="10dp" app:lineMargin="8dp" app:maxSelect="0" app:selectType="1" app:wordMargin="8dp"/>
+            <View android:layout_width="match_parent" android:layout_height="40dp"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_lv_review_ctl_container" android:background="@color/white" android:layout_width="match_parent" android:layout_height="44dp" android:layout_alignParentBottom="true">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_lv_review_no_pass" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1" android:onClick="click">
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@mipmap/common_ic_solid_cross"/>
+            <TextView android:textSize="16sp" android:textColor="@color/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="不通过"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_lv_review_pass" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1" android:onClick="click">
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@mipmap/common_ic_solid_check"/>
+            <TextView android:textSize="16sp" android:textColor="@color/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="通过"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.design.widget.CoordinatorLayout android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.design.widget.AppBarLayout android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+                <LinearLayout android:orientation="horizontal" android:background="@color/white" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x5">
+                    <LinearLayout android:orientation="horizontal" android:background="@drawable/shape_search_input" android:layout_width="0dp" android:layout_height="@dimen/dimen_30" android:layout_weight="1">
+                        <ImageView android:layout_gravity="center_vertical" android:layout_width="@dimen/dimen_20" android:layout_height="@dimen/dimen_20" android:layout_marginLeft="@dimen/dimen_5" android:src="@drawable/post_search"/>
+                        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_light" android:gravity="center" android:layout_gravity="center_vertical" android:id="@+id/tv_search" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dimen_4" android:hint="@string/post_search_input_hit" android:maxLines="1"/>
+                    </LinearLayout>
+                    <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_publish" android:layout_width="@dimen/dimen_30" android:layout_height="@dimen/dimen_30" android:layout_marginLeft="@dimen/dimen_7" android:src="@drawable/post_publish" android:scaleType="centerInside" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </LinearLayout>
+                <com.one.tomato.widget.PagerSlidingTabStrip android:layout_gravity="center" android:id="@+id/tab_layout" android:layout_width="wrap_content" android:layout_height="@dimen/common_tab_height" android:layout_centerInParent="true" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineHeight="@dimen/common_divider"/>
+            </android.support.design.widget.AppBarLayout>
+            <android.support.v4.view.ViewPager android:id="@+id/viewpager" android:paddingBottom="@dimen/dimen_50" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+        </android.support.design.widget.CoordinatorLayout>
+    </RelativeLayout>
+</LinearLayout>

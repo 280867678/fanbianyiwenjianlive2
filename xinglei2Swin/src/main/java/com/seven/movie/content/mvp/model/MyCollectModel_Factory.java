@@ -1,0 +1,40 @@
+package com.seven.movie.content.mvp.model;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.common.model.HBaseModel;
+import com.seven.movie.common.model.HBaseModel_MembersInjector;
+import dagger.internal.Factory;
+import javax.inject.Provider;
+
+public final class MyCollectModel_Factory implements Factory<MyCollectModel> {
+    private final Provider<Application> mApplicationProvider;
+    private final Provider<Gson> mGsonProvider;
+    private final Provider<IRepositoryManager> repositoryManagerProvider;
+
+    public MyCollectModel_Factory(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        this.repositoryManagerProvider = provider;
+        this.mGsonProvider = provider2;
+        this.mApplicationProvider = provider3;
+    }
+
+    public MyCollectModel get() {
+        return provideInstance(this.repositoryManagerProvider, this.mGsonProvider, this.mApplicationProvider);
+    }
+
+    public static MyCollectModel provideInstance(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        HBaseModel myCollectModel = new MyCollectModel((IRepositoryManager) provider.get());
+        HBaseModel_MembersInjector.injectMGson(myCollectModel, (Gson) provider2.get());
+        HBaseModel_MembersInjector.injectMApplication(myCollectModel, (Application) provider3.get());
+        return myCollectModel;
+    }
+
+    public static MyCollectModel_Factory create(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        return new MyCollectModel_Factory(provider, provider2, provider3);
+    }
+
+    public static MyCollectModel newMyCollectModel(IRepositoryManager iRepositoryManager) {
+        return new MyCollectModel(iRepositoryManager);
+    }
+}

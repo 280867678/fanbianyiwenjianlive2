@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textAppearance="@style/text_main_13_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="8dp" android:text="活动结束倒计时："/>
+    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+            <TextView android:textAppearance="@style/text_main_20_bold" android:gravity="center" android:id="@+id/tv_day" android:background="@mipmap/oneyuan_countdown_bg" android:layout_width="40dp" android:layout_height="40dp"/>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="2dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginHorizontal="4dp">
+                <View android:background="@color/black_transparent_20" android:layout_width="wrap_content" android:layout_height="1dp"/>
+                <View android:background="@color/white_transparent_50" android:layout_width="wrap_content" android:layout_height="1dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <TextView android:textAppearance="@style/text_main_12_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:text="天" android:layout_marginHorizontal="8dp"/>
+        <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+            <TextView android:textAppearance="@style/text_main_20_bold" android:gravity="center" android:id="@+id/tv_hour" android:background="@mipmap/oneyuan_countdown_bg" android:layout_width="40dp" android:layout_height="40dp"/>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="2dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginHorizontal="4dp">
+                <View android:background="@color/black_transparent_20" android:layout_width="wrap_content" android:layout_height="1dp"/>
+                <View android:background="@color/white_transparent_50" android:layout_width="wrap_content" android:layout_height="1dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <TextView android:textAppearance="@style/text_main_12_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:text="时" android:layout_marginHorizontal="8dp"/>
+        <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+            <TextView android:textAppearance="@style/text_main_20_bold" android:gravity="center" android:id="@+id/tv_minite" android:background="@mipmap/oneyuan_countdown_bg" android:layout_width="40dp" android:layout_height="40dp"/>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="2dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginHorizontal="4dp">
+                <View android:background="@color/black_transparent_20" android:layout_width="wrap_content" android:layout_height="1dp"/>
+                <View android:background="@color/white_transparent_50" android:layout_width="wrap_content" android:layout_height="1dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <TextView android:textAppearance="@style/text_main_12_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:text="分" android:layout_marginHorizontal="8dp"/>
+        <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+            <TextView android:textAppearance="@style/text_main_20_bold" android:gravity="center" android:id="@+id/tv_second" android:background="@mipmap/oneyuan_countdown_bg" android:layout_width="40dp" android:layout_height="40dp"/>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="2dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginHorizontal="4dp">
+                <View android:background="@color/black_transparent_20" android:layout_width="wrap_content" android:layout_height="1dp"/>
+                <View android:background="@color/white_transparent_50" android:layout_width="wrap_content" android:layout_height="1dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <TextView android:textAppearance="@style/text_main_12_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="秒"/>
+    </LinearLayout>
+</LinearLayout>

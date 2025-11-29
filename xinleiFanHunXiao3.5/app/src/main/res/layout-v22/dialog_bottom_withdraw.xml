@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_withdraw_dialog" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp">
+            <TextView android:textAppearance="@style/text_main_16_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提现申请" android:layout_centerInParent="true"/>
+            <RelativeLayout android:id="@+id/rl_shut" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true">
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/common_bottom_pop_close"/>
+            </RelativeLayout>
+        </RelativeLayout>
+        <RelativeLayout android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:paddingHorizontal="16dp">
+            <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="申请提现："/>
+            <TextView android:textAppearance="@style/text_main_16_regular" android:id="@+id/tv_application_with" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_usdt" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="USDT"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_usdt" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/wd_submit_usdt_ic" android:paddingHorizontal="4dp"/>
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":"/>
+            </LinearLayout>
+            <TextView android:textAppearance="@style/text_main_16_regular" android:id="@+id/tv_usdt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true"/>
+        </RelativeLayout>
+        <RelativeLayout android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="扣除手续费"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_cost" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/wd_submit_usdt_ic" android:paddingHorizontal="4dp"/>
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":"/>
+            </LinearLayout>
+            <TextView android:textAppearance="@style/text_red_16_regular" android:id="@+id/tv_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true"/>
+        </RelativeLayout>
+        <View android:background="@color/underline" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginTop="24dp"/>
+        <RelativeLayout android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="65dp" android:paddingHorizontal="16dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true">
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="left" android:id="@+id/iv_price_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="预计到账USDT"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_price" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/wd_submit_usdt_ic" android:paddingHorizontal="4dp"/>
+                <TextView android:textAppearance="@style/text_main_16_regular" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":"/>
+            </LinearLayout>
+            <TextView android:textSize="24sp" android:textColor="@color/text_title" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <TextView android:textSize="16sp" android:textColor="@color/theme" android:gravity="center" android:id="@+id/tv_confirm" android:background="@color/white" android:layout_width="match_parent" android:layout_height="49dp" android:text="确定"/>
+    </LinearLayout>
+</LinearLayout>

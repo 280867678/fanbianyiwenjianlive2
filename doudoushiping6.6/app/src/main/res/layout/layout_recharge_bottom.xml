@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_recharge_bottom" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/rl_order_inquiry" android:layout_width="match_parent" android:layout_height="50dp">
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_order_inquiry" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="账号余额订单查询" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_incomplete_order" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="34dp" android:text="您有未完成订单" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/remind_subtitle"/>
+        <ImageView android:layout_width="@dimen/dp_11" android:layout_height="50dp" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_game_order_inquiry" android:layout_width="match_parent" android:layout_height="50dp">
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_game_order_inquiry" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="游戏余额订单查询" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_game_incomplete_order" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="34dp" android:text="您有未完成订单" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/remind_subtitle"/>
+        <ImageView android:layout_width="@dimen/dp_11" android:layout_height="50dp" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_feedback" android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true">
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_recharge_feedback" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="账户余额充值反馈" style="@style/subtitle2"/>
+        <ImageView android:layout_width="@dimen/dp_11" android:layout_height="@dimen/dp_11" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_game_feedback" android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true">
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_game_recharge_feedback" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="游戏余额充值反馈" style="@style/subtitle2"/>
+        <ImageView android:layout_width="@dimen/dp_11" android:layout_height="@dimen/dp_11" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_help" android:layout_width="match_parent" android:layout_height="50dp">
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_help" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="充值帮助" style="@style/subtitle2"/>
+        <ImageView android:layout_width="@dimen/dp_11" android:layout_height="50dp" android:layout_marginRight="@dimen/dp_12" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <View android:layout_width="match_parent" android:layout_height="66dp"/>
+</LinearLayout>

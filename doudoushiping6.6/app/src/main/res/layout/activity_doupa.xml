@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.flyco.tablayout.SlidingTabLayout android:id="@+id/st_tab" android:layout_width="wrap_content" android:layout_height="1dp" android:layout_centerInParent="true" app:tl_indicator_color="@color/color_fed900" app:tl_indicator_corner_radius="@dimen/dp_12" app:tl_textBold="1" app:tl_textSelectColor="@color/title" app:tl_textUnselectColor="@color/desc" app:tl_textsize="@dimen/sp_16"/>
+    </RelativeLayout>
+    <com.one.cucumber.p292ui.video.CustomScrollViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

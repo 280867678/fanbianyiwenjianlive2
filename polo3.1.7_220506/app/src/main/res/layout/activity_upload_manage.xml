@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/color_f5" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/layout_top" layout="@layout/layout_view_common_title"/>
+    <include android:id="@+id/btn_post_video" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" layout="@layout/btn_post_video"/>
+    <com.comod.baselib.view.MultipleStatusLayout android:id="@+id/multipleStatusLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/btn_post_video" android:layout_below="@+id/layout_top">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/smartRefreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.p004v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    </com.comod.baselib.view.MultipleStatusLayout>
+</RelativeLayout>

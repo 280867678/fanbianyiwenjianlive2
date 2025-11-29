@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:id="@+id/rl_top" android:layout_width="314dp" android:layout_height="wrap_content" app:cardCornerRadius="23dp" app:cardElevation="5dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/shape_color303148_r24" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textColor="@color/white" android:gravity="center" android:id="@+id/tvOfficialSite" android:background="@drawable/shape_blue2_top_r24" android:visibility="visible" android:layout_width="315dp" android:layout_height="39dp"/>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                    <ImageView android:visibility="gone" android:layout_width="50dp" android:layout_height="wrap_content" android:src="@drawable/icon_weipa_text"/>
+                    <TextView android:textSize="19sp" android:textStyle="bold" android:textColor="@color/white" android:layout_gravity="bottom" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="0dp" android:text="抖阴公告" android:includeFontPadding="false"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                    <ScrollView android:layout_width="wrap_content" android:layout_height="250dp">
+                        <TextView android:textSize="14sp" android:textColor="@color/white" android:id="@+id/tvNoticeContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.5" android:layout_marginStart="37dp" android:layout_marginEnd="37dp"/>
+                    </ScrollView>
+                    <View android:background="#ffebebeb" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="18dp" android:layout_marginBottom="17.5dp" android:layout_marginStart="28dp" android:layout_marginEnd="28dp"/>
+                    <TextView android:textSize="16sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_update_btn" android:background="@drawable/shape_blue2_r24" android:visibility="visible" android:layout_width="240.5dp" android:layout_height="36dp" android:layout_marginBottom="19dp" android:text="好哒" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/rl_top">
+            <ImageView android:id="@+id/iv_notice_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_dialog_close"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

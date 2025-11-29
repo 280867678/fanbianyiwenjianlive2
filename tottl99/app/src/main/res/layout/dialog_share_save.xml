@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="bottom" android:orientation="vertical" android:background="@color/color_translate" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:background="@drawable/common_shape_solid_white_corner5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_above="@+id/tv_name">
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:gravity="center" android:id="@+id/dialog_share_copy" android:padding="@dimen/dp_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dialog_share_copy" android:drawableTop="@drawable/icon_share_copy" android:drawablePadding="@dimen/dp_12_5" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:gravity="center" android:id="@+id/dialog_share_save" android:padding="@dimen/dp_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dialog_share_save_qr" android:drawableTop="@drawable/icon_share_save" android:drawablePadding="@dimen/dp_12_5" android:layout_weight="1"/>
+    </LinearLayout>
+    <TextView android:textColor="@color/color_33" android:gravity="center" android:id="@+id/tv_name" android:background="@drawable/common_bg_selector" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:text="@string/cancel" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

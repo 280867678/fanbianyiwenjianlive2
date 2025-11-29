@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/thumb" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="centerCrop" android:alpha="0.6"/>
+    <FrameLayout android:id="@+id/bar" android:layout_width="match_parent" android:layout_height="200dp">
+        <de.hdodenhof.circleimageview.CircleImageView android:layout_gravity="center_vertical" android:id="@+id/header" android:layout_width="80dp" android:layout_height="80dp" android:layout_marginStart="30dp"/>
+        <TextView android:textSize="14sp" android:textColor="#fff" android:gravity="start|center_vertical" android:id="@+id/info" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="130dp"/>
+        <ImageView android:id="@+id/back" android:padding="10dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/left_back"/>
+    </FrameLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="200dp" android:paddingStart="8dp" android:paddingEnd="8dp">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</FrameLayout>

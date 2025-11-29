@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/makeuplayout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RadioGroup android:id="@+id/makeupGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="80dp" android:layout_alignParentRight="true" android:layout_centerInParent="true">
+        <RadioButton android:textColor="@color/white" android:id="@+id/lips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="口红"/>
+        <RadioButton android:textColor="@color/white" android:id="@+id/eyebrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="眉毛"/>
+    </RadioGroup>
+    <SeekBar android:id="@+id/makeupSeekbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="40dp" android:layout_marginRight="40dp" android:layout_marginBottom="160dp" android:max="100" android:layout_alignParentBottom="true" style="?android:attr/progressBarStyleHorizontal"/>
+</RelativeLayout>

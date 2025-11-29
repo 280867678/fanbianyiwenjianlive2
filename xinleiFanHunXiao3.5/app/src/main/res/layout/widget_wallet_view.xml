@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/rl_layout" android:background="@color/white_transparent_5" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:visibility="visible" android:layout_width="match_parent" android:layout_height="62dp">
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/ll_balance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="18sp" android:textColor="@color/public_white" android:ellipsize="end" android:id="@+id/tv_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:singleLine="true"/>
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_cc" android:id="@+id/tv_balance_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="钱包余额"/>
+        </LinearLayout>
+        <View android:layout_gravity="center" android:id="@+id/line_personal_promotion_income" android:background="@color/white_transparent_10" android:layout_width="0.5dp" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/ll_personal_promotion_income" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="18sp" android:textColor="@color/public_white" android:ellipsize="end" android:id="@+id/tv_personal_promotion_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:singleLine="true"/>
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_cc" android:id="@+id/tv_personal_promotion_income_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="全民推广收益"/>
+        </LinearLayout>
+        <View android:layout_gravity="center" android:id="@+id/line_promotion_income" android:background="@color/white_transparent_10" android:layout_width="0.5dp" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/ll_promotion_income" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="18sp" android:textColor="@color/public_white" android:ellipsize="end" android:id="@+id/tv_promotion_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:singleLine="true"/>
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_cc" android:id="@+id/tv_promotion_income_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="代理收益"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_only_balance" android:paddingLeft="18dp" android:paddingRight="16dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="62dp">
+        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/public_white" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="钱包余额" android:drawablePadding="4dp" android:layout_weight="1"/>
+        <TextView android:textSize="18sp" android:textColor="@color/public_white" android:layout_gravity="center" android:id="@+id/tv_only_balance" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</RelativeLayout>

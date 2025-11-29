@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/mRefresh" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_user_list_activity_chat_conversation" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

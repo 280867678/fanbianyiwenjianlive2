@@ -1,0 +1,30 @@
+package com.amazonaws.metrics;
+
+import java.util.concurrent.TimeUnit;
+
+class ByteThroughputHelper extends ByteThroughputProvider {
+    ByteThroughputHelper(ThroughputMetricType throughputMetricType) {
+        super(throughputMetricType);
+    }
+
+    /* access modifiers changed from: package-private */
+    public long startTiming() {
+        if (TimeUnit.NANOSECONDS.toSeconds(getDurationNano()) > 10) {
+            reportMetrics();
+        }
+        return System.nanoTime();
+    }
+
+    /* access modifiers changed from: package-private */
+    public void reportMetrics() {
+        if (getByteCount() > 0) {
+            AwsSdkMetrics.getServiceMetricCollector().collectByteThroughput(this);
+            reset();
+        }
+    }
+
+    @Override // com.amazonaws.metrics.ByteThroughputProvider
+    public void increment(int i, long j) {
+        super.increment(i, j);
+    }
+}

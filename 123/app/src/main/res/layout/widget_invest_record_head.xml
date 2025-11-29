@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+        <com.flyco.roundview.RoundLinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="64dp" android:layout_weight="1" app:rv_backgroundColor="@color/color_theme1_20" app:rv_cornerRadius="8dp">
+            <TextView android:textAppearance="@style/text_main_14_bold" android:ellipsize="end" android:id="@+id/tv_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="11dp" android:layout_marginRight="12dp" android:singleLine="true"/>
+            <TextView android:textAppearance="@style/text_main_13_regular" android:ellipsize="end" android:id="@+id/tv_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="6dp" android:layout_marginRight="12dp" android:singleLine="true"/>
+        </com.flyco.roundview.RoundLinearLayout>
+        <com.flyco.roundview.RoundLinearLayout android:orientation="horizontal" android:layout_width="0dp" android:layout_height="64dp" android:layout_marginLeft="8dp" android:layout_weight="1" app:rv_backgroundColor="@color/color_theme1_20" app:rv_cornerRadius="8dp">
+            <TextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="19dp" android:text="我的投入："/>
+            <TextView android:textAppearance="@style/text_main_14_bold" android:layout_gravity="center" android:id="@+id/tv_money" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--元"/>
+        </com.flyco.roundview.RoundLinearLayout>
+    </LinearLayout>
+    <TextView android:textAppearance="@style/text_main_17_bold" android:id="@+id/tv_person" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginBottom="24dp" android:text="本期参与人数：0"/>
+    <com.flyco.roundview.RoundLinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" app:rv_strokeColor="@color/color_e5e5e5" app:rv_strokeWidth="0.5dp">
+        <TextView android:textAppearance="@style/text_main_15_bold" android:gravity="center" android:layout_width="0dp" android:layout_height="match_parent" android:text="用户名称" android:layout_weight="1"/>
+        <TextView android:textAppearance="@style/text_main_15_bold" android:gravity="center" android:layout_width="0dp" android:layout_height="match_parent" android:text="用户推广码" android:layout_weight="1"/>
+        <TextView android:textAppearance="@style/text_main_15_bold" android:gravity="center" android:layout_width="0dp" android:layout_height="match_parent" android:text="本次总投入" android:layout_weight="1"/>
+    </com.flyco.roundview.RoundLinearLayout>
+</LinearLayout>

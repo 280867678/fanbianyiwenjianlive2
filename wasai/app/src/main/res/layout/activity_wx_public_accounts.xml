@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@mipmap/bg_4" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p036v7.widget.Toolbar android:background="@color/white" android:layout_width="match_parent" android:layout_height="50dp" app:layout_collapseMode="1" app:layout_scrollFlags="0x3" app:title="@string/no_text">
+        <ImageView android:id="@+id/back_black_iv" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/back_black_new" android:contentDescription="@null" android:paddingEnd="10dp"/>
+        <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/black_333333" android:layout_gravity="center" android:id="@+id/title_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="微信公众号"/>
+    </android.support.p036v7.widget.Toolbar>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:textSize="18sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:text="关注哇塞官方公众号"/>
+        <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_qr" android:layout_width="211dp" android:layout_height="211dp" android:layout_marginTop="15dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="下载最新版本APP体验\10随时掌握最新活动资讯"/>
+        <Button android:layout_gravity="center_horizontal" android:id="@+id/btn_save_qr" android:background="@drawable/bg_save_qr_btn" android:layout_width="221dp" android:layout_height="wrap_content" android:layout_marginTop="29dp"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:background="@drawable/bg_item_send_all" android:layout_width="325dp" android:layout_height="112dp" android:layout_marginBottom="30dp">
+        <ImageView android:id="@+id/iv_qr2" android:layout_width="96dp" android:layout_height="96dp" android:layout_marginLeft="8dp" android:layout_marginRight="13dp"/>
+        <ImageView android:background="@drawable/bg_wx_2" android:layout_width="180dp" android:layout_height="64dp" android:layout_marginTop="10dp"/>
+    </LinearLayout>
+</LinearLayout>

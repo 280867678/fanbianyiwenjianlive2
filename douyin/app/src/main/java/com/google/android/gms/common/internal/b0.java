@@ -1,0 +1,15 @@
+package com.google.android.gms.common.internal;
+
+import android.net.Uri;
+import com.google.android.gms.common.annotation.KeepForSdk;
+
+@KeepForSdk
+/* loaded from: classes.dex */
+public final class b0 {
+
+    /* renamed from: a  reason: collision with root package name */
+    private static final Uri f5969a = new Uri.Builder().scheme("android.resource").authority("com.google.android.gms").appendPath("drawable").build();
+
+    private b0() {
+    }
+}

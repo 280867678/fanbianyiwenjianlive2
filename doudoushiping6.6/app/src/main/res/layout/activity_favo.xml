@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/relativeLayout" android:paddingTop="@dimen/dp_5" android:paddingBottom="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/ic_back" android:padding="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_back" android:layout_centerVertical="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/function_collection" android:layout_centerInParent="true" style="@style/tab_title"/>
+        <TextView android:id="@+id/tv_edit" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_edit" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <FrameLayout android:id="@+id/fragment_container" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintBottom_toTopOf="@+id/ll_edit" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/relativeLayout"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_edit" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0">
+        <TextView android:gravity="center" android:id="@+id/tv_check_all" android:paddingTop="@dimen/dp_12" android:paddingBottom="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/txt_check_all" android:layout_weight="1" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_delete" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/txt_delete" android:layout_weight="1" style="@style/subtitle2"/>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

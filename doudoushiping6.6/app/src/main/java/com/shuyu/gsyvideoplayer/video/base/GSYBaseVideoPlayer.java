@@ -1,0 +1,684 @@
+package com.shuyu.gsyvideoplayer.video.base;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Point;
+import android.util.AttributeSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import com.shuyu.gsyvideoplayer.C11627R;
+import com.shuyu.gsyvideoplayer.p327f.View$OnTouchListenerC11675a;
+import com.shuyu.gsyvideoplayer.utils.CommonUtil;
+import com.shuyu.gsyvideoplayer.utils.Debuger;
+import com.shuyu.gsyvideoplayer.utils.OrientationUtils;
+import com.transitionseverywhere.C15886k;
+
+/* loaded from: classes5.dex */
+public abstract class GSYBaseVideoPlayer extends GSYVideoControlView {
+    protected View.OnClickListener mBackFromFullScreenListener;
+    protected int[] mListItemRect;
+    protected int[] mListItemSize;
+    protected OrientationUtils mOrientationUtils;
+    protected View mSmallClose;
+    protected int mSystemUiVisibility;
+    protected boolean mActionBar = false;
+    protected boolean mStatusBar = false;
+    protected boolean mShowFullAnimation = true;
+    protected boolean mRotateViewAuto = true;
+    protected boolean mRotateWithSystem = true;
+    protected boolean mLockLand = false;
+    protected boolean mAutoFullWithSize = false;
+    protected Runnable mCheckoutTask = new Runnable() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.5
+        @Override // java.lang.Runnable
+        public void run() {
+            GSYVideoPlayer fullWindowPlayer = GSYBaseVideoPlayer.this.getFullWindowPlayer();
+            if (fullWindowPlayer != null && fullWindowPlayer.mCurrentState != GSYBaseVideoPlayer.this.mCurrentState && fullWindowPlayer.mCurrentState == 3 && GSYBaseVideoPlayer.this.mCurrentState != 1) {
+                fullWindowPlayer.setStateAndUi(GSYBaseVideoPlayer.this.mCurrentState);
+            }
+        }
+    };
+
+    protected abstract int getFullId();
+
+    protected abstract int getSmallId();
+
+    public GSYBaseVideoPlayer(Context context, Boolean bool) {
+        super(context, bool);
+    }
+
+    public GSYBaseVideoPlayer(Context context) {
+        super(context);
+    }
+
+    public GSYBaseVideoPlayer(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+    }
+
+    public GSYBaseVideoPlayer(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.shuyu.gsyvideoplayer.video.base.GSYVideoControlView, com.shuyu.gsyvideoplayer.video.base.GSYVideoView
+    public void init(Context context) {
+        super.init(context);
+        this.mSmallClose = findViewById(C11627R.C11630id.small_close);
+    }
+
+    @Override // com.shuyu.gsyvideoplayer.p324c.AbstractC11644a
+    public void onBackFullscreen() {
+        clearFullscreenLayout();
+    }
+
+    @Override // com.shuyu.gsyvideoplayer.video.base.GSYTextureRenderView
+    protected void setSmallVideoTextureView() {
+        if (this.mProgressBar != null) {
+            this.mProgressBar.setOnTouchListener(null);
+            this.mProgressBar.setVisibility(4);
+        }
+        if (this.mFullscreenButton != null) {
+            this.mFullscreenButton.setOnTouchListener(null);
+            this.mFullscreenButton.setVisibility(4);
+        }
+        if (this.mCurrentTimeTextView != null) {
+            this.mCurrentTimeTextView.setVisibility(4);
+        }
+        if (this.mTextureViewContainer != null) {
+            this.mTextureViewContainer.setOnClickListener(null);
+        }
+        View view = this.mSmallClose;
+        if (view != null) {
+            view.setVisibility(0);
+            this.mSmallClose.setOnClickListener(new View.OnClickListener() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.1
+                @Override // android.view.View.OnClickListener
+                public void onClick(View view2) {
+                    GSYBaseVideoPlayer.this.hideSmallVideo();
+                    GSYBaseVideoPlayer.this.releaseVideos();
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.shuyu.gsyvideoplayer.video.base.GSYVideoControlView
+    public void lockTouchLogic() {
+        super.lockTouchLogic();
+        if (!this.mLockCurScreen) {
+            OrientationUtils orientationUtils = this.mOrientationUtils;
+            if (orientationUtils != null) {
+                orientationUtils.setEnable(isRotateViewAuto());
+            }
+            onClickUiToggle();
+            return;
+        }
+        OrientationUtils orientationUtils2 = this.mOrientationUtils;
+        if (orientationUtils2 != null) {
+            orientationUtils2.setEnable(false);
+        }
+    }
+
+    @Override // com.shuyu.gsyvideoplayer.video.base.GSYVideoControlView, com.shuyu.gsyvideoplayer.video.base.GSYVideoView, com.shuyu.gsyvideoplayer.p324c.AbstractC11644a
+    public void onPrepared() {
+        super.onPrepared();
+        checkAutoFullSizeWhenFull();
+    }
+
+    @Override // com.shuyu.gsyvideoplayer.video.base.GSYVideoView, com.shuyu.gsyvideoplayer.p324c.AbstractC11644a
+    public void onInfo(int i, int i2) {
+        super.onInfo(i, i2);
+        if (i == getGSYVideoManager().getRotateInfoFlag()) {
+            checkAutoFullSizeWhenFull();
+        }
+    }
+
+    private ViewGroup getViewGroup() {
+        return (ViewGroup) CommonUtil.scanForActivity(getContext()).findViewById(16908290);
+    }
+
+    private void removeVideo(ViewGroup viewGroup, int i) {
+        View findViewById = viewGroup.findViewById(i);
+        if (findViewById != null && findViewById.getParent() != null) {
+            viewGroup.removeView((ViewGroup) findViewById.getParent());
+        }
+    }
+
+    private void saveLocationStatus(Context context, boolean z, boolean z2) {
+        getLocationOnScreen(this.mListItemRect);
+        int statusBarHeight = CommonUtil.getStatusBarHeight(context);
+        int actionBarHeight = CommonUtil.getActionBarHeight((Activity) context);
+        if (z) {
+            int[] iArr = this.mListItemRect;
+            iArr[1] = iArr[1] - statusBarHeight;
+        }
+        if (z2) {
+            int[] iArr2 = this.mListItemRect;
+            iArr2[1] = iArr2[1] - actionBarHeight;
+        }
+        this.mListItemSize[0] = getWidth();
+        this.mListItemSize[1] = getHeight();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void cloneParams(GSYBaseVideoPlayer gSYBaseVideoPlayer, GSYBaseVideoPlayer gSYBaseVideoPlayer2) {
+        gSYBaseVideoPlayer2.mHadPlay = gSYBaseVideoPlayer.mHadPlay;
+        gSYBaseVideoPlayer2.mPlayTag = gSYBaseVideoPlayer.mPlayTag;
+        gSYBaseVideoPlayer2.mPlayPosition = gSYBaseVideoPlayer.mPlayPosition;
+        gSYBaseVideoPlayer2.mEffectFilter = gSYBaseVideoPlayer.mEffectFilter;
+        gSYBaseVideoPlayer2.mFullPauseBitmap = gSYBaseVideoPlayer.mFullPauseBitmap;
+        gSYBaseVideoPlayer2.mNeedShowWifiTip = gSYBaseVideoPlayer.mNeedShowWifiTip;
+        gSYBaseVideoPlayer2.mShrinkImageRes = gSYBaseVideoPlayer.mShrinkImageRes;
+        gSYBaseVideoPlayer2.mEnlargeImageRes = gSYBaseVideoPlayer.mEnlargeImageRes;
+        gSYBaseVideoPlayer2.mRotate = gSYBaseVideoPlayer.mRotate;
+        gSYBaseVideoPlayer2.mShowPauseCover = gSYBaseVideoPlayer.mShowPauseCover;
+        gSYBaseVideoPlayer2.mDismissControlTime = gSYBaseVideoPlayer.mDismissControlTime;
+        gSYBaseVideoPlayer2.mSeekRatio = gSYBaseVideoPlayer.mSeekRatio;
+        gSYBaseVideoPlayer2.mNetChanged = gSYBaseVideoPlayer.mNetChanged;
+        gSYBaseVideoPlayer2.mNetSate = gSYBaseVideoPlayer.mNetSate;
+        gSYBaseVideoPlayer2.mRotateWithSystem = gSYBaseVideoPlayer.mRotateWithSystem;
+        gSYBaseVideoPlayer2.mBackUpPlayingBufferState = gSYBaseVideoPlayer.mBackUpPlayingBufferState;
+        gSYBaseVideoPlayer2.mRenderer = gSYBaseVideoPlayer.mRenderer;
+        gSYBaseVideoPlayer2.mMode = gSYBaseVideoPlayer.mMode;
+        gSYBaseVideoPlayer2.mBackFromFullScreenListener = gSYBaseVideoPlayer.mBackFromFullScreenListener;
+        gSYBaseVideoPlayer2.mGSYVideoProgressListener = gSYBaseVideoPlayer.mGSYVideoProgressListener;
+        gSYBaseVideoPlayer2.mHadPrepared = gSYBaseVideoPlayer.mHadPrepared;
+        gSYBaseVideoPlayer2.mStartAfterPrepared = gSYBaseVideoPlayer.mStartAfterPrepared;
+        gSYBaseVideoPlayer2.mPauseBeforePrepared = gSYBaseVideoPlayer.mPauseBeforePrepared;
+        gSYBaseVideoPlayer2.mReleaseWhenLossAudio = gSYBaseVideoPlayer.mReleaseWhenLossAudio;
+        gSYBaseVideoPlayer2.mVideoAllCallBack = gSYBaseVideoPlayer.mVideoAllCallBack;
+        gSYBaseVideoPlayer2.mActionBar = gSYBaseVideoPlayer.mActionBar;
+        gSYBaseVideoPlayer2.mStatusBar = gSYBaseVideoPlayer.mStatusBar;
+        gSYBaseVideoPlayer2.mAutoFullWithSize = gSYBaseVideoPlayer.mAutoFullWithSize;
+        if (gSYBaseVideoPlayer.mSetUpLazy) {
+            gSYBaseVideoPlayer2.setUpLazy(gSYBaseVideoPlayer.mOriginUrl, gSYBaseVideoPlayer.mCache, gSYBaseVideoPlayer.mCachePath, gSYBaseVideoPlayer.mMapHeadData, gSYBaseVideoPlayer.mTitle);
+            gSYBaseVideoPlayer2.mUrl = gSYBaseVideoPlayer.mUrl;
+        } else {
+            gSYBaseVideoPlayer2.setUp(gSYBaseVideoPlayer.mOriginUrl, gSYBaseVideoPlayer.mCache, gSYBaseVideoPlayer.mCachePath, gSYBaseVideoPlayer.mMapHeadData, gSYBaseVideoPlayer.mTitle);
+        }
+        gSYBaseVideoPlayer2.setLooping(gSYBaseVideoPlayer.isLooping());
+        gSYBaseVideoPlayer2.setIsTouchWigetFull(gSYBaseVideoPlayer.mIsTouchWigetFull);
+        gSYBaseVideoPlayer2.setSpeed(gSYBaseVideoPlayer.getSpeed(), gSYBaseVideoPlayer.mSoundTouch);
+        gSYBaseVideoPlayer2.setStateAndUi(gSYBaseVideoPlayer.mCurrentState);
+    }
+
+    private void pauseFullCoverLogic() {
+        if (this.mCurrentState == 5 && this.mTextureView != null) {
+            if ((this.mFullPauseBitmap == null || this.mFullPauseBitmap.isRecycled()) && this.mShowPauseCover) {
+                try {
+                    initCover();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    this.mFullPauseBitmap = null;
+                }
+            }
+        }
+    }
+
+    private void pauseFullBackCoverLogic(GSYBaseVideoPlayer gSYBaseVideoPlayer) {
+        if (gSYBaseVideoPlayer.mCurrentState == 5 && gSYBaseVideoPlayer.mTextureView != null && this.mShowPauseCover) {
+            if (gSYBaseVideoPlayer.mFullPauseBitmap != null && !gSYBaseVideoPlayer.mFullPauseBitmap.isRecycled() && this.mShowPauseCover) {
+                this.mFullPauseBitmap = gSYBaseVideoPlayer.mFullPauseBitmap;
+            } else if (this.mShowPauseCover) {
+                try {
+                    initCover();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    this.mFullPauseBitmap = null;
+                }
+            }
+        }
+    }
+
+    protected void resolveFullVideoShow(Context context, final GSYBaseVideoPlayer gSYBaseVideoPlayer, final FrameLayout frameLayout) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gSYBaseVideoPlayer.getLayoutParams();
+        layoutParams.setMargins(0, 0, 0, 0);
+        layoutParams.height = -1;
+        layoutParams.width = -1;
+        layoutParams.gravity = 17;
+        gSYBaseVideoPlayer.setLayoutParams(layoutParams);
+        gSYBaseVideoPlayer.setIfCurrentIsFullscreen(true);
+        this.mOrientationUtils = new OrientationUtils((Activity) context, gSYBaseVideoPlayer);
+        this.mOrientationUtils.setEnable(isRotateViewAuto());
+        this.mOrientationUtils.setRotateWithSystem(this.mRotateWithSystem);
+        gSYBaseVideoPlayer.mOrientationUtils = this.mOrientationUtils;
+        final boolean isVerticalFullByVideoSize = isVerticalFullByVideoSize();
+        final boolean isLockLandByAutoFullSize = isLockLandByAutoFullSize();
+        if (isShowFullAnimation()) {
+            postDelayed(new Runnable() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.2
+                @Override // java.lang.Runnable
+                public void run() {
+                    Debuger.printfLog("GSYVideoBase resolveFullVideoShow isVerticalFullByVideoSize " + isVerticalFullByVideoSize);
+                    if (!isVerticalFullByVideoSize && isLockLandByAutoFullSize && GSYBaseVideoPlayer.this.mOrientationUtils.getIsLand() != 1) {
+                        GSYBaseVideoPlayer.this.mOrientationUtils.resolveByClick();
+                    }
+                    gSYBaseVideoPlayer.setVisibility(0);
+                    frameLayout.setVisibility(0);
+                }
+            }, 300L);
+        } else {
+            if (!isVerticalFullByVideoSize && isLockLandByAutoFullSize) {
+                this.mOrientationUtils.resolveByClick();
+            }
+            gSYBaseVideoPlayer.setVisibility(0);
+            frameLayout.setVisibility(0);
+        }
+        if (this.mVideoAllCallBack != null) {
+            Debuger.printfError("onEnterFullscreen");
+            this.mVideoAllCallBack.mo33091n(this.mOriginUrl, this.mTitle, gSYBaseVideoPlayer);
+        }
+        this.mIfCurrentIsFullscreen = true;
+        checkoutState();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void resolveNormalVideoShow(View view, ViewGroup viewGroup, GSYVideoPlayer gSYVideoPlayer) {
+        if (!(view == null || view.getParent() == null)) {
+            viewGroup.removeView((ViewGroup) view.getParent());
+        }
+        this.mCurrentState = getGSYVideoManager().getLastState();
+        if (gSYVideoPlayer != null) {
+            cloneParams(gSYVideoPlayer, this);
+        }
+        getGSYVideoManager().setListener(getGSYVideoManager().lastListener());
+        getGSYVideoManager().setLastListener(null);
+        setStateAndUi(this.mCurrentState);
+        addTextureView();
+        this.mSaveChangeViewTIme = System.currentTimeMillis();
+        if (this.mVideoAllCallBack != null) {
+            Debuger.printfError("onQuitFullscreen");
+            this.mVideoAllCallBack.mo33090o(this.mOriginUrl, this.mTitle, this);
+        }
+        this.mIfCurrentIsFullscreen = false;
+        if (this.mHideKey) {
+            CommonUtil.showNavKey(this.mContext, this.mSystemUiVisibility);
+        }
+        CommonUtil.showSupportActionBar(this.mContext, this.mActionBar, this.mStatusBar);
+        getFullscreenButton().setImageResource(getEnlargeImageRes());
+    }
+
+    protected void clearFullscreenLayout() {
+        int i;
+        this.mIfCurrentIsFullscreen = false;
+        OrientationUtils orientationUtils = this.mOrientationUtils;
+        if (orientationUtils != null) {
+            i = orientationUtils.backToProtVideo();
+            this.mOrientationUtils.setEnable(false);
+            OrientationUtils orientationUtils2 = this.mOrientationUtils;
+            if (orientationUtils2 != null) {
+                orientationUtils2.releaseListener();
+                this.mOrientationUtils = null;
+            }
+        } else {
+            i = 0;
+        }
+        if (!this.mShowFullAnimation) {
+            i = 0;
+        }
+        View findViewById = getViewGroup().findViewById(getFullId());
+        if (findViewById != null) {
+            ((GSYVideoPlayer) findViewById).mIfCurrentIsFullscreen = false;
+        }
+        postDelayed(new Runnable() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.3
+            @Override // java.lang.Runnable
+            public void run() {
+                GSYBaseVideoPlayer.this.backToNormal();
+            }
+        }, i);
+    }
+
+    protected void backToNormal() {
+        final ViewGroup viewGroup = getViewGroup();
+        final View findViewById = viewGroup.findViewById(getFullId());
+        if (findViewById != null) {
+            final GSYVideoPlayer gSYVideoPlayer = (GSYVideoPlayer) findViewById;
+            gSYVideoPlayer.mStatusBar = this.mStatusBar;
+            pauseFullBackCoverLogic(gSYVideoPlayer);
+            if (this.mShowFullAnimation) {
+                C15886k.m24930a(viewGroup);
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gSYVideoPlayer.getLayoutParams();
+                int[] iArr = this.mListItemRect;
+                layoutParams.setMargins(iArr[0], iArr[1], 0, 0);
+                int[] iArr2 = this.mListItemSize;
+                layoutParams.width = iArr2[0];
+                layoutParams.height = iArr2[1];
+                layoutParams.gravity = 0;
+                gSYVideoPlayer.setLayoutParams(layoutParams);
+                postDelayed(new Runnable() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.4
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        GSYBaseVideoPlayer.this.resolveNormalVideoShow(findViewById, viewGroup, gSYVideoPlayer);
+                    }
+                }, 400L);
+                return;
+            }
+            resolveNormalVideoShow(findViewById, viewGroup, gSYVideoPlayer);
+            return;
+        }
+        resolveNormalVideoShow(null, viewGroup, null);
+    }
+
+    protected void checkoutState() {
+        removeCallbacks(this.mCheckoutTask);
+        postDelayed(this.mCheckoutTask, 500L);
+    }
+
+    protected boolean isVerticalVideo() {
+        int currentVideoHeight = getCurrentVideoHeight();
+        int currentVideoWidth = getCurrentVideoWidth();
+        Debuger.printfLog("GSYVideoBase isVerticalVideo  videoHeight " + currentVideoHeight + " videoWidth " + currentVideoWidth);
+        StringBuilder sb = new StringBuilder();
+        sb.append("GSYVideoBase isVerticalVideo  mRotate ");
+        sb.append(this.mRotate);
+        Debuger.printfLog(sb.toString());
+        if (currentVideoHeight <= 0 || currentVideoWidth <= 0) {
+            return false;
+        }
+        if (this.mRotate == 90 || this.mRotate == 270) {
+            if (currentVideoWidth <= currentVideoHeight) {
+                return false;
+            }
+        } else if (currentVideoHeight <= currentVideoWidth) {
+            return false;
+        }
+        return true;
+    }
+
+    protected boolean isLockLandByAutoFullSize() {
+        boolean z = this.mLockLand;
+        if (isAutoFullWithSize()) {
+            return true;
+        }
+        return z;
+    }
+
+    protected void checkAutoFullSizeWhenFull() {
+        OrientationUtils orientationUtils;
+        if (this.mIfCurrentIsFullscreen) {
+            boolean isVerticalFullByVideoSize = isVerticalFullByVideoSize();
+            Debuger.printfLog("GSYVideoBase onPrepared isVerticalFullByVideoSize " + isVerticalFullByVideoSize);
+            if (isVerticalFullByVideoSize && (orientationUtils = this.mOrientationUtils) != null) {
+                orientationUtils.backToProtVideo();
+            }
+        }
+    }
+
+    public boolean isVerticalFullByVideoSize() {
+        return isVerticalVideo() && isAutoFullWithSize();
+    }
+
+    public void onConfigurationChanged(Activity activity, Configuration configuration, OrientationUtils orientationUtils) {
+        onConfigurationChanged(activity, configuration, orientationUtils, true, true);
+    }
+
+    public void onConfigurationChanged(Activity activity, Configuration configuration, OrientationUtils orientationUtils, boolean z, boolean z2) {
+        super.onConfigurationChanged(configuration);
+        if (configuration.orientation != 2) {
+            if (isIfCurrentIsFullscreen() && !isVerticalFullByVideoSize()) {
+                backFromFull(activity);
+            }
+            if (orientationUtils != null) {
+                orientationUtils.setEnable(true);
+            }
+        } else if (!isIfCurrentIsFullscreen()) {
+            startWindowFullscreen(activity, z, z2);
+        }
+    }
+
+    public GSYBaseVideoPlayer startWindowFullscreen(final Context context, boolean z, boolean z2) {
+        boolean z3;
+        this.mSystemUiVisibility = ((Activity) context).getWindow().getDecorView().getSystemUiVisibility();
+        CommonUtil.hideSupportActionBar(context, z, z2);
+        if (this.mHideKey) {
+            CommonUtil.hideNavKey(context);
+        }
+        this.mActionBar = z;
+        this.mStatusBar = z2;
+        this.mListItemRect = new int[2];
+        this.mListItemSize = new int[2];
+        final ViewGroup viewGroup = getViewGroup();
+        removeVideo(viewGroup, getFullId());
+        pauseFullCoverLogic();
+        if (this.mTextureViewContainer.getChildCount() > 0) {
+            this.mTextureViewContainer.removeAllViews();
+        }
+        saveLocationStatus(context, z2, z);
+        try {
+            getClass().getConstructor(Context.class, Boolean.class);
+            z3 = true;
+        } catch (Exception unused) {
+            z3 = false;
+        }
+        try {
+            GSYBaseVideoPlayer gSYBaseVideoPlayer = !z3 ? (GSYBaseVideoPlayer) getClass().getConstructor(Context.class).newInstance(getActivityContext()) : (GSYBaseVideoPlayer) getClass().getConstructor(Context.class, Boolean.class).newInstance(getActivityContext(), true);
+            gSYBaseVideoPlayer.setId(getFullId());
+            gSYBaseVideoPlayer.setIfCurrentIsFullscreen(true);
+            gSYBaseVideoPlayer.setVideoAllCallBack(this.mVideoAllCallBack);
+            cloneParams(this, gSYBaseVideoPlayer);
+            if (gSYBaseVideoPlayer.getFullscreenButton() != null) {
+                gSYBaseVideoPlayer.getFullscreenButton().setImageResource(getShrinkImageRes());
+                gSYBaseVideoPlayer.getFullscreenButton().setOnClickListener(new View.OnClickListener() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.6
+                    @Override // android.view.View.OnClickListener
+                    public void onClick(View view) {
+                        if (GSYBaseVideoPlayer.this.mBackFromFullScreenListener == null) {
+                            GSYBaseVideoPlayer.this.clearFullscreenLayout();
+                        } else {
+                            GSYBaseVideoPlayer.this.mBackFromFullScreenListener.onClick(view);
+                        }
+                    }
+                });
+            }
+            if (gSYBaseVideoPlayer.getBackButton() != null) {
+                gSYBaseVideoPlayer.getBackButton().setVisibility(0);
+                gSYBaseVideoPlayer.getBackButton().setOnClickListener(new View.OnClickListener() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.7
+                    @Override // android.view.View.OnClickListener
+                    public void onClick(View view) {
+                        if (GSYBaseVideoPlayer.this.mBackFromFullScreenListener == null) {
+                            GSYBaseVideoPlayer.this.clearFullscreenLayout();
+                        } else {
+                            GSYBaseVideoPlayer.this.mBackFromFullScreenListener.onClick(view);
+                        }
+                    }
+                });
+            }
+            ViewGroup.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -1);
+            final FrameLayout frameLayout = new FrameLayout(context);
+            frameLayout.setBackgroundColor(-16777216);
+            if (this.mShowFullAnimation) {
+                FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(getWidth(), getHeight());
+                layoutParams2.setMargins(this.mListItemRect[0], this.mListItemRect[1], 0, 0);
+                frameLayout.addView(gSYBaseVideoPlayer, layoutParams2);
+                viewGroup.addView(frameLayout, layoutParams);
+                final GSYBaseVideoPlayer gSYBaseVideoPlayer2 = gSYBaseVideoPlayer;
+                postDelayed(new Runnable() { // from class: com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer.8
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        C15886k.m24930a(viewGroup);
+                        GSYBaseVideoPlayer.this.resolveFullVideoShow(context, gSYBaseVideoPlayer2, frameLayout);
+                    }
+                }, 300L);
+            } else {
+                frameLayout.addView(gSYBaseVideoPlayer, new FrameLayout.LayoutParams(getWidth(), getHeight()));
+                viewGroup.addView(frameLayout, layoutParams);
+                gSYBaseVideoPlayer.setVisibility(4);
+                frameLayout.setVisibility(4);
+                resolveFullVideoShow(context, gSYBaseVideoPlayer, frameLayout);
+            }
+            gSYBaseVideoPlayer.addTextureView();
+            getGSYVideoManager().setLastListener(this);
+            getGSYVideoManager().setListener(gSYBaseVideoPlayer);
+            checkoutState();
+            return gSYBaseVideoPlayer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public GSYBaseVideoPlayer showSmallVideo(Point point, boolean z, boolean z2) {
+        ViewGroup viewGroup = getViewGroup();
+        removeVideo(viewGroup, getSmallId());
+        if (this.mTextureViewContainer.getChildCount() > 0) {
+            this.mTextureViewContainer.removeAllViews();
+        }
+        try {
+            GSYBaseVideoPlayer gSYBaseVideoPlayer = (GSYBaseVideoPlayer) getClass().getConstructor(Context.class).newInstance(getActivityContext());
+            gSYBaseVideoPlayer.setId(getSmallId());
+            ViewGroup.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -1);
+            FrameLayout frameLayout = new FrameLayout(this.mContext);
+            FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(point.x, point.y);
+            int screenWidth = CommonUtil.getScreenWidth(this.mContext) - point.x;
+            int screenHeight = CommonUtil.getScreenHeight(this.mContext) - point.y;
+            if (z) {
+                screenHeight -= CommonUtil.getActionBarHeight((Activity) this.mContext);
+            }
+            if (z2) {
+                screenHeight -= CommonUtil.getStatusBarHeight(this.mContext);
+            }
+            layoutParams2.setMargins(screenWidth, screenHeight, 0, 0);
+            frameLayout.addView(gSYBaseVideoPlayer, layoutParams2);
+            viewGroup.addView(frameLayout, layoutParams);
+            cloneParams(this, gSYBaseVideoPlayer);
+            gSYBaseVideoPlayer.setIsTouchWiget(false);
+            gSYBaseVideoPlayer.addTextureView();
+            gSYBaseVideoPlayer.onClickUiToggle();
+            gSYBaseVideoPlayer.setVideoAllCallBack(this.mVideoAllCallBack);
+            gSYBaseVideoPlayer.setSmallVideoTextureView(new View$OnTouchListenerC11675a(gSYBaseVideoPlayer, screenWidth, screenHeight));
+            getGSYVideoManager().setLastListener(this);
+            getGSYVideoManager().setListener(gSYBaseVideoPlayer);
+            if (this.mVideoAllCallBack != null) {
+                Debuger.printfError("onEnterSmallWidget");
+                this.mVideoAllCallBack.mo33088q(this.mOriginUrl, this.mTitle, gSYBaseVideoPlayer);
+            }
+            return gSYBaseVideoPlayer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public void hideSmallVideo() {
+        ViewGroup viewGroup = getViewGroup();
+        GSYVideoPlayer gSYVideoPlayer = (GSYVideoPlayer) viewGroup.findViewById(getSmallId());
+        removeVideo(viewGroup, getSmallId());
+        this.mCurrentState = getGSYVideoManager().getLastState();
+        if (gSYVideoPlayer != null) {
+            cloneParams(gSYVideoPlayer, this);
+        }
+        getGSYVideoManager().setListener(getGSYVideoManager().lastListener());
+        getGSYVideoManager().setLastListener(null);
+        setStateAndUi(this.mCurrentState);
+        addTextureView();
+        this.mSaveChangeViewTIme = System.currentTimeMillis();
+        if (this.mVideoAllCallBack != null) {
+            Debuger.printfLog("onQuitSmallWidget");
+            this.mVideoAllCallBack.mo33089p(this.mOriginUrl, this.mTitle, this);
+        }
+    }
+
+    public boolean isShowFullAnimation() {
+        return this.mShowFullAnimation;
+    }
+
+    public void setShowFullAnimation(boolean z) {
+        this.mShowFullAnimation = z;
+    }
+
+    public boolean isRotateViewAuto() {
+        if (this.mAutoFullWithSize) {
+            return false;
+        }
+        return this.mRotateViewAuto;
+    }
+
+    public void setRotateViewAuto(boolean z) {
+        this.mRotateViewAuto = z;
+        OrientationUtils orientationUtils = this.mOrientationUtils;
+        if (orientationUtils != null) {
+            orientationUtils.setEnable(z);
+        }
+    }
+
+    public boolean isLockLand() {
+        return this.mLockLand;
+    }
+
+    public void setLockLand(boolean z) {
+        this.mLockLand = z;
+    }
+
+    public boolean isRotateWithSystem() {
+        return this.mRotateWithSystem;
+    }
+
+    public void setRotateWithSystem(boolean z) {
+        this.mRotateWithSystem = z;
+    }
+
+    public GSYVideoPlayer getFullWindowPlayer() {
+        View findViewById = ((ViewGroup) CommonUtil.scanForActivity(getContext()).findViewById(16908290)).findViewById(getFullId());
+        if (findViewById != null) {
+            return (GSYVideoPlayer) findViewById;
+        }
+        return null;
+    }
+
+    public GSYVideoPlayer getSmallWindowPlayer() {
+        View findViewById = ((ViewGroup) CommonUtil.scanForActivity(getContext()).findViewById(16908290)).findViewById(getSmallId());
+        if (findViewById != null) {
+            return (GSYVideoPlayer) findViewById;
+        }
+        return null;
+    }
+
+    public GSYBaseVideoPlayer getCurrentPlayer() {
+        if (getFullWindowPlayer() != null) {
+            return getFullWindowPlayer();
+        }
+        return getSmallWindowPlayer() != null ? getSmallWindowPlayer() : this;
+    }
+
+    public void setBackFromFullScreenListener(View.OnClickListener onClickListener) {
+        this.mBackFromFullScreenListener = onClickListener;
+    }
+
+    public void setFullHideActionBar(boolean z) {
+        this.mActionBar = z;
+    }
+
+    public void setFullHideStatusBar(boolean z) {
+        this.mStatusBar = z;
+    }
+
+    public boolean isFullHideActionBar() {
+        return this.mActionBar;
+    }
+
+    public boolean isFullHideStatusBar() {
+        return this.mStatusBar;
+    }
+
+    public int getSaveBeforeFullSystemUiVisibility() {
+        return this.mSystemUiVisibility;
+    }
+
+    public void setSaveBeforeFullSystemUiVisibility(int i) {
+        this.mSystemUiVisibility = i;
+    }
+
+    public boolean isAutoFullWithSize() {
+        return this.mAutoFullWithSize;
+    }
+
+    public void setAutoFullWithSize(boolean z) {
+        this.mAutoFullWithSize = z;
+    }
+
+    public OrientationUtils getORientationUtils() {
+        OrientationUtils orientationUtils = this.mOrientationUtils;
+        if (orientationUtils != null) {
+            return orientationUtils;
+        }
+        return null;
+    }
+}

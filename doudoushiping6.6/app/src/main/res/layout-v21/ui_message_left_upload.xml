@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/container" android:background="#f8f8f8" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@+id/messageBubble" android:background="@drawable/jccore_qipao_duifangfasong" android:layout_width="256dp" android:layout_height="wrap_content">
+        <TextView android:textSize="15sp" android:textColor="#333333" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="45dp" android:text="上传支付成功截图"/>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+        <RelativeLayout android:id="@+id/layout_image" android:background="@drawable/ui_shape_bg_6radius_uploadplugin" android:layout_width="match_parent" android:layout_height="228dp" android:layout_marginLeft="14dp" android:layout_marginTop="16.5dp" android:layout_marginRight="14dp" android:minHeight="228dp">
+            <ImageView android:id="@+id/iv_source" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <ImageView android:id="@+id/iv_add" android:background="@drawable/ui_chat_icon_uploadscreenshot" android:visibility="visible" android:layout_width="74dp" android:layout_height="74dp" android:layout_centerInParent="true"/>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/progressBar" android:background="@drawable/jccore_shape_progressbar_bg" android:visibility="gone" android:layout_width="130dp" android:layout_height="130dp" android:layout_centerInParent="true">
+                <ProgressBar android:layout_width="70dp" android:layout_height="70dp" android:indeterminateDrawable="@drawable/jccore_rotate_loading_360_upload" android:indeterminateDuration="1800"/>
+                <TextView android:textSize="14sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="图片上传中"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/progressError" android:background="@drawable/jccore_shape_progressbar_bg" android:visibility="gone" android:layout_width="130dp" android:layout_height="130dp" android:layout_centerInParent="true">
+                <ImageView android:background="@drawable/jccore_chat_icon_uploadfail" android:layout_width="70dp" android:layout_height="70dp"/>
+                <TextView android:textSize="14sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="图片上传失败\10点击重新上传"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <Button android:enabled="false" android:textSize="16sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_submit" android:clickable="true" android:layout_width="161dp" android:layout_height="50dp" android:layout_marginTop="21dp" android:text="提交审核" android:stateListAnimator="@null"/>
+        <TextView android:enabled="false" android:textSize="15sp" android:textColor="#ffac48" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_reupload" android:clickable="true" android:layout_width="161dp" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="重新上传"/>
+        <TextView android:textSize="12sp" android:textColor="#999999" android:layout_gravity="right" android:id="@+id/messageMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginRight="8dp" android:layout_marginBottom="8dp"/>
+    </LinearLayout>
+</FrameLayout>

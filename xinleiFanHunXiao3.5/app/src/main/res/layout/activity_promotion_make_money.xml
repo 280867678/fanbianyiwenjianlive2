@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:id="@+id/rl_performance" android:layout_width="wrap_content" android:layout_height="114dp" android:layout_weight="1">
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/agent_function_performance"/>
+                        <TextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="我的收益"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <RelativeLayout android:id="@+id/rl_rank" android:layout_width="wrap_content" android:layout_height="114dp" android:layout_weight="1">
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/agent_function_rank"/>
+                        <TextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="代理英雄榜"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <RelativeLayout android:id="@+id/rl_chat" android:layout_width="wrap_content" android:layout_height="114dp" android:layout_weight="1">
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/agent_function_chat"/>
+                        <TextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="经验交流群"/>
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <ImageView android:layout_width="match_parent" android:layout_height="144dp" android:src="@mipmap/agent_pic_bg"/>
+                <TextView android:textAppearance="@style/text_white_14_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="80dp" android:text="详情请看下文" android:layout_centerHorizontal="true"/>
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="110dp" android:src="@mipmap/agent_pic_arrow" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_33_16_bold" android:gravity="center" android:id="@+id/tv_title_tips_one" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:text="@string/promotion_make_money_title1" android:drawableLeft="@drawable/btn_circle_bg" android:drawablePadding="8dp"/>
+                <include android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" layout="@layout/include_line_nopadding"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:id="@+id/tv_tips_one" android:paddingLeft="38dp" android:paddingRight="38dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/promotion_make_money_tip1" android:lineSpacingExtra="4dp"/>
+                <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:paddingBottom="18dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textAppearance="@style/text_33_14_bold" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="收益来源：" android:drawableLeft="@mipmap/agent_source" android:drawablePadding="8dp"/>
+                    <TextView android:textAppearance="@style/text_theme1_14_bold" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.直推收益 、2.级差收益"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/public_white" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_33_16_bold" android:gravity="center" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="代理等级" android:drawableLeft="@drawable/btn_circle_bg" android:drawablePadding="8dp"/>
+                <include android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" layout="@layout/include_line_nopadding"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:paddingBottom="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip2" android:lineSpacingExtra="4dp"/>
+                <com.github.piasy.biv.view.BigImageView android:layout_gravity="center" android:id="@+id/iv_tip2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" android:scaleType="fitXY"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/public_white" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_33_16_bold" android:gravity="center" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="直推收益" android:drawableLeft="@drawable/btn_circle_bg" android:drawablePadding="8dp"/>
+                <include android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" layout="@layout/include_line_nopadding"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:paddingBottom="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip3" android:lineSpacingExtra="4dp"/>
+                <com.github.piasy.biv.view.BigImageView android:layout_gravity="center" android:id="@+id/iv_tip3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" android:scaleType="fitXY"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/public_white" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_33_16_bold" android:gravity="center" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="级差收益（月入十万的重点）" android:drawableLeft="@drawable/btn_circle_bg" android:drawablePadding="8dp"/>
+                <include android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" layout="@layout/include_line_nopadding"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:id="@+id/tv_tips_four" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip4" android:lineSpacingExtra="4dp"/>
+                <com.github.piasy.biv.view.BigImageView android:layout_gravity="center" android:id="@+id/iv_tip4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" android:scaleType="fitXY"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_33_16_bold" android:gravity="center" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="50dp" android:text="总结" android:drawableLeft="@drawable/btn_circle_bg" android:drawablePadding="8dp"/>
+                <include android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="38dp" android:layout_marginRight="38dp" layout="@layout/include_line_nopadding"/>
+                <TextView android:textAppearance="@style/text_33_14_regular" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip5" android:lineSpacingExtra="4dp"/>
+                <TextView android:textAppearance="@style/text_33_14_regular" android:paddingLeft="38dp" android:paddingTop="12dp" android:paddingRight="38dp" android:paddingBottom="20dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip6" android:lineSpacingExtra="4dp"/>
+                <TextView android:textAppearance="@style/text_theme1_14_bold" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_tip7" android:paddingLeft="38dp" android:paddingRight="38dp" android:paddingBottom="80dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promotion_make_money_tip7" android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

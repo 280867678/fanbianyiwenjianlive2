@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/fl_tab" android:background="@color/public_white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="40dp">
+        <com.seven.movie.commonres.widget.tablayout.SmartTabLayout android:layout_gravity="center" android:id="@+id/stlTab" android:paddingLeft="6dp" android:paddingRight="6dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="6dp" app:stl_defaultTabTextColor="@color/tab_bast_styles_text_color_selector" app:stl_defaultTabTextHorizontalPadding="24dp" app:stl_defaultTabTextSize="@dimen/dp15" app:stl_distributeEvenly="false" app:stl_dividerColor="@color/white_transparent_0" app:stl_drawDecorationAfterTab="true" app:stl_indicatorAlwaysInCenter="false" app:stl_indicatorColor="#202122" app:stl_indicatorCornerRadius="2dp" app:stl_indicatorInterpolation="1" app:stl_indicatorThickness="3dp" app:stl_indicatorWidth="40dp" app:stl_indicatorWithoutPadding="true" app:stl_titleOffset="-1" app:stl_underlineThickness="0dp"/>
+    </FrameLayout>
+    <com.seven.movie.commonres.view.HViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

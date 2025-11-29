@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_filter" android:background="@color/white_transparent_90" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/sp_13" android:textColor="@color/text_66" android:gravity="center" android:id="@+id/tv_filter" android:visibility="visible" android:layout_width="match_parent" android:layout_height="24dp"/>
+        <RelativeLayout android:id="@+id/rl_classification" android:paddingLeft="12dp" android:paddingRight="12dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_classification" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_centerInParent="true" android:overScrollMode="never"/>
+        </RelativeLayout>
+    </LinearLayout>
+</merge>

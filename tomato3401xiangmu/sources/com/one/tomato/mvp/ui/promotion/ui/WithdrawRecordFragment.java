@@ -1,0 +1,104 @@
+package com.one.tomato.mvp.ui.promotion.ui;
+
+import android.os.Bundle;
+import android.view.View;
+import com.broccoli.bh.R;
+import com.one.tomato.entity.PromotionOrderRecord;
+import com.one.tomato.mvp.base.presenter.MvpBasePresenter;
+import com.one.tomato.mvp.base.view.IBaseView;
+import com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment;
+import com.one.tomato.mvp.ui.promotion.adapter.WithdrawRecordAdapter;
+import com.one.tomato.thirdpart.promotion.PromotionUtil;
+import java.util.HashMap;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: WithdrawRecordFragment.kt */
+/* loaded from: classes3.dex */
+public final class WithdrawRecordFragment extends MvpBaseRecyclerViewFragment<IBaseView, MvpBasePresenter<IBaseView>, WithdrawRecordAdapter, PromotionOrderRecord.Record> {
+    public static final Companion Companion = new Companion(null);
+    private HashMap _$_findViewCache;
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment, com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void _$_clearFindViewByIdCache() {
+        HashMap hashMap = this._$_findViewCache;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public int createLayoutID() {
+        return R.layout.fragment_withdraw_record;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public MvpBasePresenter<IBaseView> createPresenter() {
+        return null;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment, com.one.tomato.mvp.base.view.MvpBaseFragment, com.trello.rxlifecycle2.components.support.RxFragment, android.support.v4.app.Fragment
+    public /* synthetic */ void onDestroyView() {
+        super.onDestroyView();
+        _$_clearFindViewByIdCache();
+    }
+
+    /* compiled from: WithdrawRecordFragment.kt */
+    /* loaded from: classes3.dex */
+    public static final class Companion {
+        private Companion() {
+        }
+
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        public final WithdrawRecordFragment getInstance() {
+            return new WithdrawRecordFragment();
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment, com.trello.rxlifecycle2.components.support.RxFragment, android.support.v4.app.Fragment
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void inintData() {
+        setUserVisibleHint(true);
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void onLazyLoad() {
+        super.onLazyLoad();
+        refresh();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void refresh() {
+        setState(getGET_LIST_REFRESH());
+        setPageNo(1);
+        requestList();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void loadMore() {
+        setState(getGET_LIST_LOAD());
+        requestList();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void onEmptyRefresh(View view, int i) {
+        Intrinsics.checkParameterIsNotNull(view, "view");
+        refresh();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public WithdrawRecordAdapter createAdapter() {
+        return new WithdrawRecordAdapter(getMContext(), getRecyclerView());
+    }
+
+    private final void requestList() {
+        PromotionUtil.requestToken(new WithdrawRecordFragment$requestList$1(this));
+    }
+}

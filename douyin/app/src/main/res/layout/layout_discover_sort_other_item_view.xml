@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/ivSortBg" android:layout_width="match_parent" android:layout_height="0dp" android:src="@drawable/shape_renqi_red" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintDimensionRatio="w,174:130" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <View android:background="@drawable/shape_shadow" android:layout_width="match_parent" android:layout_height="30dp" app:layout_constraintBottom_toBottomOf="@+id/ivSortBg"/>
+    <TextView android:textSize="13sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/tvVideoDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="但是我依然阿善良阿的是但是我依然阿善良阿的是" android:maxLines="1" android:paddingEnd="5dp" android:layout_marginStart="10dp" app:layout_constraintBottom_toTopOf="@+id/llContainer" app:layout_constraintLeft_toLeftOf="@+id/ivSortBg"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/llContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" app:layout_constraintBottom_toBottomOf="@+id/ivSortBg" app:layout_constraintLeft_toLeftOf="@+id/ivSortBg">
+        <ImageView android:id="@+id/ivAvatar" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_avatar"/>
+        <TextView android:textSize="11sp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/tvUserName" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1" android:layout_marginStart="4dp"/>
+        <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/icon_video_list_like"/>
+        <TextView android:textColor="@color/white" android:id="@+id/tvLikeNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

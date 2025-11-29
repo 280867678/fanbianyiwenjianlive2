@@ -1,0 +1,34 @@
+package com.seven.movie.svideo.mvp.model;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import dagger.MembersInjector;
+import javax.inject.Provider;
+
+/* loaded from: classes5.dex */
+public final class SVideoSingleClassifyListModel_MembersInjector implements MembersInjector<SVideoSingleClassifyListModel> {
+    private final Provider<Application> mApplicationProvider;
+    private final Provider<Gson> mGsonProvider;
+
+    public SVideoSingleClassifyListModel_MembersInjector(Provider<Gson> provider, Provider<Application> provider2) {
+        this.mGsonProvider = provider;
+        this.mApplicationProvider = provider2;
+    }
+
+    public static MembersInjector<SVideoSingleClassifyListModel> create(Provider<Gson> provider, Provider<Application> provider2) {
+        return new SVideoSingleClassifyListModel_MembersInjector(provider, provider2);
+    }
+
+    public void injectMembers(SVideoSingleClassifyListModel sVideoSingleClassifyListModel) {
+        injectMGson(sVideoSingleClassifyListModel, this.mGsonProvider.get());
+        injectMApplication(sVideoSingleClassifyListModel, this.mApplicationProvider.get());
+    }
+
+    public static void injectMGson(SVideoSingleClassifyListModel sVideoSingleClassifyListModel, Gson gson) {
+        sVideoSingleClassifyListModel.mGson = gson;
+    }
+
+    public static void injectMApplication(SVideoSingleClassifyListModel sVideoSingleClassifyListModel, Application application) {
+        sVideoSingleClassifyListModel.mApplication = application;
+    }
+}

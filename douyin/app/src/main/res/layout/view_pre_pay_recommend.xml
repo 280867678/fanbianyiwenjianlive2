@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:overScrollMode="never" android:layout_marginStart="16dp"/>
+    <com.niming.weipa.widget.MarqueeTextView android:textColor="@color/color_text_gray" android:ellipsize="marquee" android:id="@+id/tv_marquee" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_marginBottom="0dp" android:text="123每日充值额度库存有限,充值失败时请尝试其他额度或稍后再试" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+</LinearLayout>

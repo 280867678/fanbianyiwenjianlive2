@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.flyco.tablayout.SlidingTabLayout android:gravity="start|center_vertical" android:orientation="horizontal" android:id="@+id/id_indication" android:background="@color/white" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" style="@style/tab_style4"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="@dimen/sub_title" android:textColor="@color/color_33" android:gravity="center" android:id="@+id/tv_notice" android:layout_width="wrap_content" android:layout_height="@dimen/dp_50" android:text="公告" android:layout_marginStart="@dimen/dp_10"/>
+                    <View android:id="@+id/vw_activity_user_notification_notice" android:background="@drawable/shape_red_point" android:visibility="invisible" android:layout_width="@dimen/dp_5" android:layout_height="@dimen/dp_5" android:layout_marginBottom="@dimen/dp_3" android:layout_marginStart="@dimen/dp_3"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="@dimen/sub_title" android:textColor="@color/color_999999" android:gravity="center" android:id="@+id/tv_msg" android:layout_width="wrap_content" android:layout_height="@dimen/dp_50" android:text="消息" android:layout_marginStart="@dimen/dp_10"/>
+                    <View android:id="@+id/vw_activity_user_notification_msg" android:background="@drawable/shape_red_point" android:visibility="invisible" android:layout_width="@dimen/dp_5" android:layout_height="@dimen/dp_5" android:layout_marginBottom="@dimen/dp_3" android:layout_marginStart="@dimen/dp_3"/>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="@dimen/dp_10" android:layout_marginTop="@dimen/dp_2"/>
+        <androidx.viewpager.widget.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,96 @@
+package xyz.doikki.videoplayer.player;
+
+import android.app.Application;
+import java.util.LinkedHashMap;
+import xyz.doikki.videoplayer.util.C5445L;
+
+/* loaded from: classes3.dex */
+public class VideoViewManager {
+    public static VideoViewConfig sConfig;
+    public static VideoViewManager sInstance;
+    public LinkedHashMap<String, VideoView> mVideoViews = new LinkedHashMap<>();
+    public boolean mPlayOnMobileNetwork = getConfig().mPlayOnMobileNetwork;
+
+    public static VideoViewConfig getConfig() {
+        setConfig(null);
+        return sConfig;
+    }
+
+    public static VideoViewManager instance() {
+        if (sInstance == null) {
+            synchronized (VideoViewManager.class) {
+                if (sInstance == null) {
+                    sInstance = new VideoViewManager();
+                }
+            }
+        }
+        return sInstance;
+    }
+
+    public static void setConfig(VideoViewConfig videoViewConfig) {
+        if (sConfig == null) {
+            synchronized (VideoViewConfig.class) {
+                if (sConfig == null) {
+                    if (videoViewConfig == null) {
+                        videoViewConfig = VideoViewConfig.newBuilder().build();
+                    }
+                    sConfig = videoViewConfig;
+                }
+            }
+        }
+    }
+
+    public void add(VideoView videoView, String str) {
+        if (!(videoView.getContext() instanceof Application)) {
+            C5445L.m0w("The Context of this VideoView is not an Application Context,you must remove it after release,or it will lead to memory leek.");
+        }
+        VideoView videoView2 = get(str);
+        if (videoView2 != null) {
+            videoView2.release();
+            remove(str);
+        }
+        this.mVideoViews.put(str, videoView);
+    }
+
+    public VideoView get(String str) {
+        return this.mVideoViews.get(str);
+    }
+
+    public boolean onBackPress(String str) {
+        VideoView videoView = get(str);
+        if (videoView == null) {
+            return false;
+        }
+        return videoView.onBackPressed();
+    }
+
+    public boolean playOnMobileNetwork() {
+        return this.mPlayOnMobileNetwork;
+    }
+
+    public void releaseByTag(String str) {
+        releaseByTag(str, true);
+    }
+
+    public void remove(String str) {
+        this.mVideoViews.remove(str);
+    }
+
+    public void removeAll() {
+        this.mVideoViews.clear();
+    }
+
+    public void setPlayOnMobileNetwork(boolean z) {
+        this.mPlayOnMobileNetwork = z;
+    }
+
+    public void releaseByTag(String str, boolean z) {
+        VideoView videoView = get(str);
+        if (videoView != null) {
+            videoView.release();
+            if (z) {
+                remove(str);
+            }
+        }
+    }
+}

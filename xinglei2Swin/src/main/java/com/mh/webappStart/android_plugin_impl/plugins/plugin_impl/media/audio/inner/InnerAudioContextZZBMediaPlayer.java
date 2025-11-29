@@ -1,0 +1,10 @@
+package com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.inner;
+
+import com.mh.webappStart.android_plugin_impl.plugins.plugin.unity.BaseUnity;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.ZZBMediaPlayer;
+
+public class InnerAudioContextZZBMediaPlayer extends ZZBMediaPlayer {
+    public InnerAudioContextZZBMediaPlayer(BaseUnity baseUnity) {
+        super(baseUnity);
+    }
+}

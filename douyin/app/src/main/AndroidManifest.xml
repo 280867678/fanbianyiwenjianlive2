@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.wechat.zeroone_twenty_five_0125"
+    platformBuildVersionCode="28"
+    platformBuildVersionName="9"
+    android:compileSdkVersion="23"
+    android:compileSdkVersionCodename="6.0-2438415"
+    android:versionCode="14"
+    android:versionName="4.0.4">
+
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="com.qti.permission.PROFILER" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
+
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:resizeable="true"
+        android:smallScreens="true" />
+    <application
+        android:name="com.niming.weipa.App"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:icon="@drawable/icon_douying_logo"
+        android:label="抖阴"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+        <meta-data
+            android:name="design_width_in_dp"
+            android:value="375" />
+        <meta-data
+            android:name="design_height_in_dp"
+            android:value="667" />
+
+        <activity
+            android:name="com.niming.weipa.ui.splash.SplashActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/splash_theme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.niming.weipa.ui.main.MainActivity3"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.niming.weipa.ui.hot_video.activity.VideoListActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.niming.weipa.ui.exchange.ExchangeCentreActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.vip.VipBuyRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.setting.SettingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.promote.PromoteActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.login.LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.promote.InviteRecordActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.lock.CreateGesturePasswordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.lock.ValidatePasswordActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.splash.SplashAdActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.main.SignInDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.welfare_cards.InputInviteCodeActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysVisible" />
+        <activity
+            android:name="com.niming.weipa.ui.find_account.FindAccountByPhoneActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.scan.ScanQrCodeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.utils.CBoxingViewActivity"
+            android:theme="@style/Boxing.AppTheme.NoActionBar" />
+        <activity
+            android:name="com.niming.weipa.share.ShowShareImageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.feedback.FeedbackReplyActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.niming.weipa.ui.edit_info.EditPersonalActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.edit_info.EditPersonalActivity2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.edit_info.EditNicknameActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.edit_info.EditIntroActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.FocusOnActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.profile_home.PersonalHomePageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.discovered.DiscoveredDetailActivity2"
+            android:screenOrientation="portrait" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.wechat.zeroone_twenty_five_0125.apkdownload"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/apkdownload_cache_path" />
+        </provider>
+
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.EquityDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.VideoDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.browser.activity.WebViewActivity"
+            android:configChanges="screenSize|orientation" />
+        <activity
+            android:name="com.niming.weipa.browser.activity.AdWebGameActivity"
+            android:configChanges="layoutDirection|screenSize|orientation"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.MoreModuleVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.share.ShareActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.vip.DiamondDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.vip.DiamondDetailDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.LouFengDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.AllCategoriesActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.FindActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.LikeAndUnlockActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.WorkManagerActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.vip.VipDetailActivity4"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.vip.PayWaitingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.MyMessageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.MyMessageActivity2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.feedback.ChatMessageActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.niming.weipa.ui.setting.SettingActivity2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.UploadListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.record_video.activity.PostVideoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity
+            android:name="com.niming.weipa.ui.record_video.activity.LocalVideoPlayerActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.record_video.SelectVideoCoverActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.record_video.activity.PlayVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.PlayVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.record_video.activity.ChooseTopicActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.PublishPaDateActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.ChooseLouFenAddressActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.DateOrderListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.MyDateActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.DiscussZoneActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.OrderSuccessActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.LouFengDetailActivity2"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.PublishExperienceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.MMShowDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.BusinessChargeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.HistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.hot_video.activity.HotVideoControlActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.AnchorActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.focus_on.activity.AnchorMoreActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.activity.CreationCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.DateCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.AddLadyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.publish.ChangeIntroActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.profile.ProfileLikeLabelMoreActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.discovered.ClassifyDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.game.MyWalterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.niming.weipa.ui.game.GameActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="APP_CHANNEL"
+            android:value="" />
+        <meta-data
+            android:name="CHANNEL_FROM"
+            android:value="" />
+        <meta-data
+            android:name="LINK"
+            android:value="http://ebrgkzvn.duoyin.info" />
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="2.4" />
+        <meta-data
+            android:name="TIME"
+            android:value="1643085696" />
+
+        <activity
+            android:name="cc.shinichi.library.view.ImagePreviewActivity"
+            android:theme="@style/Theme.ImagePreview" />
+        <meta-data
+            android:name="com.niming.framework.image.MyAppGlideModule"
+            android:value="GlideModule" />
+
+        <activity
+            android:name="com.blankj.utilcode.util.UtilsTransActivity4MainProcess"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:theme="@style/ActivityTranslucent"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity
+            android:name="com.blankj.utilcode.util.UtilsTransActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:multiprocess="true"
+            android:theme="@style/ActivityTranslucent"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <provider
+            android:name="com.blankj.utilcode.util.UtilsFileProvider"
+            android:authorities="com.wechat.zeroone_twenty_five_0125.utilcode.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/util_code_provider_paths" />
+        </provider>
+        <service
+            android:name="com.blankj.utilcode.util.MessengerUtils.ServerService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.wechat.zeroone_twenty_five_0125.messenger" />
+            </intent-filter>
+        </service>
+        <provider
+            android:name="androidx.work.impl.WorkManagerInitializer"
+            android:authorities="com.wechat.zeroone_twenty_five_0125.workmanager-init"
+            android:directBootAware="false"
+            android:exported="false"
+            android:multiprocess="true" />
+
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:directBootAware="false"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false" />
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:directBootAware="false"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:directBootAware="false"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false" />
+
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy"
+            android:directBootAware="false"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy"
+            android:directBootAware="false"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY" />
+                <action android:name="android.intent.action.BATTERY_LOW" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy"
+            android:directBootAware="false"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy"
+            android:directBootAware="false"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:directBootAware="false"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:directBootAware="false"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name="com.bilibili.boxing_impl.ui.BoxingActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Boxing.AppTheme.NoActionBar" />
+        <activity
+            android:name="com.bilibili.boxing_impl.ui.BoxingViewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Boxing.AppTheme.NoActionBar" />
+        <activity
+            android:name="com.bilibili.boxing_impl.ui.BoxingBottomSheetActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Boxing.AppTheme.NoActionBar" />
+        <activity
+            android:name="com.alipay.sdk.app.H5PayActivity"
+            android:configChanges="orientation|navigation|keyboardHidden"
+            android:exported="false"
+            android:screenOrientation="behind" />
+        <activity
+            android:name="com.alipay.sdk.auth.AuthActivity"
+            android:configChanges="orientation|navigation|keyboardHidden"
+            android:exported="false"
+            android:screenOrientation="behind" />
+
+        <meta-data
+            android:name="android.notch_support"
+            android:value="true" />
+        <activity
+            android:name="com.lxj.xpermission.XPermission.PermissionActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:directBootAware="true"
+            android:exported="false" />
+        <service android:name="com.liulishuo.filedownloader.services.FileDownloadService.SharedMainProcessService" />
+        <service
+            android:name="com.liulishuo.filedownloader.services.FileDownloadService.SeparateProcessService"
+            android:process=":filedownloader" />
+
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementInstallReferrerReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INSTALL_PACKAGES">
+            <intent-filter>
+                <action android:name="com.android.vending.INSTALL_REFERRER" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementService"
+            android:enabled="true"
+            android:exported="false" />
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+            android:enabled="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:exported="false">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.iid.Registrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+        </service>
+
+        <receiver
+            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="com.wechat.zeroone_twenty_five_0125.firebaseinitprovider"
+            android:exported="false"
+            android:initOrder="100" />
+        <activity
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+        <provider
+            android:name="me.jessyan.autosize.InitProvider"
+            android:authorities="com.wechat.zeroone_twenty_five_0125.autosize-init-provider"
+            android:exported="false"
+            android:multiprocess="true" />
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <activity
+            android:name="com.alipay.sdk.app.H5AuthActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name="com.alipay.sdk.app.PayResultActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.alipay.sdk.app.AlipayResultActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name="com.alipay.sdk.app.H5OpenAuthActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="false"
+            android:screenOrientation="behind"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    </application>
+</manifest>

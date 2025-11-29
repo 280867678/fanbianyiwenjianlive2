@@ -1,0 +1,50 @@
+package com.gen.p060mh.webapp_extensions.views.player;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+/* renamed from: com.gen.mh.webapp_extensions.views.player.BasePlayerDialogView */
+public abstract class BasePlayerDialogView<T> implements View.OnClickListener {
+    protected View contentView;
+    protected T data;
+    protected Context mContext;
+    protected PlayerDialogCallback playerDialogCallback;
+
+    public void destroyView() {
+    }
+
+    /* access modifiers changed from: protected */
+    public abstract int getViewForRes();
+
+    /* access modifiers changed from: protected */
+    public void initData() {
+    }
+
+    /* access modifiers changed from: protected */
+    public void initView() {
+    }
+
+    public void setHorizontal(boolean z) {
+    }
+
+    public BasePlayerDialogView(Context context) {
+        this.mContext = context;
+        this.contentView = LayoutInflater.from(context).inflate(getViewForRes(), (ViewGroup) null);
+        initView();
+    }
+
+    public View provideView() {
+        return this.contentView;
+    }
+
+    public void setPlayerDialogCallback(PlayerDialogCallback playerDialogCallback2) {
+        this.playerDialogCallback = playerDialogCallback2;
+    }
+
+    public void setData(T t) {
+        this.data = t;
+        initData();
+    }
+}

@@ -1,0 +1,13 @@
+package com.seven.movie.splash.di.component;
+
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.di.scope.ActivityScope;
+import com.seven.movie.splash.di.module.GuideModule;
+import com.seven.movie.splash.mvp.ui.activity.GuideActivity;
+import dagger.Component;
+
+@ActivityScope
+@Component(dependencies = {AppComponent.class}, modules = {GuideModule.class})
+public interface GuideComponent {
+    void inject(GuideActivity guideActivity);
+}

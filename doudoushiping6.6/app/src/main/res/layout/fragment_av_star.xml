@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <View android:background="@color/color_F5F7F8" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p019v4.widget.NestedScrollView android:id="@+id/channel_scrollView" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:orientation="horizontal" android:id="@+id/content_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="@dimen/dp_10" android:layout_marginRight="10dp">
+                    <ImageView android:id="@+id/main_label" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/main_label" android:layout_centerVertical="true"/>
+                    <TextView android:id="@+id/content_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_5" android:text="@string/txt_channel_popular_star" android:drawablePadding="@dimen/dp_10" android:layout_toRightOf="@+id/main_label" android:layout_centerVertical="true" style="@style/title2"/>
+                </RelativeLayout>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/channel_recommon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_5"/>
+                <com.zhouwei.mzbanner.MZBannerView android:id="@+id/banner_normal" android:layout_width="match_parent" android:layout_height="@dimen/dp_160" android:layout_marginTop="@dimen/dp_10" app:canLoop="true" app:indicatorAlign="1" app:middle_page_cover="false" app:open_mz_mode="false"/>
+                <LinearLayout android:orientation="vertical" android:id="@+id/channel_content" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <FrameLayout android:id="@+id/content_fragment_container" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </android.support.p019v4.widget.NestedScrollView>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

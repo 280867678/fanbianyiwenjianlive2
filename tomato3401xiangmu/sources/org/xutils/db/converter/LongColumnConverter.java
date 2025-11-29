@@ -1,0 +1,24 @@
+package org.xutils.db.converter;
+
+import android.database.Cursor;
+import org.xutils.db.sqlite.ColumnDbType;
+
+/* loaded from: classes4.dex */
+public class LongColumnConverter implements ColumnConverter<Long> {
+    public Object fieldValue2DbValue(Long l) {
+        return l;
+    }
+
+    @Override // org.xutils.db.converter.ColumnConverter
+    public Long getFieldValue(Cursor cursor, int i) {
+        if (cursor.isNull(i)) {
+            return null;
+        }
+        return Long.valueOf(cursor.getLong(i));
+    }
+
+    @Override // org.xutils.db.converter.ColumnConverter
+    public ColumnDbType getColumnDbType() {
+        return ColumnDbType.INTEGER;
+    }
+}

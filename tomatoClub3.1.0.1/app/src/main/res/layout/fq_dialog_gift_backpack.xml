@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_dialog_root" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/rl_tip_root" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_gift_view" android:background="@drawable/fq_gift_backpack_tag_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="-7dp" android:layout_toLeftOf="@+id/ll_backpack_view">
+            <TextView android:textSize="12sp" android:textColor="@color/fq_gift_tag_color_selector" android:id="@+id/tv_gift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_text_gift" android:drawableLeft="@drawable/fq_icon_gift_selector" android:drawablePadding="5dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_backpack_view" android:background="@drawable/fq_gift_backpack_tag_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="-7dp" android:layout_alignParentRight="true">
+            <TextView android:textSize="12sp" android:textColor="@color/fq_gift_tag_color_selector" android:id="@+id/tv_backpack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_backpack" android:drawableLeft="@drawable/fq_icon_bag_selector" android:drawablePadding="5dp"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_view_pager_bg" android:background="#f2000000" android:paddingTop="13dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.tomatolive.library.ui.view.widget.WrapContentHeightViewPager android:id="@+id/view_pager_backpack" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+            <TextView android:textSize="14sp" android:textColor="@color/fq_colorGray66" android:layout_gravity="center" android:id="@+id/tv_loading_view" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hint_text_dialog_loading_data"/>
+            <TextView android:textSize="12sp" android:textColor="@color/fq_text_white_color" android:layout_gravity="center" android:id="@+id/tv_empty_view" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_backpack_empty_tips" android:drawableTop="@drawable/fq_ic_empty_backpack" android:drawablePadding="12dp"/>
+            <com.tomatolive.library.ui.view.widget.WrapContentHeightViewPager android:id="@+id/view_pager_gift" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+        </FrameLayout>
+        <RelativeLayout android:id="@+id/rl_bottom_bg" android:paddingLeft="10dp" android:paddingTop="5dp" android:paddingRight="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@+id/dots_backpack" android:layout_width="match_parent" android:layout_height="10dp"/>
+                <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@+id/dots_gift" android:layout_width="match_parent" android:layout_height="10dp"/>
+            </FrameLayout>
+            <TextView android:textSize="14sp" android:textColor="@color/fq_colorWhite" android:gravity="center_vertical" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="14dp" android:drawableLeft="@drawable/fq_ic_placeholder_gold" android:drawableRight="@drawable/fq_ic_arrow_right" android:drawablePadding="7dp" android:layout_centerVertical="true"/>
+            <TextView android:enabled="false" android:textSize="14sp" android:textColor="@color/fq_colorWhite" android:gravity="center" android:id="@+id/tv_gift_send" android:background="@drawable/fq_btn_send_gift_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginRight="5dp" android:layout_marginBottom="5dp" android:minWidth="70dp" android:minHeight="30dp" android:text="@string/fq_text_send" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

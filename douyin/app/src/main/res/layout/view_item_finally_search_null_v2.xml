@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/rlNoContent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:layout_marginBottom="40dp" android:layout_centerInParent="true">
+            <ImageView android:id="@+id/iv_icon" android:visibility="gone" android:layout_width="100dp" android:layout_height="100dp" android:src="@drawable/icon_weipa"/>
+            <TextView android:textSize="14sp" android:textColor="@color/color_text_gray" android:gravity="center" android:id="@+id/tv_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="空空乳液"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_recommand_desc" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="15dp">
+        <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="热门推荐" android:layout_marginStart="15dp"/>
+    </RelativeLayout>
+</LinearLayout>

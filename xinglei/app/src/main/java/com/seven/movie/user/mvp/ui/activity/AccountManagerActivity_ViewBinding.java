@@ -1,0 +1,45 @@
+package com.seven.movie.user.mvp.ui.activity;
+
+import android.view.View;
+import androidx.annotation.CallSuper;
+import androidx.annotation.UiThread;
+import butterknife.Unbinder;
+import butterknife.internal.DebouncingOnClickListener;
+import butterknife.internal.Utils;
+import com.seven.movie.user.R;
+
+/* loaded from: classes6.dex */
+public class AccountManagerActivity_ViewBinding implements Unbinder {
+    private AccountManagerActivity target;
+    private View view7f0b02e4;
+
+    @UiThread
+    public AccountManagerActivity_ViewBinding(AccountManagerActivity accountManagerActivity) {
+        this(accountManagerActivity, accountManagerActivity.getWindow().getDecorView());
+    }
+
+    @UiThread
+    public AccountManagerActivity_ViewBinding(final AccountManagerActivity accountManagerActivity, View view) {
+        this.target = accountManagerActivity;
+        View findRequiredView = Utils.findRequiredView(view, R.id.ll_user_verification, "method 'onClick'");
+        this.view7f0b02e4 = findRequiredView;
+        findRequiredView.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerActivity_ViewBinding.1
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerActivity.onClick(view2);
+            }
+        });
+    }
+
+    @Override // butterknife.Unbinder
+    @CallSuper
+    public void unbind() {
+        if (this.target != null) {
+            this.target = null;
+            this.view7f0b02e4.setOnClickListener(null);
+            this.view7f0b02e4 = null;
+            return;
+        }
+        throw new IllegalStateException("Bindings already cleared.");
+    }
+}

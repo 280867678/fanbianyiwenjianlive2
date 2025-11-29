@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#f7c239" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_24">
+    <include layout="@layout/activity_my_share_save"/>
+    <include android:id="@+id/my_share" layout="@layout/layout_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true" android:overScrollMode="never" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/my_share">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/dp_50" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/lly_my_share_head_bg" android:background="@drawable/my_share_bg" android:paddingBottom="@dimen/dp_24" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintDimensionRatio="23">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/share_hint_bg" android:padding="@dimen/dp_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_80">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/dialog_button_ash" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <RelativeLayout android:background="@drawable/bg_tag" android:padding="@dimen/dp_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_30">
+                            <ImageView android:id="@+id/iv_my_share_qr" android:background="@color/white" android:layout_width="150dp" android:layout_height="150dp" android:layout_centerInParent="true"/>
+                        </RelativeLayout>
+                        <LinearLayout android:gravity="center" android:paddingTop="9dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/my_share_hint"/>
+                            <TextView android:textSize="@dimen/sp_18" android:textColor="@color/black" android:id="@+id/iv_my_share_hint" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_646464" android:id="@+id/tv_my_share_copy" android:background="@drawable/bg_tag" android:paddingLeft="@dimen/dp_8" android:paddingTop="@dimen/dp_4" android:paddingRight="@dimen/dp_8" android:paddingBottom="@dimen/dp_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="复制" android:layout_marginStart="@dimen/dp_20"/>
+                        </LinearLayout>
+                        <ImageView android:id="@+id/iv_my_share_btn" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="@dimen/dp_30" android:layout_marginRight="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_23" android:src="@drawable/my_share_btn" android:layout_marginStart="@dimen/dp_30" android:layout_marginEnd="@dimen/dp_30"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:background="#f7c239" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-70dp">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/lly_my_share_history" android:background="@drawable/share_bg" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:paddingBottom="@dimen/dp_20" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20">
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:background="@drawable/bg_tag" android:paddingLeft="@dimen/dp_10" android:paddingTop="@dimen/dp_5" android:paddingRight="@dimen/dp_10" android:paddingBottom="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_40"/>
+                </LinearLayout>
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_28" android:src="@drawable/share_hint_history" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

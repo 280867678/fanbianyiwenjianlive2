@@ -1,0 +1,9 @@
+package com.ss.android.download.api.config;
+
+import org.json.JSONObject;
+
+/* compiled from: DownloadTLogger.java */
+/* loaded from: classes6.dex */
+public interface j {
+    void a(int i, String str, String str2, JSONObject jSONObject);
+}

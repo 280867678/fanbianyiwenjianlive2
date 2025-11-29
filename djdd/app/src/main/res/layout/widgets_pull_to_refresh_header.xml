@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/head_contentLayout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16sp" android:textColor="@color/mine_list_item_title" android:id="@+id/head_tipsTextView" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pull_refresh" android:layout_centerInParent="true"/>
+        <ImageView android:id="@+id/head_arrowImageView" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginRight="10dp" android:src="@drawable/icon_pushtorefresh" android:layout_toLeftOf="@+id/head_tipsTextView" android:layout_centerVertical="true"/>
+        <ProgressBar android:id="@+id/pull_to_refresh_progress" android:visibility="gone" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginRight="10dp" android:indeterminate="true" android:layout_toLeftOf="@+id/head_tipsTextView" android:layout_centerVertical="true" style="?android:attr/progressBarStyleSmall"/>
+    </RelativeLayout>
+</LinearLayout>

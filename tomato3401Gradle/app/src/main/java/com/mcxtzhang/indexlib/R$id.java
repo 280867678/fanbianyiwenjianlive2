@@ -1,0 +1,108 @@
+package com.mcxtzhang.indexlib;
+
+/* loaded from: classes3.dex */
+public final class R$id {
+    public static final int action0 = 2131296300;
+    public static final int action_bar = 2131296301;
+    public static final int action_bar_activity_content = 2131296302;
+    public static final int action_bar_container = 2131296303;
+    public static final int action_bar_root = 2131296304;
+    public static final int action_bar_spinner = 2131296305;
+    public static final int action_bar_subtitle = 2131296306;
+    public static final int action_bar_title = 2131296307;
+    public static final int action_context_bar = 2131296309;
+    public static final int action_divider = 2131296310;
+    public static final int action_menu_divider = 2131296312;
+    public static final int action_menu_presenter = 2131296313;
+    public static final int action_mode_bar = 2131296314;
+    public static final int action_mode_bar_stub = 2131296315;
+    public static final int action_mode_close_button = 2131296316;
+    public static final int activity_chooser_view_content = 2131296319;
+    public static final int add = 2131296321;
+    public static final int alertTitle = 2131296326;
+    public static final int always = 2131296331;
+    public static final int beginning = 2131296384;
+    public static final int bottom = 2131296389;
+    public static final int buttonPanel = 2131296433;
+    public static final int cancel_action = 2131296453;
+    public static final int checkbox = 2131296492;
+    public static final int chronometer = 2131296502;
+    public static final int collapseActionView = 2131296573;
+    public static final int contentPanel = 2131296594;
+    public static final int custom = 2131296617;
+    public static final int customPanel = 2131296618;
+    public static final int decor_content_parent = 2131296628;
+    public static final int default_activity_button = 2131296630;
+    public static final int disableHome = 2131296648;
+    public static final int edit_query = 2131296684;
+    public static final int end = 2131296690;
+    public static final int end_padder = 2131296691;
+    public static final int expand_activities_button = 2131296771;
+    public static final int expanded_menu = 2131296772;
+    public static final int home = 2131296924;
+    public static final int homeAsUp = 2131296925;
+    public static final int icon = 2131296946;
+    public static final int ifRoom = 2131296955;
+    public static final int image = 2131296959;
+    public static final int info = 2131297093;
+    public static final int item_touch_helper_previous_elevation = 2131297098;
+    public static final int line1 = 2131297517;
+    public static final int line3 = 2131297519;
+    public static final int listMode = 2131297560;
+    public static final int list_item = 2131297563;
+    public static final int media_actions = 2131297844;
+    public static final int middle = 2131297852;
+    public static final int multiply = 2131297879;
+    public static final int never = 2131297894;
+    public static final int none = 2131297899;
+    public static final int normal = 2131297900;
+    public static final int parentPanel = 2131297929;
+    public static final int progress_circular = 2131297973;
+    public static final int progress_horizontal = 2131297974;
+    public static final int radio = 2131297984;
+    public static final int screen = 2131298385;
+    public static final int scrollIndicatorDown = 2131298387;
+    public static final int scrollIndicatorUp = 2131298388;
+    public static final int scrollView = 2131298389;
+    public static final int search_badge = 2131298392;
+    public static final int search_bar = 2131298393;
+    public static final int search_button = 2131298394;
+    public static final int search_close_btn = 2131298395;
+    public static final int search_edit_frame = 2131298396;
+    public static final int search_go_btn = 2131298397;
+    public static final int search_mag_icon = 2131298399;
+    public static final int search_plate = 2131298400;
+    public static final int search_src_text = 2131298402;
+    public static final int search_voice_btn = 2131298403;
+    public static final int select_dialog_listview = 2131298408;
+    public static final int shortcut = 2131298426;
+    public static final int showCustom = 2131298427;
+    public static final int showHome = 2131298428;
+    public static final int showTitle = 2131298429;
+    public static final int spacer = 2131298446;
+    public static final int split_action_bar = 2131298448;
+    public static final int src_atop = 2131298459;
+    public static final int src_in = 2131298460;
+    public static final int src_over = 2131298461;
+    public static final int status_bar_latest_event_content = 2131298473;
+    public static final int submenuarrow = 2131298481;
+    public static final int submit_area = 2131298482;
+    public static final int tabMode = 2131298508;
+    public static final int text = 2131298529;
+    public static final int text2 = 2131298531;
+    public static final int textSpacerNoButtons = 2131298532;
+    public static final int time = 2131298737;
+    public static final int title = 2131298741;
+    public static final int title_template = 2131298747;
+
+    /* renamed from: top  reason: collision with root package name */
+    public static final int f591top = 2131298754;
+    public static final int topPanel = 2131298755;
+    public static final int up = 2131299825;
+    public static final int useLogo = 2131299830;
+    public static final int withText = 2131299894;
+    public static final int wrap_content = 2131299896;
+
+    private R$id() {
+    }
+}

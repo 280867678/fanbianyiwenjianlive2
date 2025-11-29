@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_header" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header_with_search"/>
+    </LinearLayout>
+    <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@+id/page_subtitle" android:background="@color/header_subtitle_bg" android:layout_width="match_parent" android:layout_height="40dp" android:layout_below="@+id/page_header">
+        <View android:id="@+id/iv_bottom_line" android:background="@color/app_active_color" android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="5dp" android:layout_alignParentBottom="true"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/titleTabsLayout" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <android.support.v4.view.ViewPager android:layout_gravity="center" android:id="@+id/viewPager" android:persistentDrawingCache="animation" android:layout_width="wrap_content" android:layout_height="match_parent" android:flipInterval="30" android:layout_above="@+id/layout_controller" android:layout_below="@+id/page_subtitle"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_controller" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true"/>
+    <RelativeLayout android:id="@+id/ad_content" android:layout_width="match_parent" android:layout_height="100dp" android:layout_alignParentBottom="true"/>
+    <ImageView android:id="@+id/btn_close_ad" android:visibility="invisible" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginRight="5dp" android:layout_marginBottom="20dp" android:src="@drawable/ic_ad_banner_close" android:layout_alignRight="@+id/ad_content" android:layout_alignBottom="@+id/ad_content"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_place_holder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <FrameLayout android:id="@+id/video_ad_layout" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="100dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true">
+        <ImageView android:id="@+id/iv_ad_video" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_video_ad"/>
+        <TextView android:textSize="10sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/tv_ad_video" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10dp"/>
+    </FrameLayout>
+</RelativeLayout>

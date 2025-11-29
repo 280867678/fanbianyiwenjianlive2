@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="#fff" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="#fff" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="12sp" android:textColor="@color/black_333333" android:gravity="center" android:layout_gravity="center" android:id="@+id/weixin_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看微信" android:drawablePadding="5dp" android:drawableStart="@drawable/chat_look_weixin"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="12sp" android:textColor="@color/black_333333" android:gravity="center" android:layout_gravity="center" android:id="@+id/qq_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看QQ" android:drawablePadding="3dp" android:drawableStart="@drawable/chat_look_qq"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="12sp" android:textColor="@color/black_333333" android:gravity="center" android:layout_gravity="center" android:id="@+id/phone_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看手机" android:drawablePadding="5dp" android:drawableStart="@drawable/chat_look_phone"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

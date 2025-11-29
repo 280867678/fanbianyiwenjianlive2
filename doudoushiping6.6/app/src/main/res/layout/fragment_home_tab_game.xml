@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/dp_24" android:layout_alignParentTop="true"/>
+    <com.one.cucumber.widget.CommonTitleBar android:id="@+id/common_title_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/fake_status_bar" app:darkMode="true" app:showBackButton="false" app:showBottomDivider="false" app:titleText="@string/game"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_game_content" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/common_title_bar">
+        <com.one.cucumber.game.components.GameNoticeView android:id="@+id/game_notice_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/behavior_feature" app:srlEnableFooterFollowWhenLoadFinished="true">
+            <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" android:paddingStart="@dimen/dp_6" android:paddingEnd="@dimen/dp_6" app:spanCount="2"/>
+            <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+    <com.one.cucumber.game.components.GameBalanceView android:id="@+id/game_balance_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_100" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true"/>
+</RelativeLayout>

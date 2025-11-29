@@ -1,0 +1,41 @@
+package com.seven.movie.live.mvp.model;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.common.model.HBaseModel_MembersInjector;
+import dagger.internal.Factory;
+import javax.inject.Provider;
+
+/* loaded from: classes13.dex */
+public final class ChargePayModel_Factory implements Factory<ChargePayModel> {
+    private final Provider<Application> mApplicationProvider;
+    private final Provider<Gson> mGsonProvider;
+    private final Provider<IRepositoryManager> repositoryManagerProvider;
+
+    public ChargePayModel_Factory(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        this.repositoryManagerProvider = provider;
+        this.mGsonProvider = provider2;
+        this.mApplicationProvider = provider3;
+    }
+
+    @Override // javax.inject.Provider
+    public ChargePayModel get() {
+        return provideInstance(this.repositoryManagerProvider, this.mGsonProvider, this.mApplicationProvider);
+    }
+
+    public static ChargePayModel provideInstance(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        ChargePayModel chargePayModel = new ChargePayModel(provider.get());
+        HBaseModel_MembersInjector.injectMGson(chargePayModel, provider2.get());
+        HBaseModel_MembersInjector.injectMApplication(chargePayModel, provider3.get());
+        return chargePayModel;
+    }
+
+    public static ChargePayModel_Factory create(Provider<IRepositoryManager> provider, Provider<Gson> provider2, Provider<Application> provider3) {
+        return new ChargePayModel_Factory(provider, provider2, provider3);
+    }
+
+    public static ChargePayModel newChargePayModel(IRepositoryManager iRepositoryManager) {
+        return new ChargePayModel(iRepositoryManager);
+    }
+}

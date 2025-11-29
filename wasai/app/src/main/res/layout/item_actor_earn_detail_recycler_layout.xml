@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_marginBottom="10dp" android:layout_marginStart="18dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_text" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/company_earn"/>
+            <TextView android:textSize="12sp" android:textColor="@color/gray_919191" android:id="@+id/time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+        <TextView android:textSize="15sp" android:textColor="@color/blue_006bff" android:id="@+id/gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/gold" android:layout_centerVertical="true" android:layout_marginEnd="15dp" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <View style="@style/HorizontalDivideLine"/>
+</LinearLayout>

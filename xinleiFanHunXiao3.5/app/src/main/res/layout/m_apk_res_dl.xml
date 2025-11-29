@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="264dp" android:layout_height="wrap_content">
+    <com.flyco.roundview.RoundLinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:rv_backgroundColor="@color/white" app:rv_cornerRadius="8dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="120dp" android:src="@mipmap/pop_dl_bg"/>
+        <TextView android:textAppearance="@style/text_main_18_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="安装资源下载"/>
+        <TextView android:textAppearance="@style/text_99_12_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="首次安装需要下载必要资源"/>
+        <com.flyco.roundview.RoundTextView android:id="@+id/rtv_btn_start_download" android:visibility="gone" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginLeft="32dp" android:layout_marginTop="32dp" android:layout_marginRight="32dp" android:text="开始下载" style="@style/btn_pop_hl"/>
+        <TextView android:textAppearance="@style/text_33_13_regular" android:id="@+id/tv_download_tip" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="下载中，请稍后…"/>
+        <ProgressBar android:id="@+id/pb_progress" android:visibility="visible" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginLeft="16dp" android:layout_marginTop="12dp" android:layout_marginRight="16dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/progress_bar_bg_new" style="@android:style/Widget.ProgressBar.Horizontal"/>
+        <TextView android:textAppearance="@style/text_red_10_regular" android:id="@+id/tv_download_error" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="error"/>
+        <TextView android:textAppearance="@style/text_system1_12_regular" android:id="@+id/tv_go_website" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="前往官网 &gt;&gt;"/>
+    </com.flyco.roundview.RoundLinearLayout>
+</RelativeLayout>

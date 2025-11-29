@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.p022v7.widget.Toolbar android:theme="@style/ui_AppTheme" android:id="@+id/toolbar" android:background="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize">
+            <TextView android:textSize="17sp" android:textColor="#333333" android:id="@+id/tv_agentNickname" android:paddingRight="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/" android:singleLine="true"/>
+            <ImageView android:id="@+id/iv_online_status" android:background="@drawable/ui_shape_icon_offline" android:layout_width="6dp" android:layout_height="6dp"/>
+        </android.support.p022v7.widget.Toolbar>
+        <RelativeLayout android:id="@+id/rootView" android:layout_width="match_parent" android:layout_height="match_parent">
+            <p477jc.magicindicator.MagicIndicator android:id="@+id/tabs" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="48dp"/>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/tabs">
+                <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                <p477jc.imui.view.RoundDateTextView android:textSize="12sp" android:textColor="#666666" android:gravity="center" android:id="@+id/tv_orderTimeOut" android:paddingLeft="14.5dp" android:paddingRight="14.5dp" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" android:text="订单剩余时间: 00:00" android:layout_centerHorizontal="true" app:backgroundColor="#dddddd" app:cornerRadius="3dp"/>
+            </RelativeLayout>
+            <include android:visibility="gone" layout="@layout/jccore_error"/>
+        </RelativeLayout>
+    </LinearLayout>
+</android.support.design.widget.CoordinatorLayout>

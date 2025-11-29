@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rootView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="?attr/actionBarSize">
+        <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycler_view_list" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <include android:visibility="gone" layout="@layout/jccore_error"/>
+        <include android:visibility="gone" layout="@layout/jccore_empty"/>
+    </RelativeLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jccustomer_ToolbarThemeDefault"/>
+        <com.toad.jccustomer.view.FAQMaterialSearchView android:id="@+id/search_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </FrameLayout>
+</FrameLayout>

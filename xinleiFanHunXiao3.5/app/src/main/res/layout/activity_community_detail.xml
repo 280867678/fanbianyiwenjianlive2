@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.comment.view.VideoCommentView android:id="@+id/vcv_community_comment" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="45dp"/>
+    <View android:id="@+id/v_comment_reply_line" android:background="@color/underline" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_above="@+id/ll_comment_reply_input"/>
+    <LinearLayout android:id="@+id/ll_comment_reply_input" android:background="@color/white" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="8dp" android:layout_marginRight="12dp" android:layout_marginBottom="8dp">
+            <TextView android:textSize="12dp" android:textColor="@color/text_title" android:textColorHint="@color/text_66" android:gravity="center_vertical" android:id="@+id/tv_comment_reply_input" android:background="@drawable/comment_edit_bg" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="28dp" android:hint="@string/comment_guide_tip" android:singleLine="true" android:layout_weight="1"/>
+            <TextView android:textAppearance="@style/text_main_12_regular" android:gravity="center" android:id="@+id/tv_comment_reply_send" android:background="@drawable/btn_radius_them_select" android:layout_width="56dp" android:layout_height="28dp" android:layout_marginLeft="10dp" android:text="发送"/>
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/rl_community_player_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

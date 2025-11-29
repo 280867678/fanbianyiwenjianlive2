@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/content_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="@dimen/dp_14" android:layout_marginRight="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_14">
+        <ImageView android:id="@+id/main_label" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/main_label" android:layout_centerVertical="true"/>
+        <TextView android:id="@+id/content_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_5" android:text="@string/txt_channel_recommend_star" android:drawablePadding="@dimen/dp_10" android:layout_toRightOf="@+id/main_label" android:layout_centerVertical="true" style="@style/title2"/>
+        <TextView android:gravity="right" android:id="@+id/more_type" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="@string/more" android:layout_toLeftOf="@+id/more" android:layout_centerInParent="true" android:layout_centerVertical="true" style="@style/subtitle2"/>
+        <ImageView android:id="@+id/more" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginTop="2dp" android:src="@drawable/common_icon_more_right" android:scaleType="centerInside" android:layout_centerInParent="true" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:nestedScrollingEnabled="false"/>
+</LinearLayout>

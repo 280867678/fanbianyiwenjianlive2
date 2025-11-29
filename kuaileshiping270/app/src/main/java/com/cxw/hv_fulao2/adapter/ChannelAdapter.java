@@ -1,0 +1,36 @@
+package com.cxw.hv_fulao2.adapter;
+
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.RequestManager;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.viewholder.BaseViewHolder;
+import com.cxw.hv_fulao2.R$id;
+import com.cxw.hv_fulao2.R$layout;
+import com.cxw.hv_fulao2.bean.ActorEntity;
+import com.google.android.exoplayer2.util.C1728ow;
+import com.google.android.exoplayer2.util.C1907tw;
+
+/* loaded from: classes4.dex */
+public final class ChannelAdapter extends BaseQuickAdapter<ActorEntity.Actor, BaseViewHolder> {
+    public ChannelAdapter() {
+        this(0, 1, null);
+    }
+
+    public /* synthetic */ ChannelAdapter(int i, int i2, C1728ow owVar) {
+        this((i2 & 1) != 0 ? R$layout.fl2_item_channel_layout : i);
+    }
+
+    /* renamed from: OoooooO */
+    public void OooOO0O(BaseViewHolder baseViewHolder, ActorEntity.Actor actor) {
+        C1907tw.OooO0o0(baseViewHolder, "holder");
+        C1907tw.OooO0o0(actor, "item");
+        RequestManager with = Glide.with(OooOOo());
+        with.load("FuLao2https://images.hb-wyww.com" + actor.getActor_url()).into((ImageView) baseViewHolder.getView(R$id.thumb));
+        baseViewHolder.setText(R$id.title, actor.getActor_name());
+    }
+
+    public ChannelAdapter(int i) {
+        super(i, null, 2, null);
+    }
+}

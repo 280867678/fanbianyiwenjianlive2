@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rootView" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.opengl.GLSurfaceView android:id="@+id/glSurfaceView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="17dp" android:layout_marginRight="28dp">
+        <ImageView android:id="@+id/bdar_titlebar_camera" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/bdar_drawable_btn_camera_selector" android:scaleType="centerInside" android:layout_alignParentRight="true"/>
+        <CheckBox android:id="@+id/bdar_feceinfo_checkbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="100dp" android:scaleType="centerInside" android:text="人脸信息" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="20dp">
+        <include layout="@layout/loadcase"/>
+        <include layout="@layout/skin"/>
+        <include layout="@layout/casebridge"/>
+        <include layout="@layout/facefilter"/>
+        <include layout="@layout/makeup"/>
+        <include layout="@layout/lutfilter"/>
+        <include layout="@layout/record"/>
+    </FrameLayout>
+    <include layout="@layout/faceinfo"/>
+</FrameLayout>

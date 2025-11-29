@@ -1,0 +1,27 @@
+package com.mobsandgeeks.saripaar.annotation;
+
+import androidx.annotation.StringRes;
+import com.mobsandgeeks.saripaar.rule.NotEmptyRule;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target({ElementType.FIELD})
+@ValidateUsing(NotEmptyRule.class)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface NotEmpty {
+    String emptyText() default "";
+
+    @StringRes
+    int emptyTextResId() default -1;
+
+    String message() default "This field is required";
+
+    @StringRes
+    int messageResId() default -1;
+
+    int sequence() default -1;
+
+    boolean trim() default false;
+}

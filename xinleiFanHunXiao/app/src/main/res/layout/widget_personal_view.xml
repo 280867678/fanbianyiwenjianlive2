@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tv_person_title" android:paddingLeft="@dimen/public_pad_horizontal_12dp" android:paddingRight="@dimen/public_pad_horizontal_12dp" android:layout_width="match_parent" android:layout_height="@dimen/my_personal_height" android:text="@string/personal_center"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_list" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

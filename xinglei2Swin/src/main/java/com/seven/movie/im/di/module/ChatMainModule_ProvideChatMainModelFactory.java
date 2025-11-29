@@ -1,0 +1,33 @@
+package com.seven.movie.im.di.module;
+
+import com.seven.movie.im.mvp.contract.ChatMainContract$Model;
+import com.seven.movie.im.mvp.model.ChatMainModel;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+
+public final class ChatMainModule_ProvideChatMainModelFactory implements Factory<ChatMainContract$Model> {
+    private final Provider<ChatMainModel> modelProvider;
+    private final ChatMainModule module;
+
+    public ChatMainModule_ProvideChatMainModelFactory(ChatMainModule chatMainModule, Provider<ChatMainModel> provider) {
+        this.module = chatMainModule;
+        this.modelProvider = provider;
+    }
+
+    public ChatMainContract$Model get() {
+        return provideInstance(this.module, this.modelProvider);
+    }
+
+    public static ChatMainContract$Model provideInstance(ChatMainModule chatMainModule, Provider<ChatMainModel> provider) {
+        return proxyProvideChatMainModel(chatMainModule, (ChatMainModel) provider.get());
+    }
+
+    public static ChatMainModule_ProvideChatMainModelFactory create(ChatMainModule chatMainModule, Provider<ChatMainModel> provider) {
+        return new ChatMainModule_ProvideChatMainModelFactory(chatMainModule, provider);
+    }
+
+    public static ChatMainContract$Model proxyProvideChatMainModel(ChatMainModule chatMainModule, ChatMainModel chatMainModel) {
+        return (ChatMainContract$Model) Preconditions.checkNotNull(chatMainModule.provideChatMainModel(chatMainModel), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

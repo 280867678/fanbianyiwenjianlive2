@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/black_FA19181b" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="15sp" android:textColor="@drawable/selector_gift_title_text_color" android:gravity="center" android:id="@+id/gift_tv" android:layout_width="0dp" android:layout_height="36dp" android:text="@string/gift" android:layout_weight="1"/>
+        <TextView android:textSize="15sp" android:textColor="@drawable/selector_gift_title_text_color" android:gravity="center" android:id="@+id/red_tv" android:visibility="gone" android:layout_width="0dp" android:layout_height="36dp" android:text="@string/red_pack" android:layout_weight="1"/>
+    </LinearLayout>
+    <View android:background="@color/gray_474752" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="215dp">
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/red_rv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="-0.5dp"/>
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/gift_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="-0.5dp"/>
+    </FrameLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="50dp">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/indicator_ll" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_centerHorizontal="true"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_alignParentStart="true">
+            <TextView android:textSize="15sp" android:textColor="@color/white" android:id="@+id/gold_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/can_use_gold_des"/>
+            <TextView android:textSize="15sp" android:textColor="@color/yellow_ff9a28" android:id="@+id/charge_tv" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/charge_one_des" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_marginStart="15dp"/>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/progressbar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@android:style/Widget.ProgressBar.Small"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/reward_tv" android:background="@drawable/shape_reward_text_back" android:layout_width="75dp" android:layout_height="30dp" android:text="@string/reward" android:layout_centerVertical="true" android:layout_marginEnd="10dp" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+</LinearLayout>

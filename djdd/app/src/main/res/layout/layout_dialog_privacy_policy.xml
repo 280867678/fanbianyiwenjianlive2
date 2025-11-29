@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/bg_dialog_permission_shape" android:paddingTop="20dp" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="#444444" android:gravity="center_horizontal" android:id="@+id/tv_title" android:layout_width="150dp" android:layout_height="wrap_content" android:text="温馨提示" android:layout_centerHorizontal="true"/>
+    <TextView android:textSize="14sp" android:id="@+id/tv_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" android:layout_below="@+id/tv_title" android:layout_centerHorizontal="true"/>
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="20dp" android:layout_below="@+id/tv_content">
+        <TextView android:textSize="15sp" android:textColor="#666666" android:gravity="center" android:id="@+id/btn_negative" android:background="@drawable/btn_privacy_dialog_negative" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginRight="5dp" android:text="暂不同意" android:layout_weight="1"/>
+        <TextView android:textSize="15sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/btn_positive" android:background="@drawable/btn_privacy_dialog_positive" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:text="同意" android:layout_weight="1"/>
+    </LinearLayout>
+</RelativeLayout>

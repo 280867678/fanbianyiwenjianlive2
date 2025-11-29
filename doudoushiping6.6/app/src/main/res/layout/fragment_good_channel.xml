@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/cl_content" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_tips_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_90" android:src="@drawable/wonderful" android:scaleType="fitXY" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:id="@+id/tv_tips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginRight="@dimen/dp_90" app:layout_constraintBottom_toBottomOf="@+id/iv_tips_bg" app:layout_constraintTop_toTopOf="@+id/iv_tips_bg"/>
+    <ImageView android:id="@+id/iv_close" android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_20" android:layout_margin="@dimen/dp_5" android:src="@drawable/ad_close" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:background="@color/background" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/iv_tips_bg" app:srlAccentColor="@color/theme" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnablePreviewInEditMode="true" app:srlEnableScrollContentWhenLoaded="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_upload" android:background="@drawable/shape_30_theme" android:layout_width="@dimen/dimen_50" android:layout_height="@dimen/dimen_50" android:layout_marginBottom="@dimen/dp_53" android:layout_marginEnd="@dimen/dp_39" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:srcCompat="@drawable/bg_circle">
+        <ImageView android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:src="@drawable/upload_great"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/upload" style="@style/desc2"/>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

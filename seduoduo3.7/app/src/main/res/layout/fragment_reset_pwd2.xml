@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="100dp" android:layout_marginBottom="30dp" android:layout_centerHorizontal="true">
+        <TextView android:textSize="14sp" android:textColor="@color/fontcolor2" android:layout_width="290dp" android:layout_height="wrap_content" android:text="@string/pwd_shuoming2" style="@style/loginButtonStyle"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_below="@+id/login_guojika">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="47dp" android:layout_marginTop="15dp" android:src="@drawable/iocn_mima" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+        <EditText android:textSize="14sp" android:textColor="@color/fontcolor" android:id="@+id/reset_password" android:background="@color/transparent" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginLeft="15dp" android:layout_marginRight="30dp" android:hint="@string/login_input_password" android:cursorVisible="true" style="@style/EditTextStyle"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:background="@color/fontcolor" android:layout_width="300dp" android:layout_height="1px" android:layout_marginLeft="47dp" android:layout_below="@+id/lablogin_account"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="5dp" android:layout_below="@+id/labpwd22">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="47dp" android:layout_marginTop="15dp" android:src="@drawable/iocn_mima" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+        <EditText android:textSize="14sp" android:textColor="@color/fontcolor" android:id="@+id/reset_password_again" android:background="@color/transparent" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginLeft="15dp" android:hint="@string/login_hint_password_again" android:cursorVisible="true" android:inputType="textPassword" style="@style/EditTextStyle"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:background="@color/fontcolor" android:layout_width="300dp" android:layout_height="1px" android:layout_marginLeft="47dp" android:layout_below="@+id/lablogin_account"/>
+    <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="10dp" android:layout_centerHorizontal="true">
+        <TextView android:textSize="12sp" android:textColor="@color/fontcolor" android:layout_width="290dp" android:layout_height="56dp" android:text="@string/pwd_shuoming" style="@style/loginButtonStyle"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="25dp" android:layout_centerHorizontal="true">
+        <Button android:textSize="17sp" android:id="@+id/reset_btn" android:background="@drawable/dui_huan_submit_btn" android:layout_width="290dp" android:layout_height="46dp" android:text="@string/action_reset_pwd" style="@style/loginButtonStyle"/>
+    </LinearLayout>
+</LinearLayout>

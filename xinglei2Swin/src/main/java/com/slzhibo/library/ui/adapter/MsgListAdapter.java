@@ -1,0 +1,36 @@
+package com.slzhibo.library.ui.adapter;
+
+import android.content.Context;
+import android.widget.ImageView;
+import com.slzhibo.library.R;
+import com.slzhibo.library.model.db.MsgListEntity;
+import com.slzhibo.library.utils.DateUtils;
+import com.slzhibo.library.utils.GlideUtils;
+import com.slzhibo.library.utils.NumberUtils;
+import com.slzhibo.library.utils.StringUtils;
+import com.slzhibo.library.utils.adapter.BaseQuickAdapter;
+import com.slzhibo.library.utils.adapter.BaseViewHolder;
+
+public class MsgListAdapter extends BaseQuickAdapter<MsgListEntity, BaseViewHolder> {
+    public MsgListAdapter(int i) {
+        super(i);
+    }
+
+    protected void convert(BaseViewHolder baseViewHolder, MsgListEntity msgListEntity) {
+        msgListEntity = msgListEntity.getLastMsgDetailListEntity();
+        String str = "";
+        GlideUtils.loadAvatar(this.mContext, (ImageView) baseViewHolder.getView(R.id.iv_msg_list_avatar), msgListEntity == null ? str : msgListEntity.targetAvatar);
+        baseViewHolder = baseViewHolder.setText(R.id.tv_msg_list_name, StringUtils.formatStrLen(msgListEntity == null ? str : msgListEntity.targetName, 7)).setText(R.id.tv_msg_list_pre, StringUtils.formatStrLen(msgListEntity == null ? str : msgListEntity.msg, 15));
+        int i = R.id.tv_msg_list_date;
+        Context context = this.mContext;
+        if (msgListEntity != null) {
+            str = msgListEntity.time;
+        }
+        baseViewHolder.setText(i, DateUtils.getFriendlyTimeSpanByNow(context, NumberUtils.string2long(str)));
+    }
+
+    public void addMsg(MsgListEntity msgListEntity) {
+        this.mData.add(0, msgListEntity);
+        notifyItemInserted(0);
+    }
+}

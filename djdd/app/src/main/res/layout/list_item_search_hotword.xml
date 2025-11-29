@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="horizontal" android:padding="0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/list_item_layout_a" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+        <TextView android:textColor="@color/search_item_index" android:gravity="center" android:id="@+id/list_item_hotword_index_a" android:paddingRight="5dp" android:layout_width="35dp" android:layout_height="40dp" style="@style/MineListItemTitle"/>
+        <TextView android:gravity="center_vertical" android:id="@+id/list_item_hotword_a" android:layout_width="match_parent" android:layout_height="40dp" android:maxLength="8" style="@style/MineListItemTitle"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/list_item_layout_b" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+        <TextView android:textColor="@color/search_item_index" android:gravity="center" android:id="@+id/list_item_hotword_index_b" android:paddingRight="5dp" android:layout_width="35dp" android:layout_height="40dp" style="@style/MineListItemTitle"/>
+        <TextView android:gravity="center_vertical" android:id="@+id/list_item_hotword_b" android:paddingRight="5dp" android:layout_width="match_parent" android:layout_height="40dp" android:maxLength="8" style="@style/MineListItemTitle"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:background="#99000000" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_12_layer_background" android:layout_width="@dimen/dp_300" android:layout_height="@dimen/dp_209">
+        <TextView android:textColor="@color/dd_black_title" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:text="兑换失败" style="@style/qr_btn_unselect"/>
+        <TextView android:textColor="@color/dd_black_desc" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/dialog_two_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_24" android:layout_marginRight="@dimen/dp_24" style="@style/subtitle3"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_30">
+            <TextView android:id="@+id/dialog_two_cancel" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:text="@string/cancel" android:layout_marginStart="@dimen/dp_20" style="@style/DialogBtnNegative"/>
+            <TextView android:id="@+id/dialog_two_confim" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:text="@string/redemption" android:layout_marginStart="@dimen/dp_24" android:layout_marginEnd="@dimen/dp_20" style="@style/DialogBtnPositive"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

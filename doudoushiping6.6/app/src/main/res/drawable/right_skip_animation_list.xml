@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="true">
+    <item android:duration="200" android:drawable="@drawable/icon_ship_right1"/>
+    <item android:duration="100" android:drawable="@drawable/icon_ship_right3"/>
+    <item android:duration="100" android:drawable="@drawable/icon_ship_right4"/>
+    <item android:duration="200" android:drawable="@drawable/icon_ship_right5"/>
+</animation-list>

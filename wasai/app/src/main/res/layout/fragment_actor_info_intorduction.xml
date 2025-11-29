@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/close_tv" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="守护（4人）"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingLeft="14dp" android:paddingRight="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+        <com.wasai.apk.view.recycle.NoTouchRecycleView android:id="@+id/close_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:src="@drawable/arrow_black_new"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+        <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:id="@+id/gift_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="收到礼物（141个）" android:layout_weight="1"/>
+        <ImageView android:id="@+id/chat_gift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_goods"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/gift_ll" android:paddingLeft="14dp" android:paddingRight="14dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+        <com.wasai.apk.view.recycle.NoTouchRecycleView android:id="@+id/gift_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:src="@drawable/arrow_black_new"/>
+    </LinearLayout>
+</LinearLayout>

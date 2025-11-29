@@ -1,0 +1,28 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-v23\\values-v23.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-v23\\styles.xml",
+                    "from": {
+                        "startLines": "2,7,9,11,13,15,23,31,33,35,37,39,41",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "57,339,495,651,747,855,1485,2127,2275,2401,2537,2665,2799",
+                        "endLines": "6,8,10,12,14,22,30,32,34,36,38,40,43",
+                        "endColumns": "12,12,12,12,12,12,12,12,12,12,12,12,12",
+                        "endOffsets": "333,489,645,741,849,1479,2121,2269,2395,2531,2659,2793,2953"
+                    },
+                    "to": {
+                        "startLines": "2,7,9,11,13,15,23,31,33,35,37,39,41",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,332,486,640,734,840,1462,2096,2242,2366,2500,2626,2758",
+                        "endLines": "6,8,10,12,14,22,30,32,34,36,38,40,43",
+                        "endColumns": "12,12,12,12,12,12,12,12,12,12,12,12,12",
+                        "endOffsets": "327,481,635,729,835,1457,2091,2237,2361,2495,2621,2753,2910"
+                    }
+                }
+            ]
+        }
+    ]
+}

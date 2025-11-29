@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading" app:srlTextNothing="@string/footer_nothing"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/lltBottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_55" android:elevation="5dp">
+        <CheckBox android:textSize="16sp" android:textColor="@color/color_33" android:id="@+id/favor_all_t" android:background="?attr/selectableItemBackgroundBorderless" android:layout_width="wrap_content" android:layout_height="match_parent" android:button="@drawable/rb_select" android:text="全选" android:paddingStart="5dp" android:paddingEnd="10dp" android:layout_marginStart="5dp"/>
+        <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <TextView android:textSize="16sp" android:textColor="@color/color_F29B3B" android:gravity="center" android:id="@+id/favor_clear_t" android:background="?attr/selectableItemBackgroundBorderless" android:paddingLeft="16sp" android:paddingRight="16sp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="删除"/>
+    </LinearLayout>
+</LinearLayout>

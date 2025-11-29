@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/item_img_region"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:scaleType="centerCrop"
+        app:layout_constraintLeft_toLeftOf="0"
+        app:layout_constraintRight_toRightOf="0"
+        app:layout_constraintTop_toTopOf="0" />
+
+    <com.hex.wanshiwu.widgets.MarqueeTextView
+        android:id="@+id/item_title_region"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="marquee"
+        android:focusableInTouchMode="true"
+        android:gravity="center"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:singleLine="true"
+        android:textColor="@color/black_444444"
+        android:textSize="12sp"
+        app:layout_constraintLeft_toLeftOf="@+id/item_img_region"
+        app:layout_constraintRight_toRightOf="@+id/item_img_region"
+        app:layout_constraintTop_toBottomOf="@+id/item_img_region" />
+
+    <com.fanchen.imovie.view.TriangleLabelView
+        android:id="@+id/tlv_hot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        app:backgroundColor="@color/colorPrimary"
+        app:corner="2"
+        app:labelCenterPadding="0dp"
+        app:layout_constraintRight_toRightOf="@+id/item_img_region"
+        app:layout_constraintTop_toTopOf="@+id/item_img_region"
+        app:primaryTextColor="@color/white"
+        app:primaryTextSize="4sp" />
+</androidx.constraintlayout.widget.ConstraintLayout>

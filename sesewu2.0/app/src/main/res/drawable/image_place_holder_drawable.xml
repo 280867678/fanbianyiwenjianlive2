@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="1000dp" android:width="1000dp">
+        <shape>
+            <solid android:color="@color/self_color_BDBDBD"/>
+        </shape>
+    </item>
+    <item android:gravity="center" android:height="41dp" android:width="48dp">
+        <bitmap android:src="@drawable/img_place_holder"/>
+    </item>
+</layer-list>

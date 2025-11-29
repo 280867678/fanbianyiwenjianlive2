@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_marquee_view" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_notice_ic_horn"/>
+        <com.sunfusheng.marqueeview.MarqueeView android:layout_gravity="center" android:id="@+id/marquee_view" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginLeft="6dp" app:mvInterval="2000" app:mvSingleLine="true" app:mvTextColor="@color/white" app:mvTextSize="12sp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="16dp">
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <com.flyco.roundview.RoundLinearLayout android:orientation="horizontal" android:id="@+id/rl_recharge" android:layout_width="match_parent" android:layout_height="48dp" app:rv_cornerRadius="10dp" style="@style/gradient_game_btn_bg_1">
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/game_btn_charge"/>
+                <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textAppearance="@style/text_white_15_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值"/>
+                </LinearLayout>
+            </com.flyco.roundview.RoundLinearLayout>
+            <ImageView android:layout_gravity="bottom|right" android:id="@+id/iv_vip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/game_btn_vip"/>
+        </FrameLayout>
+        <com.flyco.roundview.RoundLinearLayout android:orientation="horizontal" android:id="@+id/rl_withdraw" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginLeft="8dp" android:layout_weight="1" app:rv_cornerRadius="10dp" style="@style/gradient_game_btn_bg_2">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/game_btn_withdraw"/>
+            <TextView android:textAppearance="@style/text_white_15_bold" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提现" android:layout_weight="1"/>
+        </com.flyco.roundview.RoundLinearLayout>
+        <com.flyco.roundview.RoundLinearLayout android:orientation="horizontal" android:id="@+id/rl_quota" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginLeft="8dp" android:layout_weight="1" app:rv_cornerRadius="10dp" style="@style/gradient_game_btn_bg_3">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/game_btn_switch"/>
+            <TextView android:textAppearance="@style/text_white_15_bold" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="游戏转换" android:layout_weight="1"/>
+        </com.flyco.roundview.RoundLinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/ll_gif_state_container" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_gif_state" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/home_cover_icon_play"/>
+</LinearLayout>

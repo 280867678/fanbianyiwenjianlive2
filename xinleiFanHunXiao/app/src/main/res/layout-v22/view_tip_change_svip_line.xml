@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.flyco.roundview.RoundLinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/black_transparent_70" android:paddingLeft="18dp" android:paddingTop="6dp" android:paddingRight="18dp" android:paddingBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="18dp" android:paddingVertical="6dp" app:rv_backgroundColor="@color/color_222" app:rv_cornerRadius="16dp" app:rv_strokeColor="@color/color_svip" app:rv_strokeWidth="1dp">
+    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@mipmap/player_prompt_svip"/>
+    <TextView android:textAppearance="@style/text_svip_15_regular" android:id="@+id/tvTipTopCommon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="SVIP高速线路切换成功"/>
+</com.flyco.roundview.RoundLinearLayout>

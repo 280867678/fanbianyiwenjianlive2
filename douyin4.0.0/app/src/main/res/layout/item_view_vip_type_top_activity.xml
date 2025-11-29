@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/viewRoot" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/ivCopy" android:layout_width="128dp" android:layout_height="64dp" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:id="@+id/tvContent" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="@+id/ivCopy" app:layout_constraintLeft_toLeftOf="@+id/ivCopy" app:layout_constraintRight_toRightOf="@+id/ivCopy" app:layout_constraintTop_toTopOf="@+id/ivCopy"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

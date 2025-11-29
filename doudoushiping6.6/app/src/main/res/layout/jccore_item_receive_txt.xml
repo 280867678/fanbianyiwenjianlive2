@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/jccore_aurora_msgitem_receive_style">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+        <p477jc.imui.view.RoundImageView android:id="@+id/aurora_iv_msgitem_avatar" android:contentDescription="@string/jccore_aurora_avatar_desc" style="@style/jccore_aurora_msgitem_receiver_avatar_style"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/layout_content" android:background="@drawable/jccore_aurora_receivetxt_bubble" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@+id/aurora_iv_msgitem_avatar">
+            <TextView android:id="@+id/aurora_tv_msgitem_receiver_display_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="6dp" style="@style/jccore_aurora_msgitem_receiver_display_name_style"/>
+            <TextView android:layout_gravity="start" android:id="@+id/aurora_tv_msgitem_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:lineSpacingExtra="5dp" style="@style/jccore_aurora_msgitem_msg_txt_style"/>
+        </LinearLayout>
+        <p477jc.imui.view.RoundTextView android:id="@+id/aurora_tv_msgitem_date" android:layout_marginLeft="11dp" android:minWidth="30dp" android:layout_toRightOf="@+id/aurora_iv_msgitem_avatar" android:layout_below="@+id/layout_content" style="@style/jccore_aurora_msgitem_date_style_custom"/>
+    </RelativeLayout>
+</LinearLayout>

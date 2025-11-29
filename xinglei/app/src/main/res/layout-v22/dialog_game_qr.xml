@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_layout" android:background="@mipmap/gamepro_popup_bg_code" android:layout_width="300dp" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+        <TextView android:textSize="@dimen/public_font_24sp" android:textColor="@color/dividends_big_number" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="16dp" android:layout_marginRight="20dp" android:singleLine="true" android:layout_marginHorizontal="20dp"/>
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/gamepro_popup_left_line"/>
+            <TextView android:textSize="@dimen/public_font_16sp" android:textColor="@color/public_color_fed4ff" android:id="@+id/tv_rate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7dp" android:layout_marginRight="7dp" android:text="@string/game_rate" android:layout_marginHorizontal="7dp"/>
+            <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/gamepro_popup_right_line"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/public_white" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36dp" android:text="邀请朋友扫码下载"/>
+        <RelativeLayout android:layout_gravity="center" android:background="@drawable/tv_game_qr_bg" android:layout_width="160dp" android:layout_height="160dp" android:layout_marginTop="8dp">
+            <ImageView android:id="@+id/iv_qr" android:layout_width="155dp" android:layout_height="155dp" android:src="@color/public_white" android:layout_centerInParent="true"/>
+            <com.seven.movie.commonres.loading.LoadingView android:id="@+id/loading" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/iv_promotion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-24dp" android:src="@mipmap/gamepro_popup_copy" android:layout_below="@+id/ll_layout" android:layout_centerHorizontal="true"/>
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_close" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginTop="24dp" android:src="@mipmap/common_pop_close" android:layout_below="@+id/iv_promotion" android:layout_centerHorizontal="true"/>
+</RelativeLayout>

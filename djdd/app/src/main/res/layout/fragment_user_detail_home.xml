@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.AppBarLayout android:id="@+id/app_bar_layout" android:background="#00ffffff" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+        <android.support.design.widget.CollapsingToolbarLayout android:id="@+id/collapsingToolbarLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" app:layout_scrollFlags="0x3">
+            <include layout="@layout/sub_fragment_user_header"/>
+            <LinearLayout android:layout_gravity="top" android:orientation="horizontal" android:id="@+id/layout_back" android:background="@drawable/song_detail_top_gradient" android:paddingTop="25dp" android:layout_width="match_parent" android:layout_height="60dp" app:layout_collapseMode="1">
+                <ImageView android:id="@+id/iv_back" android:paddingRight="40dp" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/back" android:scaleType="center" android:layout_weight="1"/>
+                <TextView android:textSize="@dimen/common_subheader_fontsize" android:textColor="@color/white_color" android:gravity="center" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_name" android:layout_weight="2"/>
+                <TextView android:textSize="15sp" android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_chat_user" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/str_btn_chat" android:layout_weight="1"/>
+            </LinearLayout>
+        </android.support.design.widget.CollapsingToolbarLayout>
+        <com.duoduo.ui.widgets.SkinCompatMagicIndicator android:id="@+id/magic_indicator" android:layout_width="match_parent" android:layout_height="40dp"/>
+    </android.support.design.widget.AppBarLayout>
+    <android.support.v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+</android.support.design.widget.CoordinatorLayout>

@@ -1,0 +1,23 @@
+package io.requery.android.database.sqlite;
+
+import io.requery.android.database.sqlite.SQLiteDatabase.CustomFunction;
+
+public final class SQLiteCustomFunction {
+    public final CustomFunction callback;
+    public final String name;
+    public final int numArgs;
+
+    public SQLiteCustomFunction(String str, int i, CustomFunction customFunction) {
+        if (str != null) {
+            this.name = str;
+            this.numArgs = i;
+            this.callback = customFunction;
+            return;
+        }
+        throw new IllegalArgumentException("name must not be null.");
+    }
+
+    private String dispatchCallback(String[] strArr) {
+        return this.callback.callback(strArr);
+    }
+}

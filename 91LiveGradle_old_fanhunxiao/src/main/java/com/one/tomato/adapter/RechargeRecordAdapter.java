@@ -1,0 +1,55 @@
+package com.one.tomato.adapter;
+
+import android.support.p005v7.widget.RecyclerView;
+import android.widget.ImageView;
+import android.widget.TextView;
+import com.chad.library.adapter.base.BaseViewHolder;
+import com.one.tomato.entity.RechargeRecord;
+import com.one.tomato.p083ui.recharge.RechargeRecordActivity;
+import com.one.tomato.thirdpart.recyclerview.BaseRecyclerViewAdapter;
+import com.one.tomato.utils.FormatUtil;
+import com.one.tomato.utils.ViewUtil;
+import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.totfq.liverr.R;
+import org.slf4j.Marker;
+
+public class RechargeRecordAdapter extends BaseRecyclerViewAdapter<RechargeRecord> {
+    private RechargeRecordActivity activity;
+    private RefreshLayout refreshLayout;
+
+    public RechargeRecordAdapter(RechargeRecordActivity rechargeRecordActivity, RecyclerView recyclerView, RefreshLayout refreshLayout2) {
+        super(rechargeRecordActivity, R.layout.item_recharge_record, recyclerView);
+        this.activity = rechargeRecordActivity;
+        this.refreshLayout = refreshLayout2;
+    }
+
+    /* access modifiers changed from: protected */
+    public void convert(BaseViewHolder baseViewHolder, RechargeRecord rechargeRecord) {
+        super.convert(baseViewHolder, (Object) rechargeRecord);
+        ImageView imageView = (ImageView) baseViewHolder.getView(R.id.iv_item_recharge_icon);
+        TextView textView = (TextView) baseViewHolder.getView(R.id.tv_item_recharge_count);
+        TextView textView2 = (TextView) baseViewHolder.getView(R.id.tv_item_unit);
+        ((TextView) baseViewHolder.getView(R.id.tv_item_title_name)).setText(rechargeRecord.getContent());
+        ((TextView) baseViewHolder.getView(R.id.tv_item_gift_date)).setText(rechargeRecord.getCreateTime());
+        textView.setText(FormatUtil.formatTomato2RMB(rechargeRecord.getAmount()));
+        textView.setTypeface(ViewUtil.getNumFontTypeface(this.mContext));
+        if (1 == rechargeRecord.getType()) {
+            textView2.setText("-");
+            imageView.setImageResource(R.drawable.recharge_cost);
+        } else if (2 == rechargeRecord.getType()) {
+            textView2.setText(Marker.ANY_NON_NULL_MARKER);
+            imageView.setImageResource(R.drawable.recharge_income);
+        }
+    }
+
+    @Override // com.one.tomato.thirdpart.recyclerview.BaseRecyclerViewAdapter
+    public void onEmptyRefresh(int i) {
+        setEmptyViewState(0, this.refreshLayout);
+        this.activity.refresh();
+    }
+
+    @Override // com.one.tomato.thirdpart.recyclerview.BaseRecyclerViewAdapter
+    public void onLoadMore() {
+        this.activity.loadMore();
+    }
+}

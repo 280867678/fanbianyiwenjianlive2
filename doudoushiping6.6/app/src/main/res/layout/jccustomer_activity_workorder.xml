@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@+id/layout_head" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jccustomer_ToolbarThemeDefault"/>
+            <p477jc.magicindicator.MagicIndicator android:id="@+id/tabs" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="48dp"/>
+        </LinearLayout>
+        <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/layout_head"/>
+    </RelativeLayout>
+</android.support.design.widget.CoordinatorLayout>

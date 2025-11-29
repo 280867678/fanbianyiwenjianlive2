@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/colorWindowBlackBgNew" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/lltTop" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.flyco.tablayout.SlidingTabLayout android:id="@+id/homeTabs" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_marginStart="@dimen/dp_8" app:layout_scrollFlags="0x5" style="@style/tab_home"/>
+        <ImageButton android:id="@+id/btnFunction" android:background="@drawable/common_bg_selector" android:layout_width="40dp" android:layout_height="match_parent" android:src="@drawable/icon_category"/>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.viewpager.widget.ViewPager android:id="@+id/mViewPager" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <include layout="@layout/view_win"/>
+        <com.limit.cache.p343ui.widget.DragBtnView android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_help_fragment_home" android:background="@drawable/icon_main_help" android:layout_width="@dimen/dp_45" android:layout_height="@dimen/dp_45" android:layout_marginTop="@dimen/dp_209" android:text="" android:layout_marginEnd="@dimen/dp_3" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+</LinearLayout>

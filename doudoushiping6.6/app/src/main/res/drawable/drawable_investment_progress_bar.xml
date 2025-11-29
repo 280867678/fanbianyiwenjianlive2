@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <solid android:color="@color/white"/>
+            <corners android:radius="@dimen/dp_50"/>
+        </shape>
+    </item>
+    <item android:id="@android:id/progress" android:left="@dimen/dp_3" android:top="@dimen/dp_3" android:right="@dimen/dp_3" android:bottom="@dimen/dp_3">
+        <scale android:scaleWidth="100%">
+            <shape>
+                <solid android:color="@color/dd_theme"/>
+                <corners android:radius="@dimen/dp_50"/>
+            </shape>
+        </scale>
+    </item>
+</layer-list>

@@ -1,0 +1,45 @@
+package com.google.android.exoplayer2.upstream;
+
+import android.content.Context;
+import com.google.android.exoplayer2.upstream.DataSource;
+import com.google.android.exoplayer2.upstream.DefaultHttpDataSource;
+
+/* loaded from: classes7.dex */
+public final class DefaultDataSourceFactory implements DataSource.Factory {
+    private final DataSource.Factory baseDataSourceFactory;
+    private final Context context;
+    private final TransferListener listener;
+
+    public DefaultDataSourceFactory(Context context) {
+        this(context, (String) null, (TransferListener) null);
+    }
+
+    public DefaultDataSourceFactory(Context context, String str) {
+        this(context, str, (TransferListener) null);
+    }
+
+    public DefaultDataSourceFactory(Context context, String str, TransferListener transferListener) {
+        this(context, transferListener, new DefaultHttpDataSource.Factory().setUserAgent(str));
+    }
+
+    public DefaultDataSourceFactory(Context context, DataSource.Factory factory) {
+        this(context, (TransferListener) null, factory);
+    }
+
+    public DefaultDataSourceFactory(Context context, TransferListener transferListener, DataSource.Factory factory) {
+        this.context = context.getApplicationContext();
+        this.listener = transferListener;
+        this.baseDataSourceFactory = factory;
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.DataSource.Factory
+    /* renamed from: createDataSource  reason: collision with other method in class */
+    public DefaultDataSource mo421createDataSource() {
+        DefaultDataSource defaultDataSource = new DefaultDataSource(this.context, this.baseDataSourceFactory.mo421createDataSource());
+        TransferListener transferListener = this.listener;
+        if (transferListener != null) {
+            defaultDataSource.addTransferListener(transferListener);
+        }
+        return defaultDataSource;
+    }
+}

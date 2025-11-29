@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_bar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="48dp">
+    <RelativeLayout android:id="@+id/rl_title_left" android:visibility="visible" android:layout_width="35dp" android:layout_height="35dp" android:layout_centerVertical="true" android:onClick="onClickLeft" android:layout_marginStart="8dp">
+        <ImageView android:id="@+id/iv_title_left" android:background="@mipmap/icon_back_black" android:padding="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:onClick="leftClick"/>
+    </RelativeLayout>
+    <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/black" android:ellipsize="end" android:id="@+id/tv_title_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxEms="5" android:singleLine="true" android:layout_centerHorizontal="true" android:layout_centerVertical="true"/>
+    <RelativeLayout android:id="@+id/rl_title_right" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginRight="8dp" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_right_image" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true">
+            <ImageView android:id="@+id/iv_title_right" android:padding="5dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:onClick="rightImageView"/>
+            <ImageView android:id="@+id/iv_title_right_two" android:padding="5dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:onClick="rightImageViewTwo"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_right_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true">
+            <TextView android:textSize="16sp" android:textColor="@color/black" android:id="@+id/tv_title_right" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:onClick="rightTextView"/>
+            <TextView android:textSize="16sp" android:textColor="@color/black" android:id="@+id/tv_title_right_two" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="10dp" android:layout_centerVertical="true" android:onClick="rightTextViewTwo"/>
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

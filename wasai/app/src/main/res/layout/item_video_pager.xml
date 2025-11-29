@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.pili.pldroid.player.widget.PLVideoTextureView android:layout_gravity="center" android:id="@+id/video_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ImageView android:id="@+id/cover_iv" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null"/>
+    <View android:id="@+id/click_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@+id/bottom_ll" android:paddingLeft="12dp" android:paddingTop="30dp" android:paddingRight="12dp" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/head_iv" android:background="@drawable/circle_white" android:padding="2dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/default_head_img"/>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="1dp" android:layout_toRightOf="@+id/head_iv" android:layout_alignTop="@+id/head_iv">
+                <TextView android:textSize="16sp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="200dp" android:text="名称" android:maxLines="1"/>
+                <TextView android:textSize="14sp" android:textColor="@color/white" android:id="@+id/online_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="在线" android:drawableLeft="@drawable/shape_free_indicator" android:drawablePadding="5dp"/>
+            </LinearLayout>
+            <TextView android:textSize="13sp" android:textColor="@color/white" android:id="@+id/age_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginBottom="1dp" android:text="18岁" android:layout_toRightOf="@+id/head_iv" android:layout_alignBottom="@+id/head_iv"/>
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="20dp" android:src="@drawable/video_slide_top" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/text_chat_btn" android:background="@drawable/corner6_solid_15black" android:paddingTop="8dp" android:paddingBottom="7dp" android:layout_width="60dp" android:layout_height="wrap_content" android:text="私信" android:drawableTop="@drawable/video_chat_text" android:drawablePadding="7dp"/>
+            <View android:layout_width="0dp" android:layout_height="1px" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/video_chat_btn" android:background="@drawable/corner6_solid_15black" android:paddingTop="8dp" android:paddingBottom="7dp" android:layout_width="60dp" android:layout_height="wrap_content" android:text="视频" android:drawableTop="@drawable/video_chat_video" android:drawablePadding="7dp"/>
+            <View android:layout_width="0dp" android:layout_height="1px" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/audio_chat_btn" android:background="@drawable/corner6_solid_15black" android:paddingTop="8dp" android:paddingBottom="7dp" android:layout_width="60dp" android:layout_height="wrap_content" android:text="语音" android:drawableTop="@drawable/video_chat_audio" android:drawablePadding="7dp"/>
+            <View android:layout_width="0dp" android:layout_height="1px" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/send_gift_btn" android:background="@drawable/corner6_solid_15black" android:paddingTop="8dp" android:paddingBottom="7dp" android:layout_width="60dp" android:layout_height="wrap_content" android:text="礼物" android:drawableTop="@drawable/video_chat_gift" android:drawablePadding="7dp"/>
+            <View android:layout_width="0dp" android:layout_height="1px" android:layout_weight="1"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/follow_tv" android:background="@drawable/corner6_solid_15black" android:paddingTop="8dp" android:paddingBottom="7dp" android:layout_width="60dp" android:layout_height="wrap_content" android:text="关注" android:drawableTop="@drawable/video_follow_actor_unselected" android:drawablePadding="7dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="center" android:id="@+id/lock_fl" android:background="@drawable/shape_lock_fl_back" android:layout_width="48dp" android:layout_height="48dp">
+        <ImageView android:layout_gravity="center" android:background="@drawable/shape_lock_iv_back" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/lock_white_big" android:scaleType="center" android:contentDescription="@null"/>
+    </FrameLayout>
+    <ImageView android:layout_gravity="center" android:id="@+id/pause_iv" android:background="@drawable/video_new" android:visibility="gone" android:layout_width="46dp" android:layout_height="46dp" android:contentDescription="@null"/>
+</FrameLayout>

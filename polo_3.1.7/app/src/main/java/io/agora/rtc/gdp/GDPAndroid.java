@@ -1,0 +1,366 @@
+package io.agora.rtc.gdp;
+
+import android.app.ActivityManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.opengl.GLES20;
+import android.os.BatteryManager;
+import android.os.Build;
+import android.support.v7.widget.ActivityChooserModel;
+import android.util.Log;
+import com.bumptech.glide.load.engine.executor.RuntimeCompat;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileFilter;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.List;
+
+/* loaded from: classes2.dex */
+public class GDPAndroid {
+    public static final FileFilter CPU_FILTER = new FileFilter() { // from class: io.agora.rtc.gdp.GDPAndroid.1
+        @Override // java.io.FileFilter
+        public boolean accept(File file) {
+            String name = file.getName();
+            if (!name.startsWith("cpu")) {
+                return false;
+            }
+            for (int i2 = 3; i2 < name.length(); i2++) {
+                if (!Character.isDigit(name.charAt(i2))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    };
+    public static final List<String> CPU_TEMP_FILE_PATHS = Arrays.asList("/sys/devices/system/cpu/cpu0/cpufreq/cpu_temp", "/sys/devices/system/cpu/cpu0/cpufreq/FakeShmoo_cpu_temp", "/sys/class/thermal/thermal_zone0/temp", "/sys/class/i2c-adapter/i2c-4/4-004c/temperature", "/sys/devices/platform/tegra-i2c.3/i2c-4/4-004c/temperature", "/sys/devices/platform/omap/omap_temp_sensor.0/temperature", "/sys/devices/platform/tegra_tmon/temp1_input", "/sys/kernel/debug/tegra_thermal/temp_tj", "/sys/devices/platform/s5p-tmu/temperature", "/sys/class/thermal/thermal_zone1/temp", "/sys/class/hwmon/hwmon0/device/temp1_input", "/sys/devices/virtual/thermal/thermal_zone1/temp", "/sys/devices/virtual/thermal/thermal_zone0/temp", "/sys/class/thermal/thermal_zone3/temp", "/sys/class/thermal/thermal_zone4/temp", "/sys/class/hwmon/hwmonX/temp1_input", "/sys/devices/platform/s5p-tmu/curr_temp");
+    public static final int DEVICEINFO_UNKNOWN = -1;
+    public static String TAG = "GDPAndroid";
+    public Context mAppContext = null;
+    public String mGpuVendor = "unkown";
+    public String mGpuRenderer = "unkown";
+
+    public static int extractValue(byte[] bArr, int i2) {
+        while (i2 < bArr.length && bArr[i2] != 10) {
+            if (Character.isDigit(bArr[i2])) {
+                int i3 = i2 + 1;
+                while (i3 < bArr.length && Character.isDigit(bArr[i3])) {
+                    i3++;
+                }
+                return Integer.parseInt(new String(bArr, 0, i2, i3 - i2));
+            }
+            i2++;
+        }
+        return -1;
+    }
+
+    private void gatherGlInfo() {
+        EglCore eglCore = new EglCore(null, 2);
+        OffscreenSurface offscreenSurface = new OffscreenSurface(eglCore, 1, 1);
+        offscreenSurface.makeCurrent();
+        this.mGpuVendor = GLES20.glGetString(7936);
+        this.mGpuRenderer = GLES20.glGetString(7937);
+        offscreenSurface.release();
+        eglCore.release();
+    }
+
+    private int getBatteryLevel() {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return ((BatteryManager) this.mAppContext.getSystemService("batterymanager")).getIntProperty(4);
+        }
+        Intent registerReceiver = new ContextWrapper(this.mAppContext).registerReceiver(null, new IntentFilter("android.intent.action.BATTERY_CHANGED"));
+        return (registerReceiver.getIntExtra("level", -1) * 100) / registerReceiver.getIntExtra("scale", -1);
+    }
+
+    public static int getCPUMaxFreqKHz() {
+        int i2 = -1;
+        int i3 = -1;
+        for (int i4 = 0; i4 < getNumberOfCPUCores(); i4++) {
+            try {
+                File file = new File("/sys/devices/system/cpu/cpu" + i4 + "/cpufreq/cpuinfo_max_freq");
+                if (file.exists() && file.canRead()) {
+                    byte[] bArr = new byte[128];
+                    FileInputStream fileInputStream = new FileInputStream(file);
+                    try {
+                        fileInputStream.read(bArr);
+                        int i5 = 0;
+                        while (Character.isDigit(bArr[i5]) && i5 < bArr.length) {
+                            i5++;
+                        }
+                        Integer valueOf = Integer.valueOf(Integer.parseInt(new String(bArr, 0, i5)));
+                        if (valueOf.intValue() > i3) {
+                            i3 = valueOf.intValue();
+                        }
+                    } catch (NumberFormatException unused) {
+                    } catch (Throwable th) {
+                        fileInputStream.close();
+                        throw th;
+                    }
+                    fileInputStream.close();
+                }
+            } catch (IOException unused2) {
+            }
+        }
+        if (i3 == -1) {
+            FileInputStream fileInputStream2 = new FileInputStream("/proc/cpuinfo");
+            i2 = parseFileForValue("cpu MHz", fileInputStream2) * 1000;
+            if (i2 <= i3) {
+                i2 = i3;
+            }
+            fileInputStream2.close();
+        } else {
+            i2 = i3;
+        }
+        String str = TAG;
+        Log.i(str, "max freq:" + i2);
+        return i2;
+    }
+
+    public static int getCoresFromCPUFileList() {
+        return new File(RuntimeCompat.CPU_LOCATION).listFiles(CPU_FILTER).length;
+    }
+
+    public static int getCoresFromFileInfo(String str) {
+        FileInputStream fileInputStream;
+        Throwable th;
+        try {
+            fileInputStream = new FileInputStream(str);
+        } catch (IOException unused) {
+            fileInputStream = null;
+        } catch (Throwable th2) {
+            th = th2;
+            fileInputStream = null;
+        }
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(fileInputStream));
+            String readLine = bufferedReader.readLine();
+            bufferedReader.close();
+            int coresFromFileString = getCoresFromFileString(readLine);
+            try {
+                fileInputStream.close();
+            } catch (IOException unused2) {
+            }
+            return coresFromFileString;
+        } catch (IOException unused3) {
+            if (fileInputStream != null) {
+                try {
+                    fileInputStream.close();
+                } catch (IOException unused4) {
+                }
+            }
+            return -1;
+        } catch (Throwable th3) {
+            th = th3;
+            if (fileInputStream != null) {
+                try {
+                    fileInputStream.close();
+                } catch (IOException unused5) {
+                }
+            }
+            throw th;
+        }
+    }
+
+    public static int getCoresFromFileString(String str) {
+        if (str == null || !str.matches("0-[\\d]+$")) {
+            return -1;
+        }
+        return Integer.valueOf(str.substring(2)).intValue() + 1;
+    }
+
+    public static int getNumberOfCPUCores() {
+        if (Build.VERSION.SDK_INT <= 10) {
+            return 1;
+        }
+        int i2 = -1;
+        try {
+            int coresFromFileInfo = getCoresFromFileInfo("/sys/devices/system/cpu/possible");
+            if (coresFromFileInfo == -1) {
+                coresFromFileInfo = getCoresFromFileInfo("/sys/devices/system/cpu/present");
+            }
+            i2 = coresFromFileInfo == -1 ? getCoresFromCPUFileList() : coresFromFileInfo;
+        } catch (NullPointerException | SecurityException unused) {
+        }
+        String str = TAG;
+        Log.i(str, "cores:" + i2);
+        return i2;
+    }
+
+    public static long getTotalMemory(Context context) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            ((ActivityManager) context.getSystemService(ActivityChooserModel.ATTRIBUTE_ACTIVITY)).getMemoryInfo(memoryInfo);
+            String str = TAG;
+            Log.i(str, "total mem:" + memoryInfo.totalMem);
+            return memoryInfo.totalMem;
+        }
+        long j = -1;
+        try {
+            FileInputStream fileInputStream = new FileInputStream("/proc/meminfo");
+            j = parseFileForValue("MemTotal", fileInputStream) * 1024;
+            fileInputStream.close();
+        } catch (IOException unused) {
+        }
+        String str2 = TAG;
+        Log.i(str2, "total mem:" + j);
+        return j;
+    }
+
+    private boolean isEGL14SupportedHere() {
+        return Build.VERSION.SDK_INT >= 21;
+    }
+
+    private boolean isTemperatureValid(double d2) {
+        return d2 >= -30.0d && d2 <= 250.0d;
+    }
+
+    public static int parseFileForValue(String str, FileInputStream fileInputStream) {
+        byte[] bArr = new byte[1024];
+        try {
+            int read = fileInputStream.read(bArr);
+            int i2 = 0;
+            while (i2 < read) {
+                if (bArr[i2] == 10 || i2 == 0) {
+                    if (bArr[i2] == 10) {
+                        i2++;
+                    }
+                    for (int i3 = i2; i3 < read; i3++) {
+                        int i4 = i3 - i2;
+                        if (bArr[i3] != str.charAt(i4)) {
+                            break;
+                        } else if (i4 == str.length() - 1) {
+                            return extractValue(bArr, i3);
+                        }
+                    }
+                    continue;
+                }
+                i2++;
+            }
+            return -1;
+        } catch (IOException | NumberFormatException unused) {
+            return -1;
+        }
+    }
+
+    private double readOneLine(File file) {
+        String str = "";
+        if (!file.exists()) {
+            return -100000.0d;
+        }
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream);
+            BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+            str = bufferedReader.readLine();
+            fileInputStream.close();
+            inputStreamReader.close();
+            bufferedReader.close();
+        } catch (IOException e2) {
+            e2.printStackTrace();
+        }
+        try {
+            return Double.parseDouble(str);
+        } catch (NumberFormatException unused) {
+            return -100000.0d;
+        }
+    }
+
+    public boolean checkBackground() {
+        ComponentName componentName;
+        ActivityManager activityManager = (ActivityManager) this.mAppContext.getSystemService(ActivityChooserModel.ATTRIBUTE_ACTIVITY);
+        if (Build.VERSION.SDK_INT > 21) {
+            List<ActivityManager.RunningAppProcessInfo> runningAppProcesses = activityManager.getRunningAppProcesses();
+            if (!runningAppProcesses.isEmpty()) {
+                for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo : runningAppProcesses) {
+                    if (runningAppProcessInfo.importance == 100) {
+                        return false;
+                    }
+                }
+            }
+        } else {
+            String packageName = this.mAppContext.getPackageName();
+            List<ActivityManager.RunningTaskInfo> runningTasks = activityManager.getRunningTasks(1);
+            if (!runningTasks.isEmpty() && (componentName = runningTasks.get(0).topActivity) != null) {
+                return !packageName.equals(componentName.getPackageName());
+            }
+        }
+        return true;
+    }
+
+    public int getBattery() {
+        return getBatteryLevel();
+    }
+
+    public int getCpuClock() {
+        return getCPUMaxFreqKHz();
+    }
+
+    public int getCpuCores() {
+        return getNumberOfCPUCores();
+    }
+
+    public int getCpuTemperature() {
+        double d2;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= CPU_TEMP_FILE_PATHS.size()) {
+                d2 = 0.0d;
+                break;
+            }
+            String str = CPU_TEMP_FILE_PATHS.get(i2);
+            Double valueOf = Double.valueOf(readOneLine(new File(str)));
+            if (isTemperatureValid(valueOf.doubleValue())) {
+                d2 = valueOf.doubleValue();
+                String str2 = TAG;
+                Log.i(str2, "getCpuTemperature valid path:" + str);
+                break;
+            } else if (isTemperatureValid(valueOf.doubleValue() / 1000.0d)) {
+                d2 = valueOf.doubleValue() / 1000.0d;
+                String str3 = TAG;
+                Log.i(str3, "getCpuTemperature valid path:" + str);
+                break;
+            } else {
+                i2++;
+            }
+        }
+        return (int) (d2 * 1000.0d);
+    }
+
+    public String getCpuVendor() {
+        return Build.HARDWARE;
+    }
+
+    public String getDeviceName() {
+        return Build.MODEL;
+    }
+
+    public String getGpuRenderer() {
+        return this.mGpuRenderer;
+    }
+
+    public String getGpuVendor() {
+        return this.mGpuVendor;
+    }
+
+    public int getOsVersion() {
+        return Build.VERSION.SDK_INT;
+    }
+
+    public int getRam() {
+        return (int) (getTotalMemory(this.mAppContext) / 1024);
+    }
+
+    public boolean initGDP(Context context) {
+        this.mAppContext = context;
+        if (!isEGL14SupportedHere()) {
+            return true;
+        }
+        gatherGlInfo();
+        return true;
+    }
+}

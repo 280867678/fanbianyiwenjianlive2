@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@android:color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/rl_his_search" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp" android:paddingStart="8dp">
+        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/history_search" android:layout_centerVertical="true"/>
+        <ImageView android:id="@+id/iv_del_key" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/delete" android:scaleType="center" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/tfl_history" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp" android:paddingStart="8dp">
+        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hot_search" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/tfl_hot" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp"/>
+</LinearLayout>

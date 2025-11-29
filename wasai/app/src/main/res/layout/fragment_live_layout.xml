@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="40dp"/>
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.scwang.smartrefresh.layout.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="40dp"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center_horizontal" android:layout_gravity="bottom|center_horizontal" android:id="@+id/live_tv" android:background="@drawable/corner_gradient_blue_pink" android:paddingLeft="25dp" android:paddingTop="8dp" android:paddingRight="25dp" android:paddingBottom="8dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="开启视频"/>
+</FrameLayout>

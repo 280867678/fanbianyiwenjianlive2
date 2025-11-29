@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/container" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/media_recycleview" android:visibility="gone" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <include android:id="@+id/empty_txt" layout="@layout/layout_boxing_empty_txt"/>
+    <ProgressBar android:layout_gravity="center" android:id="@+id/loading" android:layout_width="wrap_content" android:layout_height="match_parent" android:indeterminate="true" style="?android:attr/progressBarStyleLarge"/>
+    <FrameLayout android:id="@+id/multi_picker_layout" android:background="@color/boxing_white" android:layout_width="match_parent" android:layout_height="56dp">
+        <Button android:textAppearance="@style/Boxing.TextAppearance.App.Medium" android:textColor="@color/boxing_white" android:layout_gravity="center" android:id="@+id/choose_preview_btn" android:background="@drawable/selector_boxing_btn_solid" android:layout_width="60dp" android:layout_height="30dp" android:layout_marginLeft="@dimen/boxing_item_spacing" android:text="@string/boxing_preview"/>
+        <Button android:textAppearance="@style/Boxing.TextAppearance.App.Medium" android:textColor="@color/boxing_white" android:layout_gravity="center" android:id="@+id/choose_ok_btn" android:background="@drawable/selector_boxing_btn_solid" android:paddingLeft="@dimen/boxing_item_half_spacing" android:paddingRight="@dimen/boxing_item_half_spacing" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginRight="@dimen/boxing_item_spacing" android:minWidth="60dp" android:text="@string/boxing_ok"/>
+    </FrameLayout>
+</LinearLayout>

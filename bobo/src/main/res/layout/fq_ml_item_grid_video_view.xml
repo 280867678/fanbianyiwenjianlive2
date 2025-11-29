@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.slzhibo.library.ui.view.widget.RoundRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="133dp" app:rlClipBackground="true" app:rlRadius="@dimen/fq_ml_cover_round_corners">
+    <ImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@+id/ll_count_bg" android:background="@drawable/fq_ml_shape_black_radient_bg" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="35dp" android:layout_alignParentBottom="true">
+        <TextView android:textSize="12dp" android:textColor="@color/fq_colorWhite" android:gravity="bottom" android:id="@+id/tv_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:drawableLeft="@drawable/fq_ic_ml_play_w" android:drawablePadding="5dp"/>
+    </LinearLayout>
+</com.slzhibo.library.ui.view.widget.RoundRelativeLayout>

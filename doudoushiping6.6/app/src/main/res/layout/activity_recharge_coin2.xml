@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height"/>
+    <RelativeLayout android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" android:layout_below="@+id/fake_status_bar">
+        <ImageView android:id="@+id/back_img" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:layout_marginLeft="@dimen/dp_10" android:src="@drawable/icon_back" android:scaleType="center" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/function_wallet" android:layout_centerInParent="true" style="@style/tab_title"/>
+        <TextView android:id="@+id/tv_record" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_11" android:layout_marginRight="@dimen/dp_12" android:text="@string/txt_income_detail" android:layout_alignParentRight="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_title">
+        <android.support.p019v4.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:layout_width="match_parent" android:layout_height="match_parent">
+                <include layout="@layout/layout_recharge_user_info"/>
+                <View android:layout_width="match_parent" android:layout_height="@dimen/dp_10"/>
+                <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="1dp"/>
+                <RelativeLayout android:visibility="visible" android:layout_width="match_parent" android:layout_height="56dp">
+                    <com.flyco.tablayout.SlidingTabLayout android:id="@+id/st_tab" android:visibility="visible" android:layout_width="248dp" android:layout_height="54dp" app:tl_divider_width="16dp" app:tl_indicator_color="@color/theme" app:tl_indicator_width="16dp" app:tl_tab_space_equal="true" app:tl_textBold="1" app:tl_textSelectColor="@color/title" app:tl_textUnselectColor="@color/desc" app:tl_textsize="14sp"/>
+                    <View android:background="@color/line" android:visibility="visible" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+                </RelativeLayout>
+                <android.support.p019v4.widget.NestedScrollView android:id="@+id/scrollView" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:id="@+id/rl_recharge_channel" android:background="@drawable/pay_shape_dialog_white_payment_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <RelativeLayout android:id="@+id/rl_online_channel" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_recharge_channel" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                                <TextView android:gravity="center" android:id="@+id/tv_no_pay_style_des" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="60dp" android:layout_marginLeft="12dp" android:text="@string/pay_txt_no_pay_style" android:layout_centerVertical="true" style="@style/theme_title"/>
+                            </RelativeLayout>
+                            <RelativeLayout android:id="@+id/rl_game_channel" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_game_channel" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                                <TextView android:gravity="center" android:id="@+id/tv_game_no_pay_style_des" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="60dp" android:layout_marginLeft="12dp" android:text="@string/pay_txt_no_pay_style" android:layout_centerVertical="true" style="@style/theme_title"/>
+                            </RelativeLayout>
+                        </LinearLayout>
+                        <RelativeLayout android:id="@+id/rl_online_package" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_online_pay_list" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12"/>
+                            <TextView android:gravity="center" android:id="@+id/tv_online_package_failed" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:text="@string/payment_package_request_failed" style="@style/title2"/>
+                        </RelativeLayout>
+                        <RelativeLayout android:id="@+id/rl_agent_package" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_agent_pay_list" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12"/>
+                            <TextView android:id="@+id/tv_agency_package_failed" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:text="@string/payment_package_request_failed" style="@style/title2"/>
+                        </RelativeLayout>
+                        <RelativeLayout android:id="@+id/rl_game_online_package" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_game_online_package_list" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12"/>
+                            <TextView android:gravity="center" android:id="@+id/tv_game_online_package_failed" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:text="@string/payment_package_request_failed" style="@style/title2"/>
+                        </RelativeLayout>
+                        <RelativeLayout android:id="@+id/rl_game_agent_package" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_game_agent_pay_list" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12"/>
+                            <TextView android:id="@+id/tv_game_agency_package_failed" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:text="@string/payment_package_request_failed" style="@style/title2"/>
+                        </RelativeLayout>
+                        <include layout="@layout/layout_recharge_game_exchange"/>
+                        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="10dp"/>
+                        <include layout="@layout/layout_recharge_bottom"/>
+                    </LinearLayout>
+                </android.support.p019v4.widget.NestedScrollView>
+            </LinearLayout>
+        </android.support.p019v4.widget.NestedScrollView>
+        <RelativeLayout android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="66dp" android:layout_alignParentBottom="true">
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="1dp"/>
+            <TextView android:gravity="center" android:id="@+id/tv_payment" android:background="@drawable/shape_30_theme" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:text="@string/confirm_recharge" android:layout_centerVertical="true" style="@style/title2"/>
+            <TextView android:gravity="center" android:id="@+id/tv_confirm_exchange" android:background="@drawable/shape_30_theme" android:visibility="gone" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:text="立即兑换" android:layout_centerVertical="true" style="@style/title2"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

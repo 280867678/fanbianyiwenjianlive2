@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/black_333333" android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="@string/vivo_des" android:lineSpacingExtra="5dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/vivo_des_one" android:lineSpacingExtra="2dp"/>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:background="@drawable/shape_phone_text_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vivo_des_three" android:paddingStart="50dp" android:paddingEnd="50dp"/>
+            <ImageView android:background="@drawable/vivo_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:contentDescription="@null" android:layout_marginStart="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@drawable/vivo_two" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null" android:layout_marginStart="10dp"/>
+        <ImageView android:background="@drawable/vivo_three" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:background="@drawable/shape_phone_text_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vivo_des_four" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+            <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/vivo_four" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:contentDescription="@null"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/vivo_tiao_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="35dp">
+                    <ImageView android:background="@mipmap/ic_launcher" android:layout_width="30dp" android:layout_height="30dp" android:contentDescription="@null" android:layout_marginStart="15dp"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp">
+                        <TextView android:textSize="14sp" android:textColor="@color/red_fe2947" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name"/>
+                        <TextView android:textSize="10sp" android:textColor="@color/gray_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vivo_des_five"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <ImageView android:background="@drawable/vivo_five" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null"/>
+        <ImageView android:background="@drawable/vivo_six" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null" android:layout_marginStart="25dp"/>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:background="@drawable/shape_phone_text_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vivo_des_six" android:paddingStart="25dp" android:paddingEnd="25dp"/>
+            <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/vivo_seven" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:contentDescription="@null"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/vivo_tiao_two" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="35dp">
+                    <ImageView android:background="@mipmap/ic_launcher" android:layout_width="30dp" android:layout_height="30dp" android:contentDescription="@null" android:layout_marginStart="15dp"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/red_fe2947" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_marginStart="3dp"/>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/vivo_des_two"/>
+        <ImageView android:background="@drawable/vivo_eight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null"/>
+        <ImageView android:background="@drawable/vivo_nine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="40dp" android:contentDescription="@null"/>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="40dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:background="@drawable/shape_phone_text_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vivo_des_seven" android:paddingStart="25dp" android:paddingEnd="25dp"/>
+            <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/vivo_ten" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:contentDescription="@null"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/vivo_tiao_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="35dp">
+                    <ImageView android:background="@mipmap/ic_launcher" android:layout_width="30dp" android:layout_height="30dp" android:contentDescription="@null" android:layout_marginStart="15dp"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp">
+                        <TextView android:textSize="14sp" android:textColor="@color/red_fe2947" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

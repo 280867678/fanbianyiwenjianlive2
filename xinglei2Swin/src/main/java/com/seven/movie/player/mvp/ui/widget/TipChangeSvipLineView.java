@@ -1,0 +1,54 @@
+package com.seven.movie.player.mvp.ui.widget;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.FrameLayout;
+import com.seven.movie.player.R;
+import java.util.HashMap;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004B\u0019\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\u0002\u0010\u0007J\u0006\u0010\b\u001a\u00020\t¨\u0006\n"}, d2 = {"Lcom/seven/movie/player/mvp/ui/widget/TipChangeSvipLineView;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "attrs", "Landroid/util/AttributeSet;", "(Landroid/content/Context;Landroid/util/AttributeSet;)V", "initView", "", "module_player_hlwRelease"}, k = 1, mv = {1, 4, 0})
+public final class TipChangeSvipLineView extends FrameLayout {
+    private HashMap _$_findViewCache;
+
+    public void _$_clearFindViewByIdCache() {
+        HashMap hashMap = this._$_findViewCache;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+    }
+
+    public View _$_findCachedViewById(int i) {
+        if (this._$_findViewCache == null) {
+            this._$_findViewCache = new HashMap();
+        }
+        View view = (View) this._$_findViewCache.get(Integer.valueOf(i));
+        if (view != null) {
+            return view;
+        }
+        view = findViewById(i);
+        this._$_findViewCache.put(Integer.valueOf(i), view);
+        return view;
+    }
+
+    public TipChangeSvipLineView(@NotNull Context context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        super(context);
+        initView();
+    }
+
+    public TipChangeSvipLineView(@NotNull Context context, @Nullable AttributeSet attributeSet) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        super(context, attributeSet);
+        initView();
+    }
+
+    public final void initView() {
+        LayoutInflater.from(getContext()).inflate(R.layout.view_tip_change_svip_line, this, true);
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/titleView" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.lihang.ShadowLayout android:id="@+id/bannerContainer" android:paddingTop="10dp" android:paddingBottom="3dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_centerVertical="true" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" app:hl_cornerRadius="10dp" app:hl_dy="5dp" app:hl_shadowBackColor="#ffffffff" app:hl_shadowColor="#4d838383" app:hl_shadowLimit="8dp" app:layout_anchorGravity="0x30" app:layout_constraintDimensionRatio="W,199:374" app:layout_constraintTop_toTopOf="0">
+            <com.youth.banner.Banner android:id="@+id/banner" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" app:delay_time="4000"/>
+        </com.lihang.ShadowLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/llCenterOfChange" android:layout_width="match_parent" android:layout_height="55dp" android:paddingStart="19dp" android:paddingEnd="19dp">
+        <TextView android:textColor="@color/color_text_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兌換中心"/>
+        <TextView android:textColor="@color/color_text_gray" android:gravity="end" android:layout_width="0dp" android:layout_height="wrap_content" android:text="使用兌換碼兌換" android:layout_weight="1" android:layout_marginEnd="8dp"/>
+        <ImageView android:layout_width="7dp" android:layout_height="12dp" android:src="@drawable/icon_right_arrow"/>
+    </LinearLayout>
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="never" app:srlEnablePureScrollMode="true">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.niming.framework.widget.XRefreshLayout>
+</LinearLayout>

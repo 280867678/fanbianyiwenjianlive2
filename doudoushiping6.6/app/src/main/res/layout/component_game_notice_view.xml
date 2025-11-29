@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/dd_marquee_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_34">
+    <ImageView android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_20" android:src="@drawable/ic_laba" android:lines="1" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+    <TextView android:textColor="@color/remind" android:id="@+id/tv_notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:lines="1" android:layout_marginEnd="@dimen/dp_10" style="@style/desc2"/>
+</LinearLayout>

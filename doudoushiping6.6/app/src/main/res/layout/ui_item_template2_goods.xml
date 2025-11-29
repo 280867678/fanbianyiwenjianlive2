@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/layout_item" android:background="@drawable/ui_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="60dp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@+id/tv_money" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
+        <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/iv_logo" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="15dp" android:src="@drawable/ui_bg_pictureloading_small" android:scaleType="fitXY" app:jccore_riv_corner_radius="4dp"/>
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="/" android:singleLine="true"/>
+    </LinearLayout>
+    <TextView android:textSize="16sp" android:textColor="#ffffac48" android:id="@+id/tv_money" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="36dp" android:text="¥0.00" android:drawablePadding="5dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/ui_icon_enter_grey" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <View android:background="#ffefefef" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

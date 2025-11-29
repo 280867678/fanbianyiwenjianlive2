@@ -1,0 +1,57 @@
+package com.alipay.sdk.sys;
+
+import android.content.Context;
+import com.alipay.sdk.data.c;
+import com.ta.utdid2.device.UTDevice;
+import java.io.File;
+
+/* loaded from: classes2.dex */
+public class b {
+
+    /* renamed from: a */
+    private static b f397a;
+
+    /* renamed from: b */
+    private Context f398b;
+
+    private b() {
+    }
+
+    public static b a() {
+        if (f397a == null) {
+            f397a = new b();
+        }
+        return f397a;
+    }
+
+    public Context b() {
+        return this.f398b;
+    }
+
+    public void a(Context context) {
+        c.b();
+        this.f398b = context.getApplicationContext();
+    }
+
+    public c c() {
+        return c.b();
+    }
+
+    public static boolean d() {
+        for (String str : new String[]{"/system/app/Superuser.apk", "/sbin/su", "/system/bin/su", "/system/xbin/su", "/data/local/xbin/su", "/data/local/bin/su", "/system/sd/xbin/su", "/system/bin/failsafe/su", "/data/local/su", "/su/bin/su"}) {
+            if (new File(str).exists()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String e() {
+        try {
+            return UTDevice.getUtdid(this.f398b);
+        } catch (Throwable th) {
+            com.alipay.sdk.util.c.a(th);
+            return "getUtdidEx";
+        }
+    }
+}

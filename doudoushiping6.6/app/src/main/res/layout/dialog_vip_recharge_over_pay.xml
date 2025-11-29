@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/dialog_alert_bg" android:paddingTop="@dimen/dp_24" android:paddingBottom="@dimen/dp_24" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_36" android:minHeight="@dimen/dp_140" android:paddingStart="@dimen/dp_16" android:paddingEnd="@dimen/dp_16">
+        <TextView android:textSize="@dimen/textSize_18" android:textStyle="bold" android:textColor="@color/text_121212" android:gravity="center" android:id="@+id/tv_label1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_24" android:text="@string/warm_tips" android:lineSpacingMultiplier="1.2"/>
+        <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/text_121212" android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.2"/>
+        <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/text_121212" android:gravity="center" android:id="@+id/tv_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_14" android:lineSpacingMultiplier="1.2"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginTop="@dimen/dp_24">
+            <TextView android:id="@+id/btn_negative" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/change_recharge_channel" android:layout_weight="1" android:layout_marginEnd="@dimen/dp_5" style="@style/DialogBtnNegative"/>
+            <TextView android:id="@+id/btn_positive" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/pay_now" android:layout_weight="1" android:layout_marginStart="@dimen/dp_5" style="@style/DialogBtnPositive"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

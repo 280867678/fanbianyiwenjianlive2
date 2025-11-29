@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:id="@+id/ll_video_player_buffer" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ProgressBar android:layout_width="40dp" android:layout_height="40dp" android:indeterminateDrawable="@drawable/progressbar_style"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/rl_screen" android:background="@color/black" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:gravity="center" android:id="@+id/surface_container" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <RelativeLayout android:id="@+id/thumb" android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" android:layout_alignParentStart="true" android:layout_alignParentEnd="true"/>
+        <TextView android:textColor="@color/white" android:id="@+id/tv_three_speed" android:background="@color/black_40" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="80dp" android:text="@string/three_speed" android:layout_centerHorizontal="true" android:paddingStart="10dp" android:paddingEnd="10dp"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/layout_top" android:layout_width="match_parent" android:layout_height="48dp">
+            <ImageView android:id="@+id/back" android:padding="10dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/video_back"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp">
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_title" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="16sp" android:textColor="@color/white" android:id="@+id/tv_name" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:textSize="16sp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+                </LinearLayout>
+                <TextView android:textSize="12sp" android:textColor="@color/white_66" android:ellipsize="end" android:id="@+id/source" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:maxLines="1"/>
+            </LinearLayout>
+            <ImageView android:id="@+id/cross_all_screen" android:background="@mipmap/icon_cross_all_screen" android:padding="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp"/>
+            <ImageView android:id="@+id/video_screen" android:background="@mipmap/icon_video_screen" android:padding="10dp" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+            <ImageView android:id="@+id/share" android:background="@mipmap/icon_share" android:padding="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="45dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/lock_screen" android:visibility="gone" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/unlock" android:layout_centerVertical="true" android:layout_marginStart="45dp"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_bottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/play" android:background="@mipmap/icon_video_pause" android:padding="10dp" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="15dp"/>
+                <TextView android:textColor="@color/white" android:id="@+id/current" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp"/>
+                <SeekBar android:layout_gravity="center_vertical" android:id="@+id/progress" android:background="@null" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:maxHeight="4dp" android:max="100" android:progressDrawable="@drawable/video_seek_progress" android:minHeight="4dp" android:thumb="@drawable/video_seek_thumb" android:layout_weight="1"/>
+                <TextView android:textColor="@color/white" android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="15dp"/>
+                <ImageView android:id="@+id/iv_full_screen" android:padding="10dp" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:src="@mipmap/icon_video_allscreen" android:scaleType="center" android:layout_marginEnd="15dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_screen" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/play_full" android:padding="10dp" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="15dp"/>
+                <ImageView android:id="@+id/next_play" android:background="@mipmap/icon_play_next" android:padding="10dp" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="15dp"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                <TextView android:textColor="@color/white" android:id="@+id/play_source" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/play_source" android:layout_marginEnd="15dp"/>
+                <TextView android:textColor="@color/white" android:id="@+id/change_speed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/speed" android:layout_marginEnd="15dp"/>
+                <TextView android:textColor="@color/white" android:id="@+id/selection" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/selection" android:layout_marginEnd="15dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <moe.codeest.enviews.ENDownloadView android:id="@+id/loading" android:visibility="invisible" android:layout_width="28dp" android:layout_height="28dp" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_screen_error" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/error_back" android:padding="10dp" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginTop="10dp" android:src="@drawable/video_back" android:layout_marginStart="10dp"/>
+        <LinearLayout android:orientation="vertical" android:background="@color/black" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/error_tip"/>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_screen_error" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/error" android:paddingStart="23dp" android:paddingEnd="23dp"/>
+                <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/tv_screen_retry" android:background="@drawable/video_error_shape" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/retry" android:paddingStart="23dp" android:paddingEnd="23dp" android:layout_marginStart="10dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true">
+            <TextView android:textColor="@color/white" android:id="@+id/error_play_source" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/play_source" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+            <TextView android:textColor="@color/white" android:id="@+id/error_selection" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/selection" android:layout_marginEnd="15dp"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="15dp" android:paddingTop="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_icon" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginTop="2dp" android:src="@drawable/icon_permission_phone" android:layout_alignParentLeft="true" android:layout_alignParentTop="true"/>
+    <TextView android:textSize="15sp" android:textColor="#555555" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:text="存储权限" android:layout_toRightOf="@+id/iv_icon" android:layout_alignParentTop="true"/>
+    <TextView android:textSize="13sp" android:textColor="#888888" android:id="@+id/tv_purpose" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="存储权限" android:layout_below="@+id/tv_name" android:layout_alignLeft="@+id/tv_name"/>
+</RelativeLayout>

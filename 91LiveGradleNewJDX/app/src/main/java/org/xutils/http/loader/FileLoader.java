@@ -1,0 +1,327 @@
+package org.xutils.http.loader;
+
+import android.text.TextUtils;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+import java.util.Arrays;
+import java.util.Date;
+import org.xutils.cache.DiskCacheEntity;
+import org.xutils.cache.DiskCacheFile;
+import org.xutils.cache.LruDiskCache;
+import org.xutils.common.Callback;
+import org.xutils.common.util.IOUtil;
+import org.xutils.common.util.LogUtil;
+import org.xutils.common.util.ProcessLock;
+import org.xutils.ex.FileLockedException;
+import org.xutils.ex.HttpException;
+import org.xutils.http.RequestParams;
+import org.xutils.http.request.UriRequest;
+
+/* loaded from: classes.dex */
+public class FileLoader extends Loader<File> {
+    private long contentLength;
+    private DiskCacheFile diskCacheFile;
+    private boolean isAutoRename;
+    private boolean isAutoResume;
+    private String responseFileName;
+    private String saveFilePath;
+    private String tempSaveFilePath;
+
+    @Override // org.xutils.http.loader.Loader
+    public void save2Cache(UriRequest uriRequest) {
+    }
+
+    @Override // org.xutils.http.loader.Loader
+    public Loader<File> newInstance() {
+        return new FileLoader();
+    }
+
+    @Override // org.xutils.http.loader.Loader
+    public void setParams(RequestParams requestParams) {
+        if (requestParams != null) {
+            this.params = requestParams;
+            this.isAutoResume = requestParams.isAutoResume();
+            this.isAutoRename = requestParams.isAutoRename();
+        }
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // org.xutils.http.loader.Loader
+    public File load(InputStream inputStream) throws Throwable {
+        BufferedInputStream bufferedInputStream;
+        Throwable th;
+        FileOutputStream fileOutputStream;
+        FileInputStream fileInputStream;
+        Throwable th2;
+        BufferedOutputStream bufferedOutputStream = null;
+        try {
+            File file = new File(this.tempSaveFilePath);
+            if (file.isDirectory()) {
+                IOUtil.deleteFileOrDir(file);
+            }
+            if (!file.exists()) {
+                File parentFile = file.getParentFile();
+                if (!parentFile.exists() && !parentFile.mkdirs()) {
+                    throw new IOException("can not create dir: " + parentFile.getAbsolutePath());
+                }
+            }
+            long length = file.length();
+            if (this.isAutoResume && length > 0) {
+                long j = length - 512;
+                try {
+                    if (j > 0) {
+                        fileInputStream = new FileInputStream(file);
+                        try {
+                            if (Arrays.equals(IOUtil.readBytes(inputStream, 0L, 512), IOUtil.readBytes(fileInputStream, j, 512))) {
+                                this.contentLength -= 512;
+                                IOUtil.closeQuietly(fileInputStream);
+                            } else {
+                                IOUtil.closeQuietly(fileInputStream);
+                                IOUtil.deleteFileOrDir(file);
+                                throw new RuntimeException("need retry");
+                            }
+                        } catch (Throwable th3) {
+                            th2 = th3;
+                            IOUtil.closeQuietly(fileInputStream);
+                            throw th2;
+                        }
+                    } else {
+                        IOUtil.deleteFileOrDir(file);
+                        throw new RuntimeException("need retry");
+                    }
+                } catch (Throwable th4) {
+                    th2 = th4;
+                    fileInputStream = null;
+                }
+            }
+            if (this.isAutoResume) {
+                fileOutputStream = new FileOutputStream(file, true);
+            } else {
+                fileOutputStream = new FileOutputStream(file);
+                length = 0;
+            }
+            long j2 = this.contentLength + length;
+            bufferedInputStream = new BufferedInputStream(inputStream);
+            try {
+                BufferedOutputStream bufferedOutputStream2 = new BufferedOutputStream(fileOutputStream);
+                try {
+                    if (this.progressHandler != null) {
+                        bufferedOutputStream = bufferedOutputStream2;
+                        try {
+                            if (!this.progressHandler.updateProgress(j2, length, true)) {
+                                throw new Callback.CancelledException("download stopped!");
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            IOUtil.closeQuietly(bufferedInputStream);
+                            IOUtil.closeQuietly(bufferedOutputStream);
+                            throw th;
+                        }
+                    } else {
+                        bufferedOutputStream = bufferedOutputStream2;
+                    }
+                    byte[] bArr = new byte[4096];
+                    while (true) {
+                        int read = bufferedInputStream.read(bArr);
+                        if (read == -1) {
+                            bufferedOutputStream.flush();
+                            if (this.diskCacheFile != null) {
+                                file = this.diskCacheFile.commit();
+                            }
+                            if (this.progressHandler != null) {
+                                this.progressHandler.updateProgress(j2, length, true);
+                            }
+                            IOUtil.closeQuietly(bufferedInputStream);
+                            IOUtil.closeQuietly(bufferedOutputStream);
+                            return autoRename(file);
+                        } else if (file.getParentFile().exists()) {
+                            bufferedOutputStream.write(bArr, 0, read);
+                            length = read + length;
+                            if (this.progressHandler != null && !this.progressHandler.updateProgress(j2, length, false)) {
+                                bufferedOutputStream.flush();
+                                throw new Callback.CancelledException("download stopped!");
+                            }
+                        } else {
+                            file.getParentFile().mkdirs();
+                            throw new IOException("parent be deleted!");
+                        }
+                    }
+                } catch (Throwable th6) {
+                    th = th6;
+                    bufferedOutputStream = bufferedOutputStream2;
+                }
+            } catch (Throwable th7) {
+                th = th7;
+            }
+        } catch (Throwable th8) {
+            th = th8;
+            bufferedInputStream = null;
+        }
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // org.xutils.http.loader.Loader
+    public File load(UriRequest uriRequest) throws Throwable {
+        File file;
+        File file2;
+        ProcessLock processLock = null;
+        try {
+            try {
+                this.saveFilePath = this.params.getSaveFilePath();
+                this.diskCacheFile = null;
+                if (TextUtils.isEmpty(this.saveFilePath)) {
+                    if (this.progressHandler != null && !this.progressHandler.updateProgress(0L, 0L, false)) {
+                        throw new Callback.CancelledException("download stopped!");
+                    }
+                    initDiskCacheFile(uriRequest);
+                } else {
+                    this.tempSaveFilePath = this.saveFilePath + ".tmp";
+                }
+                if (this.progressHandler != null && !this.progressHandler.updateProgress(0L, 0L, false)) {
+                    throw new Callback.CancelledException("download stopped!");
+                }
+                processLock = ProcessLock.tryLock(this.saveFilePath + "_lock", true);
+            } catch (HttpException e) {
+                if (e.getCode() == 416) {
+                    if (this.diskCacheFile != null) {
+                        file2 = this.diskCacheFile.commit();
+                    } else {
+                        file2 = new File(this.tempSaveFilePath);
+                    }
+                    if (file2 == null || !file2.exists()) {
+                        IOUtil.deleteFileOrDir(file2);
+                        throw new IllegalStateException("cache file not found" + uriRequest.getCacheKey());
+                    }
+                    if (this.isAutoRename) {
+                        this.responseFileName = getResponseFileName(uriRequest);
+                    }
+                    file = autoRename(file2);
+                } else {
+                    throw e;
+                }
+            }
+            if (processLock == null || !processLock.isValid()) {
+                throw new FileLockedException("download exists: " + this.saveFilePath);
+            }
+            this.params = uriRequest.getParams();
+            long j = 0;
+            if (this.isAutoResume) {
+                File file3 = new File(this.tempSaveFilePath);
+                long length = file3.length();
+                if (length <= 512) {
+                    IOUtil.deleteFileOrDir(file3);
+                } else {
+                    j = length - 512;
+                }
+            }
+            RequestParams requestParams = this.params;
+            requestParams.setHeader("RANGE", "bytes=" + j + "-");
+            if (this.progressHandler != null && !this.progressHandler.updateProgress(0L, 0L, false)) {
+                throw new Callback.CancelledException("download stopped!");
+            }
+            uriRequest.sendRequest();
+            this.contentLength = uriRequest.getContentLength();
+            if (this.isAutoRename) {
+                this.responseFileName = getResponseFileName(uriRequest);
+            }
+            if (this.isAutoResume) {
+                this.isAutoResume = isSupportRange(uriRequest);
+            }
+            if (this.progressHandler != null && !this.progressHandler.updateProgress(0L, 0L, false)) {
+                throw new Callback.CancelledException("download stopped!");
+            }
+            if (this.diskCacheFile != null) {
+                DiskCacheEntity cacheEntity = this.diskCacheFile.getCacheEntity();
+                cacheEntity.setLastAccess(System.currentTimeMillis());
+                cacheEntity.setEtag(uriRequest.getETag());
+                cacheEntity.setExpires(uriRequest.getExpiration());
+                cacheEntity.setLastModify(new Date(uriRequest.getLastModified()));
+            }
+            file = load(uriRequest.getInputStream());
+            return file;
+        } finally {
+            IOUtil.closeQuietly((Closeable) null);
+            IOUtil.closeQuietly(this.diskCacheFile);
+        }
+    }
+
+    private void initDiskCacheFile(UriRequest uriRequest) throws Throwable {
+        DiskCacheEntity diskCacheEntity = new DiskCacheEntity();
+        diskCacheEntity.setKey(uriRequest.getCacheKey());
+        this.diskCacheFile = LruDiskCache.getDiskCache(this.params.getCacheDirName()).createDiskCacheFile(diskCacheEntity);
+        DiskCacheFile diskCacheFile = this.diskCacheFile;
+        if (diskCacheFile != null) {
+            this.saveFilePath = diskCacheFile.getAbsolutePath();
+            this.tempSaveFilePath = this.saveFilePath;
+            this.isAutoRename = false;
+            return;
+        }
+        throw new IOException("create cache file error:" + uriRequest.getCacheKey());
+    }
+
+    private File autoRename(File file) {
+        if (this.isAutoRename && file.exists() && !TextUtils.isEmpty(this.responseFileName)) {
+            File file2 = new File(file.getParent(), this.responseFileName);
+            while (file2.exists()) {
+                String parent = file.getParent();
+                file2 = new File(parent, System.currentTimeMillis() + this.responseFileName);
+            }
+            return file.renameTo(file2) ? file2 : file;
+        } else if (this.saveFilePath.equals(this.tempSaveFilePath)) {
+            return file;
+        } else {
+            File file3 = new File(this.saveFilePath);
+            return file.renameTo(file3) ? file3 : file;
+        }
+    }
+
+    private static String getResponseFileName(UriRequest uriRequest) {
+        int indexOf;
+        if (uriRequest == null) {
+            return null;
+        }
+        String responseHeader = uriRequest.getResponseHeader("Content-Disposition");
+        if (!TextUtils.isEmpty(responseHeader) && (indexOf = responseHeader.indexOf("filename=")) > 0) {
+            int i = indexOf + 9;
+            int indexOf2 = responseHeader.indexOf(";", i);
+            if (indexOf2 < 0) {
+                indexOf2 = responseHeader.length();
+            }
+            if (indexOf2 > i) {
+                try {
+                    String decode = URLDecoder.decode(responseHeader.substring(i, indexOf2), uriRequest.getParams().getCharset());
+                    return (!decode.startsWith("\"") || !decode.endsWith("\"")) ? decode : decode.substring(1, decode.length() - 1);
+                } catch (UnsupportedEncodingException e) {
+                    LogUtil.e(e.getMessage(), e);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean isSupportRange(UriRequest uriRequest) {
+        if (uriRequest == null) {
+            return false;
+        }
+        String responseHeader = uriRequest.getResponseHeader("Accept-Ranges");
+        if (responseHeader != null) {
+            return responseHeader.contains("bytes");
+        }
+        String responseHeader2 = uriRequest.getResponseHeader("Content-Range");
+        return responseHeader2 != null && responseHeader2.contains("bytes");
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // org.xutils.http.loader.Loader
+    public File loadFromCache(DiskCacheEntity diskCacheEntity) throws Throwable {
+        return LruDiskCache.getDiskCache(this.params.getCacheDirName()).getDiskCacheFile(diskCacheEntity.getKey());
+    }
+}

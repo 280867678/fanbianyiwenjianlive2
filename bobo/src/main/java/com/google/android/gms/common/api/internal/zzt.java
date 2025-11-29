@@ -1,0 +1,46 @@
+package com.google.android.gms.common.api.internal;
+
+import android.os.Bundle;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.Api;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.internal.zzbq;
+
+public final class zzt implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener {
+    public final Api<?> zzfin;
+    private final boolean zzfpg;
+    private zzu zzfph;
+
+    public zzt(Api<?> api, boolean z) {
+        this.zzfin = api;
+        this.zzfpg = z;
+    }
+
+    private final void zzahj() {
+        zzbq.checkNotNull(this.zzfph, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+    }
+
+    @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
+    public final void onConnected(@Nullable Bundle bundle) {
+        zzahj();
+        this.zzfph.onConnected(bundle);
+    }
+
+    @Override // com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+    public final void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
+        zzahj();
+        this.zzfph.zza(connectionResult, this.zzfin, this.zzfpg);
+    }
+
+    @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
+    public final void onConnectionSuspended(int i) {
+        zzahj();
+        this.zzfph.onConnectionSuspended(i);
+    }
+
+    public final void zza(zzu zzu) {
+        this.zzfph = zzu;
+    }
+}

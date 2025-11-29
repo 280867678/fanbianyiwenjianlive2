@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/cv_view_win" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:layout_marginBottom="@dimen/dp_12" android:foreground="?android:attr/selectableItemBackground" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dimen_15" android:layout_marginEnd="@dimen/dimen_15" app:cardBackgroundColor="@color/white" app:cardCornerRadius="@dimen/dp_5" app:cardElevation="@dimen/dp_1" app:cardUseCompatPadding="false">
+    <RelativeLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44">
+        <ImageView android:layout_width="@dimen/dp_68" android:layout_height="@dimen/dimen_44" android:src="@drawable/logo_win" android:scaleType="centerCrop"/>
+        <p478me.bakumon.library.view.BulletinView android:id="@+id/bulletin_view" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_50" app:bulletinEnterAnim="@anim/bulletin_item_enter" app:bulletinLeaveAnim="@anim/bulletin_item_leave"/>
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

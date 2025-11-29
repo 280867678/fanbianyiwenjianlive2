@@ -1,0 +1,108 @@
+package com.tomatolive.library.utils;
+
+import android.content.Context;
+import android.graphics.Point;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.DisplayMetrics;
+import android.view.Display;
+import android.view.WindowManager;
+import com.blankj.utilcode.util.C3639ar;
+import com.blankj.utilcode.util.C3702s;
+import com.sensorsdata.analytics.android.sdk.AopConstants;
+import com.sensorsdata.analytics.android.sdk.util.DateFormatUtils;
+import com.sensorsdata.analytics.android.sdk.util.SensorsDataUtils;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/* loaded from: classes5.dex */
+public class SASystemUtils {
+    public static String getLibVersion() {
+        return "3.2.2";
+    }
+
+    private SASystemUtils() {
+    }
+
+    public static String getAppVersionName(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (Exception unused) {
+            return null;
+        }
+    }
+
+    public static Map<String, Object> getDeviceInfo(Context context) {
+        int i;
+        int i2;
+        HashMap hashMap = new HashMap();
+        hashMap.put("platformType", "android");
+        hashMap.put("os", "android");
+        hashMap.put("osVersion", Build.VERSION.RELEASE == null ? "UNKNOWN" : Build.VERSION.RELEASE);
+        hashMap.put(LogConstants.MANUFACTURER, SensorsDataUtils.getManufacturer());
+        if (TextUtils.isEmpty(Build.MODEL)) {
+            hashMap.put("model", "UNKNOWN");
+        } else {
+            hashMap.put("model", Build.MODEL.trim());
+        }
+        try {
+            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+            int rotation = defaultDisplay.getRotation();
+            Point point = new Point();
+            if (Build.VERSION.SDK_INT >= 17) {
+                defaultDisplay.getRealSize(point);
+                i2 = point.x;
+                i = point.y;
+            } else if (Build.VERSION.SDK_INT >= 13) {
+                defaultDisplay.getSize(point);
+                i2 = point.x;
+                i = point.y;
+            } else {
+                int width = defaultDisplay.getWidth();
+                i = defaultDisplay.getHeight();
+                i2 = width;
+            }
+            hashMap.put("screenWidth", Integer.valueOf(SensorsDataUtils.getNaturalWidth(rotation, i2, i)));
+            hashMap.put("screenHeight", Integer.valueOf(SensorsDataUtils.getNaturalHeight(rotation, i2, i)));
+        } catch (Exception unused) {
+            if (context.getResources() != null) {
+                DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+                hashMap.put("screenWidth", Integer.valueOf(displayMetrics.widthPixels));
+                hashMap.put("screenHeight", Integer.valueOf(displayMetrics.heightPixels));
+            }
+        }
+        String carrier = SensorsDataUtils.getCarrier(context);
+        if (!TextUtils.isEmpty(carrier)) {
+            hashMap.put("carrier", carrier);
+        }
+        hashMap.put(LogConstants.DEVICE_ID, C3702s.m58243e());
+        return hashMap;
+    }
+
+    public static int isFirstDay() {
+        long d = C3639ar.m59096a().m59068d(AopConstants.IS_FIRST_DAY);
+        if (d < 0) {
+            C3639ar.m59096a().m59089a(AopConstants.IS_FIRST_DAY, System.currentTimeMillis());
+            return 1;
+        } else if (TextUtils.equals(DateFormatUtils.formatTime(d, "yyyy-MM-dd"), DateFormatUtils.formatTime(System.currentTimeMillis(), "yyyy-MM-dd"))) {
+            return 0;
+        } else {
+            C3639ar.m59096a().m59089a(AopConstants.IS_FIRST_DAY, System.currentTimeMillis());
+            return 1;
+        }
+    }
+
+    public static String duration(long j, long j2) {
+        long j3 = j2 - j;
+        try {
+            if (j3 < 0 || j3 > 86400000) {
+                return String.valueOf(0);
+            }
+            float f = ((float) j3) / 1000.0f;
+            return f < 0.0f ? String.valueOf(0) : String.format(Locale.CHINA, "%.3f", Float.valueOf(f));
+        } catch (Exception unused) {
+            return String.valueOf(0);
+        }
+    }
+}

@@ -1,0 +1,273 @@
+package okhttp3.internal.publicsuffix;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InterruptedIOException;
+import java.net.IDN;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import okhttp3.i0.c;
+import okhttp3.i0.j.f;
+import okio.e;
+import okio.k;
+import okio.o;
+
+/* loaded from: classes2.dex */
+public final class PublicSuffixDatabase {
+    public static final String e = "publicsuffixes.gz";
+    private static final byte i = 33;
+
+    /* renamed from: a  reason: collision with root package name */
+    private final AtomicBoolean f10506a = new AtomicBoolean(false);
+
+    /* renamed from: b  reason: collision with root package name */
+    private final CountDownLatch f10507b = new CountDownLatch(1);
+
+    /* renamed from: c  reason: collision with root package name */
+    private byte[] f10508c;
+
+    /* renamed from: d  reason: collision with root package name */
+    private byte[] f10509d;
+    private static final byte[] f = {42};
+    private static final String[] g = new String[0];
+    private static final String[] h = {"*"};
+    private static final PublicSuffixDatabase j = new PublicSuffixDatabase();
+
+    public static PublicSuffixDatabase a() {
+        return j;
+    }
+
+    private void b() throws IOException {
+        InputStream resourceAsStream = PublicSuffixDatabase.class.getResourceAsStream(e);
+        if (resourceAsStream != null) {
+            e a2 = o.a(new k(o.a(resourceAsStream)));
+            try {
+                byte[] bArr = new byte[a2.readInt()];
+                a2.readFully(bArr);
+                byte[] bArr2 = new byte[a2.readInt()];
+                a2.readFully(bArr2);
+                synchronized (this) {
+                    this.f10508c = bArr;
+                    this.f10509d = bArr2;
+                }
+                this.f10507b.countDown();
+            } finally {
+                c.a(a2);
+            }
+        }
+    }
+
+    private void c() {
+        boolean z = false;
+        while (true) {
+            try {
+                try {
+                    b();
+                    break;
+                } catch (InterruptedIOException unused) {
+                    Thread.interrupted();
+                    z = true;
+                } catch (IOException e2) {
+                    f.d().a(5, "Failed to read public suffix list", e2);
+                    if (z) {
+                        Thread.currentThread().interrupt();
+                        return;
+                    }
+                    return;
+                }
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public String a(String str) {
+        int i2;
+        int i3;
+        if (str != null) {
+            String[] split = IDN.toUnicode(str).split("\\.");
+            String[] a2 = a(split);
+            if (split.length == a2.length && a2[0].charAt(0) != '!') {
+                return null;
+            }
+            if (a2[0].charAt(0) == '!') {
+                i3 = split.length;
+                i2 = a2.length;
+            } else {
+                i3 = split.length;
+                i2 = a2.length + 1;
+            }
+            StringBuilder sb = new StringBuilder();
+            String[] split2 = str.split("\\.");
+            for (int i4 = i3 - i2; i4 < split2.length; i4++) {
+                sb.append(split2[i4]);
+                sb.append('.');
+            }
+            sb.deleteCharAt(sb.length() - 1);
+            return sb.toString();
+        }
+        throw new NullPointerException("domain == null");
+    }
+
+    private String[] a(String[] strArr) {
+        String str;
+        String str2;
+        String str3;
+        String[] strArr2;
+        String[] strArr3;
+        if (this.f10506a.get() || !this.f10506a.compareAndSet(false, true)) {
+            try {
+                this.f10507b.await();
+            } catch (InterruptedException unused) {
+                Thread.currentThread().interrupt();
+            }
+        } else {
+            c();
+        }
+        synchronized (this) {
+            if (this.f10508c == null) {
+                throw new IllegalStateException("Unable to load publicsuffixes.gz resource from the classpath.");
+            }
+        }
+        byte[][] bArr = new byte[strArr.length];
+        for (int i2 = 0; i2 < strArr.length; i2++) {
+            bArr[i2] = strArr[i2].getBytes(c.j);
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 >= bArr.length) {
+                str = null;
+                break;
+            }
+            str = a(this.f10508c, bArr, i3);
+            if (str != null) {
+                break;
+            }
+            i3++;
+        }
+        if (bArr.length > 1) {
+            byte[][] bArr2 = (byte[][]) bArr.clone();
+            for (int i4 = 0; i4 < bArr2.length - 1; i4++) {
+                bArr2[i4] = f;
+                str2 = a(this.f10508c, bArr2, i4);
+                if (str2 != null) {
+                    break;
+                }
+            }
+        }
+        str2 = null;
+        if (str2 != null) {
+            for (int i5 = 0; i5 < bArr.length - 1; i5++) {
+                str3 = a(this.f10509d, bArr, i5);
+                if (str3 != null) {
+                    break;
+                }
+            }
+        }
+        str3 = null;
+        if (str3 != null) {
+            return ("!" + str3).split("\\.");
+        } else if (str == null && str2 == null) {
+            return h;
+        } else {
+            if (str != null) {
+                strArr2 = str.split("\\.");
+            } else {
+                strArr2 = g;
+            }
+            if (str2 != null) {
+                strArr3 = str2.split("\\.");
+            } else {
+                strArr3 = g;
+            }
+            return strArr2.length > strArr3.length ? strArr2 : strArr3;
+        }
+    }
+
+    private static String a(byte[] bArr, byte[][] bArr2, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int length = bArr.length;
+        int i6 = 0;
+        while (i6 < length) {
+            int i7 = (i6 + length) / 2;
+            while (i7 > -1 && bArr[i7] != 10) {
+                i7--;
+            }
+            int i8 = i7 + 1;
+            int i9 = 1;
+            while (true) {
+                i3 = i8 + i9;
+                if (bArr[i3] == 10) {
+                    break;
+                }
+                i9++;
+            }
+            int i10 = i3 - i8;
+            int i11 = i2;
+            boolean z = false;
+            int i12 = 0;
+            int i13 = 0;
+            while (true) {
+                if (z) {
+                    z = false;
+                    i4 = 46;
+                } else {
+                    i4 = bArr2[i11][i12] & 255;
+                }
+                i5 = i4 - (bArr[i8 + i13] & 255);
+                if (i5 == 0) {
+                    i13++;
+                    i12++;
+                    if (i13 == i10) {
+                        break;
+                    } else if (bArr2[i11].length == i12) {
+                        if (i11 == bArr2.length - 1) {
+                            break;
+                        }
+                        i11++;
+                        z = true;
+                        i12 = -1;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (i5 >= 0) {
+                if (i5 <= 0) {
+                    int i14 = i10 - i13;
+                    int length2 = bArr2[i11].length - i12;
+                    while (true) {
+                        i11++;
+                        if (i11 >= bArr2.length) {
+                            break;
+                        }
+                        length2 += bArr2[i11].length;
+                    }
+                    if (length2 >= i14) {
+                        if (length2 <= i14) {
+                            return new String(bArr, i8, i10, c.j);
+                        }
+                    }
+                }
+                i6 = i3 + 1;
+            }
+            length = i8 - 1;
+        }
+        return null;
+    }
+
+    void a(byte[] bArr, byte[] bArr2) {
+        this.f10508c = bArr;
+        this.f10509d = bArr2;
+        this.f10506a.set(true);
+        this.f10507b.countDown();
+    }
+}

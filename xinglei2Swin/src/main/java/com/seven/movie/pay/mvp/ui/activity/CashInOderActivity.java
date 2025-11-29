@@ -1,0 +1,72 @@
+package com.seven.movie.pay.mvp.ui.activity;
+
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import butterknife.BindView;
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.utils.ArmsUtils;
+import com.jess.arms.utils.DeviceUtils;
+import com.seven.movie.common.base.HLWBasePageActivity;
+import com.seven.movie.common.data.ChannelInfoMgr;
+import com.seven.movie.commonres.R$mipmap;
+import com.seven.movie.commonres.loading.Gloading;
+import com.seven.movie.commonres.loading.LoadEntity;
+import com.seven.movie.commonsdk.core.RouterHub;
+import com.seven.movie.commonservice.user.service.FeedBackServiceBizService;
+import com.seven.movie.commonservice.utils.ARouterUtils;
+import com.seven.movie.pay.R;
+import com.seven.movie.pay.di.component.DaggerCashInOderComponent;
+import com.seven.movie.pay.mvp.contract.CashInOderContract.View;
+import com.seven.movie.pay.mvp.presenter.CashInOderPresenter;
+
+public class CashInOderActivity extends HLWBasePageActivity<CashInOderPresenter> implements View {
+    public static String TOTALDRAW = "totalDraw";
+    String customLink = "";
+    private FeedBackServiceBizService feedBackServiceBizService;
+    @BindView(2131428162)
+    TextView tvInfo;
+
+    public void setupActivityComponent(@NonNull AppComponent appComponent) {
+        DaggerCashInOderComponent.builder().appComponent(appComponent).view(this).build().inject(this);
+    }
+
+    protected int getLayoutId() {
+        return R.layout.activity_cash_in_oder;
+    }
+
+    protected void initTitleBarView() {
+        this.mTitleBarView.hasBackAndTitleAndRTxt(ArmsUtils.getString(this, R.string.cash_record), ChannelInfoMgr.getChannelInfo().isShowDedicatedService() ? "专属客服" : "客服");
+        this.mTitleBarView.chooseWhiteTheme();
+        Drawable drawable = ContextCompat.getDrawable(getBaseContext(), R$mipmap.rchg_nav_service);
+        int dpToPixel = (int) DeviceUtils.dpToPixel(getBaseContext(), 14.0f);
+        drawable.setBounds(0, 0, dpToPixel, dpToPixel);
+        this.mTitleBarView.setRightTxtDrawable(drawable);
+    }
+
+    protected void onRightTitleClick() {
+        super.onRightTitleClick();
+        this.feedBackServiceBizService.validateWorkOrder(5, "提现", true, 0, "", "", 0, "");
+    }
+
+    protected void initWidget() {
+        super.initWidget();
+        this.feedBackServiceBizService = (FeedBackServiceBizService) ARouterUtils.convertServiceForUri(RouterHub.USER_FEEDBACK_SERVICE_MODEL_SERVICEIMPL);
+    }
+
+    protected void initLoadingStatusViewIfNeed() {
+        if (this.mGloadingHolder == null) {
+            this.mGloadingHolder = Gloading.getDefault().wrap(this.ptrRecyclerView).withRetry(new CashInOderActivity$1(this));
+            this.mGloadingHolder.withData(new LoadEntity("近10天无提现记录"));
+        }
+    }
+
+    public boolean onKeyUp(int i, KeyEvent keyEvent) {
+        if (i == 4) {
+            onBackPressed();
+        }
+        return super.onKeyUp(i, keyEvent);
+    }
+}

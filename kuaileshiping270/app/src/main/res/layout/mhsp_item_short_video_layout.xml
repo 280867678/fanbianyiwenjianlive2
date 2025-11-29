@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="280dp">
+    <ImageView android:id="@+id/thumb" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <TextView android:textSize="14sp" android:textColor="#fff" android:gravity="center" android:layout_gravity="bottom" android:id="@+id/title" android:background="#40333333" android:padding="2dp" android:layout_width="match_parent" android:layout_height="40dp"/>
+</FrameLayout>

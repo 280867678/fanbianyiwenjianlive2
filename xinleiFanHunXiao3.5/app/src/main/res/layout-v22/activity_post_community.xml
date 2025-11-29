@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="54dp">
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="类型"/>
+                <CheckedTextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:button="@null" android:text="一般" android:drawableLeft="@drawable/tv_upload_check_bg" android:drawablePadding="4dp"/>
+                <CheckedTextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_apply_movie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32dp" android:button="@null" android:text="求片" android:drawableLeft="@drawable/tv_upload_check_bg" android:drawablePadding="4dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/white" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="0.5dp">
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="内容"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:id="@+id/tv_post_community_input_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="（0/1000字）"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@color/white" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="136dp">
+                <EditText android:textAppearance="@style/text_main_14_regular" android:textColorHint="@color/color_ccc" android:gravity="top" android:id="@+id/et_post_community_input" android:background="@color/color_bg" android:padding="12dp" android:layout_width="match_parent" android:layout_height="120dp" android:hint="多说点话跟大家一起分享吧～（必填）" android:maxLength="1000"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_reward" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="72dp" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="求片赏金"/>
+                <com.flyco.roundview.RoundFrameLayout android:layout_gravity="center" android:layout_width="104dp" android:layout_height="40dp" android:layout_marginLeft="8dp" app:rv_backgroundColor="@color/color_bg" app:rv_cornerRadius="4dp" app:rv_strokeColor="@color/color_dd" app:rv_strokeWidth="0.5dp">
+                    <EditText android:textAppearance="@style/text_main_14_regular" android:textColorHint="@color/color_666" android:layout_gravity="center" android:id="@+id/edit_money" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:hint="请输入2-6" android:singleLine="true" android:inputType="number" android:layout_marginHorizontal="12dp"/>
+                </com.flyco.roundview.RoundFrameLayout>
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="(元)"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@+id/ll_movie_time" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="12dp">
+                    <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="求片时限"/>
+                    <CheckedTextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_one_day" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:button="@null" android:text="1天" android:drawableLeft="@drawable/tv_upload_check_bg" android:drawablePadding="4dp"/>
+                    <CheckedTextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_three_day" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32dp" android:button="@null" android:text="3天" android:drawableLeft="@drawable/tv_upload_check_bg" android:drawablePadding="4dp"/>
+                    <CheckedTextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_seven_day" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32dp" android:button="@null" android:text="7天" android:drawableLeft="@drawable/tv_upload_check_bg" android:drawablePadding="4dp"/>
+                </LinearLayout>
+                <TextView android:textAppearance="@style/text_system1_12_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:layout_marginBottom="16dp" android:text="@string/community_apply_movie_time_tips" android:layout_marginHorizontal="16dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/white" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="上传附件"/>
+            </LinearLayout>
+            <com.seven.movie.commonres.widget.SelectPicOrVideoView android:id="@+id/sv_select" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_tags" android:background="@color/white" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp">
+                <TextView android:textAppearance="@style/text_main_16_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="已选标签"/>
+                <TextView android:textAppearance="@style/text_66_14_regular" android:id="@+id/et_post_community_tag_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="0/3"/>
+            </LinearLayout>
+            <com.seven.movie.commonres.widget.flowlayout.TagFlowLayout android:id="@+id/tfl_post_community_tag" android:background="@color/white" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="100dp">
+                <CheckBox android:gravity="center" android:layout_gravity="center" android:id="@+id/cb_post_community_protocol" android:layout_width="20dp" android:layout_height="20dp" android:checked="false" android:button="@drawable/comm_check_box_red"/>
+                <TextView android:textAppearance="@style/text_main_13_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="我已阅读并同意"/>
+                <TextView android:textAppearance="@style/text_red_13_regular" android:id="@+id/tv_post_community_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="《发帖须知》"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="30dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

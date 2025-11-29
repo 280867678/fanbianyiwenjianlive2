@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tomatolive.library.ui.view.widget.SquareImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/fq_ic_placeholder"/>
+        <TextView android:textSize="11sp" android:textColor="@color/fq_colorWhite" android:gravity="center" android:id="@+id/tv_pay" android:background="@drawable/fq_shape_pay_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minWidth="42dp" android:minHeight="20dp" android:text="@string/fq_live_pay" android:layout_alignParentRight="true"/>
+        <LinearLayout android:gravity="bottom" android:orientation="vertical" android:background="@drawable/fq_bottom_transparent" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:paddingBottom="2dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <TextView android:textSize="14sp" android:textColor="@color/fq_colorWhite" android:ellipsize="end" android:gravity="left" android:id="@+id/tv_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4">
+                <TextView android:textSize="14sp" android:textColor="@color/fq_colorWhite" android:ellipsize="end" android:gravity="left" android:id="@+id/tv_personal" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:drawableLeft="@drawable/fq_ic_live_users" android:drawablePadding="5dp" android:layout_weight="1" android:layout_alignParentBottom="true"/> ` 
+                <TextView android:textSize="14sp" android:textColor="@color/fq_colorWhite" android:ellipsize="end" android:id="@+id/tv_address" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+            </LinearLayout>
+        </LinearLayout>
+        <com.tomatolive.library.ui.view.widget.SquareWidthRelativeLayout android:id="@+id/rl_live_status" android:background="#80000000" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textColor="@color/fq_colorWhite" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_text_anchor_no_open_tips" android:layout_centerInParent="true" android:lineSpacingExtra="8dp"/>
+        </com.tomatolive.library.ui.view.widget.SquareWidthRelativeLayout>
+    </RelativeLayout>
+    <TextView android:textSize="13sp" android:textColor="@color/fq_colorBlack" android:ellipsize="end" android:id="@+id/tv_live_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="8dp" android:layout_marginRight="10dp" android:layout_marginBottom="16dp" android:maxLines="1"/>
+</LinearLayout>

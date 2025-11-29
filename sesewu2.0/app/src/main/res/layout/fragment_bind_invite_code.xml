@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.AppCompatEditText android:id="@+id/invite_code" android:layout_marginTop="100dp" android:hint="请输入邀请码" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" style="@style/AccountEditTextStyle"/>
+    <Button android:id="@+id/submit_btn" android:layout_marginTop="36dp" android:text="绑定" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/invite_code" style="@style/AccountSubmitButtonStyle"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

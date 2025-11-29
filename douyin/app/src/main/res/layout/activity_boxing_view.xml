@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/boxing_black1" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/nav_top_bar" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" android:elevation="2dp" app:theme="@style/Boxing.ToolbarTheme">
+        <TextView android:textAppearance="@style/Boxing.TextAppearance.App.Medium" android:gravity="center_vertical" android:id="@+id/title" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:drawablePadding="8dp" android:layout_centerInParent="true"/>
+    </androidx.appcompat.widget.Toolbar>
+    <ProgressBar android:layout_gravity="center" android:id="@+id/loading" android:layout_width="wrap_content" android:layout_height="0dp" android:indeterminate="true" android:layout_weight="1" style="?android:attr/progressBarStyleLarge"/>
+    <com.bilibili.boxing_impl.view.HackyViewPager android:id="@+id/pager" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <FrameLayout android:layout_gravity="bottom" android:id="@+id/item_choose_layout" android:layout_width="match_parent" android:layout_height="56dp" android:elevation="2dp">
+        <Button android:textColor="@color/boxing_white" android:layout_gravity="center" android:id="@+id/image_items_ok" android:background="@drawable/selector_boxing_btn_solid" android:paddingLeft="@dimen/boxing_item_half_spacing" android:paddingRight="@dimen/boxing_item_half_spacing" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginRight="@dimen/boxing_item_spacing" android:minWidth="60dp" android:text="@string/boxing_ok"/>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,277 @@
+package org.fourthline.cling.binding.xml;
+
+import java.util.logging.Logger;
+import org.fourthline.cling.model.ValidationException;
+import org.fourthline.cling.model.meta.Device;
+
+/* loaded from: classes11.dex */
+public class RecoveringUDA10DeviceDescriptorBinderImpl extends UDA10DeviceDescriptorBinderImpl {
+    private static Logger log = Logger.getLogger(RecoveringUDA10DeviceDescriptorBinderImpl.class.getName());
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0087 A[Catch: ValidationException -> 0x000b, TRY_LEAVE, TryCatch #1 {ValidationException -> 0x000b, blocks: (B:3:0x0002, B:4:0x0006, B:8:0x000f, B:10:0x0033, B:13:0x0039, B:14:0x0057, B:16:0x005d, B:19:0x0063, B:23:0x0087, B:25:0x008d, B:28:0x0093, B:29:0x00b4, B:31:0x00be, B:34:0x00c4, B:35:0x00e2), top: B:41:0x0002, inners: #0, #2, #3, #4, #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x005d A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00be A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // org.fourthline.cling.binding.xml.UDA10DeviceDescriptorBinderImpl, org.fourthline.cling.binding.xml.DeviceDescriptorBinder
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public <D extends org.fourthline.cling.model.meta.Device> D describe(D r8, java.lang.String r9) throws org.fourthline.cling.binding.xml.DescriptorBindingException, org.fourthline.cling.model.ValidationException {
+        /*
+            r7 = this;
+            if (r9 == 0) goto L_0x0006
+            java.lang.String r9 = r9.trim()     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x000e
+        L_0x0006:
+            org.fourthline.cling.model.meta.Device r8 = super.describe(r8, r9)     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x000e
+            return r8
+        L_0x000b:
+            r8 = move-exception
+            goto L_0x00e6
+        L_0x000e:
+            r0 = move-exception
+            java.util.logging.Logger r1 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log     // Catch: ValidationException -> 0x000b
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder     // Catch: ValidationException -> 0x000b
+            r2.<init>()     // Catch: ValidationException -> 0x000b
+            java.lang.String r3 = "Regular parsing failed: "
+            r2.append(r3)     // Catch: ValidationException -> 0x000b
+            java.lang.Throwable r3 = org.seamless.util.Exceptions.unwrap(r0)     // Catch: ValidationException -> 0x000b
+            java.lang.String r3 = r3.getMessage()     // Catch: ValidationException -> 0x000b
+            r2.append(r3)     // Catch: ValidationException -> 0x000b
+            java.lang.String r2 = r2.toString()     // Catch: ValidationException -> 0x000b
+            r1.warning(r2)     // Catch: ValidationException -> 0x000b
+            java.lang.String r1 = r7.fixGarbageLeadingChars(r9)     // Catch: ValidationException -> 0x000b
+            if (r1 == 0) goto L_0x0057
+            org.fourthline.cling.model.meta.Device r8 = super.describe(r8, r1)     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x0038
+            return r8
+        L_0x0038:
+            r1 = move-exception
+            java.util.logging.Logger r2 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log     // Catch: ValidationException -> 0x000b
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: ValidationException -> 0x000b
+            r3.<init>()     // Catch: ValidationException -> 0x000b
+            java.lang.String r4 = "Removing leading garbage didn't work: "
+            r3.append(r4)     // Catch: ValidationException -> 0x000b
+            java.lang.Throwable r1 = org.seamless.util.Exceptions.unwrap(r1)     // Catch: ValidationException -> 0x000b
+            java.lang.String r1 = r1.getMessage()     // Catch: ValidationException -> 0x000b
+            r3.append(r1)     // Catch: ValidationException -> 0x000b
+            java.lang.String r1 = r3.toString()     // Catch: ValidationException -> 0x000b
+            r2.warning(r1)     // Catch: ValidationException -> 0x000b
+        L_0x0057:
+            java.lang.String r1 = r7.fixGarbageTrailingChars(r9, r0)     // Catch: ValidationException -> 0x000b
+            if (r1 == 0) goto L_0x0081
+            org.fourthline.cling.model.meta.Device r8 = super.describe(r8, r1)     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x0062
+            return r8
+        L_0x0062:
+            r1 = move-exception
+            java.util.logging.Logger r2 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log     // Catch: ValidationException -> 0x000b
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: ValidationException -> 0x000b
+            r3.<init>()     // Catch: ValidationException -> 0x000b
+            java.lang.String r4 = "Removing trailing garbage didn't work: "
+            r3.append(r4)     // Catch: ValidationException -> 0x000b
+            java.lang.Throwable r1 = org.seamless.util.Exceptions.unwrap(r1)     // Catch: ValidationException -> 0x000b
+            java.lang.String r1 = r1.getMessage()     // Catch: ValidationException -> 0x000b
+            r3.append(r1)     // Catch: ValidationException -> 0x000b
+            java.lang.String r1 = r3.toString()     // Catch: ValidationException -> 0x000b
+            r2.warning(r1)     // Catch: ValidationException -> 0x000b
+        L_0x0081:
+            r1 = 0
+            r2 = r9
+            r3 = r0
+        L_0x0084:
+            r4 = 5
+            if (r1 >= r4) goto L_0x00b4
+            java.lang.String r2 = r7.fixMissingNamespaces(r2, r3)     // Catch: ValidationException -> 0x000b
+            if (r2 == 0) goto L_0x00b4
+            org.fourthline.cling.model.meta.Device r8 = super.describe(r8, r2)     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x0092
+            return r8
+        L_0x0092:
+            r3 = move-exception
+            java.util.logging.Logger r4 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log     // Catch: ValidationException -> 0x000b
+            java.lang.StringBuilder r5 = new java.lang.StringBuilder     // Catch: ValidationException -> 0x000b
+            r5.<init>()     // Catch: ValidationException -> 0x000b
+            java.lang.String r6 = "Fixing namespace prefix didn't work: "
+            r5.append(r6)     // Catch: ValidationException -> 0x000b
+            java.lang.Throwable r6 = org.seamless.util.Exceptions.unwrap(r3)     // Catch: ValidationException -> 0x000b
+            java.lang.String r6 = r6.getMessage()     // Catch: ValidationException -> 0x000b
+            r5.append(r6)     // Catch: ValidationException -> 0x000b
+            java.lang.String r5 = r5.toString()     // Catch: ValidationException -> 0x000b
+            r4.warning(r5)     // Catch: ValidationException -> 0x000b
+            int r1 = r1 + 1
+            goto L_0x0084
+        L_0x00b4:
+            java.lang.String r1 = org.seamless.xml.XmlPullParserUtils.fixXMLEntities(r9)     // Catch: ValidationException -> 0x000b
+            boolean r2 = r1.equals(r9)     // Catch: ValidationException -> 0x000b
+            if (r2 != 0) goto L_0x00e2
+            org.fourthline.cling.model.meta.Device r8 = super.describe(r8, r1)     // Catch: ValidationException -> 0x000b, DescriptorBindingException -> 0x00c3
+            return r8
+        L_0x00c3:
+            r8 = move-exception
+            java.util.logging.Logger r1 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log     // Catch: ValidationException -> 0x000b
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder     // Catch: ValidationException -> 0x000b
+            r2.<init>()     // Catch: ValidationException -> 0x000b
+            java.lang.String r3 = "Fixing XML entities didn't work: "
+            r2.append(r3)     // Catch: ValidationException -> 0x000b
+            java.lang.Throwable r8 = org.seamless.util.Exceptions.unwrap(r8)     // Catch: ValidationException -> 0x000b
+            java.lang.String r8 = r8.getMessage()     // Catch: ValidationException -> 0x000b
+            r2.append(r8)     // Catch: ValidationException -> 0x000b
+            java.lang.String r8 = r2.toString()     // Catch: ValidationException -> 0x000b
+            r1.warning(r8)     // Catch: ValidationException -> 0x000b
+        L_0x00e2:
+            r7.handleInvalidDescriptor(r9, r0)     // Catch: ValidationException -> 0x000b
+            goto L_0x00ee
+        L_0x00e6:
+            r0 = 0
+            org.fourthline.cling.model.meta.Device r8 = r7.handleInvalidDevice(r9, r0, r8)
+            if (r8 == 0) goto L_0x00ee
+            return r8
+        L_0x00ee:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "No device produced, did you swallow exceptions in your subclass?"
+            r8.<init>(r9)
+            goto L_0x00f7
+        L_0x00f6:
+            throw r8
+        L_0x00f7:
+            goto L_0x00f6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.describe(org.fourthline.cling.model.meta.Device, java.lang.String):org.fourthline.cling.model.meta.Device");
+    }
+
+    private String fixGarbageLeadingChars(String str) {
+        int indexOf = str.indexOf("<?xml");
+        return indexOf == -1 ? str : str.substring(indexOf);
+    }
+
+    protected String fixGarbageTrailingChars(String str, DescriptorBindingException descriptorBindingException) {
+        int indexOf = str.indexOf("</root>");
+        if (indexOf == -1) {
+            log.warning("No closing </root> element in descriptor");
+            return null;
+        } else if (str.length() == indexOf + 7) {
+            return null;
+        } else {
+            log.warning("Detected garbage characters after <root> node, removing");
+            return str.substring(0, indexOf) + "</root>";
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
+        if (r0.groupCount() == 1) goto L_0x0044;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    protected java.lang.String fixMissingNamespaces(java.lang.String r8, org.fourthline.cling.binding.xml.DescriptorBindingException r9) {
+        /*
+            r7 = this;
+            java.lang.Throwable r9 = r9.getCause()
+            boolean r0 = r9 instanceof org.xml.sax.SAXParseException
+            r1 = 0
+            if (r0 != 0) goto L_0x000e
+            boolean r0 = r9 instanceof org.seamless.xml.ParserException
+            if (r0 != 0) goto L_0x000e
+            return r1
+        L_0x000e:
+            java.lang.String r9 = r9.getMessage()
+            if (r9 != 0) goto L_0x0015
+            return r1
+        L_0x0015:
+            java.lang.String r0 = "The prefix \"(.*)\" for element"
+            java.util.regex.Pattern r0 = java.util.regex.Pattern.compile(r0)
+            java.util.regex.Matcher r0 = r0.matcher(r9)
+            boolean r2 = r0.find()
+            r3 = 1
+            if (r2 == 0) goto L_0x002c
+            int r2 = r0.groupCount()
+            if (r2 == r3) goto L_0x0044
+        L_0x002c:
+            java.lang.String r0 = "undefined prefix: ([^ ]*)"
+            java.util.regex.Pattern r0 = java.util.regex.Pattern.compile(r0)
+            java.util.regex.Matcher r0 = r0.matcher(r9)
+            boolean r9 = r0.find()
+            if (r9 == 0) goto L_0x00ee
+            int r9 = r0.groupCount()
+            if (r9 == r3) goto L_0x0044
+            goto L_0x00ee
+        L_0x0044:
+            java.lang.String r9 = r0.group(r3)
+            java.util.logging.Logger r0 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder
+            r2.<init>()
+            java.lang.String r4 = "Fixing missing namespace declaration for: "
+            r2.append(r4)
+            r2.append(r9)
+            java.lang.String r2 = r2.toString()
+            r0.warning(r2)
+            java.lang.String r0 = "<root([^>]*)"
+            java.util.regex.Pattern r0 = java.util.regex.Pattern.compile(r0)
+            java.util.regex.Matcher r0 = r0.matcher(r8)
+            boolean r2 = r0.find()
+            if (r2 == 0) goto L_0x00e7
+            int r2 = r0.groupCount()
+            if (r2 == r3) goto L_0x0075
+            goto L_0x00e7
+        L_0x0075:
+            java.lang.String r2 = r0.group(r3)
+            java.util.logging.Logger r4 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log
+            java.lang.StringBuilder r5 = new java.lang.StringBuilder
+            r5.<init>()
+            java.lang.String r6 = "Preserving existing <root> element attributes/namespace declarations: "
+            r5.append(r6)
+            r6 = 0
+            java.lang.String r0 = r0.group(r6)
+            r5.append(r0)
+            java.lang.String r0 = r5.toString()
+            r4.fine(r0)
+            r0 = 32
+            java.lang.String r4 = "<root[^>]*>(.*)</root>"
+            java.util.regex.Pattern r0 = java.util.regex.Pattern.compile(r4, r0)
+            java.util.regex.Matcher r8 = r0.matcher(r8)
+            boolean r0 = r8.find()
+            if (r0 == 0) goto L_0x00df
+            int r0 = r8.groupCount()
+            if (r0 == r3) goto L_0x00ad
+            goto L_0x00df
+        L_0x00ad:
+            java.lang.String r8 = r8.group(r3)
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r0.<init>()
+            java.lang.String r1 = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><root "
+            r0.append(r1)
+            java.util.Locale r1 = java.util.Locale.ROOT
+            java.lang.Object[] r3 = new java.lang.Object[r3]
+            r3[r6] = r9
+            java.lang.String r9 = "xmlns:%s=\"urn:schemas-dlna-org:device-1-0\""
+            java.lang.String r9 = java.lang.String.format(r1, r9, r3)
+            r0.append(r9)
+            r0.append(r2)
+            java.lang.String r9 = ">"
+            r0.append(r9)
+            r0.append(r8)
+            java.lang.String r8 = "</root>"
+            r0.append(r8)
+            java.lang.String r8 = r0.toString()
+            return r8
+        L_0x00df:
+            java.util.logging.Logger r8 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log
+            java.lang.String r9 = "Could not extract body of <root> element"
+            r8.fine(r9)
+            return r1
+        L_0x00e7:
+            java.util.logging.Logger r8 = org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.log
+            java.lang.String r9 = "Could not find <root> element attributes"
+            r8.fine(r9)
+        L_0x00ee:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.fourthline.cling.binding.xml.RecoveringUDA10DeviceDescriptorBinderImpl.fixMissingNamespaces(java.lang.String, org.fourthline.cling.binding.xml.DescriptorBindingException):java.lang.String");
+    }
+
+    protected void handleInvalidDescriptor(String str, DescriptorBindingException descriptorBindingException) throws DescriptorBindingException {
+        throw descriptorBindingException;
+    }
+
+    protected <D extends Device> D handleInvalidDevice(String str, D d, ValidationException validationException) throws ValidationException {
+        throw validationException;
+    }
+}

@@ -1,0 +1,106 @@
+package org.bouncycastle.crypto.signers;
+
+import java.math.BigInteger;
+import java.security.SecureRandom;
+import org.bouncycastle.crypto.Digest;
+import org.bouncycastle.crypto.macs.HMac;
+import org.bouncycastle.crypto.params.KeyParameter;
+import org.bouncycastle.util.Arrays;
+import org.bouncycastle.util.BigIntegers;
+
+public class HMacDSAKCalculator implements DSAKCalculator {
+    private static final BigInteger ZERO = BigInteger.valueOf(0);
+    private final byte[] K = new byte[this.hMac.getMacSize()];
+    private final byte[] V = new byte[this.hMac.getMacSize()];
+    private final HMac hMac;
+    private BigInteger n;
+
+    public HMacDSAKCalculator(Digest digest) {
+        this.hMac = new HMac(digest);
+    }
+
+    private BigInteger bitsToInt(byte[] bArr) {
+        BigInteger bigInteger = new BigInteger(1, bArr);
+        return bArr.length * 8 > this.n.bitLength() ? bigInteger.shiftRight((bArr.length * 8) - this.n.bitLength()) : bigInteger;
+    }
+
+    public void init(BigInteger bigInteger, BigInteger bigInteger2, byte[] bArr) {
+        this.n = bigInteger;
+        Arrays.fill(this.V, (byte) 1);
+        Arrays.fill(this.K, (byte) 0);
+        int unsignedByteLength = BigIntegers.getUnsignedByteLength(bigInteger);
+        Object obj = new byte[unsignedByteLength];
+        Object asUnsignedByteArray = BigIntegers.asUnsignedByteArray(bigInteger2);
+        System.arraycopy(asUnsignedByteArray, 0, obj, obj.length - asUnsignedByteArray.length, asUnsignedByteArray.length);
+        asUnsignedByteArray = new byte[unsignedByteLength];
+        BigInteger bitsToInt = bitsToInt(bArr);
+        if (bitsToInt.compareTo(bigInteger) >= 0) {
+            bitsToInt = bitsToInt.subtract(bigInteger);
+        }
+        Object asUnsignedByteArray2 = BigIntegers.asUnsignedByteArray(bitsToInt);
+        System.arraycopy(asUnsignedByteArray2, 0, asUnsignedByteArray, asUnsignedByteArray.length - asUnsignedByteArray2.length, asUnsignedByteArray2.length);
+        this.hMac.init(new KeyParameter(this.K));
+        HMac hMac = this.hMac;
+        bArr = this.V;
+        hMac.update(bArr, 0, bArr.length);
+        this.hMac.update((byte) 0);
+        this.hMac.update(obj, 0, obj.length);
+        this.hMac.update(asUnsignedByteArray, 0, asUnsignedByteArray.length);
+        this.hMac.doFinal(this.K, 0);
+        this.hMac.init(new KeyParameter(this.K));
+        hMac = this.hMac;
+        bArr = this.V;
+        hMac.update(bArr, 0, bArr.length);
+        this.hMac.doFinal(this.V, 0);
+        hMac = this.hMac;
+        bArr = this.V;
+        hMac.update(bArr, 0, bArr.length);
+        this.hMac.update((byte) 1);
+        this.hMac.update(obj, 0, obj.length);
+        this.hMac.update(asUnsignedByteArray, 0, asUnsignedByteArray.length);
+        this.hMac.doFinal(this.K, 0);
+        this.hMac.init(new KeyParameter(this.K));
+        hMac = this.hMac;
+        byte[] bArr2 = this.V;
+        hMac.update(bArr2, 0, bArr2.length);
+        this.hMac.doFinal(this.V, 0);
+    }
+
+    public void init(BigInteger bigInteger, SecureRandom secureRandom) {
+        throw new IllegalStateException("Operation not supported");
+    }
+
+    public boolean isDeterministic() {
+        return true;
+    }
+
+    public BigInteger nextK() {
+        Object obj = new byte[BigIntegers.getUnsignedByteLength(this.n)];
+        while (true) {
+            int i = 0;
+            while (i < obj.length) {
+                HMac hMac = this.hMac;
+                byte[] bArr = this.V;
+                hMac.update(bArr, 0, bArr.length);
+                this.hMac.doFinal(this.V, 0);
+                int min = Math.min(obj.length - i, this.V.length);
+                System.arraycopy(this.V, 0, obj, i, min);
+                i += min;
+            }
+            BigInteger bitsToInt = bitsToInt(obj);
+            if (bitsToInt.compareTo(ZERO) > 0 && bitsToInt.compareTo(this.n) < 0) {
+                return bitsToInt;
+            }
+            HMac hMac2 = this.hMac;
+            byte[] bArr2 = this.V;
+            hMac2.update(bArr2, 0, bArr2.length);
+            this.hMac.update((byte) 0);
+            this.hMac.doFinal(this.K, 0);
+            this.hMac.init(new KeyParameter(this.K));
+            hMac2 = this.hMac;
+            bArr2 = this.V;
+            hMac2.update(bArr2, 0, bArr2.length);
+            this.hMac.doFinal(this.V, 0);
+        }
+    }
+}

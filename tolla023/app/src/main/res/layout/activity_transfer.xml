@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" android:layout_weight="1" android:overScrollMode="never" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/my_share">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="@dimen/sp_16" android:textColor="@color/text_646464" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:text="91萝莉钱包余额" android:layout_marginStart="@dimen/dp_20"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/sp_24" android:textStyle="bold" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:text="@string/money_tag" android:layout_marginStart="@dimen/dp_20"/>
+                <TextView android:textSize="36sp" android:textStyle="bold" android:textColor="@color/black" android:id="@+id/tv_activity_transfer_money" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:text="--" android:layout_marginStart="@dimen/dp_5"/>
+            </LinearLayout>
+            <TextView android:textSize="@dimen/sp_16" android:textColor="@color/text_646464" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:text="转入欧宝钱包" android:layout_marginStart="@dimen/dp_20"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/sp_24" android:textStyle="bold" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:text="@string/money_tag" android:layout_marginStart="@dimen/dp_20"/>
+                <RelativeLayout android:layout_width="0dp" android:layout_height="@dimen/dp_60" android:layout_weight="1">
+                    <TextView android:id="@+id/tv_et_activity_transfer_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:layout_marginBottom="@dimen/dp_10" android:text="请输入转账金额" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_5"/>
+                    <EditText android:textSize="36sp" android:textStyle="bold" android:textColor="@color/black" android:textColorHint="@color/colorTextHint" android:gravity="center_vertical" android:id="@+id/et_activity_transfer" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:maxLines="1" android:singleLine="true" android:maxLength="11" android:inputType="numberDecimal" android:layout_marginStart="@dimen/dp_5"/>
+                </RelativeLayout>
+                <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/text_sticker_blue_easy_photos" android:id="@+id/tv_activity_transfer_btn_all" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:text="全部转入" android:layout_marginEnd="@dimen/dp_20"/>
+            </LinearLayout>
+            <View android:background="@color/color_eeeeee" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_marginLeft="@dimen/dp_20" android:layout_marginRight="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_30" android:text="转账说明" android:layout_marginStart="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/colorTextHint" android:id="@+id/tv_activity_transfer_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:paddingEnd="@dimen/dp_20" android:layout_marginStart="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_F29B3B" android:id="@+id/tv_activity_transfer_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_marginStart="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_F29B3B" android:id="@+id/tv_activity_transfer_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_marginStart="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_30" android:text="温馨提示" android:layout_marginStart="@dimen/dp_20"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/colorTextHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:text="若需要更多额度进行游戏，请直接在欧宝钱包中进行充值，欧宝钱包支持大额度充提，可以畅享游戏乐趣" android:paddingEnd="@dimen/dp_20" android:layout_marginStart="@dimen/dp_20"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="@color/color_eeeeee" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_marginBottom="@dimen/dp_10"/>
+        <TextView android:textSize="@dimen/sp_18" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_activity_transfer_btn" android:background="@drawable/two_state_btn_selector" android:layout_width="330dp" android:layout_height="@dimen/dp_44" android:text="确认转账"/>
+    </LinearLayout>
+</LinearLayout>

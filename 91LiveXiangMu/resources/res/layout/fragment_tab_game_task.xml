@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@drawable/game_task_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="@dimen/text_subtitle" android:textColor="@color/text_dark" android:gravity="center" android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height" android:layout_marginTop="@dimen/dimen_20" android:text="@string/game_task_title"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.one.tomato.widget.PagerSlidingTabStrip android:id="@+id/tab_layout" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dimen_14" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineColor="@color/transparent" app:pstsUnderlineHeight="@dimen/common_divider"/>
+        <android.support.v4.view.ViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dimen_12" android:layout_marginBottom="@dimen/dimen_50"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_empty" android:background="@color/white" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/iv_status_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/no_data_net"/>
+        <TextView android:textSize="14sp" android:textColor="@color/text_middle" android:gravity="center" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_5" android:text="@string/loading_net_error" android:drawablePadding="16dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/colorPrimary" android:gravity="center" android:id="@+id/tv_refresh" android:background="@drawable/shape_reload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="@string/circle_reload"/>
+    </LinearLayout>
+</LinearLayout>

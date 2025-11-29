@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp">
+    <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/color_33" android:gravity="center" android:layout_width="wrap_content" android:layout_height="23dp" android:text="@string/hot_move" android:drawablePadding="5dp" android:drawableStart="@drawable/home_tag_title" android:layout_marginStart="15dp"/>
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="right" android:id="@+id/tv_hot_more" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="23dp" android:layout_marginRight="7dp" android:text="@string/more" android:drawableRight="@drawable/main_more" android:drawablePadding="4.5dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerViewHot" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_28" android:layout_marginStart="@dimen/dp_12_5" android:layout_marginEnd="@dimen/dp_12_5"/>
+        <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@+id/ly_change_data" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_marginTop="3dp">
+            <ImageView android:layout_width="@dimen/dp_14" android:layout_height="@dimen/dp_14" android:layout_marginRight="3.5dp" android:src="@drawable/main_change_new" android:scaleType="fitXY"/>
+            <TextView android:textSize="@dimen/tx_size" android:textColor="@color/color_8c846e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/change_data"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

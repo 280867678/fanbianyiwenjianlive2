@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.p022v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="wrap_content" android:layout_height="@dimen/dp_260" android:layout_marginLeft="@dimen/dimen_10" android:layout_marginRight="@dimen/dimen_10" android:layout_marginBottom="@dimen/dimen_10" app:cardCornerRadius="@dimen/dp_6" app:cardElevation="@dimen/dp_0">
+    <RelativeLayout android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_260">
+        <android.support.p022v7.widget.CardView android:id="@+id/cv_cover" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="@dimen/dp_6" app:cardElevation="@dimen/dp_0">
+            <ImageView android:id="@+id/iv_image" android:background="@color/dd_img_loading_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_200" android:scaleType="centerCrop"/>
+        </android.support.p022v7.widget.CardView>
+        <TextView android:gravity="center_vertical" android:id="@+id/tv_num" android:background="@drawable/ranked_no1_label" android:layout_width="@dimen/dp_28" android:layout_height="@dimen/dimen_22" android:text="1" android:paddingStart="@dimen/dimen_8" style="@style/pic_subtitle"/>
+        <ImageView android:id="@+id/ivVip" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:src="@drawable/list_video_vip" android:layout_marginEnd="@dimen/dp_4" android:layout_alignParentEnd="true"/>
+        <RelativeLayout android:orientation="vertical" android:paddingBottom="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_8" android:layout_below="@+id/cv_cover" android:paddingStart="@dimen/dimen_10">
+            <TextView android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Title" android:maxLines="2" android:singleLine="true" style="@style/title2"/>
+            <ImageView android:id="@+id/iv_arrow" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:src="@drawable/ranked_icon_up" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_below="@+id/tv_title">
+                <TextView android:gravity="center" android:id="@+id/tv_playcount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="88W" android:drawableLeft="@drawable/nuplay" android:paddingEnd="@dimen/dp_24" style="@style/desc3"/>
+                <TextView android:id="@+id/tv_downloadNum" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="下载量：1.8W" style="@style/pic_desc"/>
+                <TextView android:id="@+id/tv_collections" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14.3W" android:drawableLeft="@drawable/nulike" android:layout_marginStart="@dimen/dimen_24" style="@style/desc3"/>
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</android.support.p022v7.widget.CardView>

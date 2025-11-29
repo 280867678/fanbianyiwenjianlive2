@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/list_music_item" android:background="@drawable/item_bg_selector" android:paddingTop="5dp" android:paddingBottom="8dp" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/list_cover" android:background="@drawable/playing" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_launcher" android:scaleType="fitXY" android:contentDescription="@string/song_playing"/>
+    <RelativeLayout android:id="@+id/frame_middle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/list_cover">
+        <TextView android:id="@+id/list_song_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/item_separator_height" android:text="@string/app_name" android:singleLine="true" style="@style/MineListItemSubTitle"/>
+        <TextView android:id="@+id/list_song_info" android:layout_width="120dp" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_below="@+id/list_song_name" android:layout_alignLeft="@+id/list_song_name" style="@style/MineListItemSubTitle"/>
+        <TextView android:id="@+id/list_song_hot" android:visibility="gone" android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_toRightOf="@+id/list_song_info" android:layout_below="@+id/list_song_name" style="@style/MineListItemSubTitle"/>
+        <TextView android:id="@+id/list_song_duration" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_below="@+id/list_song_name" android:layout_alignParentRight="true" style="@style/MineListItemSubTitle"/>
+    </RelativeLayout>
+</RelativeLayout>

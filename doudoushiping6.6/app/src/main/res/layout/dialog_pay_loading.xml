@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/shape_toast_bg" android:paddingTop="@dimen/dimen_15" android:paddingBottom="@dimen/dimen_15" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ProgressBar android:id="@+id/loading" android:visibility="visible" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="16dp" android:indeterminate="true" android:indeterminateDrawable="@drawable/pay_payment_loading" android:layout_centerVertical="true"/>
+    <TextView android:id="@+id/tv_loading_des" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="支付结果确认中…" android:layout_toRightOf="@+id/loading" style="@style/title2"/>
+    <TextView android:id="@+id/tv_current_time" android:layout_width="36dp" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="16dp" android:text="20秒" android:layout_toRightOf="@+id/tv_loading_des" style="@style/title2"/>
+</RelativeLayout>

@@ -1,0 +1,227 @@
+package com.google.zxing.datamatrix.encoder;
+
+import com.tencent.smtt.sdk.TbsListener;
+import java.util.Arrays;
+
+/* loaded from: classes5.dex */
+public final class HighLevelEncoder {
+    public static boolean isDigit(char c) {
+        return c >= '0' && c <= '9';
+    }
+
+    static boolean isExtendedASCII(char c) {
+        return c >= 128 && c <= 255;
+    }
+
+    private static boolean isNativeC40(char c) {
+        if (c == ' ') {
+            return true;
+        }
+        if (c < '0' || c > '9') {
+            return c >= 'A' && c <= 'Z';
+        }
+        return true;
+    }
+
+    private static boolean isNativeEDIFACT(char c) {
+        return c >= ' ' && c <= '^';
+    }
+
+    private static boolean isNativeText(char c) {
+        if (c == ' ') {
+            return true;
+        }
+        if (c < '0' || c > '9') {
+            return c >= 'a' && c <= 'z';
+        }
+        return true;
+    }
+
+    private static boolean isSpecialB256(char c) {
+        return false;
+    }
+
+    private static boolean isX12TermSep(char c) {
+        return c == '\r' || c == '*' || c == '>';
+    }
+
+    private static char randomize253State(char c, int i) {
+        int i2 = c + ((i * TbsListener.ErrorCode.NEEDDOWNLOAD_10) % 253) + 1;
+        if (i2 > 254) {
+            i2 -= 254;
+        }
+        return (char) i2;
+    }
+
+    public static int lookAheadTest(CharSequence charSequence, int i, int i2) {
+        float[] fArr;
+        char c;
+        if (i >= charSequence.length()) {
+            return i2;
+        }
+        if (i2 == 0) {
+            fArr = new float[]{0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.25f};
+        } else {
+            fArr = new float[]{1.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.25f};
+            fArr[i2] = 0.0f;
+        }
+        int i3 = 0;
+        while (true) {
+            int i4 = i + i3;
+            if (i4 == charSequence.length()) {
+                byte[] bArr = new byte[6];
+                int[] iArr = new int[6];
+                int findMinimums = findMinimums(fArr, iArr, Integer.MAX_VALUE, bArr);
+                int minimumCount = getMinimumCount(bArr);
+                if (iArr[0] == findMinimums) {
+                    return 0;
+                }
+                if (minimumCount == 1 && bArr[5] > 0) {
+                    return 5;
+                }
+                if (minimumCount == 1 && bArr[4] > 0) {
+                    return 4;
+                }
+                if (minimumCount != 1 || bArr[2] <= 0) {
+                    return (minimumCount != 1 || bArr[3] <= 0) ? 1 : 3;
+                }
+                return 2;
+            }
+            char charAt = charSequence.charAt(i4);
+            i3++;
+            if (isDigit(charAt)) {
+                fArr[0] = fArr[0] + 0.5f;
+            } else if (isExtendedASCII(charAt)) {
+                fArr[0] = (float) Math.ceil(fArr[0]);
+                fArr[0] = fArr[0] + 2.0f;
+            } else {
+                fArr[0] = (float) Math.ceil(fArr[0]);
+                fArr[0] = fArr[0] + 1.0f;
+            }
+            if (isNativeC40(charAt)) {
+                fArr[1] = fArr[1] + 0.6666667f;
+            } else if (isExtendedASCII(charAt)) {
+                fArr[1] = fArr[1] + 2.6666667f;
+            } else {
+                fArr[1] = fArr[1] + 1.3333334f;
+            }
+            if (isNativeText(charAt)) {
+                fArr[2] = fArr[2] + 0.6666667f;
+            } else if (isExtendedASCII(charAt)) {
+                fArr[2] = fArr[2] + 2.6666667f;
+            } else {
+                fArr[2] = fArr[2] + 1.3333334f;
+            }
+            if (isNativeX12(charAt)) {
+                fArr[3] = fArr[3] + 0.6666667f;
+            } else if (isExtendedASCII(charAt)) {
+                fArr[3] = fArr[3] + 4.3333335f;
+            } else {
+                fArr[3] = fArr[3] + 3.3333333f;
+            }
+            if (isNativeEDIFACT(charAt)) {
+                fArr[4] = fArr[4] + 0.75f;
+            } else if (isExtendedASCII(charAt)) {
+                fArr[4] = fArr[4] + 4.25f;
+            } else {
+                fArr[4] = fArr[4] + 3.25f;
+            }
+            if (isSpecialB256(charAt)) {
+                c = 5;
+                fArr[5] = fArr[5] + 4.0f;
+            } else {
+                c = 5;
+                fArr[5] = fArr[5] + 1.0f;
+            }
+            if (i3 >= 4) {
+                int[] iArr2 = new int[6];
+                byte[] bArr2 = new byte[6];
+                findMinimums(fArr, iArr2, Integer.MAX_VALUE, bArr2);
+                int minimumCount2 = getMinimumCount(bArr2);
+                if (iArr2[0] < iArr2[c] && iArr2[0] < iArr2[1] && iArr2[0] < iArr2[2] && iArr2[0] < iArr2[3] && iArr2[0] < iArr2[4]) {
+                    return 0;
+                }
+                if (iArr2[5] < iArr2[0] || bArr2[1] + bArr2[2] + bArr2[3] + bArr2[4] == 0) {
+                    return 5;
+                }
+                if (minimumCount2 == 1 && bArr2[4] > 0) {
+                    return 4;
+                }
+                if (minimumCount2 == 1 && bArr2[2] > 0) {
+                    return 2;
+                }
+                if (minimumCount2 == 1 && bArr2[3] > 0) {
+                    return 3;
+                }
+                if (iArr2[1] + 1 < iArr2[0] && iArr2[1] + 1 < iArr2[5] && iArr2[1] + 1 < iArr2[4] && iArr2[1] + 1 < iArr2[2]) {
+                    if (iArr2[1] < iArr2[3]) {
+                        return 1;
+                    }
+                    if (iArr2[1] == iArr2[3]) {
+                        for (int i5 = i + i3 + 1; i5 < charSequence.length(); i5++) {
+                            char charAt2 = charSequence.charAt(i5);
+                            if (isX12TermSep(charAt2)) {
+                                return 3;
+                            }
+                            if (!isNativeX12(charAt2)) {
+                                break;
+                            }
+                        }
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+
+    private static int findMinimums(float[] fArr, int[] iArr, int i, byte[] bArr) {
+        Arrays.fill(bArr, (byte) 0);
+        int i2 = i;
+        for (int i3 = 0; i3 < 6; i3++) {
+            iArr[i3] = (int) Math.ceil(fArr[i3]);
+            int i4 = iArr[i3];
+            if (i2 > i4) {
+                Arrays.fill(bArr, (byte) 0);
+                i2 = i4;
+            }
+            if (i2 == i4) {
+                bArr[i3] = (byte) (bArr[i3] + 1);
+            }
+        }
+        return i2;
+    }
+
+    private static int getMinimumCount(byte[] bArr) {
+        int i = 0;
+        for (int i2 = 0; i2 < 6; i2++) {
+            i += bArr[i2];
+        }
+        return i;
+    }
+
+    private static boolean isNativeX12(char c) {
+        if (isX12TermSep(c) || c == ' ') {
+            return true;
+        }
+        if (c < '0' || c > '9') {
+            return c >= 'A' && c <= 'Z';
+        }
+        return true;
+    }
+
+    public static int determineConsecutiveDigitCount(CharSequence charSequence, int i) {
+        int length = charSequence.length();
+        int i2 = 0;
+        if (i < length) {
+            char charAt = charSequence.charAt(i);
+            while (isDigit(charAt) && i < length) {
+                i2++;
+                i++;
+                if (i < length) {
+                    charAt = charSequence.charAt(i);
+                }
+            }
+        }
+        return i2;
+    }
+}

@@ -1,0 +1,572 @@
+package com.eclipsesource.v8;
+
+import java.lang.reflect.Method;
+
+public class V8Object extends V8Value {
+
+    static class Undefined extends V8Object {
+        public void close() {
+        }
+
+        public int hashCode() {
+            return 919;
+        }
+
+        public boolean isReleased() {
+            return false;
+        }
+
+        public boolean isUndefined() {
+            return true;
+        }
+
+        @Deprecated
+        public void release() {
+        }
+
+        public String toString() {
+            return "undefined";
+        }
+
+        public Undefined twin() {
+            return (Undefined) super.twin();
+        }
+
+        public boolean equals(Object obj) {
+            return (!(obj instanceof V8Object) || ((V8Object) obj).isUndefined() == null) ? null : true;
+        }
+
+        public V8Object add(String str, boolean z) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8 getRuntime() {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object add(String str, double d) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object add(String str, int i) {
+            throw new UnsupportedOperationException();
+        }
+
+        public Object executeJSFunction(String str, Object... objArr) {
+            throw new UnsupportedOperationException();
+        }
+
+        public Object executeFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object add(String str, String str2) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object add(String str, V8Value v8Value) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object addUndefined(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public boolean contains(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Array executeArrayFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public boolean executeBooleanFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public double executeDoubleFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public int executeIntegerFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object executeObjectFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public String executeStringFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public void executeVoidFunction(String str, V8Array v8Array) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Array getArray(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public boolean getBoolean(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public double getDouble(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public int getInteger(String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public String[] getKeys() {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object getObject(String str) throws V8ResultUndefined {
+            throw new UnsupportedOperationException();
+        }
+
+        public String getString(String str) throws V8ResultUndefined {
+            throw new UnsupportedOperationException();
+        }
+
+        public int getType(String str) throws V8ResultUndefined {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object registerJavaMethod(JavaCallback javaCallback, String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object registerJavaMethod(JavaVoidCallback javaVoidCallback, String str) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object registerJavaMethod(Object obj, String str, String str2, Class<?>[] clsArr, boolean z) {
+            throw new UnsupportedOperationException();
+        }
+
+        public V8Object setPrototype(V8Object v8Object) {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    public V8Object(V8 v8) {
+        this(v8, null);
+    }
+
+    protected V8Object(V8 v8, Object obj) {
+        super(v8);
+        if (v8 != null) {
+            this.v8.checkThread();
+            initialize(this.v8.getV8RuntimePtr(), obj);
+        }
+    }
+
+    protected V8Object() {
+    }
+
+    protected V8Value createTwin() {
+        return new V8Object(this.v8);
+    }
+
+    public V8Object twin() {
+        return (V8Object) super.twin();
+    }
+
+    public boolean contains(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.contains(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public String[] getKeys() {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        return v8.getKeys(v8.getV8RuntimePtr(), this.objectHandle);
+    }
+
+    public int getType(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.getType(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public Object get(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.get(v8.getV8RuntimePtr(), 6, this.objectHandle, str);
+    }
+
+    public int getInteger(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.getInteger(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public boolean getBoolean(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.getBoolean(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public double getDouble(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.getDouble(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public String getString(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        return v8.getString(v8.getV8RuntimePtr(), this.objectHandle, str);
+    }
+
+    public V8Array getArray(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        str = v8.get(v8.getV8RuntimePtr(), 5, this.objectHandle, str);
+        if (str != null) {
+            if (!(str instanceof V8Array)) {
+                throw new V8ResultUndefined();
+            }
+        }
+        return (V8Array) str;
+    }
+
+    public V8Object getObject(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        checkKey(str);
+        V8 v8 = this.v8;
+        str = v8.get(v8.getV8RuntimePtr(), 6, this.objectHandle, str);
+        if (str != null) {
+            if (!(str instanceof V8Object)) {
+                throw new V8ResultUndefined();
+            }
+        }
+        return (V8Object) str;
+    }
+
+    public int executeIntegerFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        return v8.executeIntegerFunction(v8.getV8RuntimePtr(), getHandle(), str, j2);
+    }
+
+    public double executeDoubleFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        return v8.executeDoubleFunction(v8.getV8RuntimePtr(), getHandle(), str, j2);
+    }
+
+    public String executeStringFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        return v8.executeStringFunction(v8.getV8RuntimePtr(), getHandle(), str, j2);
+    }
+
+    public boolean executeBooleanFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        return v8.executeBooleanFunction(v8.getV8RuntimePtr(), getHandle(), str, j2);
+    }
+
+    public V8Array executeArrayFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        str = v8.executeFunction(v8.getV8RuntimePtr(), 5, this.objectHandle, str, j2);
+        if ((str instanceof V8Array) != null) {
+            return (V8Array) str;
+        }
+        throw new V8ResultUndefined();
+    }
+
+    public V8Object executeObjectFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        str = v8.executeFunction(v8.getV8RuntimePtr(), 6, this.objectHandle, str, j2);
+        if ((str instanceof V8Object) != null) {
+            return (V8Object) str;
+        }
+        throw new V8ResultUndefined();
+    }
+
+    public Object executeFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        return v8.executeFunction(v8.getV8RuntimePtr(), 0, this.objectHandle, str, j2);
+    }
+
+    public Object executeJSFunction(String str) {
+        return executeFunction(str, null);
+    }
+
+    public Object executeJSFunction(String str, Object... objArr) {
+        if (objArr == null) {
+            return executeFunction(str, null);
+        }
+        V8Value v8Array = new V8Array(this.v8.getRuntime());
+        try {
+            for (Object obj : objArr) {
+                if (obj == null) {
+                    v8Array.pushNull();
+                } else if (obj instanceof V8Value) {
+                    v8Array.push((V8Value) obj);
+                } else if (obj instanceof Integer) {
+                    v8Array.push(obj);
+                } else if (obj instanceof Double) {
+                    v8Array.push(obj);
+                } else if (obj instanceof Long) {
+                    v8Array.push(((Long) obj).doubleValue());
+                } else if (obj instanceof Float) {
+                    v8Array.push((double) ((Float) obj).floatValue());
+                } else if (obj instanceof Boolean) {
+                    v8Array.push(obj);
+                } else if (obj instanceof String) {
+                    v8Array.push((String) obj);
+                } else {
+                    objArr = new StringBuilder();
+                    objArr.append("Unsupported Object of type: ");
+                    objArr.append(obj.getClass());
+                    throw new IllegalArgumentException(objArr.toString());
+                }
+            }
+            str = executeFunction(str, v8Array);
+            return str;
+        } finally {
+            v8Array.close();
+        }
+    }
+
+    public void executeVoidFunction(String str, V8Array v8Array) {
+        long j;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Array);
+        if (v8Array == null) {
+            j = 0;
+        } else {
+            j = v8Array.getHandle();
+        }
+        long j2 = j;
+        V8 v8 = this.v8;
+        v8.executeVoidFunction(v8.getV8RuntimePtr(), this.objectHandle, str, j2);
+    }
+
+    public V8Object add(String str, int i) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.add(v8.getV8RuntimePtr(), this.objectHandle, str, i);
+        return this;
+    }
+
+    public V8Object add(String str, boolean z) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.add(v8.getV8RuntimePtr(), this.objectHandle, str, z);
+        return this;
+    }
+
+    public V8Object add(String str, double d) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.add(v8.getV8RuntimePtr(), this.objectHandle, str, d);
+        return this;
+    }
+
+    public V8Object add(String str, String str2) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8;
+        if (str2 == null) {
+            v8 = this.v8;
+            v8.addNull(v8.getV8RuntimePtr(), this.objectHandle, str);
+        } else if (str2.equals(V8.getUndefined())) {
+            v8 = this.v8;
+            v8.addUndefined(v8.getV8RuntimePtr(), this.objectHandle, str);
+        } else {
+            V8 v82 = this.v8;
+            v82.add(v82.getV8RuntimePtr(), this.objectHandle, str, str2);
+        }
+        return this;
+    }
+
+    public V8Object add(String str, V8Value v8Value) {
+        V8Value v8Value2 = v8Value;
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.checkRuntime(v8Value2);
+        V8 v8;
+        if (v8Value2 == null) {
+            v8 = r0.v8;
+            v8.addNull(v8.getV8RuntimePtr(), r0.objectHandle, str);
+        } else if (v8Value2.equals(V8.getUndefined())) {
+            v8 = r0.v8;
+            v8.addUndefined(v8.getV8RuntimePtr(), r0.objectHandle, str);
+        } else {
+            V8 v82 = r0.v8;
+            v82.addObject(v82.getV8RuntimePtr(), r0.objectHandle, str, v8Value.getHandle());
+        }
+        return r0;
+    }
+
+    public V8Object addUndefined(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.addUndefined(v8.getV8RuntimePtr(), this.objectHandle, str);
+        return this;
+    }
+
+    public V8Object addNull(String str) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.addNull(v8.getV8RuntimePtr(), this.objectHandle, str);
+        return this;
+    }
+
+    public V8Object setPrototype(V8Object v8Object) {
+        this.v8.checkThread();
+        checkReleased();
+        V8 v8 = this.v8;
+        v8.setPrototype(v8.getV8RuntimePtr(), this.objectHandle, v8Object.getHandle());
+        return this;
+    }
+
+    public V8Object registerJavaMethod(JavaCallback javaCallback, String str) {
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.registerCallback(javaCallback, getHandle(), str);
+        return this;
+    }
+
+    public V8Object registerJavaMethod(JavaVoidCallback javaVoidCallback, String str) {
+        this.v8.checkThread();
+        checkReleased();
+        this.v8.registerVoidCallback(javaVoidCallback, getHandle(), str);
+        return this;
+    }
+
+    public V8Object registerJavaMethod(Object obj, String str, String str2, Class<?>[] clsArr) {
+        return registerJavaMethod(obj, str, str2, clsArr, false);
+    }
+
+    public V8Object registerJavaMethod(Object obj, String str, String str2, Class<?>[] clsArr, boolean z) {
+        this.v8.checkThread();
+        checkReleased();
+        try {
+            Method method = obj.getClass().getMethod(str, clsArr);
+            method.setAccessible(true);
+            this.v8.registerCallback(obj, method, getHandle(), str2, z);
+            return this;
+        } catch (Object obj2) {
+            throw new IllegalStateException(obj2);
+        } catch (Object obj22) {
+            throw new IllegalStateException(obj22);
+        }
+    }
+
+    public String toString() {
+        if (!isReleased()) {
+            if (!this.v8.isReleased()) {
+                this.v8.checkThread();
+                V8 v8 = this.v8;
+                return v8.toString(v8.getV8RuntimePtr(), getHandle());
+            }
+        }
+        return "[Object released]";
+    }
+
+    private void checkKey(String str) {
+        if (str == null) {
+            throw new IllegalArgumentException("Key cannot be null");
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/activity_title"/>
+        <RelativeLayout android:id="@+id/rl_up" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_10">
+            <TextView android:textColor="@color/dd_title" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="付费会员可以自定义头像" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_10" style="@style/subtitle3"/>
+            <TextView android:gravity="center" android:id="@+id/tv_get" android:layout_width="@dimen/dp_90" android:layout_height="@dimen/dp_30" android:text="@string/now_get_it" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dimen_10" android:layout_alignParentEnd="true" style="@style/BtnTheme"/>
+        </RelativeLayout>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginStart="@dimen/dp_8" android:layout_marginEnd="@dimen/dp_8"/>
+    </LinearLayout>
+</LinearLayout>

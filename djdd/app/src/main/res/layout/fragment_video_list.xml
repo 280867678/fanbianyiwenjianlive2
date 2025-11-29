@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.duoduo.ui.widgets.PullableGridView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:numColumns="2" style="@style/MineListView"/>
+    <View android:background="@drawable/list_view_top_shadow" android:layout_width="match_parent" android:layout_height="8dp" android:layout_alignTop="@+id/data_view"/>
+    <include android:id="@+id/state_loading" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+    <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+</RelativeLayout>

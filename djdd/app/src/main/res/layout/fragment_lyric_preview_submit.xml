@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:lrc="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/header">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1">
+            <com.duoduo.ui.widgets.lrcview.LrcView android:id="@+id/lrc_view_full" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" lrc:lrcAnimationDuration="1000" lrc:lrcCurrentTextColor="@color/app_active_color" lrc:lrcDividerHeight="20dp" lrc:lrcNormalTextColor="@color/gary_btn_bg" lrc:lrcTextSize="@dimen/item_title_fontsize"/>
+            <TextView android:id="@+id/tv_btn_play_pause" android:background="@drawable/player_pause_selector" android:visibility="gone" android:layout_width="50dp" android:layout_height="50dp" android:layout_centerInParent="true" style="@style/MineListItemTitle"/>
+        </RelativeLayout>
+        <EditText android:id="@+id/et_upload_info" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:hint="@string/lyric_et_upload_hint" android:minLines="2" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+        <TextView android:gravity="center" android:layout_gravity="center" android:background="@color/play_list_item_bg" android:paddingTop="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="25dp" android:text="@string/lbl_upload_and" style="@style/MineListItemSubTitle"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/btn_back_to_edit" android:padding="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10dp" android:text="@string/lyric_btn_back_edit" android:layout_weight="1" style="@style/DefaultButton"/>
+            <TextView android:id="@+id/btn_submit_lyric" android:padding="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10dp" android:text="@string/lyric_btn_submit_lyric" android:layout_weight="1" style="@style/DefaultButton"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:background="@color/play_list_item_bg" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_share_weixin_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_chn_weixin" android:drawableTop="@drawable/upload_share_weixin" android:layout_weight="1"/>
+            <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_share_wxcircle_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_chn_wxcircle" android:drawableTop="@drawable/upload_share_wxcircle" android:layout_weight="1"/>
+            <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_share_qq_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_chn_qq" android:drawableTop="@drawable/upload_share_qq" android:layout_weight="1"/>
+            <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_share_qqzone_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_chn_qqzone" android:drawableTop="@drawable/upload_share_qqzone" android:layout_weight="1"/>
+            <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_only_upload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_chn_noshare" android:drawableTop="@drawable/upload_no_share" android:layout_weight="1"/>
+        </LinearLayout>
+        <View android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="1dp"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/state_loading" android:background="@color/upload_loading_bg_color" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+        <ProgressBar android:id="@+id/pb_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="true" style="?android:attr/progressBarStyleHorizontal"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_color" android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_tv_loading"/>
+    </LinearLayout>
+</RelativeLayout>

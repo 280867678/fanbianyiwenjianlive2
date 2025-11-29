@@ -1,0 +1,1466 @@
+[
+  {
+    "countryCode": "+355",
+    "countryName": "阿尔巴尼亚",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AEBNY",
+    "ISOcountryCode": "AL"
+  },
+  {
+    "countryCode": "+213",
+    "countryName": "阿尔及利亚",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AEJL",
+    "ISOcountryCode": "DZ"
+  },
+  {
+    "countryCode": "+93",
+    "countryName": "阿富汗",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AFH",
+    "ISOcountryCode": "AF"
+  },
+  {
+    "countryCode": "+54",
+    "countryName": "阿根廷",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AGT",
+    "ISOcountryCode": "AR"
+  },
+  {
+    "countryCode": "+971",
+    "countryName": "阿拉伯联合酋长国",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ALQ",
+    "ISOcountryCode": "AE"
+  },
+  {
+    "countryCode": "+297",
+    "countryName": "阿鲁巴",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ALB",
+    "ISOcountryCode": "AW"
+  },
+  {
+    "countryCode": "+968",
+    "countryName": "阿曼",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AM",
+    "ISOcountryCode": "OM"
+  },
+  {
+    "countryCode": "+994",
+    "countryName": "阿塞拜疆",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ASBJ",
+    "ISOcountryCode": "AZ"
+  },
+  {
+    "countryCode": "+20",
+    "countryName": "埃及",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AJ",
+    "ISOcountryCode": "EG"
+  },
+  {
+    "countryCode": "+251",
+    "countryName": "埃塞俄比亚",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ASEB",
+    "ISOcountryCode": "ET"
+  },
+  {
+    "countryCode": "+353",
+    "countryName": "爱尔兰",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AEL",
+    "ISOcountryCode": "IE"
+  },
+  {
+    "countryCode": "+372",
+    "countryName": "爱沙尼亚",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ASNY",
+    "ISOcountryCode": "EE"
+  },
+  {
+    "countryCode": "+376",
+    "countryName": "安道尔",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ADE",
+    "ISOcountryCode": "AD"
+  },
+  {
+    "countryCode": "+244",
+    "countryName": "安哥拉",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AGL",
+    "ISOcountryCode": "AO"
+  },
+  {
+    "countryCode": "+1264",
+    "countryName": "安圭拉",
+    "nameFirstpinyin": "A",
+    "namePinyin": "AGL",
+    "ISOcountryCode": "AI"
+  },
+  {
+    "countryCode": "+268",
+    "countryName": "安提瓜和巴布达",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ATGHBBD",
+    "ISOcountryCode": "AG"
+  },
+  {
+    "countryCode": "+43",
+    "countryName": "奥地利",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ADL",
+    "ISOcountryCode": "AT"
+  },
+  {
+    "countryCode": "+61",
+    "countryName": "澳大利亚",
+    "nameFirstpinyin": "A",
+    "namePinyin": "ADLY",
+    "ISOcountryCode": "AU"
+  },
+  {
+    "countryCode": "+1246",
+    "countryName": "巴巴多斯",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BBDS",
+    "ISOcountryCode": "BB"
+  },
+  {
+    "countryCode": "+675",
+    "countryName": "巴布亚新几内亚",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BBYXJNY",
+    "ISOcountryCode": "PG"
+  },
+  {
+    "countryCode": "+242",
+    "countryName": "巴哈马",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BHM",
+    "ISOcountryCode": "BS"
+  },
+  {
+    "countryCode": "+92",
+    "countryName": "巴基斯坦",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BJST",
+    "ISOcountryCode": "PK"
+  },
+  {
+    "countryCode": "+595",
+    "countryName": "巴拉圭",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLG",
+    "ISOcountryCode": "PY"
+  },
+  {
+    "countryCode": "+970",
+    "countryName": "巴勒斯坦",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLST",
+    "ISOcountryCode": "BL"
+  },
+  {
+    "countryCode": "+973",
+    "countryName": "巴林",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BL",
+    "ISOcountryCode": "BH"
+  },
+  {
+    "countryCode": "+507",
+    "countryName": "巴拿马",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BNM",
+    "ISOcountryCode": "PA"
+  },
+  {
+    "countryCode": "+55",
+    "countryName": "巴西",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BX",
+    "ISOcountryCode": "BR"
+  },
+  {
+    "countryCode": "+375",
+    "countryName": "白俄罗斯",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BELS",
+    "ISOcountryCode": "BY"
+  },
+  {
+    "countryCode": "+1441",
+    "countryName": "百慕大",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BMD",
+    "ISOcountryCode": "BM"
+  },
+  {
+    "countryCode": "+359",
+    "countryName": "保加利亚",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BJLY",
+    "ISOcountryCode": "BG"
+  },
+  {
+    "countryCode": "+850",
+    "countryName": "朝鲜",
+    "nameFirstpinyin": "C",
+    "namePinyin": "CXMZ",
+    "ISOcountryCode": "KP"
+  },
+  {
+    "countryCode": "+229",
+    "countryName": "贝宁",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BN",
+    "ISOcountryCode": "BJ"
+  },
+  {
+    "countryCode": "+32",
+    "countryName": "比利时",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLS",
+    "ISOcountryCode": "BE"
+  },
+  {
+    "countryCode": "+51",
+    "countryName": "秘鲁",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BL",
+    "ISOcountryCode": "PE"
+  },
+  {
+    "countryCode": "+354",
+    "countryName": "冰岛",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BD",
+    "ISOcountryCode": "IS"
+  },
+  {
+    "countryCode": "+387",
+    "countryName": "波黑",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BH",
+    "ISOcountryCode": "BA"
+  },
+  {
+    "countryCode": "+48",
+    "countryName": "波兰",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BL",
+    "ISOcountryCode": "PL"
+  },
+  {
+    "countryCode": "+591",
+    "countryName": "玻利维亚",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLWY",
+    "ISOcountryCode": "BO"
+  },
+  {
+    "countryCode": "+501",
+    "countryName": "伯利兹",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLZ",
+    "ISOcountryCode": "BZ"
+  },
+  {
+    "countryCode": "+680",
+    "countryName": "帕劳",
+    "nameFirstpinyin": "P",
+    "namePinyin": "PL",
+    "ISOcountryCode": "PW"
+  },
+  {
+    "countryCode": "+267",
+    "countryName": "博茨瓦纳",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BCWN",
+    "ISOcountryCode": "BW"
+  },
+  {
+    "countryCode": "+975",
+    "countryName": "不丹",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BD",
+    "ISOcountryCode": "BT"
+  },
+  {
+    "countryCode": "+226",
+    "countryName": "布基纳法索",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BJNFS",
+    "ISOcountryCode": "BF"
+  },
+  {
+    "countryCode": "+257",
+    "countryName": "布隆迪",
+    "nameFirstpinyin": "B",
+    "namePinyin": "BLD",
+    "ISOcountryCode": "BI"
+  },
+  {
+    "countryCode": "+235",
+    "countryName": "乍得",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZD",
+    "ISOcountryCode": "TD"
+  },
+  {
+    "countryCode": "+240",
+    "countryName": "赤道几内亚",
+    "nameFirstpinyin": "C",
+    "namePinyin": "CDJNY",
+    "ISOcountryCode": "GQ"
+  },
+  {
+    "countryCode": "+82",
+    "countryName": "韩国",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HG",
+    "ISOcountryCode": "KR"
+  },
+  {
+    "countryCode": "+45",
+    "countryName": "丹麦",
+    "nameFirstpinyin": "D",
+    "namePinyin": "DM",
+    "ISOcountryCode": "DK"
+  },
+  {
+    "countryCode": "+49",
+    "countryName": "德国",
+    "nameFirstpinyin": "D",
+    "namePinyin": "DG",
+    "ISOcountryCode": "DE"
+  },
+  {
+    "countryCode": "+228",
+    "countryName": "多哥",
+    "nameFirstpinyin": "D",
+    "namePinyin": "DG",
+    "ISOcountryCode": "TG"
+  },
+  {
+    "countryCode": "+1767",
+    "countryName": "多米尼克",
+    "nameFirstpinyin": "D",
+    "namePinyin": "DMNY",
+    "ISOcountryCode": "DM"
+  },
+  {
+    "countryCode": "+7",
+    "countryName": "俄罗斯",
+    "nameFirstpinyin": "E",
+    "namePinyin": "ELS",
+    "ISOcountryCode": "RU"
+  },
+  {
+    "countryCode": "+593",
+    "countryName": "厄瓜多尔",
+    "nameFirstpinyin": "E",
+    "namePinyin": "EGDE",
+    "ISOcountryCode": "EC"
+  },
+  {
+    "countryCode": "+291",
+    "countryName": "厄立特里亚",
+    "nameFirstpinyin": "E",
+    "namePinyin": "ELTLY",
+    "ISOcountryCode": "ER"
+  },
+  {
+    "countryCode": "+33",
+    "countryName": "法国",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FG",
+    "ISOcountryCode": "FR"
+  },
+  {
+    "countryCode": "+298",
+    "countryName": "法罗群岛",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FLQD",
+    "ISOcountryCode": "FO"
+  },
+  {
+    "countryCode": "+689",
+    "countryName": "法属波利尼西亚",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FSBLNXY",
+    "ISOcountryCode": "PF"
+  },
+  {
+    "countryCode": "+594",
+    "countryName": "法属圭亚那",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FSGYN",
+    "ISOcountryCode": "GF"
+  },
+  {
+    "countryCode": "+379",
+    "countryName": "梵蒂冈",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FDG",
+    "ISOcountryCode": "VA"
+  },
+  {
+    "countryCode": "+63",
+    "countryName": "菲律宾",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FLB",
+    "ISOcountryCode": "PH"
+  },
+  {
+    "countryCode": "+679",
+    "countryName": "斐济",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FJ",
+    "ISOcountryCode": "FJ"
+  },
+  {
+    "countryCode": "+358",
+    "countryName": "芬兰",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FL",
+    "ISOcountryCode": "FI"
+  },
+  {
+    "countryCode": "+238",
+    "countryName": "佛得角",
+    "nameFirstpinyin": "F",
+    "namePinyin": "FDJ",
+    "ISOcountryCode": "CV"
+  },
+  {
+    "countryCode": "+500",
+    "countryName": "马尔维纳斯群岛",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MEWNQD",
+    "ISOcountryCode": "FK"
+  },
+  {
+    "countryCode": "+220",
+    "countryName": "冈比亚",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GBY",
+    "ISOcountryCode": "GM"
+  },
+  {
+    "countryCode": "+243",
+    "countryName": "刚果（金）",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GGJ",
+    "ISOcountryCode": "CD"
+  },
+  {
+    "countryCode": "+242",
+    "countryName": "刚果（布）",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GGB",
+    "ISOcountryCode": "CG"
+  },
+  {
+    "countryCode": "+57",
+    "countryName": "哥伦比亚",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GLBY",
+    "ISOcountryCode": "CO"
+  },
+  {
+    "countryCode": "+506",
+    "countryName": "哥斯达黎加",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GSDNJ",
+    "ISOcountryCode": "CR"
+  },
+  {
+    "countryCode": "+1473",
+    "countryName": "格林纳达",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GLND",
+    "ISOcountryCode": "GD"
+  },
+  {
+    "countryCode": "+45",
+    "countryName": "格陵兰岛",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GLLD",
+    "ISOcountryCode": "GL"
+  },
+  {
+    "countryCode": "+995",
+    "countryName": "格鲁吉亚",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GLJY",
+    "ISOcountryCode": "GE"
+  },
+  {
+    "countryCode": "+269",
+    "countryName": "科摩罗",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KML",
+    "ISOcountryCode": "CMR"
+  },
+  {
+    "countryCode": "+53",
+    "countryName": "古巴",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GB",
+    "ISOcountryCode": "CU"
+  },
+  {
+    "countryCode": "+502",
+    "countryName": "危地马拉",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WDML",
+    "ISOcountryCode": "GT"
+  },
+  {
+    "countryCode": "+1671",
+    "countryName": "关岛",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GD",
+    "ISOcountryCode": "GU"
+  },
+  {
+    "countryCode": "+592",
+    "countryName": "圭亚那",
+    "nameFirstpinyin": "G",
+    "namePinyin": "GYN",
+    "ISOcountryCode": "GY"
+  },
+  {
+    "countryCode": "+7",
+    "countryName": "哈萨克斯坦",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HSKS",
+    "ISOcountryCode": "KZ"
+  },
+  {
+    "countryCode": "+509",
+    "countryName": "海地",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HD",
+    "ISOcountryCode": "HT"
+  },
+  {
+    "countryCode": "+31",
+    "countryName": "荷兰",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HL",
+    "ISOcountryCode": "NL"
+  },
+  {
+    "countryCode": "+382",
+    "countryName": "黑山",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HS",
+    "ISOcountryCode": "ME"
+  },
+  {
+    "countryCode": "+504",
+    "countryName": "洪都拉斯",
+    "nameFirstpinyin": "H",
+    "namePinyin": "HDLS",
+    "ISOcountryCode": "HN"
+  },
+  {
+    "countryCode": "+686",
+    "countryName": "基里巴斯",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JLBS",
+    "ISOcountryCode": "KIR"
+  },
+  {
+    "countryCode": "+253",
+    "countryName": "吉布提",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JBT",
+    "ISOcountryCode": "DJ"
+  },
+  {
+    "countryCode": "+996",
+    "countryName": "吉尔吉斯斯坦",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JEJS",
+    "ISOcountryCode": "KG"
+  },
+  {
+    "countryCode": "+224",
+    "countryName": "几内亚",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JNY",
+    "ISOcountryCode": "GN"
+  },
+  {
+    "countryCode": "+245",
+    "countryName": "几内亚比绍",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JNYBS",
+    "ISOcountryCode": "GW"
+  },
+  {
+    "countryCode": "+1",
+    "countryName": "加拿大",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JND",
+    "ISOcountryCode": "CA"
+  },
+  {
+    "countryCode": "+233",
+    "countryName": "加纳",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JN",
+    "ISOcountryCode": "GH"
+  },
+  {
+    "countryCode": "+241",
+    "countryName": "加蓬",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JP",
+    "ISOcountryCode": "GA"
+  },
+  {
+    "countryCode": "+855",
+    "countryName": "柬埔寨",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JPZ",
+    "ISOcountryCode": "KH"
+  },
+  {
+    "countryCode": "+420",
+    "countryName": "捷克",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JK",
+    "ISOcountryCode": "CS"
+  },
+  {
+    "countryCode": "+263",
+    "countryName": "津巴布韦",
+    "nameFirstpinyin": "J",
+    "namePinyin": "JBBW",
+    "ISOcountryCode": "ZW"
+  },
+  {
+    "countryCode": "+237",
+    "countryName": "喀麦隆",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KML",
+    "ISOcountryCode": "CM"
+  },
+  {
+    "countryCode": "+974",
+    "countryName": "卡塔尔",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KTE",
+    "ISOcountryCode": "QA"
+  },
+  {
+    "countryCode": "+1345",
+    "countryName": "开曼群岛",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KMQD",
+    "ISOcountryCode": "CYM"
+  },
+  {
+    "countryCode": "+225",
+    "countryName": "科特迪瓦",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KTDW",
+    "ISOcountryCode": "KT"
+  },
+  {
+    "countryCode": "+965",
+    "countryName": "科威特",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KWT",
+    "ISOcountryCode": "KW"
+  },
+  {
+    "countryCode": "+385",
+    "countryName": "克罗地亚",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KLDY",
+    "ISOcountryCode": "HR"
+  },
+  {
+    "countryCode": "+254",
+    "countryName": "肯尼亚",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KNY",
+    "ISOcountryCode": "KE"
+  },
+  {
+    "countryCode": "+682",
+    "countryName": "库克群岛",
+    "nameFirstpinyin": "K",
+    "namePinyin": "KKQD",
+    "ISOcountryCode": "CK"
+  },
+  {
+    "countryCode": "+371",
+    "countryName": "拉脱维亚",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LTWY",
+    "ISOcountryCode": "LV"
+  },
+  {
+    "countryCode": "+266",
+    "countryName": "莱索托",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LST",
+    "ISOcountryCode": "LS"
+  },
+  {
+    "countryCode": "+856",
+    "countryName": "老挝",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LW",
+    "ISOcountryCode": "LA"
+  },
+  {
+    "countryCode": "+961",
+    "countryName": "黎巴嫩",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LBN",
+    "ISOcountryCode": "LB"
+  },
+  {
+    "countryCode": "+370",
+    "countryName": "立陶宛",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LTW",
+    "ISOcountryCode": "LT"
+  },
+  {
+    "countryCode": "+231",
+    "countryName": "利比里亚",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LBLY",
+    "ISOcountryCode": "LR"
+  },
+  {
+    "countryCode": "+218",
+    "countryName": "利比亚",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LBY",
+    "ISOcountryCode": "LY"
+  },
+  {
+    "countryCode": "+423",
+    "countryName": "列支敦士登",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LZDSG",
+    "ISOcountryCode": "LI"
+  },
+  {
+    "countryCode": "+262",
+    "countryName": "留尼汪",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LNW",
+    "ISOcountryCode": "RE"
+  },
+  {
+    "countryCode": "+352",
+    "countryName": "卢森堡",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LSB",
+    "ISOcountryCode": "LU"
+  },
+  {
+    "countryCode": "+250",
+    "countryName": "卢旺达",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LWD",
+    "ISOcountryCode": "RW"
+  },
+  {
+    "countryCode": "+40",
+    "countryName": "罗马尼亚",
+    "nameFirstpinyin": "L",
+    "namePinyin": "LMNY",
+    "ISOcountryCode": "RO"
+  },
+  {
+    "countryCode": "+261",
+    "countryName": "马达加斯加",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MDJS",
+    "ISOcountryCode": "MG"
+  },
+  {
+    "countryCode": "+960",
+    "countryName": "马尔代夫",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MEDF",
+    "ISOcountryCode": "MV"
+  },
+  {
+    "countryCode": "+356",
+    "countryName": "马耳他",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MET",
+    "ISOcountryCode": "MT"
+  },
+  {
+    "countryCode": "+265",
+    "countryName": "马拉维",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MLW",
+    "ISOcountryCode": "MW"
+  },
+  {
+    "countryCode": "+60",
+    "countryName": "马来西亚",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MLXY",
+    "ISOcountryCode": "MY"
+  },
+  {
+    "countryCode": "+223",
+    "countryName": "马里",
+    "nameFirstpinyin": "M",
+    "namePinyin": "ML",
+    "ISOcountryCode": "ML"
+  },
+  {
+    "countryCode": "+389",
+    "countryName": "马其顿",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MQD",
+    "ISOcountryCode": "MK"
+  },
+  {
+    "countryCode": "+692",
+    "countryName": "马绍尔群岛",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MSEQD",
+    "ISOcountryCode": "MH"
+  },
+  {
+    "countryCode": "+262",
+    "countryName": "马约特",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MYT",
+    "ISOcountryCode": "YT"
+  },
+  {
+    "countryCode": "+230",
+    "countryName": "毛里求斯",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MNQS",
+    "ISOcountryCode": "MU"
+  },
+  {
+    "countryCode": "+222",
+    "countryName": "毛里塔尼亚",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MLTNY",
+    "ISOcountryCode": "MR"
+  },
+  {
+    "countryCode": "+1",
+    "countryName": "美国",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MG",
+    "ISOcountryCode": "US"
+  },
+  {
+    "countryCode": "+976",
+    "countryName": "蒙古国",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MGG",
+    "ISOcountryCode": "MN"
+  },
+  {
+    "countryCode": "+1664",
+    "countryName": "蒙特塞拉特",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MTSLT",
+    "ISOcountryCode": "MS"
+  },
+  {
+    "countryCode": "+880",
+    "countryName": "孟加拉国",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MJLG",
+    "ISOcountryCode": "BD"
+  },
+  {
+    "countryCode": "+691",
+    "countryName": "密克罗尼西亚",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MKLNXY",
+    "ISOcountryCode": "FM"
+  },
+  {
+    "countryCode": "+95",
+    "countryName": "缅甸",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MD",
+    "ISOcountryCode": "MM"
+  },
+  {
+    "countryCode": "+373",
+    "countryName": "摩尔多瓦",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MEDW",
+    "ISOcountryCode": "MD"
+  },
+  {
+    "countryCode": "+212",
+    "countryName": "摩洛哥",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MTG",
+    "ISOcountryCode": "MA"
+  },
+  {
+    "countryCode": "+377",
+    "countryName": "摩纳哥",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MNG",
+    "ISOcountryCode": "MC"
+  },
+  {
+    "countryCode": "+258",
+    "countryName": "莫桑比克",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MSBK",
+    "ISOcountryCode": "MZ"
+  },
+  {
+    "countryCode": "+52",
+    "countryName": "墨西哥",
+    "nameFirstpinyin": "M",
+    "namePinyin": "MXG",
+    "ISOcountryCode": "MX"
+  },
+  {
+    "countryCode": "+264",
+    "countryName": "纳米比亚",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NMBY",
+    "ISOcountryCode": "NA"
+  },
+  {
+    "countryCode": "+27",
+    "countryName": "南非",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NF",
+    "ISOcountryCode": "ZA"
+  },
+  {
+    "countryCode": "+211",
+    "countryName": "南苏丹",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NSD",
+    "ISOcountryCode": "SS"
+  },
+  {
+    "countryCode": "+674",
+    "countryName": "瑙鲁",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NL",
+    "ISOcountryCode": "NR"
+  },
+  {
+    "countryCode": "+977",
+    "countryName": "尼泊尔",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NBE",
+    "ISOcountryCode": "NP"
+  },
+  {
+    "countryCode": "+505",
+    "countryName": "尼加拉瓜",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NJLG",
+    "ISOcountryCode": "NG"
+  },
+  {
+    "countryCode": "+227",
+    "countryName": "尼日尔",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NRE",
+    "ISOcountryCode": "NE"
+  },
+  {
+    "countryCode": "+234",
+    "countryName": "尼日利亚",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NNLY",
+    "ISOcountryCode": "NG"
+  },
+  {
+    "countryCode": "+683",
+    "countryName": "纽埃",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NA",
+    "ISOcountryCode": "NU"
+  },
+  {
+    "countryCode": "+64",
+    "countryName": "新西兰",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XXL",
+    "ISOcountryCode": "NZ"
+  },
+  {
+    "countryCode": "+47",
+    "countryName": "挪威",
+    "nameFirstpinyin": "N",
+    "namePinyin": "NW",
+    "ISOcountryCode": "NO"
+  },
+  {
+    "countryCode": "+351",
+    "countryName": "葡萄牙",
+    "nameFirstpinyin": "P",
+    "namePinyin": "PTY",
+    "ISOcountryCode": "PT"
+  },
+  {
+    "countryCode": "+81",
+    "countryName": "日本",
+    "nameFirstpinyin": "R",
+    "namePinyin": "RB",
+    "ISOcountryCode": "JP"
+  },
+  {
+    "countryCode": "+46",
+    "countryName": "瑞典",
+    "nameFirstpinyin": "R",
+    "namePinyin": "RD",
+    "ISOcountryCode": "SE"
+  },
+  {
+    "countryCode": "+41",
+    "countryName": "瑞士",
+    "nameFirstpinyin": "R",
+    "namePinyin": "RS",
+    "ISOcountryCode": "CH"
+  },
+  {
+    "countryCode": "+503",
+    "countryName": "萨尔瓦多",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SEWD",
+    "ISOcountryCode": "SV"
+  },
+  {
+    "countryCode": "+685",
+    "countryName": "萨摩亚",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SMY",
+    "ISOcountryCode": "WS"
+  },
+  {
+    "countryCode": "+381",
+    "countryName": "塞尔维亚",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SEWY",
+    "ISOcountryCode": "RS"
+  },
+  {
+    "countryCode": "+381",
+    "countryName": "塞拉利昂",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLLA",
+    "ISOcountryCode": "SL"
+  },
+  {
+    "countryCode": "+221",
+    "countryName": "塞内加尔",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SNJE",
+    "ISOcountryCode": "SN"
+  },
+  {
+    "countryCode": "+357",
+    "countryName": "塞浦路斯",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SPLS",
+    "ISOcountryCode": "CY"
+  },
+  {
+    "countryCode": "+248",
+    "countryName": "塞舌尔",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SSE",
+    "ISOcountryCode": "SC"
+  },
+  {
+    "countryCode": "+966",
+    "countryName": "沙特阿拉伯",
+    "nameFirstpinyin": "S",
+    "namePinyin": "STALB",
+    "ISOcountryCode": "SA"
+  },
+  {
+    "countryCode": "+260",
+    "countryName": "赞比亚",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZBY",
+    "ISOcountryCode": "ZM"
+  },
+  {
+    "countryCode": "+1758",
+    "countryName": "圣卢西亚",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLXY",
+    "ISOcountryCode": "LC"
+  },
+  {
+    "countryCode": "+378",
+    "countryName": "圣马力诺",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SMLN",
+    "ISOcountryCode": "SM"
+  },
+  {
+    "countryCode": "+94",
+    "countryName": "斯里兰卡",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLLK",
+    "ISOcountryCode": "LK"
+  },
+  {
+    "countryCode": "+421",
+    "countryName": "斯洛伐克",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLFK",
+    "ISOcountryCode": "SK"
+  },
+  {
+    "countryCode": "+386",
+    "countryName": "斯洛文尼亚",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLWNY",
+    "ISOcountryCode": "SI"
+  },
+  {
+    "countryCode": "+268",
+    "countryName": "斯威士兰",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SWTL",
+    "ISOcountryCode": "SZ"
+  },
+  {
+    "countryCode": "+249",
+    "countryName": "苏丹",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SD",
+    "ISOcountryCode": "SD"
+  },
+  {
+    "countryCode": "+597",
+    "countryName": "苏里南",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLN",
+    "ISOcountryCode": "SR"
+  },
+  {
+    "countryCode": "+677",
+    "countryName": "所罗门群岛",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SLMQD",
+    "ISOcountryCode": "SB"
+  },
+  {
+    "countryCode": "+252",
+    "countryName": "索马里",
+    "nameFirstpinyin": "S",
+    "namePinyin": "SML",
+    "ISOcountryCode": "SO"
+  },
+  {
+    "countryCode": "+992",
+    "countryName": "塔吉克斯坦",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TJKS",
+    "ISOcountryCode": "TJ"
+  },
+  {
+    "countryCode": "+66",
+    "countryName": "泰国",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TG",
+    "ISOcountryCode": "TH"
+  },
+  {
+    "countryCode": "+255",
+    "countryName": "坦桑尼亚",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TSNY",
+    "ISOcountryCode": "TZ"
+  },
+  {
+    "countryCode": "+675",
+    "countryName": "汤加",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TJ",
+    "ISOcountryCode": "TO"
+  },
+  {
+    "countryCode": "+216",
+    "countryName": "突尼斯",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TNS",
+    "ISOcountryCode": "TN"
+  },
+  {
+    "countryCode": "+688",
+    "countryName": "图瓦卢",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TWL",
+    "ISOcountryCode": "TV"
+  },
+  {
+    "countryCode": "+90",
+    "countryName": "土耳其",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TEQ",
+    "ISOcountryCode": "TR"
+  },
+  {
+    "countryCode": "+993",
+    "countryName": "土库曼斯坦",
+    "nameFirstpinyin": "T",
+    "namePinyin": "TKMST",
+    "ISOcountryCode": "TM"
+  },
+  {
+    "countryCode": "+678",
+    "countryName": "瓦努阿图",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WNAT",
+    "ISOcountryCode": "VU"
+  },
+  {
+    "countryCode": "+590",
+    "countryName": "委内瑞拉",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WNRL",
+    "ISOcountryCode": "VE"
+  },
+  {
+    "countryCode": "+673",
+    "countryName": "文莱",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WL",
+    "ISOcountryCode": "BN"
+  },
+  {
+    "countryCode": "+256",
+    "countryName": "乌干达",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WGD",
+    "ISOcountryCode": "UG"
+  },
+  {
+    "countryCode": "+380",
+    "countryName": "乌克兰",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WKL",
+    "ISOcountryCode": "UA"
+  },
+  {
+    "countryCode": "+598",
+    "countryName": "乌拉圭",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WLG",
+    "ISOcountryCode": "UY"
+  },
+  {
+    "countryCode": "+998",
+    "countryName": "乌兹别克斯坦",
+    "nameFirstpinyin": "W",
+    "namePinyin": "WZBKST",
+    "ISOcountryCode": "UZ"
+  },
+  {
+    "countryCode": "+34",
+    "countryName": "西班牙",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XBY",
+    "ISOcountryCode": "ES"
+  },
+  {
+    "countryCode": "+30",
+    "countryName": "希腊",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XL",
+    "ISOcountryCode": "GR"
+  },
+  {
+    "countryCode": "+65",
+    "countryName": "新加坡",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XJP",
+    "ISOcountryCode": "SG"
+  },
+  {
+    "countryCode": "+687",
+    "countryName": "新喀里多尼亚",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XKLDNY",
+    "ISOcountryCode": "NC"
+  },
+  {
+    "countryCode": "+36",
+    "countryName": "匈牙利",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XYL",
+    "ISOcountryCode": "HU"
+  },
+  {
+    "countryCode": "+963",
+    "countryName": "叙利亚",
+    "nameFirstpinyin": "X",
+    "namePinyin": "XLD",
+    "ISOcountryCode": "SY"
+  },
+  {
+    "countryCode": "+876",
+    "countryName": "牙买加",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YMJ",
+    "ISOcountryCode": "JM"
+  },
+  {
+    "countryCode": "+374",
+    "countryName": "亚美尼亚",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YMNY",
+    "ISOcountryCode": "AM"
+  },
+  {
+    "countryCode": "+967",
+    "countryName": "也门",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YM",
+    "ISOcountryCode": "YE"
+  },
+  {
+    "countryCode": "+964",
+    "countryName": "伊拉克",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YLK",
+    "ISOcountryCode": "IQ"
+  },
+  {
+    "countryCode": "+98",
+    "countryName": "伊朗",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YL",
+    "ISOcountryCode": "IR"
+  },
+  {
+    "countryCode": "+972",
+    "countryName": "以色列",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YSL",
+    "ISOcountryCode": "IL"
+  },
+  {
+    "countryCode": "+39",
+    "countryName": "意大利",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YDL",
+    "ISOcountryCode": "IT"
+  },
+  {
+    "countryCode": "+91",
+    "countryName": "印度",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YD",
+    "ISOcountryCode": "IN"
+  },
+  {
+    "countryCode": "+62",
+    "countryName": "印度尼西亚",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YDNXY",
+    "ISOcountryCode": "ID"
+  },
+  {
+
+    "countryCode": "+44",
+    "countryName": "英国",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YG",
+    "ISOcountryCode": "GB"
+  },
+  {
+    "countryCode": "+962",
+    "countryName": "约旦",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YD",
+    "ISOcountryCode": "JO"
+  },
+  {
+    "countryCode": "+84",
+    "countryName": "越南",
+    "nameFirstpinyin": "Y",
+    "namePinyin": "YN",
+    "ISOcountryCode": "VN"
+  },
+  {
+    "countryCode": "+350",
+    "countryName": "直布罗陀",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZBLT",
+    "ISOcountryCode": "GI"
+  },
+  {
+    "countryCode": "+56",
+    "countryName": "智利",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZL",
+    "ISOcountryCode": "CL"
+  },
+  {
+    "countryCode": "+236",
+    "countryName": "中非",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZF",
+    "ISOcountryCode": "CF"
+  },
+  {
+    "countryCode": "+86",
+    "countryName": "中国",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZG",
+    "ISOcountryCode": "CN"
+  },
+  {
+    "countryCode": "+852",
+    "countryName": "中国香港",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZGXG",
+    "ISOcountryCode": "HK"
+  },
+  {
+    "countryCode": "+853",
+    "countryName": "中国澳门",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZGAM",
+    "ISOcountryCode": "MO"
+  },
+  {
+    "countryCode": "+886",
+    "countryName": "中国台湾",
+    "nameFirstpinyin": "Z",
+    "namePinyin": "ZGTW",
+    "ISOcountryCode": "TW"
+  }
+]

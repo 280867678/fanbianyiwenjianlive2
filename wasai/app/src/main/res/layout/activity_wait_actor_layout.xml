@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.pili.pldroid.player.widget.PLVideoView android:layout_gravity="center" android:id="@+id/video_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ImageView android:id="@+id/content_iv" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/head_ll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:layout_centerHorizontal="true">
+        <FrameLayout android:layout_gravity="right" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="6dp">
+            <TextView android:textSize="18sp" android:textColor="@color/white" android:layout_gravity="right" android:id="@+id/name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="61dp" android:text="Name"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33dp" android:layout_marginRight="61dp" android:text="邀请你视频聊天"/>
+            <ImageView android:layout_gravity="right" android:id="@+id/head_iv" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/default_head" android:contentDescription="@null"/>
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/camera_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginStart="25dp">
+        <ImageView android:id="@+id/camera_iv" android:background="@drawable/selector_video_camera_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/camera_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/open_camera"/>
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@+id/hang_up_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="19dp" android:text="@string/hang_up" android:drawableTop="@drawable/hang_up" android:drawablePadding="15dp" android:layout_marginStart="30dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center_horizontal" android:layout_gravity="end|bottom" android:id="@+id/accept_tv" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="19dp" android:text="@string/accept" android:drawableTop="@drawable/icon_accept" android:drawablePadding="15dp" android:layout_marginEnd="30dp"/>
+    </FrameLayout>
+</RelativeLayout>

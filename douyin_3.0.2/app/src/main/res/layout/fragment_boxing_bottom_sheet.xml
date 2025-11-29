@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:background="@color/boxing_black" android:padding="@dimen/boxing_activity_vertical_margin" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/boxing_white" android:gravity="left" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/boxing_default_album" android:layout_weight="1"/>
+        <TextView android:textColor="@color/boxing_white" android:gravity="right" android:id="@+id/finish_txt" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/boxing_finish" android:layout_weight="1"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/media_recycleview" android:background="@color/boxing_white1" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ProgressBar android:layout_gravity="center" android:id="@+id/loading" android:layout_width="wrap_content" android:layout_height="match_parent" android:indeterminate="true" android:layout_weight="1" style="?android:attr/progressBarStyleLarge"/>
+    <include android:id="@+id/empty_txt" layout="@layout/layout_boxing_empty_txt"/>
+</LinearLayout>

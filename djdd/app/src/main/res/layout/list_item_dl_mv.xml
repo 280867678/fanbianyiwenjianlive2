@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/list_music_item" android:background="@drawable/item_bg_selector" android:paddingLeft="10dp" android:paddingRight="0dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/img_cover" android:layout_width="120dp" android:layout_height="80dp" android:src="@drawable/ic_launcher" android:scaleType="centerCrop" android:layout_alignParentLeft="true"/>
+    <ImageView android:id="@+id/img_state" android:padding="5dp" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignRight="@+id/img_cover" android:layout_alignBottom="@+id/img_cover"/>
+    <ImageView android:id="@+id/btn_opt_menu" android:padding="10dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/btn_mv_del_selector" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <RelativeLayout android:id="@+id/frame_middle" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@+id/img_cover" android:layout_alignParentTop="true" android:layout_toEndOf="@+id/img_cover">
+        <TextView android:id="@+id/list_chapter_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxWidth="200dp" android:text="@string/song_name" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" style="@style/MineListItemTitle"/>
+        <TextView android:id="@+id/list_task_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxWidth="200dp" android:text="@string/song_desc" android:layout_below="@+id/list_chapter_name" android:layout_alignParentLeft="true" style="@style/MineListItemSubTitle"/>
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="2dp" android:max="100" android:indeterminateDrawable="@color/item_download_progress" android:layout_below="@+id/list_task_info" style="?android:attr/progressBarStyleHorizontal"/>
+    </RelativeLayout>
+</RelativeLayout>

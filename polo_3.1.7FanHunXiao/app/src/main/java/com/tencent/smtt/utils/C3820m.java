@@ -1,0 +1,229 @@
+package com.tencent.smtt.utils;
+
+import android.annotation.TargetApi;
+import android.content.Context;
+import android.text.TextUtils;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.Properties;
+
+/* renamed from: com.tencent.smtt.utils.m */
+/* loaded from: classes2.dex */
+public class C3820m {
+
+    /* renamed from: c */
+    public static C3820m f11516c;
+
+    /* renamed from: a */
+    public Context f11517a;
+
+    /* renamed from: b */
+    public File f11518b = null;
+
+    /* renamed from: d */
+    public String f11519d = "https://log.tbs.qq.com/ajax?c=pu&v=2&k=";
+
+    /* renamed from: e */
+    public String f11520e = "https://log.tbs.qq.com/ajax?c=pu&tk=";
+
+    /* renamed from: f */
+    public String f11521f = "https://log.tbs.qq.com/ajax?c=dl&k=";
+
+    /* renamed from: g */
+    public String f11522g = "https://cfg.imtt.qq.com/tbs?v=2&mk=";
+
+    /* renamed from: h */
+    public String f11523h = "https://log.tbs.qq.com/ajax?c=ul&v=2&k=";
+
+    /* renamed from: i */
+    public String f11524i = "https://mqqad.html5.qq.com/adjs";
+
+    /* renamed from: j */
+    public String f11525j = "https://log.tbs.qq.com/ajax?c=ucfu&k=";
+
+    /* renamed from: k */
+    public String f11526k = "https://tbsrecovery.imtt.qq.com/getconfig";
+
+    @TargetApi(11)
+    public C3820m(Context context) {
+        this.f11517a = null;
+        TbsLog.m11329w("TbsCommonConfig", "TbsCommonConfig constructing...");
+        this.f11517a = context.getApplicationContext();
+        m11208h();
+    }
+
+    /* renamed from: a */
+    public static synchronized C3820m m11216a() {
+        C3820m mVar;
+        synchronized (C3820m.class) {
+            mVar = f11516c;
+        }
+        return mVar;
+    }
+
+    /* renamed from: a */
+    public static synchronized C3820m m11215a(Context context) {
+        C3820m mVar;
+        synchronized (C3820m.class) {
+            if (f11516c == null) {
+                f11516c = new C3820m(context);
+            }
+            mVar = f11516c;
+        }
+        return mVar;
+    }
+
+    /* renamed from: h */
+    private synchronized void m11208h() {
+        Throwable th;
+        File i;
+        BufferedInputStream bufferedInputStream = null;
+        try {
+            i = m11207i();
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        if (i == null) {
+            TbsLog.m11336e("TbsCommonConfig", "Config file is null, default values will be applied");
+            return;
+        }
+        bufferedInputStream = new BufferedInputStream(new FileInputStream(i));
+        try {
+            Properties properties = new Properties();
+            properties.load(bufferedInputStream);
+            String property = properties.getProperty("pv_post_url", "");
+            if (!"".equals(property)) {
+                this.f11519d = property;
+            }
+            String property2 = properties.getProperty("tbs_download_stat_post_url", "");
+            if (!"".equals(property2)) {
+                this.f11521f = property2;
+            }
+            String property3 = properties.getProperty("tbs_downloader_post_url", "");
+            if (!"".equals(property3)) {
+                this.f11522g = property3;
+            }
+            String property4 = properties.getProperty("tbs_log_post_url", "");
+            if (!"".equals(property4)) {
+                this.f11523h = property4;
+            }
+            String property5 = properties.getProperty("tips_url", "");
+            if (!"".equals(property5)) {
+                this.f11524i = property5;
+            }
+            String property6 = properties.getProperty("tbs_cmd_post_url", "");
+            if (!"".equals(property6)) {
+                this.f11525j = property6;
+            }
+            String property7 = properties.getProperty("tbs_emergency_post_url", "");
+            if (!"".equals(property7)) {
+                this.f11526k = property7;
+            }
+            String property8 = properties.getProperty("pv_post_url_tk", "");
+            if (!"".equals(property8)) {
+                this.f11520e = property8;
+            }
+            try {
+                bufferedInputStream.close();
+            } catch (IOException e) {
+                e = e;
+                e.printStackTrace();
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            StringWriter stringWriter = new StringWriter();
+            th.printStackTrace(new PrintWriter(stringWriter));
+            TbsLog.m11336e("TbsCommonConfig", "exceptions occurred1:" + stringWriter.toString());
+            if (bufferedInputStream != null) {
+                try {
+                    bufferedInputStream.close();
+                } catch (IOException e2) {
+                    e = e2;
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /* renamed from: i */
+    private File m11207i() {
+        Throwable th;
+        File file;
+        File file2 = null;
+        try {
+            if (this.f11518b == null) {
+                String str = this.f11517a.getApplicationContext().getApplicationInfo().packageName;
+                if (!TextUtils.isEmpty(str)) {
+                    boolean z = true;
+                    boolean z2 = this.f11517a.getPackageManager().checkPermission("android.permission.READ_EXTERNAL_STORAGE", str) == 0;
+                    if (this.f11517a.getPackageManager().checkPermission("android.permission.WRITE_EXTERNAL_STORAGE", str) != 0) {
+                        z = false;
+                    }
+                    if (!z2 && !z) {
+                        file = new File(FileUtil.m11374a(this.f11517a, 8));
+                    }
+                    TbsLog.m11334i("TbsCommonConfig", "no permission,use sdcard default folder");
+                    file = new File(FileUtil.m11374a(this.f11517a, 5));
+                } else {
+                    file = new File(FileUtil.m11374a(this.f11517a, 8));
+                }
+                this.f11518b = file;
+                if (this.f11518b == null || !this.f11518b.isDirectory()) {
+                    return null;
+                }
+            }
+            File file3 = new File(this.f11518b, "tbsnet.conf");
+            if (!file3.exists()) {
+                TbsLog.m11336e("TbsCommonConfig", "Get file(" + file3.getCanonicalPath() + ") failed!");
+                return null;
+            }
+            try {
+                TbsLog.m11329w("TbsCommonConfig", "pathc:" + file3.getCanonicalPath());
+                return file3;
+            } catch (Throwable th2) {
+                th = th2;
+                file2 = file3;
+                StringWriter stringWriter = new StringWriter();
+                th.printStackTrace(new PrintWriter(stringWriter));
+                TbsLog.m11336e("TbsCommonConfig", "exceptions occurred2:" + stringWriter.toString());
+                return file2;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+        }
+    }
+
+    /* renamed from: b */
+    public String m11214b() {
+        return this.f11519d;
+    }
+
+    /* renamed from: c */
+    public String m11213c() {
+        return this.f11521f;
+    }
+
+    /* renamed from: d */
+    public String m11212d() {
+        return this.f11522g;
+    }
+
+    /* renamed from: e */
+    public String m11211e() {
+        return this.f11523h;
+    }
+
+    /* renamed from: f */
+    public String m11210f() {
+        return this.f11520e;
+    }
+
+    /* renamed from: g */
+    public String m11209g() {
+        return this.f11526k;
+    }
+}

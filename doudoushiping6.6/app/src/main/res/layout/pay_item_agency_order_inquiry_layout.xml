@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp">
+        <TextView android:id="@+id/tv_order_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:text="订单号 A544154521312" android:layout_centerVertical="true" style="@style/subtitle3"/>
+        <TextView android:textSize="14sp" android:textColor="@color/color_323232" android:id="@+id/tv_order_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="14dp" android:text="未完成" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        <View android:background="@color/color_f4f4f4" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="80dp">
+        <RelativeLayout android:id="@+id/rl_wwyk" android:background="@drawable/shape_color_fffae4_bg" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginLeft="14dp" android:layout_centerVertical="true">
+            <ImageView android:id="@+id/img_ww" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_agency_wwyk" android:layout_centerInParent="true"/>
+        </RelativeLayout>
+        <TextView android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="@dimen/dp_16" android:text="@string/pay_txt_wwyk" android:layout_toRightOf="@+id/rl_wwyk" style="@style/title2"/>
+        <TextView android:id="@+id/tv_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="4dp" android:text="2018-09-02 16:30:20" android:layout_toRightOf="@+id/rl_wwyk" android:layout_below="@+id/tv_name" style="@style/desc3"/>
+        <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/title" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="¥100.00" android:layout_toLeftOf="@+id/tv_price_end" android:layout_centerVertical="true"/>
+        <TextView android:id="@+id/tv_price_end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="14dp" android:text="元" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/title1"/>
+    </RelativeLayout>
+    <View android:background="@color/color_f4f4f4" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+    <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="54dp">
+        <TextView android:textSize="12sp" android:textColor="@color/color_FF5252" android:id="@+id/tv_read_state" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:text="@string/pay_txt_new_tips" android:drawableLeft="@drawable/shape_agency_news" android:drawablePadding="4dp" android:layout_centerVertical="true"/>
+        <TextView android:textSize="14sp" android:textColor="@color/color_646464" android:gravity="center" android:id="@+id/tv_do_agency_payment" android:background="@drawable/pay_shape_solid_transparent_stroke_8c846e_background" android:visibility="gone" android:layout_width="78dp" android:layout_height="30dp" android:layout_marginRight="14dp" android:text="@string/pay_txt_do_agent_talk" android:layout_toLeftOf="@+id/tv_copy_info" android:layout_centerVertical="true"/>
+        <TextView android:textSize="14sp" android:textColor="@color/color_646464" android:gravity="center" android:id="@+id/tv_copy_info" android:background="@drawable/pay_shape_solid_transparent_stroke_8c846e_background" android:layout_width="78dp" android:layout_height="30dp" android:layout_marginRight="14dp" android:text="@string/pay_txt_copy_info" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <View android:background="@color/color_f5f5f7" android:layout_width="match_parent" android:layout_height="6dp" android:layout_below="@+id/end_state"/>
+</LinearLayout>

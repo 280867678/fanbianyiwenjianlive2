@@ -1,0 +1,38 @@
+package com.seven.movie.smallweb.mvp.ui.activity;
+
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import androidx.annotation.CallSuper;
+import androidx.annotation.UiThread;
+import butterknife.Unbinder;
+import butterknife.internal.Utils;
+import com.seven.movie.smallweb.R;
+
+public class SmallWebActivity_ViewBinding implements Unbinder {
+    private SmallWebActivity target;
+
+    @UiThread
+    public SmallWebActivity_ViewBinding(SmallWebActivity smallWebActivity) {
+        this(smallWebActivity, smallWebActivity.getWindow().getDecorView());
+    }
+
+    @UiThread
+    public SmallWebActivity_ViewBinding(SmallWebActivity smallWebActivity, View view) {
+        this.target = smallWebActivity;
+        smallWebActivity.imgClose = (ImageView) Utils.findRequiredViewAsType(view, R.id.img_close, "field 'imgClose'", ImageView.class);
+        smallWebActivity.content = (RelativeLayout) Utils.findRequiredViewAsType(view, R.id.content, "field 'content'", RelativeLayout.class);
+    }
+
+    @CallSuper
+    public void unbind() {
+        SmallWebActivity smallWebActivity = this.target;
+        if (smallWebActivity != null) {
+            this.target = null;
+            smallWebActivity.imgClose = null;
+            smallWebActivity.content = null;
+            return;
+        }
+        throw new IllegalStateException("Bindings already cleared.");
+    }
+}

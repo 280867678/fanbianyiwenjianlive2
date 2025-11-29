@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <meta http-equiv="content-type" content="text/html;charset=UTF-8">
+        <title>android js sdk v1.0</title>
+    </head>
+    <body>
+    <button onclick="callNative('checkLogin')">登陆校验（checkLogin）</button>
+    </br>
+    </br>
+    <button onclick="callNative('isLogin')">是否登陆（isLogin）</button>
+    </br>
+    </br>
+    <button onclick="callNative('getUserInfo')">获取用户信息（getUserInfo）</button>
+    </br>
+    </br>
+    <button onclick="callNative('openExternalUrl','https%3a%2f%2fwww.baidu.com%2f')">
+        打开外链（openExternalUrl）
+    </button>
+    </br>
+    </br>
+    <button onclick="callNative('openUrl', 'https%3a%2f%2fwww.baidu.com%2f')">打开内链（openUrl）</button>
+    </br>
+    </br>
+    <button onclick="callNative('startVipRecharge')">打开会员充值页面（startVipRecharge）</button>
+    </br>
+    </br>
+    <button onclick="callNative('finish')">关闭（finish）</button>
+    <script type="text/javascript">
+            function callNative(method, data) {
+                var result = window.jsBridge.callNative(method, data);
+                alert(result);
+            }
+
+            function mtJsBridgeRefresh() {
+                alert("js bridge refresh");
+            }
+        </script>
+    </body>
+</html>

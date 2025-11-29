@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kwad.sdk.core.view.AdBaseFrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ksad_splash_v_plus" android:background="@drawable/ksad_splash_float_white_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/ksad_splash_texture" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ImageView android:layout_gravity="center" android:id="@+id/ksad_splash_frame" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+    <ImageView android:layout_gravity="top|right" android:id="@+id/ksad_splash_close_btn" android:visibility="visible" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginTop="1dp" android:layout_marginRight="1dp" android:src="@drawable/ksad_splash_vplus_close" android:scaleType="centerInside"/>
+</com.kwad.sdk.core.view.AdBaseFrameLayout>

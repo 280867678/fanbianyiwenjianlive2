@@ -1,0 +1,40 @@
+package com.amazonaws.http.protocol;
+
+import com.amazonaws.util.AWSRequestMetrics;
+import java.io.IOException;
+import org.apache.http.HttpClientConnection;
+import org.apache.http.HttpException;
+import org.apache.http.HttpRequest;
+import org.apache.http.HttpResponse;
+import org.apache.http.protocol.HttpContext;
+import org.apache.http.protocol.HttpRequestExecutor;
+
+public class SdkHttpRequestExecutor extends HttpRequestExecutor {
+    /* access modifiers changed from: protected */
+    public HttpResponse doSendRequest(HttpRequest httpRequest, HttpClientConnection httpClientConnection, HttpContext httpContext) throws IOException, HttpException {
+        AWSRequestMetrics aWSRequestMetrics = (AWSRequestMetrics) httpContext.getAttribute(AWSRequestMetrics.class.getSimpleName());
+        if (aWSRequestMetrics == null) {
+            return SdkHttpRequestExecutor.super.doSendRequest(httpRequest, httpClientConnection, httpContext);
+        }
+        aWSRequestMetrics.startEvent(AWSRequestMetrics.Field.HttpClientSendRequestTime);
+        try {
+            return SdkHttpRequestExecutor.super.doSendRequest(httpRequest, httpClientConnection, httpContext);
+        } finally {
+            aWSRequestMetrics.endEvent(AWSRequestMetrics.Field.HttpClientSendRequestTime);
+        }
+    }
+
+    /* access modifiers changed from: protected */
+    public HttpResponse doReceiveResponse(HttpRequest httpRequest, HttpClientConnection httpClientConnection, HttpContext httpContext) throws HttpException, IOException {
+        AWSRequestMetrics aWSRequestMetrics = (AWSRequestMetrics) httpContext.getAttribute(AWSRequestMetrics.class.getSimpleName());
+        if (aWSRequestMetrics == null) {
+            return SdkHttpRequestExecutor.super.doReceiveResponse(httpRequest, httpClientConnection, httpContext);
+        }
+        aWSRequestMetrics.startEvent(AWSRequestMetrics.Field.HttpClientReceiveResponseTime);
+        try {
+            return SdkHttpRequestExecutor.super.doReceiveResponse(httpRequest, httpClientConnection, httpContext);
+        } finally {
+            aWSRequestMetrics.endEvent(AWSRequestMetrics.Field.HttpClientReceiveResponseTime);
+        }
+    }
+}

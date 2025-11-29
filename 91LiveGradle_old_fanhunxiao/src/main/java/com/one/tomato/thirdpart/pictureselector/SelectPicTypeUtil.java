@@ -1,0 +1,47 @@
+package com.one.tomato.thirdpart.pictureselector;
+
+import android.app.Activity;
+import com.luck.picture.lib.PictureSelectionModel;
+import com.luck.picture.lib.PictureSelector;
+import com.luck.picture.lib.config.PictureMimeType;
+import com.luck.picture.lib.entity.LocalMedia;
+import com.one.tomato.utils.FileUtil;
+import com.tencent.smtt.sdk.TbsListener;
+import java.util.List;
+
+public class SelectPicTypeUtil {
+    private Activity activity;
+
+    public SelectPicTypeUtil(Activity activity2) {
+        this.activity = activity2;
+    }
+
+    public void selectCommonPhoto(int i, boolean z, boolean z2, boolean z3, List<LocalMedia> list) {
+        PictureSelectionModel openGallery = PictureSelector.create(this.activity).openGallery(PictureMimeType.ofImage());
+        openGallery.theme(2131821180);
+        openGallery.maxSelectNum(i);
+        openGallery.minSelectNum(1);
+        openGallery.imageSpanCount(4);
+        openGallery.selectionMode(2);
+        openGallery.previewImage(true);
+        openGallery.isCamera(true);
+        openGallery.isZoomAnim(true);
+        openGallery.enableCrop(z);
+        openGallery.compress(z2);
+        openGallery.synOrAsy(true);
+        openGallery.compressSavePath(FileUtil.getImageCacheDir().getPath());
+        openGallery.glideOverride(TbsListener.ErrorCode.STARTDOWNLOAD_1, TbsListener.ErrorCode.STARTDOWNLOAD_1);
+        openGallery.withAspectRatio(0, 0);
+        openGallery.hideBottomControls(false);
+        openGallery.isGif(true);
+        openGallery.freeStyleCropEnabled(true);
+        openGallery.circleDimmedLayer(z3);
+        openGallery.showCropFrame(false);
+        openGallery.showCropGrid(false);
+        openGallery.openClickSound(false);
+        openGallery.selectionMedia(list);
+        openGallery.cropCompressQuality(80);
+        openGallery.minimumCompressSize(1024);
+        openGallery.forResult(188);
+    }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.C11221pR xmlns:android="http://schemas.android.com/apk/res/android" android:tag="cardview" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?android:attr/selectableItemBackground">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="100dp">
+            <com.C11224pU android:layout_width="match_parent" android:layout_height="50dp"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="15dp">
+                <com.C11226pW android:tag="app_icon" android:layout_width="50dp" android:layout_height="50dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="10dp">
+                    <TextView android:textColor="@android:color/black" android:tag="app_name" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle"/>
+                    <TextView android:tag="app_ver" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Subtitle"/>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <View android:background="#55514f" android:layout_width="match_parent" android:layout_height="1dp"/>
+                <TextView android:textSize="18sp" android:textStyle="bold" android:gravity="center" android:tag="title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" style="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle"/>
+                <TextView android:textSize="16sp" android:tag="msg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" style="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Subtitle"/>
+                <EditText android:gravity="center" android:tag="et" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:singleLine="true" android:inputType="text" style="@android:style/Widget.DeviceDefault.Light.EditText"/>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="5dp">
+                    <Button android:gravity="center" android:tag="bt1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+                    <Button android:gravity="center" android:tag="bt2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+                    <Button android:gravity="center" android:tag="bt3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" style="@android:style/Widget.Material.Light.Button.Borderless.Colored"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</com.C11221pR>

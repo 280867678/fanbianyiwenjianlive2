@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44">
+        <ImageView android:id="@+id/iv_back" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_back_white" android:layout_marginStart="@dimen/dimen_12" android:layout_marginEnd="@dimen/dimen_10"/>
+        <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/check_channel_background" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/dp_12">
+            <EditText android:textSize="@dimen/sp_12" android:textColor="@color/dd_title" android:textColorHint="@color/dd_desc" android:id="@+id/et_search" android:background="@null" android:layout_width="match_parent" android:layout_height="@dimen/dimen_30" android:hint="@string/txt_search" android:singleLine="true" android:imeOptions="actionSearch" android:paddingStart="@dimen/dp_6" android:paddingEnd="@dimen/dp_6" android:layout_marginEnd="@dimen/dp_30"/>
+            <ImageView android:id="@+id/iv_clear" android:visibility="invisible" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_searchbar_icon_del" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_3"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/grid_recycler_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/line_recycler_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

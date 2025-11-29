@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="20sp" android:textColor="@color/black_0c0c0c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/choose_gender"/>
+    <TextView android:textSize="15sp" android:textColor="@color/gray_868686" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/depend_on_gender"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="60dp">
+        <ImageView android:id="@+id/girl_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/gril_not" android:scaleType="center" android:contentDescription="@null"/>
+        <ImageView android:id="@+id/boy_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/boy_not" android:scaleType="center" android:contentDescription="@null" android:layout_marginStart="20dp"/>
+    </LinearLayout>
+    <TextView android:textSize="12sp" android:textColor="@color/red_ff3652" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="60dp" android:text="@string/choose_gender_careful"/>
+</LinearLayout>

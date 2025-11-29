@@ -1,0 +1,19 @@
+package mirror.android.view;
+
+import android.os.IBinder;
+import android.os.IInterface;
+import mirror.MethodParams;
+import mirror.RefClass;
+import mirror.RefStaticMethod;
+
+/* loaded from: classes.dex */
+public class IGraphicsStats {
+    public static Class<?> TYPE = RefClass.load(IGraphicsStats.class, "android.view.IGraphicsStats");
+
+    /* loaded from: classes.dex */
+    public static class Stub {
+        public static Class<?> TYPE = RefClass.load(Stub.class, "android.view.IGraphicsStats$Stub");
+        @MethodParams({IBinder.class})
+        public static RefStaticMethod<IInterface> asInterface;
+    }
+}

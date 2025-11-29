@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="17sp" android:textColor="#333333" android:gravity="center_vertical" android:id="@+id/tv_title" android:paddingLeft="15dp" android:layout_width="match_parent" android:layout_height="56dp" android:text="当前余额："/>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/ui_button_myorder" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="16dp">
+        <FrameLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="47dp">
+            <TextView android:textSize="14sp" android:textColor="#999999" android:layout_gravity="center" android:id="@+id/tv_name" android:paddingLeft="13.8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="xx01币" android:singleLine="true"/>
+        </FrameLayout>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+        <FrameLayout android:orientation="vertical" android:id="@+id/layout_item" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="20sp" android:textColor="#fe5223" android:layout_gravity="center_vertical" android:id="@+id/tv_balance" android:paddingLeft="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1200.00"/>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:paddingTop="14dp" android:paddingRight="10dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center" android:id="@+id/layout_tixian" android:background="@drawable/ui_shape_yellow_border_normal" android:clickable="true" android:layout_width="70dp" android:layout_height="36dp">
+                        <TextView android:textSize="14sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提现"/>
+                    </LinearLayout>
+                    <Button android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/btn_zhuanhuan" android:padding="0dp" android:layout_width="70dp" android:layout_height="48dp" android:layout_marginLeft="10dp" android:text="转换"/>
+                </LinearLayout>
+                <Button android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/btn_bill" android:padding="0dp" android:layout_width="150dp" android:layout_height="46dp" android:layout_marginTop="6dp" android:text="提现/转换记录"/>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

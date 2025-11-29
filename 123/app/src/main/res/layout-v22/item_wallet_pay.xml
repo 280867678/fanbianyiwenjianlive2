@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="54dp">
+    <RelativeLayout android:id="@+id/rl_bg" android:background="@drawable/tv_sesame_coin_selected_bg" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginLeft="6dp" android:layout_marginTop="5dp" android:layout_marginRight="6dp" android:layout_marginBottom="5dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <TextView android:textSize="@dimen/public_font_16sp" android:textColor="@color/public_color_e3ad4c" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_money" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_first_charge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/rchg_tag_first"/>
+    </RelativeLayout>
+    <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_white_11_regular" android:gravity="center" android:id="@+id/rtv_send_vip" android:paddingLeft="9dp" android:paddingRight="9dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="16dp" android:layout_marginRight="4dp" android:layout_marginBottom="3dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:paddingHorizontal="9dp" app:rv_backgroundColor="@color/color_system1" app:rv_cornerRadius="9dp"/>
+</RelativeLayout>

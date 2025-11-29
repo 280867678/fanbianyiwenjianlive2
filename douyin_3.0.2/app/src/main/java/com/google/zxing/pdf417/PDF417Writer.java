@@ -1,0 +1,124 @@
+package com.google.zxing.pdf417;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.Writer;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.pdf417.encoder.Compaction;
+import com.google.zxing.pdf417.encoder.Dimensions;
+import com.google.zxing.pdf417.encoder.PDF417;
+import java.lang.reflect.Array;
+import java.nio.charset.Charset;
+import java.util.Map;
+
+/* renamed from: com.google.zxing.pdf417.d */
+/* loaded from: classes.dex */
+public final class PDF417Writer implements Writer {
+
+    /* renamed from: a */
+    private static final int f24369a = 30;
+
+    /* renamed from: b */
+    private static final int f24370b = 2;
+
+    @Override // com.google.zxing.Writer
+    /* renamed from: a */
+    public BitMatrix mo12404a(String str, BarcodeFormat barcodeFormat, int i, int i2, Map<EncodeHintType, ?> map) throws WriterException {
+        if (barcodeFormat == BarcodeFormat.PDF_417) {
+            PDF417 dVar = new PDF417();
+            int i3 = 30;
+            int i4 = 2;
+            if (map != null) {
+                if (map.containsKey(EncodeHintType.PDF417_COMPACT)) {
+                    dVar.m12477a(Boolean.valueOf(map.get(EncodeHintType.PDF417_COMPACT).toString()).booleanValue());
+                }
+                if (map.containsKey(EncodeHintType.PDF417_COMPACTION)) {
+                    dVar.m12481a(Compaction.valueOf(map.get(EncodeHintType.PDF417_COMPACTION).toString()));
+                }
+                if (map.containsKey(EncodeHintType.PDF417_DIMENSIONS)) {
+                    Dimensions cVar = (Dimensions) map.get(EncodeHintType.PDF417_DIMENSIONS);
+                    dVar.m12483a(cVar.m12489b(), cVar.m12490a(), cVar.m12487d(), cVar.m12488c());
+                }
+                if (map.containsKey(EncodeHintType.MARGIN)) {
+                    i3 = Integer.parseInt(map.get(EncodeHintType.MARGIN).toString());
+                }
+                if (map.containsKey(EncodeHintType.ERROR_CORRECTION)) {
+                    i4 = Integer.parseInt(map.get(EncodeHintType.ERROR_CORRECTION).toString());
+                }
+                if (map.containsKey(EncodeHintType.CHARACTER_SET)) {
+                    dVar.m12478a(Charset.forName(map.get(EncodeHintType.CHARACTER_SET).toString()));
+                }
+            } else {
+                i4 = 2;
+                i3 = 30;
+            }
+            return m12502a(dVar, str, i4, i, i2, i3);
+        }
+        throw new IllegalArgumentException("Can only encode PDF_417, but got ".concat(String.valueOf(barcodeFormat)));
+    }
+
+    @Override // com.google.zxing.Writer
+    /* renamed from: a */
+    public BitMatrix mo12405a(String str, BarcodeFormat barcodeFormat, int i, int i2) throws WriterException {
+        return mo12404a(str, barcodeFormat, i, i2, null);
+    }
+
+    /* renamed from: a */
+    private static BitMatrix m12502a(PDF417 dVar, String str, int i, int i2, int i3, int i4) throws WriterException {
+        boolean z;
+        dVar.m12479a(str, i);
+        byte[][] a = dVar.m12486a().m12498a(1, 4);
+        if ((i3 > i2) != (a[0].length < a.length)) {
+            a = m12501a(a);
+            z = true;
+        } else {
+            z = false;
+        }
+        int length = i2 / a[0].length;
+        int length2 = i3 / a.length;
+        if (length >= length2) {
+            length = length2;
+        }
+        if (length <= 1) {
+            return m12500a(a, i4);
+        }
+        byte[][] a2 = dVar.m12486a().m12498a(length, length << 2);
+        if (z) {
+            a2 = m12501a(a2);
+        }
+        return m12500a(a2, i4);
+    }
+
+    /* renamed from: a */
+    private static BitMatrix m12500a(byte[][] bArr, int i) {
+        int i2 = i * 2;
+        BitMatrix bVar = new BitMatrix(bArr[0].length + i2, bArr.length + i2);
+        bVar.m13105a();
+        int g = (bVar.m13086g() - i) - 1;
+        int i3 = 0;
+        while (i3 < bArr.length) {
+            byte[] bArr2 = bArr[i3];
+            for (int i4 = 0; i4 < bArr[0].length; i4++) {
+                if (bArr2[i4] == 1) {
+                    bVar.m13096b(i4 + i, g);
+                }
+            }
+            i3++;
+            g--;
+        }
+        return bVar;
+    }
+
+    /* renamed from: a */
+    private static byte[][] m12501a(byte[][] bArr) {
+        byte[][] bArr2 = (byte[][]) Array.newInstance(byte.class, bArr[0].length, bArr.length);
+        for (int i = 0; i < bArr.length; i++) {
+            int length = (bArr.length - i) - 1;
+            for (int i2 = 0; i2 < bArr[0].length; i2++) {
+                bArr2[i2][length] = bArr[i][i2];
+            }
+        }
+        return bArr2;
+    }
+}

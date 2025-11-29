@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/merge_title_bar"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.one.tomato.thirdpart.emotion.RechargeKeyboard android:id="@+id/keyboard" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.v7.widget.RecyclerView android:id="@+id/recyclerView" android:background="@color/app_bg_grey" android:paddingTop="@dimen/common_item_height" android:paddingBottom="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </com.one.tomato.thirdpart.emotion.RechargeKeyboard>
+        <TextView android:textSize="@dimen/text_content" android:textColor="#f5a623" android:gravity="center" android:background="#fff8ec" android:layout_width="match_parent" android:layout_height="@dimen/common_button_height" android:text="@string/agent_order_chat_title_hint" android:layout_alignParentTop="true"/>
+    </RelativeLayout>
+</LinearLayout>

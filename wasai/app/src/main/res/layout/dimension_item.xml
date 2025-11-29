@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_resolution_item_height">
+    <TextView android:textSize="@dimen/text_size_medium" android:textColor="@color/setting_resolution_item_text_color" android:gravity="center" android:id="@+id/resolution" android:background="@drawable/setting_resolution_item_background" android:layout_width="match_parent" android:layout_height="match_parent" android:textAlignment="gravity"/>
+</LinearLayout>

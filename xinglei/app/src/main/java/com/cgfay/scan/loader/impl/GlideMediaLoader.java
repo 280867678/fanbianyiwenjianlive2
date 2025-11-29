@@ -1,0 +1,34 @@
+package com.cgfay.scan.loader.impl;
+
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.Priority;
+import com.bumptech.glide.request.BaseRequestOptions;
+import com.bumptech.glide.request.RequestOptions;
+import com.cgfay.scan.loader.MediaLoader;
+
+/* loaded from: classes6.dex */
+public class GlideMediaLoader implements MediaLoader {
+    @Override // com.cgfay.scan.loader.MediaLoader
+    public void loadThumbnail(Context context, int i, Drawable drawable, ImageView imageView, Uri uri) {
+        Glide.with(context).asBitmap().load(uri).apply((BaseRequestOptions<?>) new RequestOptions().override(i, i).placeholder(drawable).centerCrop()).into(imageView);
+    }
+
+    @Override // com.cgfay.scan.loader.MediaLoader
+    public void loadImage(Context context, int i, int i2, ImageView imageView, Uri uri) {
+        Glide.with(context).load(uri).apply((BaseRequestOptions<?>) new RequestOptions().override(i, i2).priority(Priority.HIGH).fitCenter()).into(imageView);
+    }
+
+    @Override // com.cgfay.scan.loader.MediaLoader
+    public void loadGifThumbnail(Context context, int i, Drawable drawable, ImageView imageView, Uri uri) {
+        Glide.with(context).asBitmap().load(uri).apply((BaseRequestOptions<?>) new RequestOptions().override(i, i).placeholder(drawable).centerCrop()).into(imageView);
+    }
+
+    @Override // com.cgfay.scan.loader.MediaLoader
+    public void loadGif(Context context, int i, int i2, ImageView imageView, Uri uri) {
+        Glide.with(context).asGif().load(uri).apply((BaseRequestOptions<?>) new RequestOptions().override(i, i2).priority(Priority.HIGH).fitCenter()).into(imageView);
+    }
+}

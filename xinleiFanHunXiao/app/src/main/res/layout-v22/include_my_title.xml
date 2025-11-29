@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="end" android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="69dp" android:layout_alignParentRight="true">
+    <RelativeLayout android:id="@+id/rl_set" android:layout_width="match_parent" android:layout_height="69dp">
+        <TextView android:textSize="@dimen/public_font_18sp" android:textColor="@color/white_transparent_80" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_title" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="12dp" android:layout_marginTop="24dp" android:text="我的" android:layout_centerHorizontal="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="horizontal" android:paddingTop="12dp" android:layout_width="match_parent" android:layout_height="68dp">
+        <androidx.legacy.widget.Space android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_scan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginRight="14dp" android:src="@mipmap/my_nav_scan"/>
+        <RelativeLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginRight="14dp">
+            <ImageView android:id="@+id/itv_user_message" android:layout_width="24dp" android:layout_height="24dp" android:src="@mipmap/my_nav_meg" android:layout_centerVertical="true"/>
+            <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_red_point" android:visibility="gone" android:layout_width="6dp" android:layout_height="6dp" android:src="@drawable/message_red_bg" android:layout_alignRight="@+id/itv_user_message"/>
+        </RelativeLayout>
+        <FrameLayout android:layout_gravity="center" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginRight="14dp">
+            <ImageView android:id="@+id/iv_user_chat" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginTop="12dp" android:src="@mipmap/my_nav_chat"/>
+            <TextView android:textAppearance="@style/text_white_10_regular" android:layout_gravity="right" android:id="@+id/tv_chat_red_point" android:background="@drawable/tv_red_bg" android:paddingLeft="5dp" android:paddingTop="1dp" android:paddingRight="5dp" android:paddingBottom="1dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="8dp" android:layout_alignRight="@+id/iv_user_chat" android:paddingHorizontal="5dp" android:paddingVertical="1dp"/>
+        </FrameLayout>
+    </LinearLayout>
+    <View android:id="@+id/v_line" android:background="@color/underline" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

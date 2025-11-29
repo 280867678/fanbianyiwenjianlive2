@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:id="@+id/lablogin_account" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="100dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="47dp" android:layout_marginTop="15dp" android:src="@drawable/icon_zhanghu" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+        <EditText android:textSize="14sp" android:textColor="@color/fontcolor" android:id="@+id/login_account" android:background="@color/transparent" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginLeft="15dp" android:layout_marginRight="30dp" android:hint="@string/login_hint_account" style="@style/EditTextStyle"/>
+    </LinearLayout>
+    <View android:orientation="horizontal" android:id="@+id/labpwd22" android:background="@color/fontcolor" android:layout_width="300dp" android:layout_height="1px" android:layout_marginLeft="47dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="5dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="47dp" android:layout_marginTop="15dp" android:src="@drawable/iocn_mima" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+        <EditText android:textSize="14sp" android:textColor="@color/fontcolor" android:id="@+id/login_password" android:background="@color/transparent" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="200dp" android:layout_height="49dp" android:layout_marginLeft="15dp" android:hint="@string/login_hint_password" android:inputType="textPassword" style="@style/EditTextStyle"/>
+    </LinearLayout>
+    <View android:orientation="horizontal" android:background="@color/fontcolor" android:layout_width="300dp" android:layout_height="1px" android:layout_marginLeft="47dp"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="60dp">
+        <Button android:textSize="17sp" android:textStyle="bold" android:id="@+id/registerBtn" android:background="@drawable/dui_huan_submit_btn" android:layout_width="290dp" android:layout_height="46dp" android:text="登录" style="@style/loginButtonStyle"/>
+        <Button android:textSize="17sp" android:textStyle="bold" android:gravity="center" android:id="@+id/btnRegister" android:background="@drawable/dui_huan_submit_btn" android:layout_width="290dp" android:layout_height="46dp" android:layout_marginTop="30dp" android:text="注册" style="@style/loginButtonStyle"/>
+    </LinearLayout>
+</LinearLayout>

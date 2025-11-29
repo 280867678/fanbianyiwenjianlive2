@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_gravity="center" android:id="@+id/media_item" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <ImageView android:layout_gravity="right" android:id="@+id/media_item_check" android:paddingLeft="12dp" android:paddingTop="6dp" android:paddingRight="6dp" android:paddingBottom="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/shape_boxing_unchecked"/>
+    <FrameLayout android:layout_gravity="bottom" android:id="@+id/video_layout" android:background="@color/boxing_colorPrimaryAlpha" android:paddingTop="4dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textAppearance="@style/Boxing.TextAppearance.App.Medium" android:textColor="@color/boxing_white" android:layout_gravity="center" android:id="@+id/video_duration_txt" android:paddingLeft="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxEms="6" android:drawablePadding="4dp"/>
+        <TextView android:textAppearance="@style/Boxing.TextAppearance.App.Medium" android:textColor="@color/boxing_white" android:layout_gravity="center" android:id="@+id/video_size_txt" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxEms="4"/>
+    </FrameLayout>
+    <View android:id="@+id/media_font_layout" android:background="@color/boxing_black_alpha15" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</merge>

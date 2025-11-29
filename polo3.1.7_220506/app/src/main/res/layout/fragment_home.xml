@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/white" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44dp">
+            <ImageView android:id="@+id/img_daily_featured" android:padding="@dimen/dimen_2dp" android:layout_width="@dimen/dimen_35dp" android:layout_height="@dimen/dimen_35dp" android:src="@mipmap/ic_daily_featured" android:layout_marginStart="@dimen/dimen_12dp"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_search" android:background="@drawable/bg_btn_search" android:paddingTop="@dimen/dimen_8dp" android:paddingBottom="@dimen/dimen_8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="@dimen/dimen_15dp" android:paddingEnd="@dimen/dimen_15dp" android:layout_marginStart="@dimen/dimen_10dp">
+                <ImageView android:layout_width="@dimen/dimen_13dp" android:layout_height="@dimen/dimen_13dp" android:src="@mipmap/ic_search" android:scaleType="fitCenter"/>
+                <TextView android:textSize="@dimen/second_text_size" android:textColor="@color/color_b4" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_search_hint" android:lines="1" android:layout_marginStart="@dimen/dimen_3dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_post" android:background="@drawable/bg_rectangle_color_fcd935_radius_20_selector" android:paddingTop="@dimen/dimen_4dp" android:paddingBottom="@dimen/dimen_5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/dimen_15dp" android:paddingEnd="@dimen/dimen_15dp" android:layout_marginStart="@dimen/dimen_10dp" android:layout_marginEnd="@dimen/dimen_12dp">
+                <ImageView android:layout_gravity="end" android:layout_width="@dimen/dimen_5dp" android:layout_height="@dimen/dimen_5dp" android:src="@mipmap/ic_add_small" android:scaleType="fitCenter"/>
+                <TextView android:textSize="@dimen/second_text_size" android:textStyle="bold" android:textColor="@color/primary_text_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-2dp" android:text="@string/str_post"/>
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_3dp">
+            <com.comod.view.magicindicator.MagicIndicator android:gravity="center" android:id="@+id/indicator" android:paddingBottom="@dimen/dimen_5dp" android:layout_width="match_parent" android:layout_height="@dimen/dimen_45dp" android:layout_marginEnd="@dimen/dimen_60dp"/>
+            <LinearLayout android:layout_gravity="end|center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:layout_width="wrap_content" android:layout_height="@dimen/dimen_30dp" android:src="@mipmap/ic_vline" android:scaleType="fitCenter"/>
+                <ImageView android:id="@+id/img_sort_tag" android:layout_width="@dimen/dimen_30dp" android:layout_height="@dimen/dimen_30dp" android:src="@mipmap/ic_sort" android:scaleType="fitCenter" android:layout_marginStart="@dimen/dimen_5dp" android:layout_marginEnd="@dimen/dimen_12dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <com.comod.baselib.view.MyViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="never"/>
+    </LinearLayout>
+</FrameLayout>

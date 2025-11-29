@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RadioGroup android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp">
+        <RadioButton android:textSize="16sp" android:textColor="@color/color_radio_white_black" android:id="@+id/video_rb" android:background="@drawable/radio_corner_solid_red" android:paddingLeft="18dp" android:paddingTop="2dp" android:paddingRight="18dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:button="@null" android:text="@string/order_chat_video"/>
+        <RadioButton android:textSize="16sp" android:textColor="@color/color_radio_white_black" android:id="@+id/audio_rb" android:background="@drawable/radio_corner_solid_red" android:paddingLeft="18dp" android:paddingTop="2dp" android:paddingRight="18dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:text="@string/order_chat_audio"/>
+    </RadioGroup>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:layout_marginBottom="30dp">
+        <com.wasai.apk.view.RoundImageView android:id="@+id/overimg_iv" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/random_chat_actor" android:scaleType="centerCrop"/>
+        <com.wasai.apk.view.RoundImageView android:id="@+id/img_iv" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/random_chat_actor" android:scaleType="centerCrop"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/call_tv" android:background="@drawable/random_link" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:text="@string/order_chat_btn"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/actor_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="100dp" android:text="@string/order_chat_actor"/>
+    </FrameLayout>
+</LinearLayout>

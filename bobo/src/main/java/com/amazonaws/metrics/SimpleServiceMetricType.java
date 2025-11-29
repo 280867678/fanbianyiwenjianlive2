@@ -1,0 +1,21 @@
+package com.amazonaws.metrics;
+
+public class SimpleServiceMetricType extends SimpleMetricType implements ServiceMetricType {
+    private final String name;
+    private final String serviceName;
+
+    public SimpleServiceMetricType(String str, String str2) {
+        this.name = str;
+        this.serviceName = str2;
+    }
+
+    @Override // com.amazonaws.metrics.MetricType, com.amazonaws.metrics.SimpleMetricType
+    public String name() {
+        return this.name;
+    }
+
+    @Override // com.amazonaws.metrics.ServiceMetricType
+    public String getServiceName() {
+        return this.serviceName;
+    }
+}

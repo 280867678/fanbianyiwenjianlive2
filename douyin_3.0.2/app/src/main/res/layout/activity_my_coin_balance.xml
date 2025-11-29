@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/topView" android:background="@drawable/shape_color_avatar_bg" android:layout_width="match_parent" android:layout_height="230dp" app:layout_constraintTop_toTopOf="0"/>
+    <com.niming.framework.widget.TitleView android:id="@+id/title" android:background="@drawable/shape_color_avatar_bg" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="@+id/topView"/>
+    <TextView android:textColor="#ffb0b0b0" android:id="@+id/tvBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="21dp" android:text="金币 (个)" android:layout_marginStart="21dp" app:layout_constraintLeft_toLeftOf="@+id/topView" app:layout_constraintTop_toBottomOf="@+id/title"/>
+    <TextView android:textSize="50sp" android:textColor="@color/white" android:id="@+id/tvBalanceNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="" android:layout_marginStart="21dp" app:layout_constraintLeft_toLeftOf="@+id/topView" app:layout_constraintTop_toBottomOf="@+id/tvBalance"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/llWithdrawContainer" android:layout_width="match_parent" android:layout_height="67dp" app:layout_constraintTop_toBottomOf="@+id/topView">
+        <ImageView android:layout_width="31dp" android:layout_height="31dp" android:src="@drawable/icon_recharge" android:layout_marginStart="21dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_width="0dp" android:layout_height="wrap_content" android:text="充值" android:layout_weight="1" android:layout_marginStart="12dp"/>
+        <ImageView android:layout_width="7dp" android:layout_height="12dp" android:src="@drawable/icon_right_arrow" android:layout_marginEnd="24dp"/>
+    </LinearLayout>
+    <View android:id="@+id/divier" android:background="#ff121325" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="21dp" android:layout_marginEnd="21dp" app:layout_constraintTop_toBottomOf="@+id/llWithdrawContainer"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_change_to_balance" android:layout_width="match_parent" android:layout_height="67dp" app:layout_constraintTop_toBottomOf="@+id/divier">
+        <ImageView android:layout_width="31dp" android:layout_height="31dp" android:src="@drawable/icon_wallet" android:layout_marginStart="21dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_width="0dp" android:layout_height="wrap_content" android:text="兑换成余额" android:layout_weight="1" android:layout_marginStart="12dp"/>
+        <ImageView android:layout_width="7dp" android:layout_height="12dp" android:src="@drawable/icon_right_arrow" android:layout_marginEnd="24dp"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

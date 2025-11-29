@@ -1,0 +1,83 @@
+package com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations;
+
+import android.content.Context;
+import android.os.Handler;
+import com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser;
+import com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUserCodeDeliveryDetails;
+import com.amazonaws.mobileconnectors.cognitoidentityprovider.handlers.AuthenticationHandler;
+import com.amazonaws.mobileconnectors.cognitoidentityprovider.util.CognitoServiceConstants;
+import com.amazonaws.services.cognitoidentityprovider.model.RespondToAuthChallengeResult;
+
+public class MultiFactorAuthenticationContinuation implements CognitoIdentityProviderContinuation<CognitoUserCodeDeliveryDetails> {
+    public static final boolean RUN_IN_BACKGROUND = true;
+    public static final boolean RUN_IN_CURRENT = false;
+    private final AuthenticationHandler callback;
+    private final RespondToAuthChallengeResult challenge;
+    private final Context context;
+    private String mfaCode = null;
+    private final boolean runInBackground;
+    private final CognitoUser user;
+
+    public MultiFactorAuthenticationContinuation(CognitoUser cognitoUser, Context context2, RespondToAuthChallengeResult respondToAuthChallengeResult, boolean z, AuthenticationHandler authenticationHandler) {
+        this.user = cognitoUser;
+        this.context = context2;
+        this.callback = authenticationHandler;
+        this.runInBackground = z;
+        this.challenge = respondToAuthChallengeResult;
+    }
+
+    @Override // com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations.CognitoIdentityProviderContinuation
+    public CognitoUserCodeDeliveryDetails getParameters() {
+        if (CognitoServiceConstants.CHLG_TYPE_SOFTWARE_TOKEN_MFA.equals(this.challenge.getChallengeName())) {
+            return new CognitoUserCodeDeliveryDetails("Time-based One-time Password", this.challenge.getChallengeParameters().get("FRIENDLY_DEVICE_NAME"), null);
+        }
+        if ("SMS_MFA".equals(this.challenge.getChallengeName())) {
+            return new CognitoUserCodeDeliveryDetails(this.challenge.getChallengeParameters().get(CognitoServiceConstants.CHLG_PARAM_CODE_DEL_DESTINATION), this.challenge.getChallengeParameters().get(CognitoServiceConstants.CHLG_PARAM_CODE_DEL_MEDIUM), null);
+        }
+        return new CognitoUserCodeDeliveryDetails("", "", "");
+    }
+
+    @Override // com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations.CognitoIdentityProviderContinuation
+    public void continueTask() {
+        Runnable runnable;
+        if (this.runInBackground) {
+            new Thread(new Runnable() {
+                /* class com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations.MultiFactorAuthenticationContinuation.AnonymousClass1 */
+
+                public void run() {
+                    Runnable runnable;
+                    Handler handler = new Handler(MultiFactorAuthenticationContinuation.this.context.getMainLooper());
+                    try {
+                        runnable = MultiFactorAuthenticationContinuation.this.user.respondToMfaChallenge(MultiFactorAuthenticationContinuation.this.mfaCode, MultiFactorAuthenticationContinuation.this.challenge, MultiFactorAuthenticationContinuation.this.callback, true);
+                    } catch (Exception e) {
+                        runnable = new Runnable() {
+                            /* class com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations.MultiFactorAuthenticationContinuation.AnonymousClass1.AnonymousClass1 */
+
+                            public void run() {
+                                MultiFactorAuthenticationContinuation.this.callback.onFailure(e);
+                            }
+                        };
+                    }
+                    handler.post(runnable);
+                }
+            }).start();
+            return;
+        }
+        try {
+            runnable = this.user.respondToMfaChallenge(this.mfaCode, this.challenge, this.callback, false);
+        } catch (Exception e) {
+            runnable = new Runnable() {
+                /* class com.amazonaws.mobileconnectors.cognitoidentityprovider.continuations.MultiFactorAuthenticationContinuation.AnonymousClass2 */
+
+                public void run() {
+                    MultiFactorAuthenticationContinuation.this.callback.onFailure(e);
+                }
+            };
+        }
+        runnable.run();
+    }
+
+    public void setMfaCode(String str) {
+        this.mfaCode = str;
+    }
+}

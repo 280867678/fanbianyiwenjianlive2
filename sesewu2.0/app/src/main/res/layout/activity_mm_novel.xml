@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/mm_default_bg_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/app_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" layout="@layout/navigation_bar"/>
+    <RadioGroup android:orientation="vertical" android:id="@+id/labels" android:background="@color/novel_tool_bar_color" android:layout_width="125dp" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toBottomOf="@+id/app_bar">
+        <RadioButton android:id="@+id/first" android:text="都市激情" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/second" android:text="人妻交换" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/third" android:text="校园春色" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/four" android:text="家庭乱伦" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/five" android:text="性爱技巧" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/six" android:text="情色笑话" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/seven" android:text="武侠古典" style="@style/MMNovelRB"/>
+        <RadioButton android:id="@+id/eight" android:text="另类小说" style="@style/MMNovelRB"/>
+    </RadioGroup>
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/novel_container" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toRightOf="@+id/labels" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/app_bar"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

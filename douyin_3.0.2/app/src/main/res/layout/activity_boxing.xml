@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/nav_top_bar" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" android:elevation="2dp" app:theme="@style/Boxing.ToolbarTheme">
+        <TextView android:gravity="center_vertical" android:id="@+id/pick_album_txt" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/boxing_default_album" android:drawableRight="@drawable/abc_spinner_mtrl_am_alpha" android:drawablePadding="8dp" android:layout_centerInParent="true"/>
+    </androidx.appcompat.widget.Toolbar>
+    <FrameLayout android:id="@+id/content_layout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

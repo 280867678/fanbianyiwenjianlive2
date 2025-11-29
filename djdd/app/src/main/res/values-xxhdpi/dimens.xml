@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bottom_tab_icon_size">27dp</dimen>
+    <dimen name="bottom_tab_margin">5dp</dimen>
+    <dimen name="bottom_tab_middle_size">2dp</dimen>
+    <dimen name="item_separator_height">5dp</dimen>
+    <dimen name="item_subtitle_fontsize">11sp</dimen>
+    <dimen name="item_title_fontsize">15sp</dimen>
+    <dimen name="lock_screen_bottom_margin">20dp</dimen>
+    <dimen name="lock_screen_time_size">38sp</dimen>
+    <dimen name="lock_screen_top_margin">30dp</dimen>
+    <dimen name="mv_item_title_fontsize">14sp</dimen>
+</resources>

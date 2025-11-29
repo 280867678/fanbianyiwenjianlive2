@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#ffffffff" android:paddingTop="20dp" android:paddingBottom="30dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="18sp" android:textColor="#cc000000" android:gravity="center" android:id="@+id/tv_login_title" android:layout_width="match_parent" android:layout_height="30dp" android:text="请选择登录方式"/>
+    <LinearLayout android:id="@+id/layout_login" android:layout_width="match_parent" android:layout_height="100dp" android:layout_below="@+id/tv_login_title">
+        <ImageView android:id="@+id/iv_qq" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/login_qq" android:scaleType="center" android:layout_weight="1"/>
+        <ImageView android:id="@+id/iv_wx" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/login_wx" android:scaleType="center" android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/layout_login">
+        <TextView android:textSize="11sp" android:textColor="@color/red_color" android:gravity="center" android:id="@+id/tv_prelogin_qq" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:text="上次使用QQ登录" android:layout_weight="1"/>
+        <TextView android:textSize="11sp" android:textColor="@color/red_color" android:gravity="center" android:id="@+id/tv_prelogin_wx" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:text="上次使用微信登录" android:layout_weight="1"/>
+    </LinearLayout>
+</RelativeLayout>

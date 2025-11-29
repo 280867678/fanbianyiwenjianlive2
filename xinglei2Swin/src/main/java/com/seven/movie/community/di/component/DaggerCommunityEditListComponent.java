@@ -1,0 +1,138 @@
+package com.seven.movie.community.di.component;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.base.BaseFragment_MembersInjector;
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.http.imageloader.ImageLoader;
+import com.jess.arms.integration.AppManager;
+import com.jess.arms.integration.IRepositoryManager;
+import com.jess.arms.mvp.IPresenter;
+import com.seven.movie.community.di.module.CommunityEditListModule_ProvideCommunityEditListModelFactory;
+import com.seven.movie.community.di.module.CommunityEditListModule_ProvideCommunityEditListViewFactory;
+import com.seven.movie.community.mvp.contract.CommunityEditListContract$Model;
+import com.seven.movie.community.mvp.contract.CommunityEditListContract$View;
+import com.seven.movie.community.mvp.model.CommunityEditListModel;
+import com.seven.movie.community.mvp.model.CommunityEditListModel_Factory;
+import com.seven.movie.community.mvp.presenter.CommunityEditListPresenter;
+import com.seven.movie.community.mvp.presenter.CommunityEditListPresenter_Factory;
+import com.seven.movie.community.mvp.ui.fragment.CommunityEditListFragment;
+import dagger.internal.DoubleCheck;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+import me.jessyan.rxerrorhandler.core.RxErrorHandler;
+
+public final class DaggerCommunityEditListComponent implements CommunityEditListComponent {
+    private com_jess_arms_di_component_AppComponent_appManager appManagerProvider;
+    private com_jess_arms_di_component_AppComponent_application applicationProvider;
+    private Provider<CommunityEditListModel> communityEditListModelProvider;
+    private Provider<CommunityEditListPresenter> communityEditListPresenterProvider;
+    private com_jess_arms_di_component_AppComponent_gson gsonProvider;
+    private com_jess_arms_di_component_AppComponent_imageLoader imageLoaderProvider;
+    private Provider<CommunityEditListContract$Model> provideCommunityEditListModelProvider;
+    private Provider<CommunityEditListContract$View> provideCommunityEditListViewProvider;
+    private com_jess_arms_di_component_AppComponent_repositoryManager repositoryManagerProvider;
+    private com_jess_arms_di_component_AppComponent_rxErrorHandler rxErrorHandlerProvider;
+
+    private static class com_jess_arms_di_component_AppComponent_appManager implements Provider<AppManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_appManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public AppManager get() {
+            return (AppManager) Preconditions.checkNotNull(this.appComponent.appManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private static class com_jess_arms_di_component_AppComponent_application implements Provider<Application> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_application(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public Application get() {
+            return (Application) Preconditions.checkNotNull(this.appComponent.application(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private static class com_jess_arms_di_component_AppComponent_gson implements Provider<Gson> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_gson(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public Gson get() {
+            return (Gson) Preconditions.checkNotNull(this.appComponent.gson(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private static class com_jess_arms_di_component_AppComponent_imageLoader implements Provider<ImageLoader> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_imageLoader(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public ImageLoader get() {
+            return (ImageLoader) Preconditions.checkNotNull(this.appComponent.imageLoader(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private static class com_jess_arms_di_component_AppComponent_repositoryManager implements Provider<IRepositoryManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_repositoryManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public IRepositoryManager get() {
+            return (IRepositoryManager) Preconditions.checkNotNull(this.appComponent.repositoryManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private static class com_jess_arms_di_component_AppComponent_rxErrorHandler implements Provider<RxErrorHandler> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_rxErrorHandler(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        public RxErrorHandler get() {
+            return (RxErrorHandler) Preconditions.checkNotNull(this.appComponent.rxErrorHandler(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    private DaggerCommunityEditListComponent(DaggerCommunityEditListComponent$Builder daggerCommunityEditListComponent$Builder) {
+        initialize(daggerCommunityEditListComponent$Builder);
+    }
+
+    public static DaggerCommunityEditListComponent$Builder builder() {
+        return new DaggerCommunityEditListComponent$Builder(null);
+    }
+
+    private void initialize(DaggerCommunityEditListComponent$Builder daggerCommunityEditListComponent$Builder) {
+        this.repositoryManagerProvider = new com_jess_arms_di_component_AppComponent_repositoryManager(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.gsonProvider = new com_jess_arms_di_component_AppComponent_gson(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.applicationProvider = new com_jess_arms_di_component_AppComponent_application(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.communityEditListModelProvider = DoubleCheck.provider(CommunityEditListModel_Factory.create(this.repositoryManagerProvider, this.gsonProvider, this.applicationProvider));
+        this.provideCommunityEditListModelProvider = DoubleCheck.provider(CommunityEditListModule_ProvideCommunityEditListModelFactory.create(DaggerCommunityEditListComponent$Builder.access$200(daggerCommunityEditListComponent$Builder), this.communityEditListModelProvider));
+        this.provideCommunityEditListViewProvider = DoubleCheck.provider(CommunityEditListModule_ProvideCommunityEditListViewFactory.create(DaggerCommunityEditListComponent$Builder.access$200(daggerCommunityEditListComponent$Builder)));
+        this.rxErrorHandlerProvider = new com_jess_arms_di_component_AppComponent_rxErrorHandler(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.imageLoaderProvider = new com_jess_arms_di_component_AppComponent_imageLoader(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.appManagerProvider = new com_jess_arms_di_component_AppComponent_appManager(DaggerCommunityEditListComponent$Builder.access$100(daggerCommunityEditListComponent$Builder));
+        this.communityEditListPresenterProvider = DoubleCheck.provider(CommunityEditListPresenter_Factory.create(this.provideCommunityEditListModelProvider, this.provideCommunityEditListViewProvider, this.rxErrorHandlerProvider, this.applicationProvider, this.imageLoaderProvider, this.appManagerProvider, this.repositoryManagerProvider));
+    }
+
+    public void inject(CommunityEditListFragment communityEditListFragment) {
+        injectCommunityEditListFragment(communityEditListFragment);
+    }
+
+    private CommunityEditListFragment injectCommunityEditListFragment(CommunityEditListFragment communityEditListFragment) {
+        BaseFragment_MembersInjector.injectMPresenter(communityEditListFragment, (IPresenter) this.communityEditListPresenterProvider.get());
+        return communityEditListFragment;
+    }
+}

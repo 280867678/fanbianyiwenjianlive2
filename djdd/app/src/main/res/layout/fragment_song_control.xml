@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/song_detail_controller_mask" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="100dp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/activity_horizontal_margin" android:paddingRight="@dimen/activity_horizontal_margin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+        <TextView android:textSize="10sp" android:textColor="@color/now_playing_title_color" android:id="@+id/tv_current_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_default_time"/>
+        <SeekBar android:id="@+id/sb_progress" android:layout_width="0dp" android:layout_height="wrap_content" android:maxHeight="2dp" android:progressDrawable="@drawable/seek_bar_progress_style" android:minHeight="2dp" android:thumb="@drawable/ic_seek_bar_progress_btn" android:layout_weight="1"/>
+        <TextView android:textSize="10sp" android:textColor="@color/now_playing_sub_title_color" android:id="@+id/tv_total_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_default_time"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="70dp">
+        <ImageView android:id="@+id/song_btn_gift" android:src="@drawable/icon_nowplaying_gift" style="@style/NowPlayingController"/>
+        <ImageView android:id="@+id/iv_mode" android:src="@drawable/play_mode_level_list" style="@style/NowPlayingController"/>
+        <ImageView android:id="@+id/iv_prev" android:src="@drawable/player_pre_selector" android:layout_toLeftOf="@+id/iv_play" style="@style/NowPlayingController"/>
+        <ImageView android:id="@+id/iv_play" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/player_pause_selector" android:layout_weight="1"/>
+        <ImageView android:id="@+id/iv_next" android:src="@drawable/player_next_selector" style="@style/NowPlayingController"/>
+        <ImageView android:id="@+id/iv_playlist" android:src="@drawable/player_show_playlist_selector" style="@style/NowPlayingController"/>
+        <ImageView android:id="@+id/iv_comment" android:src="@drawable/icon_controller_comment" style="@style/NowPlayingController"/>
+    </LinearLayout>
+</LinearLayout>

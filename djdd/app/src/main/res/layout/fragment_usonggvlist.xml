@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.duoduo.ui.widgets.GridViewWithHeaderAndFooter android:id="@+id/data_view" android:paddingLeft="15dp" android:paddingTop="15dp" android:paddingRight="15dp" android:scrollbars="none" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:listSelector="@color/transparent" android:horizontalSpacing="15dp" android:verticalSpacing="15dp" android:numColumns="2"/>
+    <include android:id="@+id/state_loading" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+    <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+</RelativeLayout>

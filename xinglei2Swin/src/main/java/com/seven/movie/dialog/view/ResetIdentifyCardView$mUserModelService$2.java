@@ -1,0 +1,26 @@
+package com.seven.movie.dialog.view;
+
+import com.seven.movie.commonsdk.core.RouterHub;
+import com.seven.movie.commonservice.user.service.UserModelService;
+import com.seven.movie.commonservice.utils.ARouterUtils;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/seven/movie/commonservice/user/service/UserModelService;", "invoke"}, k = 3, mv = {1, 4, 0})
+final class ResetIdentifyCardView$mUserModelService$2 extends Lambda implements Function0<UserModelService> {
+    public static final ResetIdentifyCardView$mUserModelService$2 INSTANCE = new ResetIdentifyCardView$mUserModelService$2();
+
+    ResetIdentifyCardView$mUserModelService$2() {
+        super(0);
+    }
+
+    @NotNull
+    public final UserModelService invoke() {
+        Object convertServiceForUri = ARouterUtils.convertServiceForUri(RouterHub.USER_MODEL_SERVICE);
+        Intrinsics.checkNotNullExpressionValue(convertServiceForUri, "ARouterUtils.convertServ…erHub.USER_MODEL_SERVICE)");
+        return (UserModelService) convertServiceForUri;
+    }
+}

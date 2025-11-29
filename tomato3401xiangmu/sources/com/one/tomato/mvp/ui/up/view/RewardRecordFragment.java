@@ -1,0 +1,173 @@
+package com.one.tomato.mvp.ui.up.view;
+
+import android.content.Context;
+import android.support.v7.widget.RecyclerView;
+import android.view.View;
+import com.broccoli.bh.R;
+import com.one.tomato.entity.RewardRecordBean;
+import com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment;
+import com.one.tomato.mvp.ui.up.adapter.RewardRecordAdapter;
+import com.one.tomato.mvp.ui.up.impl.IRecordCountListener;
+import com.one.tomato.mvp.ui.up.impl.RewardRecordContact$IRewardRecordView;
+import com.one.tomato.mvp.ui.up.presenter.RewardRecordPresenter;
+import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: RewardRecordFragment.kt */
+/* loaded from: classes3.dex */
+public final class RewardRecordFragment extends MvpBaseRecyclerViewFragment<RewardRecordContact$IRewardRecordView, RewardRecordPresenter, RewardRecordAdapter, RewardRecordBean> implements RewardRecordContact$IRewardRecordView {
+    private HashMap _$_findViewCache;
+    private Long artcId;
+    private IRecordCountListener recordCountListener;
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment, com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void _$_clearFindViewByIdCache() {
+        HashMap hashMap = this._$_findViewCache;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public int createLayoutID() {
+        return R.layout.reward_record_fragment;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void inintData() {
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment, com.one.tomato.mvp.base.view.MvpBaseFragment, com.trello.rxlifecycle2.components.support.RxFragment, android.support.v4.app.Fragment
+    public /* synthetic */ void onDestroyView() {
+        super.onDestroyView();
+        _$_clearFindViewByIdCache();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void onEmptyRefresh(View view, int i) {
+        Intrinsics.checkParameterIsNotNull(view, "view");
+    }
+
+    public final void setArtcId(Long l) {
+        this.artcId = l;
+    }
+
+    public final void setRecordCountListener(IRecordCountListener recordCountListener) {
+        Intrinsics.checkParameterIsNotNull(recordCountListener, "recordCountListener");
+        this.recordCountListener = recordCountListener;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void refresh() {
+        request();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public void loadMore() {
+        request();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment
+    public RewardRecordAdapter createAdapter() {
+        Context mContext = getMContext();
+        if (mContext != null) {
+            RecyclerView recyclerView = getRecyclerView();
+            if (recyclerView != null) {
+                return new RewardRecordAdapter(mContext, recyclerView);
+            }
+            Intrinsics.throwNpe();
+            throw null;
+        }
+        Intrinsics.throwNpe();
+        throw null;
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public RewardRecordPresenter createPresenter() {
+        return new RewardRecordPresenter();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseRecyclerViewFragment, com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void initView() {
+        super.initView();
+    }
+
+    @Override // com.one.tomato.mvp.base.view.MvpBaseFragment
+    public void onLazyLoad() {
+        super.onLazyLoad();
+        SmartRefreshLayout refreshLayout = getRefreshLayout();
+        if (refreshLayout != null) {
+            refreshLayout.autoRefresh(100);
+        }
+    }
+
+    public final void request() {
+        RewardRecordPresenter rewardRecordPresenter = (RewardRecordPresenter) getMPresenter();
+        if (rewardRecordPresenter != null) {
+            Long l = this.artcId;
+            rewardRecordPresenter.requestUpPayRecordList(l != null ? l.longValue() : 0L, getPageNo(), getPageSize());
+        }
+    }
+
+    @Override // com.one.tomato.mvp.ui.up.impl.RewardRecordContact$IRewardRecordView
+    public void handlerPayList(ArrayList<RewardRecordBean> arrayList) {
+        updateData(arrayList);
+    }
+
+    @Override // com.one.tomato.mvp.ui.up.impl.RewardRecordContact$IRewardRecordView
+    public void handleListTotalCount(int i) {
+        IRecordCountListener iRecordCountListener = this.recordCountListener;
+        if (iRecordCountListener == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("recordCountListener");
+            throw null;
+        } else if (iRecordCountListener == null) {
+        } else {
+            if (iRecordCountListener != null) {
+                iRecordCountListener.getRecordCount(i);
+            } else {
+                Intrinsics.throwUninitializedPropertyAccessException("recordCountListener");
+                throw null;
+            }
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.IBaseView
+    public void onEmpty(Object obj) {
+        List<RewardRecordBean> data;
+        RewardRecordAdapter adapter;
+        RewardRecordAdapter adapter2;
+        SmartRefreshLayout refreshLayout;
+        Intrinsics.checkParameterIsNotNull(obj, "obj");
+        if (getState() == getGET_LIST_REFRESH() && (refreshLayout = getRefreshLayout()) != null) {
+            refreshLayout.finishRefresh();
+        }
+        if (getState() == getGET_LIST_LOAD() && (adapter2 = getAdapter()) != null) {
+            adapter2.loadMoreFail();
+        }
+        RewardRecordAdapter adapter3 = getAdapter();
+        if (adapter3 != null && (data = adapter3.getData()) != null && data.size() == 0 && (adapter = getAdapter()) != null) {
+            adapter.setEmptyViewState(2, getRefreshLayout());
+        }
+    }
+
+    @Override // com.one.tomato.mvp.base.view.IBaseView
+    public void onError(String str) {
+        List<RewardRecordBean> data;
+        RewardRecordAdapter adapter;
+        RewardRecordAdapter adapter2;
+        SmartRefreshLayout refreshLayout;
+        if (getState() == getGET_LIST_REFRESH() && (refreshLayout = getRefreshLayout()) != null) {
+            refreshLayout.finishRefresh();
+        }
+        if (getState() == getGET_LIST_LOAD() && (adapter2 = getAdapter()) != null) {
+            adapter2.loadMoreFail();
+        }
+        RewardRecordAdapter adapter3 = getAdapter();
+        if (adapter3 != null && (data = adapter3.getData()) != null && data.size() == 0 && (adapter = getAdapter()) != null) {
+            adapter.setEmptyViewState(1, getRefreshLayout());
+        }
+    }
+}

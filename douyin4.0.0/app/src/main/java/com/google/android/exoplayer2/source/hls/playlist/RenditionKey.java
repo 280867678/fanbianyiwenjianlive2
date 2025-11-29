@@ -1,0 +1,60 @@
+package com.google.android.exoplayer2.source.hls.playlist;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* loaded from: classes.dex */
+public final class RenditionKey implements Comparable<RenditionKey> {
+
+    /* renamed from: a */
+    public static final int f18490a = 0;
+
+    /* renamed from: b */
+    public static final int f18491b = 1;
+
+    /* renamed from: c */
+    public static final int f18492c = 2;
+
+    /* renamed from: d */
+    public final int f18493d;
+
+    /* renamed from: e */
+    public final int f18494e;
+
+    @Retention(RetentionPolicy.SOURCE)
+    /* loaded from: classes.dex */
+    public @interface Type {
+    }
+
+    public RenditionKey(int i, int i2) {
+        this.f18493d = i;
+        this.f18494e = i2;
+    }
+
+    public String toString() {
+        return this.f18493d + "." + this.f18494e;
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        RenditionKey renditionKey = (RenditionKey) obj;
+        return this.f18493d == renditionKey.f18493d && this.f18494e == renditionKey.f18494e;
+    }
+
+    public int hashCode() {
+        return (this.f18493d * 31) + this.f18494e;
+    }
+
+    /* renamed from: a */
+    public int compareTo(@NonNull RenditionKey renditionKey) {
+        int i = this.f18493d - renditionKey.f18493d;
+        return i == 0 ? this.f18494e - renditionKey.f18494e : i;
+    }
+}

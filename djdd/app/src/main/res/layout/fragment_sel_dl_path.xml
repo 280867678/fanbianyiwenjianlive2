@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/layout_inside" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_inside_name" android:text="@string/settings_dl_inside" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/tv_inside_info" android:text="@string/settings_dl_info" android:layout_toRightOf="@+id/tv_inside_name" android:layout_alignBottom="@+id/tv_inside_name" style="@style/AppSettingInfoTextView"/>
+                <ProgressBar android:id="@+id/pb_inside" android:layout_width="match_parent" android:layout_height="5dp" android:layout_marginTop="3dp" android:layout_marginBottom="2dp" android:max="100" android:progress="79" android:layout_toLeftOf="@+id/rb_inside" android:layout_below="@+id/tv_inside_name" style="?android:attr/progressBarStyleHorizontal"/>
+                <TextView android:id="@+id/tv_inside_path" android:text="@string/settings_dl_path" android:layout_below="@+id/pb_inside" style="@style/AppSettingInfoTextView"/>
+                <RadioButton android:id="@+id/rb_inside" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/layout_outside" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_outside_name" android:text="@string/settings_dl_outside" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/tv_outside_info" android:text="@string/settings_dl_info" android:layout_toRightOf="@+id/tv_outside_name" android:layout_alignBottom="@+id/tv_outside_name" style="@style/AppSettingInfoTextView"/>
+                <ProgressBar android:id="@+id/pb_outside" android:layout_width="match_parent" android:layout_height="5dp" android:layout_marginTop="3dp" android:layout_marginBottom="2dp" android:max="100" android:progress="36" android:layout_toLeftOf="@+id/rb_outside" android:layout_below="@+id/tv_outside_name" style="?android:attr/progressBarStyleHorizontal"/>
+                <TextView android:id="@+id/tv_outside_path" android:layout_marginBottom="3dp" android:text="@string/settings_dl_path" android:layout_below="@+id/pb_outside" style="@style/AppSettingInfoTextView"/>
+                <RadioButton android:id="@+id/rb_outside" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_alignParentRight="true"/>
+                <ImageView android:id="@+id/iv_outside_warnning" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_warning" android:layout_below="@+id/tv_outside_path"/>
+                <TextView android:text="@string/settings_dl_path_uninstall_tip" android:layout_toRightOf="@+id/iv_outside_warnning" android:layout_below="@+id/tv_outside_path" style="@style/AppSettingInfoTextView"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:orientation="vertical" android:id="@+id/layout_sel_path" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_sel_dl_path" android:text="@string/settings_dl_sel_path" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/tv_dl_path" android:visibility="gone" android:text="@string/settings_dl_path" style="@style/AppSettingInfoTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

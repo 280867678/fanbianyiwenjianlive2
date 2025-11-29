@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10">
+    <TextView android:gravity="start|center_vertical" android:id="@+id/tv_number" android:layout_width="match_parent" android:layout_height="@dimen/dp_45" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle3"/>
+    <TextView android:id="@+id/line" android:layout_width="match_parent" android:layout_height="@dimen/dimen_1" android:layout_below="@+id/tv_number" style="@style/DivideLine"/>
+    <RelativeLayout android:id="@+id/cl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/line">
+        <ImageView android:id="@+id/iv_img" android:background="@drawable/mine_coin" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12"/>
+        <TextView android:gravity="center" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="12dp" android:layout_alignParentEnd="true" style="@style/title2"/>
+        <TextView android:ellipsize="end" android:id="@+id/tv_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:singleLine="true" android:layout_marginStart="10dp" android:layout_marginEnd="16dp" android:layout_toStartOf="@+id/tv_price" android:layout_toEndOf="@+id/iv_img" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="@dimen/dp_20" android:layout_below="@+id/tv_content" android:layout_alignStart="@+id/tv_content" android:layout_alignEnd="@+id/tv_content" style="@style/desc3"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_total1" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_below="@+id/cl">
+        <TextView android:gravity="center" android:id="@+id/tv_total_name1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="直播收益" android:layout_centerVertical="true" android:layout_marginStart="12dp" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_total1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_total2" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_below="@+id/rl_total1">
+        <TextView android:gravity="center" android:id="@+id/tv_total_name2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_total2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_total3" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_below="@+id/rl_total2">
+        <TextView android:gravity="center" android:id="@+id/tv_total_name3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_total3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_total4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_10" android:layout_below="@+id/rl_total3">
+        <TextView android:gravity="center" android:id="@+id/tv_total_name4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_total4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+    </RelativeLayout>
+</RelativeLayout>

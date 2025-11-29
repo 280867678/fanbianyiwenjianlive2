@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:minHeight="@dimen/dp_50">
+    <ImageView android:id="@+id/iv_icon" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/icon_mine_feedback" android:scaleType="fitCenter" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12"/>
+    <ImageView android:id="@+id/iv_arrow" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_8" android:layout_marginEnd="@dimen/dp_8" android:layout_alignParentEnd="true"/>
+    <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/function_feedback" android:lines="1" android:layout_centerVertical="true" android:layout_toStartOf="@+id/iv_arrow" android:layout_toEndOf="@+id/iv_icon"/>
+    <View android:id="@+id/v_bottom_line" android:background="@color/dd_form_bg" android:layout_alignParentBottom="true" android:layout_alignStart="@+id/tv_title" style="@style/ThemeDivideLine"/>
+</RelativeLayout>

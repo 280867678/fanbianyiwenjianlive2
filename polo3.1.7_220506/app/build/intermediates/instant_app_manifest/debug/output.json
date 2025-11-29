@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "applicationId": "us.ceubf.qeqeff",
+  "variantType": "BASE_APK",
+  "elements": [
+    {
+      "outputType": {
+        "type": "INSTANT_APP_MANIFEST"
+      },
+      "apkData": {
+        "type": "MAIN",
+        "splits": [],
+        "versionCode": 317,
+        "versionName": "3.1.7",
+        "outputFile": "app-debug.apk",
+        "fullName": "debug",
+        "baseName": "debug",
+        "dirName": ""
+      },
+      "path": "AndroidManifest.xml",
+      "properties": {
+        "packageId": "us.ceubf.qeqeff",
+        "split": "",
+        "minSdkVersion": "20"
+      }
+    }
+  ]
+}

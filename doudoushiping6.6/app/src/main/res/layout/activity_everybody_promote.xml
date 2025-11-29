@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height" android:layout_alignParentTop="true"/>
+    <FrameLayout android:id="@+id/container" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_below="@+id/fake_status_bar">
+        <ImageView android:id="@+id/iv_back" android:paddingLeft="@dimen/dp_12" android:paddingTop="@dimen/dp_12" android:paddingRight="@dimen/dp_12" android:paddingBottom="@dimen/dp_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/video_back" android:layout_centerVertical="true"/>
+        <TextView android:textColor="@color/white" android:id="@+id/tv_promotion_record" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dimen_12" android:text="@string/promo" android:layout_centerHorizontal="true" android:layout_centerVertical="true" style="@style/title2"/>
+    </RelativeLayout>
+</RelativeLayout>

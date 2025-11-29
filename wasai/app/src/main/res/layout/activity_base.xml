@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextureView android:id="@+id/local_video_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <FrameLayout android:id="@+id/remote_video_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/max_space" android:layout_alignParentTop="true" android:layout_marginEnd="@dimen/max_space" android:layout_alignParentEnd="true"/>
+    <ImageView android:id="@+id/btn_switch_camera" android:layout_width="38dp" android:layout_height="38dp" android:layout_margin="20dp" android:src="@mipmap/camera_normal" android:scaleType="fitXY" android:onClick="onClick"/>
+    <ImageView android:id="@+id/btn_close" android:layout_width="38dp" android:layout_height="38dp" android:layout_margin="20dp" android:layout_marginLeft="@dimen/max_space" android:src="@drawable/close_one" android:scaleType="fitXY" android:onClick="onClick" android:layout_alignParentEnd="true"/>
+</RelativeLayout>

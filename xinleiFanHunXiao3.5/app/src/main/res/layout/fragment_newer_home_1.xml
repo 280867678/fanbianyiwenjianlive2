@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_newer_root" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/include_home_title"/>
+    <androidx.cardview.widget.CardView android:id="@+id/cv_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" app:cardCornerRadius="4dp" app:cardElevation="0dp">
+        <com.p051ms.banner.Banner android:id="@+id/cb_newer_ad_banner" android:layout_width="match_parent" android:layout_height="104dp" app:indicator_drawable_selected="@mipmap/home_banner_dot_light" app:indicator_drawable_unselected="@mipmap/home_banner_dot_dark" app:indicator_height="5dp" app:indicator_margin="10dp" app:indicator_padding="2dp" app:indicator_width="5dp" app:title_textcolor="@color/white" app:title_textsize="15sp"/>
+    </androidx.cardview.widget.CardView>
+    <com.seven.movie.commonres.widget.marquee.MarqueeLayout android:id="@+id/ml_layout" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/public_height_30dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_home_tab" android:paddingLeft="@dimen/sp_12" android:layout_width="76dp" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <LinearLayout android:orientation="vertical" android:paddingRight="@dimen/sp_12" android:layout_width="match_parent" android:layout_height="match_parent">
+            <include layout="@layout/include_home_float_header"/>
+            <androidx.viewpager2.widget.ViewPager2 android:id="@+id/vp_home_content" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

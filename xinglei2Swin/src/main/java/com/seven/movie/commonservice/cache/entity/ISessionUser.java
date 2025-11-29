@@ -1,0 +1,64 @@
+package com.seven.movie.commonservice.cache.entity;
+
+import androidx.annotation.Nullable;
+
+public interface ISessionUser {
+    void cleanSessionUser();
+
+    void clearWalletData();
+
+    String getInvitationCode();
+
+    @Nullable
+    SessionUser getSessionUser();
+
+    int getUserId();
+
+    int getVipType(Integer num);
+
+    boolean isForeverSVIP();
+
+    boolean isFreePlayPermissions();
+
+    boolean isLogin();
+
+    boolean isMoneyVipPermissions();
+
+    boolean isNomalUser();
+
+    boolean isPromotion();
+
+    boolean isSSVIP();
+
+    boolean isSSVipUser();
+
+    boolean isSVIP();
+
+    boolean isSVIPUP();
+
+    boolean isSVipUser();
+
+    boolean isTouristAndSSVipUser();
+
+    boolean isTouristAndSVipUser();
+
+    boolean isTouristAndVipUser();
+
+    boolean isTouristUser();
+
+    boolean isVipPermissions();
+
+    boolean isVipUser();
+
+    boolean isYearCardVipUser();
+
+    void setInvitationCode(String str);
+
+    void setLongVideoCount(int i);
+
+    void setSessionUser(SessionUser sessionUser);
+
+    void setShortVideoCount(int i);
+
+    void setUserId(int i);
+}

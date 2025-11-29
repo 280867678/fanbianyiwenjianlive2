@@ -1,0 +1,13 @@
+package kotlin.collections;
+
+import java.util.Collection;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: Iterables.kt */
+/* loaded from: classes.dex */
+public class CollectionsKt__IterablesKt extends CollectionsKt__CollectionsKt {
+    public static <T> int collectionSizeOrDefault(Iterable<? extends T> collectionSizeOrDefault, int i) {
+        Intrinsics.checkParameterIsNotNull(collectionSizeOrDefault, "$this$collectionSizeOrDefault");
+        return collectionSizeOrDefault instanceof Collection ? ((Collection) collectionSizeOrDefault).size() : i;
+    }
+}

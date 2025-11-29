@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/mRefresh" android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableNestedScrolling="false" app:srlFooterTranslationViewId="@+id/rvVideos">
+    <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:theme="@style/AppTheme_PopupOverlay" android:id="@+id/appBarLayout" android:background="@color/color_translate" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:background="@color/colorTran" android:layout_width="match_parent" android:layout_height="280dp" app:contentScrim="@color/color_bg_home" app:layout_scrollFlags="0x3" app:toolbarId="@+id/toolbar">
+                <ImageView android:id="@+id/ivCover" android:background="@drawable/short_video_top_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+                <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@+id/llyBottom" android:background="@color/black" android:paddingBottom="30dp" android:layout_width="match_parent" android:layout_height="110dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0">
+                        <LinearLayout android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                            <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/white" android:id="@+id/tvPraise" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:textSize="@dimen/sp_16" android:textColor="@color/colorTextHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/praise" android:paddingStart="@dimen/dp_5"/>
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                            <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/white" android:id="@+id/tvFollow" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:textSize="@dimen/sp_16" android:textColor="@color/colorTextHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/follow" android:paddingStart="@dimen/dp_5"/>
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                            <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/white" android:id="@+id/tvFans" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:textSize="@dimen/sp_16" android:textColor="@color/colorTextHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fans" android:paddingStart="@dimen/dp_5"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <com.basics.frame.widget.MarqueTextView android:textSize="16sp" android:textColor="@color/white" android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:maxWidth="@dimen/dp_300" android:layout_marginStart="12dp" app:layout_constraintStart_toEndOf="@+id/ivAvatar" app:layout_constraintTop_toTopOf="@+id/tvFollowTo"/>
+                    <ImageView android:id="@+id/ivAvatar" android:layout_width="70dp" android:layout_height="70dp" android:src="@drawable/icon_round" android:layout_marginStart="16dp" app:layout_constraintBottom_toTopOf="@+id/tvName" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@+id/llyBottom"/>
+                    <TextView android:textColor="@color/black" android:gravity="center" android:id="@+id/tvFollowTo" android:background="@drawable/btn_video_publish" android:visibility="gone" android:layout_width="120dp" android:layout_height="35dp" android:layout_marginTop="10dp" android:text="@string/follow" android:layout_marginEnd="20dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="@+id/llyBottom"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="48dp" app:contentInsetEnd="0dp" app:contentInsetStart="0dp" app:layout_collapseMode="1">
+                    <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/relativeLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:id="@+id/btnBack" android:background="?attr/selectableItemBackgroundBorderless" android:padding="@dimen/dimen_5" android:layout_width="?attr/actionBarSize" android:layout_height="?attr/actionBarSize" android:src="@drawable/icon_back" android:scaleType="centerInside" android:layout_centerVertical="true"/>
+                        <TextView android:textSize="18sp" android:textColor="@color/white" android:id="@+id/tvHomeTitle" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+                        <TextView android:textSize="14sp" android:textColor="@color/black" android:gravity="center" android:id="@+id/tvFocus" android:background="@drawable/btn_video_publish" android:visibility="gone" android:layout_width="65dp" android:layout_height="30dp" android:text="关注" android:layout_centerVertical="true" android:layout_marginEnd="10dp" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                </androidx.appcompat.widget.Toolbar>
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvVideos" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="20dp" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0" app:srlTextLoading="@string/footer_loading"/>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

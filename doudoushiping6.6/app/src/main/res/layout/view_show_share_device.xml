@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/dd_dialog_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_316">
+    <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:text="请选择您的投屏设备" style="@style/title2"/>
+    <TextView android:textColor="@color/dd_black_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:text="请确保手机和设备连接同一个网络" style="@style/desc3"/>
+    <ListView android:id="@+id/list_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/dp_6" android:layout_weight="1"/>
+    <View android:layout_width="match_parent" android:layout_height="@dimen/dp_1" style="@style/DivideLineGray"/>
+    <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/iv_cancle" android:layout_width="match_parent" android:layout_height="@dimen/dp_48" android:text="取消" style="@style/title2"/>
+</LinearLayout>

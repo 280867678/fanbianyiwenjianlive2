@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/ll_view" android:layout_width="wrap_content" android:layout_height="44dp"/>
+    <p477jc.imui.view.RoundDateTextView android:textSize="14sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/aurora_tv_msgitem_event" android:paddingLeft="12dp" android:paddingTop="2dp" android:paddingRight="12dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:text="TextView" app:backgroundColor="@color/jccore_aurora_event_msg_bg_color" app:cornerRadius="@dimen/jccore_aurora_event_bg_corner_radius"/>
+</LinearLayout>

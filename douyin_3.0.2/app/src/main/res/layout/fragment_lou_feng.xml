@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.material.appbar.AppBarLayout android:orientation="vertical" android:id="@+id/app_bar" android:background="@color/main_color" android:layout_width="match_parent" android:layout_height="wrap_content" android:elevation="0dp" app:elevation="0dp">
+                <com.google.android.material.appbar.CollapsingToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:expandedTitleMarginEnd="48dp" app:expandedTitleMarginStart="48dp" app:layout_scrollFlags="0x3">
+                    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_collapseMode="1" app:layout_collapseParallaxMultiplier="0.7">
+                        <com.lihang.ShadowLayout android:id="@+id/bannerContainer" android:paddingTop="10dp" android:paddingBottom="3dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_centerVertical="true" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" app:hl_cornerRadius="10dp" app:hl_dy="5dp" app:hl_shadowBackColor="#ffffffff" app:hl_shadowColor="#4d838383" app:hl_shadowLimit="8dp" app:layout_anchorGravity="0x30" app:layout_constraintDimensionRatio="W,199:374" app:layout_constraintTop_toTopOf="0">
+                            <com.youth.banner.Banner android:id="@+id/banner" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" app:delay_time="4000"/>
+                        </com.lihang.ShadowLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="@color/main_color" android:padding="0dp" android:layout_width="match_parent" android:layout_height="0dp" app:contentInsetEnd="0dp" app:contentInsetStart="0dp" app:layout_collapseMode="1"/>
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/llPaoMaDeng" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginStart="12dp" android:layout_marginEnd="10dp" app:layout_constraintTop_toTopOf="0">
+                        <ImageView android:layout_width="37dp" android:layout_height="17dp" android:src="@drawable/icon_weipa_text"/>
+                        <TextView android:textSize="11sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:background="@drawable/shape_255_88_77_radiu_2" android:layout_width="36dp" android:layout_height="20dp" android:text="公告" android:layout_marginStart="5dp" android:layout_marginEnd="8dp"/>
+                        <com.niming.weipa.widget.MarqueeTextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:ellipsize="marquee" android:id="@+id/tv_marquee" android:layout_width="0dp" android:layout_height="wrap_content" android:text="123每日充值额度库存有限,充值失败时请尝试其他额度或稍后再试" android:singleLine="true" android:layout_weight="1" android:marqueeRepeatLimit="marquee_forever"/>
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProvince" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" app:layout_constraintTop_toBottomOf="@+id/llPaoMaDeng"/>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSonCity" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/rvProvince"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.appbar.AppBarLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFloor" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior="@string/appbar_scrolling_view_behavior" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/rvSonCity"/>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </com.niming.framework.widget.XRefreshLayout>
+</FrameLayout>

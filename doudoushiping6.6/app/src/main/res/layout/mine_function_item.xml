@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_fun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_22" android:layout_marginBottom="@dimen/dimen_15" android:layout_centerHorizontal="true">
+        <RelativeLayout android:layout_gravity="center" android:id="@+id/rl_icon" android:layout_width="@dimen/dp_29" android:layout_height="@dimen/dp_29">
+            <ImageView android:id="@+id/iv_icon" android:layout_width="@dimen/dp_29" android:layout_height="@dimen/dp_29" android:layout_centerHorizontal="true"/>
+            <ImageView android:id="@+id/iv_red" android:background="@drawable/shape_circle_remind" android:visibility="invisible" android:layout_width="@dimen/dp_8" android:layout_height="@dimen/dp_8" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <TextView android:id="@+id/tv_function" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" style="@style/desc2"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tv_new" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:text="NEW" android:layout_toEndOf="@+id/ll_fun" style="@style/remind_des"/>
+</RelativeLayout>

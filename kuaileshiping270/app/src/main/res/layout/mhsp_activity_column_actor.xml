@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/bar" android:background="#fff" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:id="@+id/back" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/left_back" app:tint="#333"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="演员列表"/>
+    </FrameLayout>
+    <com.google.android.material.tabs.TabLayout android:layout_gravity="center" android:id="@+id/tabLayout" android:layout_width="match_parent" android:layout_height="46dp" app:tabIndicatorColor="@color/colorAccent" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="@color/colorAccent" app:tabTextColor="#707070"/>
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/vp2" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp" android:overScrollMode="never"/>
+</LinearLayout>

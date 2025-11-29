@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:layout_marginHorizontal="8dp">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_not_exchange" android:background="@mipmap/my_redeem_bg_short" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16dp" android:textStyle="bold" android:textColor="@color/text_red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:layout_marginTop="17dp" android:text="未兑换"/>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp">
+            <TextView android:textSize="16dp" android:textColor="@color/text_title" android:id="@+id/tv_code_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:text="X12315AgagadsaXA" android:layout_weight="1"/>
+            <TextView android:textSize="14dp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_copy" android:background="@drawable/btn_redemption_copy" android:layout_width="48dp" android:layout_height="24dp" android:layout_marginRight="28dp" android:text="复制"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_exchange" android:background="@mipmap/my_redeem_bg_long" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16dp" android:textStyle="bold" android:textColor="@color/text_cc" android:id="@+id/tv_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:layout_marginTop="17dp" android:text="已兑换"/>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp">
+            <TextView android:textSize="16dp" android:textColor="@color/text_title" android:id="@+id/tv_code_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:text="X12315AgagadsaXA" android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <TextView android:textSize="14dp" android:textColor="@color/text_66" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:text="兑换用户" android:layout_weight="1"/>
+            <TextView android:textSize="14dp" android:textColor="@color/text_66" android:id="@+id/tv_exchange_user" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="28dp" android:text="1234*1234"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <TextView android:textSize="14dp" android:textColor="@color/text_66" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:text="兑换时间" android:layout_weight="1"/>
+            <TextView android:textSize="14dp" android:textColor="@color/text_66" android:id="@+id/tv_exchange_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="28dp" android:text="2019-01-24 18:00:25"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:paddingLeft="12dp" android:paddingTop="23dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/selector_item_vip" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="16dp">
+        <TextView android:textSize="12sp" android:textColor="@color/black_333333" android:gravity="center" android:id="@+id/month_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:text="三个月" android:maxLines="1" android:layout_weight="1"/>
+        <TextView android:textSize="12sp" android:textColor="#ff4646" android:gravity="center" android:id="@+id/price_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:text="￥80元" android:maxLines="1"/>
+    </LinearLayout>
+    <TextView android:textSize="10sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/day_price_tv" android:background="@drawable/vip_package_day_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.26元/天" android:maxLines="1"/>
+</FrameLayout>

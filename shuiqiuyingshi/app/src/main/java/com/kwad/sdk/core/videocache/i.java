@@ -1,0 +1,43 @@
+package com.kwad.sdk.core.videocache;
+
+import com.kwad.sdk.utils.aj;
+import java.io.IOException;
+import java.net.Proxy;
+import java.net.ProxySelector;
+import java.net.SocketAddress;
+import java.net.URI;
+import java.util.Arrays;
+import java.util.List;
+
+/* loaded from: classes6.dex */
+final class i extends ProxySelector {
+
+    /* renamed from: a  reason: collision with root package name */
+    private static final List<Proxy> f3490a = Arrays.asList(Proxy.NO_PROXY);
+
+    /* renamed from: b  reason: collision with root package name */
+    private final ProxySelector f3491b;
+    private final String c;
+    private final int d;
+
+    private i(ProxySelector proxySelector, String str, int i) {
+        this.f3491b = (ProxySelector) aj.a(proxySelector);
+        this.c = aj.a(str);
+        this.d = i;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static void a(String str, int i) {
+        ProxySelector.setDefault(new i(ProxySelector.getDefault(), str, i));
+    }
+
+    @Override // java.net.ProxySelector
+    public final void connectFailed(URI uri, SocketAddress socketAddress, IOException iOException) {
+        this.f3491b.connectFailed(uri, socketAddress, iOException);
+    }
+
+    @Override // java.net.ProxySelector
+    public final List<Proxy> select(URI uri) {
+        return this.c.equals(uri.getHost()) && this.d == uri.getPort() ? f3490a : this.f3491b.select(uri);
+    }
+}

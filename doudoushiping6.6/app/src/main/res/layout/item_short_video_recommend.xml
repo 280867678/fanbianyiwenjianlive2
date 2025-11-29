@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:layout_marginStart="@dimen/dp_8" android:layout_marginEnd="@dimen/dp_8">
+    <android.support.p022v7.widget.CardView android:id="@+id/cardView" android:layout_width="0dp" android:layout_height="0dp" android:foreground="?android:attr/selectableItemBackground" app:cardCornerRadius="@dimen/dp_4" app:cardElevation="@dimen/dp_4" app:layout_constraintDimensionRatio="17:22" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/img_cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/black_bg" android:scaleType="centerCrop" android:adjustViewBounds="true"/>
+            <com.one.cucumber.widget.component.VideoTagView android:id="@+id/video_tag_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <ImageView android:id="@+id/img_favorite" android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_20" android:layout_marginBottom="@dimen/dp_4" android:src="@drawable/icon_like_white" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_6"/>
+            <TextView android:textSize="@dimen/sp_12" android:gravity="center" android:id="@+id/tv_favorite_num" android:layout_width="wrap_content" android:layout_height="@dimen/dp_20" android:layout_alignBottom="@+id/img_favorite" android:layout_marginStart="@dimen/dp_4" android:layout_toEndOf="@+id/img_favorite" style="@style/pic_desc"/>
+        </RelativeLayout>
+    </android.support.p022v7.widget.CardView>
+    <TextView android:ellipsize="end" android:id="@+id/tv_mov_name" android:paddingTop="@dimen/dp_8" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:lineSpacingMultiplier="1.1" android:paddingStart="@dimen/dp_4" android:paddingEnd="@dimen/dp_4" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/cardView" style="@style/pic_desc"/>
+</android.support.constraint.ConstraintLayout>

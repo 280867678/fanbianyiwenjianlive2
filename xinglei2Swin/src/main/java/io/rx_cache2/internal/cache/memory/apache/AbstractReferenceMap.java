@@ -1,0 +1,602 @@
+package io.rx_cache2.internal.cache.memory.apache;
+
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.lang.ref.SoftReference;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map.Entry;
+import java.util.NoSuchElementException;
+import java.util.Set;
+
+public abstract class AbstractReferenceMap<K, V> extends AbstractHashedMap<K, V> {
+    private ReferenceStrength keyType;
+    private boolean purgeValues;
+    private transient ReferenceQueue<Object> queue;
+    private ReferenceStrength valueType;
+
+    static class ReferenceBaseIterator<K, V> {
+        K currentKey;
+        V currentValue;
+        ReferenceEntry<K, V> entry;
+        int expectedModCount;
+        int index;
+        K nextKey;
+        V nextValue;
+        final AbstractReferenceMap<K, V> parent;
+        ReferenceEntry<K, V> previous;
+
+        public ReferenceBaseIterator(AbstractReferenceMap<K, V> abstractReferenceMap) {
+            this.parent = abstractReferenceMap;
+            this.index = abstractReferenceMap.size() != 0 ? abstractReferenceMap.data.length : 0;
+            this.expectedModCount = abstractReferenceMap.modCount;
+        }
+
+        public boolean hasNext() {
+            checkMod();
+            while (nextNull()) {
+                ReferenceEntry referenceEntry = this.entry;
+                int i = this.index;
+                while (referenceEntry == null && i > 0) {
+                    i--;
+                    referenceEntry = (ReferenceEntry) this.parent.data[i];
+                }
+                this.entry = referenceEntry;
+                this.index = i;
+                if (referenceEntry == null) {
+                    this.currentKey = null;
+                    this.currentValue = null;
+                    return false;
+                }
+                this.nextKey = referenceEntry.getKey();
+                this.nextValue = referenceEntry.getValue();
+                if (nextNull()) {
+                    this.entry = this.entry.next();
+                }
+            }
+            return true;
+        }
+
+        private void checkMod() {
+            if (this.parent.modCount != this.expectedModCount) {
+                throw new ConcurrentModificationException();
+            }
+        }
+
+        private boolean nextNull() {
+            if (this.nextKey != null) {
+                if (this.nextValue != null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        protected ReferenceEntry<K, V> nextEntry() {
+            checkMod();
+            if (nextNull()) {
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+            }
+            ReferenceEntry referenceEntry = this.entry;
+            this.previous = referenceEntry;
+            this.entry = referenceEntry.next();
+            this.currentKey = this.nextKey;
+            this.currentValue = this.nextValue;
+            this.nextKey = null;
+            this.nextValue = null;
+            return this.previous;
+        }
+
+        protected ReferenceEntry<K, V> currentEntry() {
+            checkMod();
+            return this.previous;
+        }
+
+        public void remove() {
+            checkMod();
+            if (this.previous != null) {
+                this.parent.remove(this.currentKey);
+                this.previous = null;
+                this.currentKey = null;
+                this.currentValue = null;
+                this.expectedModCount = this.parent.modCount;
+                return;
+            }
+            throw new IllegalStateException();
+        }
+    }
+
+    protected static class ReferenceEntry<K, V> extends HashEntry<K, V> {
+        private final AbstractReferenceMap<K, V> parent;
+
+        public ReferenceEntry(AbstractReferenceMap<K, V> abstractReferenceMap, HashEntry<K, V> hashEntry, int i, K k, V v) {
+            super(hashEntry, i, null, null);
+            this.parent = abstractReferenceMap;
+            this.key = toReference(abstractReferenceMap.keyType, k, i);
+            this.value = toReference(abstractReferenceMap.valueType, v, i);
+        }
+
+        public K getKey() {
+            return this.parent.keyType == ReferenceStrength.HARD ? this.key : ((Reference) this.key).get();
+        }
+
+        public V getValue() {
+            return this.parent.valueType == ReferenceStrength.HARD ? this.value : ((Reference) this.value).get();
+        }
+
+        public V setValue(V v) {
+            V value = getValue();
+            if (this.parent.valueType != ReferenceStrength.HARD) {
+                ((Reference) this.value).clear();
+            }
+            this.value = toReference(this.parent.valueType, v, this.hashCode);
+            return value;
+        }
+
+        public boolean equals(Object obj) {
+            boolean z = true;
+            if (obj == this) {
+                return true;
+            }
+            if (!(obj instanceof Entry)) {
+                return false;
+            }
+            Entry entry = (Entry) obj;
+            Object key = entry.getKey();
+            obj = entry.getValue();
+            if (key != null) {
+                if (obj != null) {
+                    if (!this.parent.isEqualKey(key, this.key) || this.parent.isEqualValue(obj, getValue()) == null) {
+                        z = false;
+                    }
+                    return z;
+                }
+            }
+            return false;
+        }
+
+        public int hashCode() {
+            return this.parent.hashEntry(getKey(), getValue());
+        }
+
+        protected <T> Object toReference(ReferenceStrength referenceStrength, T t, int i) {
+            if (referenceStrength == ReferenceStrength.HARD) {
+                return t;
+            }
+            if (referenceStrength == ReferenceStrength.SOFT) {
+                return new SoftRef(i, t, this.parent.queue);
+            }
+            if (referenceStrength == ReferenceStrength.WEAK) {
+                return new WeakRef(i, t, this.parent.queue);
+            }
+            throw new Error();
+        }
+
+        boolean purge(Reference<?> reference) {
+            boolean z = true;
+            Object obj = (this.parent.keyType == ReferenceStrength.HARD || this.key != reference) ? null : 1;
+            if (obj == null) {
+                if (this.parent.valueType == ReferenceStrength.HARD || this.value != reference) {
+                    z = false;
+                }
+            }
+            if (z) {
+                if (this.parent.keyType != ReferenceStrength.HARD) {
+                    this.key.clear();
+                }
+                if (this.parent.valueType != ReferenceStrength.HARD) {
+                    this.value.clear();
+                } else if (this.parent.purgeValues != null) {
+                    this.value = null;
+                }
+            }
+            return z;
+        }
+
+        protected ReferenceEntry<K, V> next() {
+            return (ReferenceEntry) this.next;
+        }
+    }
+
+    static class ReferenceEntrySet<K, V> extends EntrySet<K, V> {
+        protected ReferenceEntrySet(AbstractHashedMap<K, V> abstractHashedMap) {
+            super(abstractHashedMap);
+        }
+
+        public Object[] toArray() {
+            return toArray(new Object[size()]);
+        }
+
+        public <T> T[] toArray(T[] tArr) {
+            ArrayList arrayList = new ArrayList(size());
+            Iterator it = iterator();
+            while (it.hasNext()) {
+                arrayList.add(new DefaultMapEntry((Entry) it.next()));
+            }
+            return arrayList.toArray(tArr);
+        }
+    }
+
+    static class ReferenceEntrySetIterator<K, V> extends ReferenceBaseIterator<K, V> implements Iterator<Entry<K, V>> {
+        public ReferenceEntrySetIterator(AbstractReferenceMap<K, V> abstractReferenceMap) {
+            super(abstractReferenceMap);
+        }
+
+        public Entry<K, V> next() {
+            return nextEntry();
+        }
+    }
+
+    static class ReferenceKeySet<K> extends KeySet<K> {
+        protected ReferenceKeySet(AbstractHashedMap<K, ?> abstractHashedMap) {
+            super(abstractHashedMap);
+        }
+
+        public Object[] toArray() {
+            return toArray(new Object[size()]);
+        }
+
+        public <T> T[] toArray(T[] tArr) {
+            List arrayList = new ArrayList(size());
+            Iterator it = iterator();
+            while (it.hasNext()) {
+                arrayList.add(it.next());
+            }
+            return arrayList.toArray(tArr);
+        }
+    }
+
+    static class ReferenceKeySetIterator<K> extends ReferenceBaseIterator<K, Object> implements Iterator<K> {
+        ReferenceKeySetIterator(AbstractReferenceMap<K, ?> abstractReferenceMap) {
+            super(abstractReferenceMap);
+        }
+
+        public K next() {
+            return nextEntry().getKey();
+        }
+    }
+
+    static class ReferenceMapIterator<K, V> extends ReferenceBaseIterator<K, V> implements MapIterator<K, V> {
+        protected ReferenceMapIterator(AbstractReferenceMap<K, V> abstractReferenceMap) {
+            super(abstractReferenceMap);
+        }
+
+        public K next() {
+            return nextEntry().getKey();
+        }
+
+        public K getKey() {
+            ReferenceEntry currentEntry = currentEntry();
+            if (currentEntry != null) {
+                return currentEntry.getKey();
+            }
+            throw new IllegalStateException("getKey() can only be called after next() and before remove()");
+        }
+
+        public V getValue() {
+            ReferenceEntry currentEntry = currentEntry();
+            if (currentEntry != null) {
+                return currentEntry.getValue();
+            }
+            throw new IllegalStateException("getValue() can only be called after next() and before remove()");
+        }
+
+        public V setValue(V v) {
+            ReferenceEntry currentEntry = currentEntry();
+            if (currentEntry != null) {
+                return currentEntry.setValue(v);
+            }
+            throw new IllegalStateException("setValue() can only be called after next() and before remove()");
+        }
+    }
+
+    public enum ReferenceStrength {
+        HARD(0),
+        SOFT(1),
+        WEAK(2);
+        
+        public final int value;
+
+        public static ReferenceStrength resolve(int i) {
+            if (i == 0) {
+                return HARD;
+            }
+            if (i == 1) {
+                return SOFT;
+            }
+            if (i == 2) {
+                return WEAK;
+            }
+            throw new IllegalArgumentException();
+        }
+
+        private ReferenceStrength(int i) {
+            this.value = i;
+        }
+    }
+
+    static class ReferenceValues<V> extends Values<V> {
+        protected ReferenceValues(AbstractHashedMap<?, V> abstractHashedMap) {
+            super(abstractHashedMap);
+        }
+
+        public Object[] toArray() {
+            return toArray(new Object[size()]);
+        }
+
+        public <T> T[] toArray(T[] tArr) {
+            List arrayList = new ArrayList(size());
+            Iterator it = iterator();
+            while (it.hasNext()) {
+                arrayList.add(it.next());
+            }
+            return arrayList.toArray(tArr);
+        }
+    }
+
+    static class ReferenceValuesIterator<V> extends ReferenceBaseIterator<Object, V> implements Iterator<V> {
+        ReferenceValuesIterator(AbstractReferenceMap<?, V> abstractReferenceMap) {
+            super(abstractReferenceMap);
+        }
+
+        public V next() {
+            return nextEntry().getValue();
+        }
+    }
+
+    static class SoftRef<T> extends SoftReference<T> {
+        private final int hash;
+
+        public SoftRef(int i, T t, ReferenceQueue<? super T> referenceQueue) {
+            super(t, referenceQueue);
+            this.hash = i;
+        }
+
+        public int hashCode() {
+            return this.hash;
+        }
+    }
+
+    static class WeakRef<T> extends WeakReference<T> {
+        private final int hash;
+
+        public WeakRef(int i, T t, ReferenceQueue<? super T> referenceQueue) {
+            super(t, referenceQueue);
+            this.hash = i;
+        }
+
+        public int hashCode() {
+            return this.hash;
+        }
+    }
+
+    protected AbstractReferenceMap() {
+    }
+
+    protected AbstractReferenceMap(ReferenceStrength referenceStrength, ReferenceStrength referenceStrength2, int i, float f, boolean z) {
+        super(i, f);
+        this.keyType = referenceStrength;
+        this.valueType = referenceStrength2;
+        this.purgeValues = z;
+    }
+
+    protected void init() {
+        this.queue = new ReferenceQueue();
+    }
+
+    public int size() {
+        purgeBeforeRead();
+        return super.size();
+    }
+
+    public boolean isEmpty() {
+        purgeBeforeRead();
+        return super.isEmpty();
+    }
+
+    public boolean containsKey(Object obj) {
+        purgeBeforeRead();
+        obj = getEntry(obj);
+        boolean z = false;
+        if (obj == null) {
+            return false;
+        }
+        if (obj.getValue() != null) {
+            z = true;
+        }
+        return z;
+    }
+
+    public boolean containsValue(Object obj) {
+        purgeBeforeRead();
+        if (obj == null) {
+            return null;
+        }
+        return super.containsValue(obj);
+    }
+
+    public V get(Object obj) {
+        purgeBeforeRead();
+        obj = getEntry(obj);
+        if (obj == null) {
+            return null;
+        }
+        return obj.getValue();
+    }
+
+    public V put(K k, V v) {
+        if (k == null) {
+            throw new NullPointerException("null keys not allowed");
+        } else if (v != null) {
+            purgeBeforeWrite();
+            return super.put(k, v);
+        } else {
+            throw new NullPointerException("null values not allowed");
+        }
+    }
+
+    public V remove(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        purgeBeforeWrite();
+        return super.remove(obj);
+    }
+
+    public void clear() {
+        super.clear();
+        while (this.queue.poll() != null) {
+        }
+    }
+
+    public MapIterator<K, V> mapIterator() {
+        return new ReferenceMapIterator(this);
+    }
+
+    public Set<Entry<K, V>> entrySet() {
+        if (this.entrySet == null) {
+            this.entrySet = new ReferenceEntrySet(this);
+        }
+        return this.entrySet;
+    }
+
+    public Set<K> keySet() {
+        if (this.keySet == null) {
+            this.keySet = new ReferenceKeySet(this);
+        }
+        return this.keySet;
+    }
+
+    public Collection<V> values() {
+        if (this.values == null) {
+            this.values = new ReferenceValues(this);
+        }
+        return this.values;
+    }
+
+    protected void purgeBeforeRead() {
+        purge();
+    }
+
+    protected void purgeBeforeWrite() {
+        purge();
+    }
+
+    protected void purge() {
+        Reference poll = this.queue.poll();
+        while (poll != null) {
+            purge(poll);
+            poll = this.queue.poll();
+        }
+    }
+
+    protected void purge(Reference<?> reference) {
+        int hashIndex = hashIndex(reference.hashCode(), this.data.length);
+        HashEntry hashEntry = this.data[hashIndex];
+        HashEntry hashEntry2 = null;
+        while (true) {
+            HashEntry hashEntry3 = hashEntry2;
+            hashEntry2 = hashEntry;
+            hashEntry = hashEntry3;
+            if (hashEntry2 == null) {
+                return;
+            }
+            if (((ReferenceEntry) hashEntry2).purge(reference)) {
+                break;
+            }
+            hashEntry = hashEntry2.next;
+        }
+        if (hashEntry == null) {
+            this.data[hashIndex] = hashEntry2.next;
+        } else {
+            hashEntry.next = hashEntry2.next;
+        }
+        this.size--;
+    }
+
+    protected HashEntry<K, V> getEntry(Object obj) {
+        return obj == null ? null : super.getEntry(obj);
+    }
+
+    protected int hashEntry(Object obj, Object obj2) {
+        int i = 0;
+        obj = obj == null ? null : obj.hashCode();
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return obj ^ i;
+    }
+
+    protected boolean isEqualKey(Object obj, Object obj2) {
+        if (this.keyType != ReferenceStrength.HARD) {
+            obj2 = ((Reference) obj2).get();
+        }
+        if (obj != obj2) {
+            if (obj.equals(obj2) == null) {
+                return null;
+            }
+        }
+        return true;
+    }
+
+    protected ReferenceEntry<K, V> createEntry(HashEntry<K, V> hashEntry, int i, K k, V v) {
+        return new ReferenceEntry(this, hashEntry, i, k, v);
+    }
+
+    protected Iterator<Entry<K, V>> createEntrySetIterator() {
+        return new ReferenceEntrySetIterator(this);
+    }
+
+    protected Iterator<K> createKeySetIterator() {
+        return new ReferenceKeySetIterator(this);
+    }
+
+    protected Iterator<V> createValuesIterator() {
+        return new ReferenceValuesIterator(this);
+    }
+
+    protected void doWriteObject(ObjectOutputStream objectOutputStream) throws IOException {
+        objectOutputStream.writeInt(this.keyType.value);
+        objectOutputStream.writeInt(this.valueType.value);
+        objectOutputStream.writeBoolean(this.purgeValues);
+        objectOutputStream.writeFloat(this.loadFactor);
+        objectOutputStream.writeInt(this.data.length);
+        MapIterator mapIterator = mapIterator();
+        while (mapIterator.hasNext()) {
+            objectOutputStream.writeObject(mapIterator.next());
+            objectOutputStream.writeObject(mapIterator.getValue());
+        }
+        objectOutputStream.writeObject(null);
+    }
+
+    protected void doReadObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
+        this.keyType = ReferenceStrength.resolve(objectInputStream.readInt());
+        this.valueType = ReferenceStrength.resolve(objectInputStream.readInt());
+        this.purgeValues = objectInputStream.readBoolean();
+        this.loadFactor = objectInputStream.readFloat();
+        int readInt = objectInputStream.readInt();
+        init();
+        this.data = new HashEntry[readInt];
+        while (true) {
+            Object readObject = objectInputStream.readObject();
+            if (readObject == null) {
+                this.threshold = calculateThreshold(this.data.length, this.loadFactor);
+                return;
+            }
+            put(readObject, objectInputStream.readObject());
+        }
+    }
+
+    protected boolean isKeyType(ReferenceStrength referenceStrength) {
+        return this.keyType == referenceStrength ? true : null;
+    }
+}

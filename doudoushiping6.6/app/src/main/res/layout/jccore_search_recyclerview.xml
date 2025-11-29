@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/search_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:id="@+id/search_top_bar" android:background="@android:color/white" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <EditText android:textSize="14sp" android:textColor="#333333" android:textColorHint="#999999" android:id="@+id/searchTextView" android:background="@null" android:paddingLeft="@dimen/jccore_search_view_text_padding" android:paddingRight="@dimen/jccore_search_view_text_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/jccore_search_hint" android:singleLine="true" android:maxLength="15" android:inputType="textNoSuggestions" android:imeOptions="actionSearch"/>
+                <ImageButton android:id="@+id/action_up_btn" android:src="@drawable/jccore_ic_action_navigation_arrow_back" android:layout_centerVertical="true" style="@style/jccore_MSV_ImageButton"/>
+                <ImageButton android:id="@+id/action_empty_btn" android:visibility="gone" android:src="@drawable/jccore_ic_action_navigation_close" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" style="@style/jccore_MSV_ImageButton"/>
+            </RelativeLayout>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/layout_bg" android:background="#f8f8f9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycler_view_list" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/jccore_layout_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+                <ImageView android:background="@drawable/jccore_default_bg_result" android:layout_width="150dp" android:layout_height="150dp" android:layout_marginTop="122dp"/>
+                <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="没有找到相关内容"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/jccore_layout_progressBar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+                <ProgressBar android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="122dp" android:layout_centerInParent="true" style="?android:attr/progressBarStyle"/>
+                <TextView android:textSize="15sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="加载中…"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/jccore_layout_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="122dp" android:src="@drawable/jccore_bg_loadfailure"/>
+                <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="加载失败"/>
+                <TextView android:textSize="15sp" android:textColor="#ffac48" android:id="@+id/tv_retry" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/jccore_retry"/>
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+    <View android:id="@+id/transparent_view" android:background="@color/jccore_search_layover_bg" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="?attr/actionBarSize"/>
+</FrameLayout>

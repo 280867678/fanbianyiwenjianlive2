@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="342" android:versionName="3.4.2" android:compileSdkVersion="28" android:compileSdkVersionCodename="9" platformBuildVersionName="9" platformBuildVersionCode="28" package="com.totfq.liverr">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT"/>
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <supports-screens android:anyDensity="true" android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:resizeable="true"/>
+    <uses-feature android:name="android.hardware.Camera"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="MediaStore.Images.Media.INTERNAL_CONTENT_URI"/>
+    <uses-permission android:name="MediaStore.Images.Media.EXTERNAL_CONTENT_URI"/>
+    <application android:theme="@style/AppTheme" android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:name="com.one.tomato.mvp.base.BaseApplication" android:allowBackup="false" android:largeHeap="true" android:supportsRtl="true" android:networkSecurityConfig="@xml/network_security_config" android:appComponentFactory="@string/app_name">
+        <activity android:theme="@style/Theme.AppStartLoadTranslucent" android:name="com.one.tomato.mvp.ui.start.view.SplashActivity" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.one.tomato.mvp.ui.start.view.LauncherActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/MainTabTheme" android:name="com.one.tomato.mvp.ui.main.MainTabActivity" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:theme="@style/ShowImageStyle" android:name="com.one.tomato.mvp.ui.showimage.ImageShowActivity"/>
+        <activity android:name="com.one.tomato.ui.mine.PersonInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.ModifyPersonInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.AccoutnAprealActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackSystemActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MySignActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.MessageSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.AboutActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.AccountActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.setting.PhoneBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.LoginActivity" android:launchMode="singleTop" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.RegisterActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.ForgetPsActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.RegisterUpdateActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.login.ModifyPSActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.CountryCodeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateAlwaysHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.UserProtocolActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackEnterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackActionActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.webview.HtmlShowActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackHistoryDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackHistoryListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.IncomeCenterActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.IncomeActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.InspectRecordActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.IncomeDetailActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.CashActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.CashApplyCompeledActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.VeritifyIdentityActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.TradePwdSettingActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.CashProgressDetailActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.IncomeAndCashActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.CashListActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.AlipayBindSuccessActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.BankBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.BankSelectListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.ui.recharge.RechargeRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.income.AlipayBindActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.LocationPickActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeIssuesActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackRechargeActivity" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.feedback.view.FeedbackOrderActivity"/>
+        <activity android:name="com.one.tomato.ui.mine.LanguageSwitchActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MessageEnterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyShareActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.mine.MyShareListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MessageFeedBackActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MessageFeedBackDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MessageSystemActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.MessageSystemDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.download.view.VideoDownloadActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.recharge.RechargeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.vip.ui.VipActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="totlive" android:host="pt" android:path="/recharge/vip"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.one.tomato.mvp.ui.vip.ui.VipHistoryActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.vip.ui.VipRightActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.base.view.BaseHtmlActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.AprealResultActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.login.view.LoginVerifyAct" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.ui.recharge.RechargeExGameActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.game.view.GameWebActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.one.tomato.ui.messge.ui.PostReviewMessageActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.peripheral.view.PeripheralDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.peripheral.view.PeriCollectActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.peripheral.view.PeripheralActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.peripheral.view.CityChooseActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.peripheral.view.PostAndMemberReportActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.mine.view.AppMarketHtmlActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.mine.view.MyExchangeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.mine.view.MyExchangeListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity android:theme="@style/ActivityTranction" android:name="com.one.tomato.mvp.ui.cinema.view.CinemaDetailActivity" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.one.tomato.mvp.ui.cinema.view.CinemaHotCompilationDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.cinema.view.CinemaHotCompilationActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.cinema.view.PostCommentReplyActivity"/>
+        <activity android:name="com.one.tomato.mvp.ui.cinema.view.MyCinnemaCollectActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.agent.view.AgentIncomeRankActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.agent.view.AgentRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.agent.view.AgentPerformanceActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.cinema.view.LfHtmlActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.one.tomato.mvp.ui.agent.view.AgentHtmlActivity" android:screenOrientation="portrait"/>
+        <meta-data android:name="CHANNEL_KEY" android:value="016_A016"/>
+        <meta-data android:name="android.notch_support" android:value="true"/>
+        <meta-data android:name="com.pm.liquidlink.APP_KEY" android:value="splc6v"/>
+        <meta-data android:name="com.bumptech.glide.integration.okhttp.OkHttpGlideModule" android:value="GlideModule"/>
+        <meta-data android:name="android.max_aspect" android:value="2.4"/>
+        <meta-data android:name="android.notch_support" android:value="true"/>
+        <meta-data android:name="notch.config" android:value="portrait|landscape"/>
+        <provider android:name="com.one.tomato.provider.ImgProvider" android:exported="false" android:authorities="com.totfq.liverr.imgProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/img_path"/>
+        </provider>
+        <provider android:name="com.one.tomato.provider.ApkProvider" android:exported="false" android:authorities="com.totfq.liverr.apkProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/apk_path"/>
+        </provider>
+        <provider android:name="com.gen.mh.webapp_extensions.utils.WebSdkFileProvider" android:exported="false" android:authorities="com.totfq.liverr.websdk.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_webapp_paths"/>
+        </provider>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.WebAppActivity" android:screenOrientation="locked" android:configChanges="screenSize|orientation" android:windowSoftInputMode="stateUnchanged"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.OpenWebActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.matisse.ui.WebSdkMatisseActivity"/>
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.AlbumPreviewActivity"/>
+        <activity android:name="com.gen.mh.webapp_extensions.matisse.internal.ui.SelectedPreviewActivity"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.gen.mh.webapp_extensions.activities.TakePhotoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="cn.bertsir.zbar.QRActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.soundcloud.android.crop.CropImageActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.mh.webappStart.test.audio.TestZZBMediaPlayerActivity"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayingDetailActivity" android:launchMode="singleTask" android:configChanges="screenSize|orientation"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.mh.webappStart.test.audio.BackgroundPlayActivity" android:configChanges="screenSize|orientation"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.mh.webappStart.test.audio.ManyAudioPlayActivity" android:configChanges="screenSize|orientation"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.mh.webappStart.test.audio.SingleAudioPlayActivity" android:configChanges="screenSize|orientation"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.mh.webappStart.test.CZTestActivity" android:configChanges="screenSize|orientation"/>
+        <service android:name="com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayService"/>
+        <provider android:name="com.iceteck.silicompressorr.provider.GenericFileProvider" android:exported="false" android:authorities="com.totfq.liverr.iceteck.silicompressor.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_sili_paths"/>
+        </provider>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <activity android:name="com.alipay.sdk.app.H5PayActivity" android:exported="false" android:configChanges="screenSize|orientation|navigation|keyboardHidden"/>
+        <activity android:name="com.alipay.sdk.app.H5AuthActivity" android:exported="false" android:configChanges="screenSize|orientation|navigation|keyboardHidden"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.alipay.sdk.app.PayResultActivity" android:exported="true" android:launchMode="singleInstance" android:configChanges="screenSize|orientation|navigation|keyboardHidden">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.alipay.sdk.app.AlipayResultActivity" android:exported="true" android:launchMode="singleTask"/>
+        <activity android:name="com.alipay.sdk.app.H5OpenAuthActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="screenSize|orientation|navigation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <provider android:name="com.luck.picture.lib.PictureFileProvider" android:exported="false" android:authorities="com.totfq.liverr.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <activity android:name="com.luck.picture.lib.PictureSelectorActivity" android:windowSoftInputMode="adjustPan"/>
+        <activity android:name="com.luck.picture.lib.PicturePreviewActivity"/>
+        <activity android:name="com.luck.picture.lib.PictureVideoPlayActivity" android:screenOrientation="sensor" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.luck.picture.lib.PictureExternalPreviewActivity"/>
+        <activity android:name="com.tomato.ucrop.UCropActivity"/>
+        <activity android:name="com.tomato.ucrop.PictureMultiCuttingActivity"/>
+        <activity android:name="com.luck.picture.lib.PicturePlayAudioActivity"/>
+        <provider android:name="com.slzhibo.library.utils.PictureFileProvider" android:exported="false" android:authorities="com.totfq.liverr.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <provider android:name="com.slzhibo.library.analytics.data.SensorsDataContentProvider" android:enabled="true" android:exported="false" android:authorities="com.totfq.liverr.SensorsDataContentProvider"/>
+        <service android:name="com.slzhibo.library.service.KickDialogService"/>
+        <service android:name="com.slzhibo.library.service.TokenDialogService"/>
+        <activity android:name="com.slzhibo.library.ui.view.widget.matisse.ui.MatisseActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.AlbumPreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.view.widget.matisse.internal.ui.SelectedPreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.live.SLLiveActivity" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.SearchActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.slzhibo.library.utils.ucrop.UCropActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_anchor_identy" android:name="com.slzhibo.library.ui.activity.home.AnchorAuthActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
+        <activity android:label="@string/fq_anchor_identy" android:name="com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.WebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live" android:name="com.slzhibo.library.ui.activity.mylive.MyLiveActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_my_income" android:name="com.slzhibo.library.ui.activity.mylive.MyIncomeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.IncomeRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_dedicate" android:name="com.slzhibo.library.ui.activity.mylive.DedicateTopActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_house_setting" android:name="com.slzhibo.library.ui.activity.mylive.HouseSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_banned_setting" android:name="com.slzhibo.library.ui.activity.mylive.BannedSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_watch_record" android:name="com.slzhibo.library.ui.activity.mylive.WatchRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_home_top" android:name="com.slzhibo.library.ui.activity.home.RankingActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_pre_notice" android:name="com.slzhibo.library.ui.activity.mylive.LivePreNoticeActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_user_grade" android:name="com.slzhibo.library.ui.activity.mylive.UserGradeActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_anchor_grade" android:name="com.slzhibo.library.ui.activity.mylive.AnchorGradeActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_car_mall" android:name="com.slzhibo.library.ui.activity.mylive.CarMallActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_my_garage" android:name="com.slzhibo.library.ui.activity.mylive.MyCarActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_live_car_mall_detail" android:name="com.slzhibo.library.ui.activity.mylive.CarMallDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.IncomeDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.live.ReportLiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobilityPrivilegeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenOrderActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/fq_my_account" android:name="com.slzhibo.library.ui.activity.mylive.MyAccountActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobleHiddenInRankListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobleRecommendActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.noble.NobilityRecommendHistoryActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.MyTicketActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.AwardHistoryActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.AwardDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.SubmitAppealActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.AppealHistoryActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.AppealDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.RankingNewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.TargetFragmentActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/MyTranslucentTheme" android:name="com.slzhibo.library.ui.activity.home.TransparentDialogActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.live.AnchorImpressionActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.WearCenterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.UserIncomeDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.MyClanActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.mylive.BusinessIncomeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.FastAuthLoginActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJProductDynamicActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJApplyOpenActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJProductConfigActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.ProductContentActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.ProductContentUploadActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.HJProductAddActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.shelf.VodPreviewPlayerActivity" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:name="com.slzhibo.library.ui.activity.home.VodPlayerActivity" android:launchMode="singleTask" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@style/ActivityTranslucent" android:name="com.blankj.utilcode.util.PermissionUtils.PermissionActivity" android:multiprocess="true" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <provider android:name="com.blankj.utilcode.util.Utils.FileProvider4UtilCode" android:exported="false" android:multiprocess="true" android:authorities="com.totfq.liverr.utilcode.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/util_code_provider_paths"/>
+        </provider>
+        <service android:name="com.blankj.utilcode.util.MessengerUtils.ServerService">
+            <intent-filter>
+                <action android:name="com.totfq.liverr.messenger"/>
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule" android:value="GlideModule"/>
+        <meta-data android:name="com.bumptech.glide.integration.webp.WebpGlideModule" android:value="GlideModule"/>
+    </application>
+</manifest>

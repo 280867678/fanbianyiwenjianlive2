@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <EditText android:enabled="true" android:textSize="@dimen/item_title_fontsize" android:id="@+id/et_title" android:background="@null" android:paddingLeft="5dp" android:paddingRight="30dp" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="请输入歌单标题" android:lines="1" android:maxLength="20"/>
+    <View android:id="@+id/line" android:background="#cccccc" android:layout_width="match_parent" android:layout_height="2px" android:layout_marginLeft="3dp" android:layout_marginTop="5dp" android:layout_below="@+id/et_title"/>
+    <ImageView android:id="@+id/iv_cancel" android:visibility="gone" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_edit_cancel" android:scaleType="centerInside" android:layout_alignRight="@+id/et_title" android:layout_alignBottom="@+id/line"/>
+    <CheckBox android:textSize="13sp" android:id="@+id/cb_private" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="设为私密歌单" android:layout_below="@+id/line"/>
+    <TextView android:textSize="@dimen/item_subtitle_fontsize" android:id="@+id/tv_title_cnt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/20" android:layout_alignBaseline="@+id/cb_private" android:layout_alignRight="@+id/et_title"/>
+</RelativeLayout>

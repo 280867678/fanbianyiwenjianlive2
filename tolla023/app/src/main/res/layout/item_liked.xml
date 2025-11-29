@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingLeft="8dp" android:paddingTop="8dp" android:paddingRight="8dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_check" android:visibility="gone" android:layout_width="19dp" android:layout_height="16dp" android:src="@drawable/icon_uncheck" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <ImageView android:id="@+id/iv_cover" android:background="@color/color_loading" android:layout_width="160dp" android:layout_height="0dp" android:layout_marginLeft="8dp" android:layout_marginTop="8dp" android:scaleType="centerCrop" app:layout_constraintDimensionRatio="80:54" app:layout_constraintStart_toEndOf="@+id/iv_check" app:layout_constraintTop_toTopOf="0" app:layout_goneMarginLeft="0dp"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="8dp" app:layout_constraintBottom_toBottomOf="@+id/iv_cover" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@+id/iv_cover" app:layout_constraintTop_toTopOf="@+id/iv_cover" app:layout_constraintVertical_bias="0.625">
+        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorBlackText" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="3"/>
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:textSize="@dimen/tx_size" android:textColor="@color/colorNormalText" android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

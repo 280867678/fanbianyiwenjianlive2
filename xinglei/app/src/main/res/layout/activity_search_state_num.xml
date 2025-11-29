@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:sb="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.commonres.widget.StatusBar android:id="@+id/sb_title" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content" sb:sb_icon="@mipmap/common_nav_back_black" sb:sb_title="国家编码"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="7dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginLeft="12dp" android:layout_marginRight="12dp">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/fl_user_search" android:background="@drawable/edit_search" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="30dp" android:layout_weight="1">
+                <ImageView android:layout_gravity="center" android:id="@+id/img_user_cancel" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:src="@mipmap/search_nav_search_black"/>
+                <EditText android:textSize="12sp" android:textColorHint="@color/text_9f" android:layout_gravity="center_horizontal" android:id="@+id/et_user_search" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:hint="搜索" android:cursorVisible="true" android:singleLine="true" android:inputType="text" android:imeOptions="actionDone"/>
+            </LinearLayout>
+            <TextView android:textSize="14sp" android:textColor="@color/text_title" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_user_cancel" android:paddingLeft="12dp" android:paddingRight="12dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/user_cancel"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="14dp" android:layout_below="@+id/et_seatch">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="12dp" android:layout_marginRight="12dp"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_search" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="12dp" android:layout_marginRight="12dp"/>
+            <com.seven.movie.commonres.widget.SideBar android:layout_gravity="right" android:id="@+id/sidrbar" android:layout_width="10dp" android:layout_height="match_parent" android:layout_marginRight="5dp"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

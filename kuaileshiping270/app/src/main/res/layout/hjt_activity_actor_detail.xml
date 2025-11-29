@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#f2f3f4" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="8dp" android:paddingEnd="8dp">
+    <LinearLayout android:orientation="vertical" android:id="@+id/content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="14sp" android:textColor="#666" android:id="@+id/actor_info" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:textSize="14sp" android:textColor="#666" android:id="@+id/contact_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
+        <com.noober.background.view.BLTextView android:textSize="14sp" android:textColor="#666" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:text="@string/hjt_risk_tip" app:bl_corners_radius="8dp" app:bl_solid_color="#fff3cd"/>
+        <TextView android:textSize="14sp" android:textColor="#666" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/hjt_des"/>
+        <TextView android:id="@+id/des" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:lineSpacingMultiplier="1.25"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp" android:overScrollMode="never"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

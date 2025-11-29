@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:sb="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_user_qr" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.commonres.widget.StatusBar android:id="@+id/sb_user_title" android:layout_width="match_parent" android:layout_height="wrap_content" sb:sb_title="分享领特权"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:layout_gravity="center" android:layout_width="315dp" android:layout_height="418dp" android:layout_marginTop="10dp">
+                <ImageView android:id="@+id/riv_qr" android:layout_width="144dp" android:layout_height="144dp" android:layout_marginTop="28dp" android:layout_centerHorizontal="true"/>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_des" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="30dp" android:layout_marginRight="20dp" android:layout_below="@+id/riv_qr" android:layout_marginHorizontal="20dp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/share_privileges_text" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/share_page_one"/>
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/share_privileges_text" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/share_page_two"/>
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/share_privileges_text" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/share_page_three"/>
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/share_privileges_text" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_movie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/share_page_four"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginRight="18dp" android:layout_marginBottom="48dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:layout_marginHorizontal="18dp">
+                    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/share_privileges_invate_tips" android:layout_gravity="center" android:id="@+id/tv_tips_info" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share_qr_tips" android:layout_below="@+id/ll_des" android:lineSpacingExtra="4dp"/>
+                    <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/share_privileges_invate_tips" android:layout_gravity="center" android:id="@+id/tv_tips_info_three" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/tv_tips_info" android:lineSpacingExtra="4dp"/>
+                </LinearLayout>
+            </RelativeLayout>
+            <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:layout_marginBottom="30dp">
+                <ImageView android:id="@+id/iv_user_save_qr" android:layout_width="127dp" android:layout_height="44dp"/>
+                <ImageView android:id="@+id/iv_user_promotion_link" android:layout_width="127dp" android:layout_height="44dp" android:layout_marginLeft="20dp"/>
+            </LinearLayout>
+            <TextView android:textSize="12sp" android:textColor="@color/share_privileges_website" android:layout_gravity="center" android:id="@+id/tv_user_link" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="40dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

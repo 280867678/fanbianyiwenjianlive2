@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.one.tomato.thirdpart.emotion.PostKeyboard xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/post_keyboard" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:id="@+id/relate_video_bg" android:background="@color/black" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="300dp">
+            <ImageView android:id="@+id/image_video_cove" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true"/>
+            <ImageView android:id="@+id/image_video_play" android:layout_width="@dimen/dimen_50" android:layout_height="@dimen/dimen_50" android:src="@drawable/icon_new_post_play" android:layout_centerInParent="true"/>
+            <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/tv_video_time" android:background="@drawable/common_shape_solid_corner30_black50" android:paddingLeft="@dimen/dimen_7" android:paddingTop="@dimen/dimen_3" android:paddingRight="@dimen/dimen_7" android:paddingBottom="@dimen/dimen_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dimen_11" android:layout_marginBottom="@dimen/dimen_16" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+            <FrameLayout android:id="@+id/fram_ijkplay_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <ImageView android:id="@+id/image_back" android:padding="@dimen/dimen_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_25" android:src="@drawable/icon_back_white" android:layout_marginStart="@dimen/dimen_8"/>
+        </RelativeLayout>
+        <com.one.tomato.widget.PagerSlidingTabStrip android:id="@+id/tab_layout" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dimen_12" android:layout_marginBottom="@dimen/dimen_6" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineColor="@color/transparent" app:pstsUnderlineHeight="0dp"/>
+        <com.luck.picture.lib.widget.PreviewViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </LinearLayout>
+</com.one.tomato.thirdpart.emotion.PostKeyboard>

@@ -1,0 +1,29 @@
+package com.seven.movie.home.di.module;
+
+import com.seven.movie.home.mvp.contract.ColumnUpContract$View;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+
+public final class ColumnUpModule_ProvideColumnUpViewFactory implements Factory<ColumnUpContract$View> {
+    private final ColumnUpModule module;
+
+    public ColumnUpModule_ProvideColumnUpViewFactory(ColumnUpModule columnUpModule) {
+        this.module = columnUpModule;
+    }
+
+    public ColumnUpContract$View get() {
+        return provideInstance(this.module);
+    }
+
+    public static ColumnUpContract$View provideInstance(ColumnUpModule columnUpModule) {
+        return proxyProvideColumnUpView(columnUpModule);
+    }
+
+    public static ColumnUpModule_ProvideColumnUpViewFactory create(ColumnUpModule columnUpModule) {
+        return new ColumnUpModule_ProvideColumnUpViewFactory(columnUpModule);
+    }
+
+    public static ColumnUpContract$View proxyProvideColumnUpView(ColumnUpModule columnUpModule) {
+        return (ColumnUpContract$View) Preconditions.checkNotNull(columnUpModule.provideColumnUpView(), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

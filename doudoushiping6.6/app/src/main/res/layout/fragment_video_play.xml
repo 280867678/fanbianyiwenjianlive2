@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_top" android:layout_width="match_parent" android:layout_height="240dp"/>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/easy_common" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="50dp" android:layout_below="@+id/view_top">
+        <LinearLayout android:orientation="vertical" android:id="@+id/full_detail" android:visibility="visible" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/rl_ad_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_12">
+                <ImageView android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:src="@drawable/video_last3_bg" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+                <TextView android:id="@+id/tv_playback_times" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@+id/view_ad_center" android:layout_marginStart="@dimen/dp_36" style="@style/title2"/>
+                <View android:id="@+id/view_ad_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerVertical="true"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="@string/number_of_clicks_for_instant_promotion" android:layout_below="@+id/view_ad_center" android:layout_marginStart="@dimen/dp_36" style="@style/desc2"/>
+                <com.one.cucumber.utils.WaveView android:id="@+id/wave_view" android:layout_width="120dp" android:layout_height="80dp" android:layout_alignParentEnd="true"/>
+                <ImageView android:layout_width="@dimen/dp_32" android:layout_height="@dimen/dp_32" android:src="@drawable/icon_extension_bt" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_24" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <android.support.p022v7.widget.CardView android:id="@+id/cardview_video_down_ad" android:visibility="gone" android:layout_width="match_parent" android:layout_height="80dp" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="12dp" android:layout_marginRight="@dimen/dp_10" app:cardCornerRadius="@dimen/dp_4" app:cardElevation="@dimen/dp_0">
+                <ImageView android:id="@+id/mov_down_img" android:visibility="gone" android:layout_width="match_parent" android:layout_height="80dp" android:scaleType="centerCrop"/>
+            </android.support.p022v7.widget.CardView>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/game_recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_12" android:layout_marginRight="@dimen/dp_16"/>
+            <RelativeLayout android:orientation="horizontal" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="@dimen/dp_10" android:layout_marginRight="@dimen/dp_12">
+                <TextView android:id="@+id/tv_original_flag" style="@style/VideoItemOriginalFlag"/>
+                <TextView android:ellipsize="end" android:id="@+id/tv_video_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:layout_toStartOf="@+id/detail_click" style="@style/title1"/>
+                <TextView android:gravity="center" android:id="@+id/detail_click" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu" android:drawableEnd="@drawable/common_icon_more_right" android:layout_marginStart="@dimen/dp_12" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+            </RelativeLayout>
+            <TextView android:ellipsize="end" android:id="@+id/tv_combine_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_8" android:singleLine="true" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12" style="@style/desc3"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/comment_feedback_like_zone" android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+                <RelativeLayout android:id="@+id/common_times" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <TextView android:gravity="center" android:id="@+id/common_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0评论" android:singleLine="true" android:drawablePadding="@dimen/dp_6" android:layout_centerInParent="true" android:drawableStart="@drawable/video_comment_icon" style="@style/desc3"/>
+                </RelativeLayout>
+                <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <TextView android:gravity="center" android:id="@+id/tv_video_feedback" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/feedback" android:drawablePadding="@dimen/dp_6" android:layout_centerInParent="true" android:drawableStart="@drawable/video_feedback_icon" style="@style/desc3"/>
+                </RelativeLayout>
+                <ImageView android:id="@+id/praise" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24"/>
+                <ImageView android:id="@+id/unpraise" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24"/>
+                <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <TextView android:gravity="center" android:id="@+id/tv_favor_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0喜欢" android:drawablePadding="@dimen/dp_6" android:layout_centerInParent="true" android:drawableStart="@drawable/common_icon_collect_normal" style="@style/desc3"/>
+                </RelativeLayout>
+            </LinearLayout>
+            <View android:id="@+id/view_bottom_line" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <RelativeLayout android:id="@+id/rl_user_info" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_64" android:minHeight="@dimen/dp_64">
+                <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/img_upload_avatar" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40" android:src="@drawable/icon_pay_head" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_user_name_zone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignTop="@+id/img_upload_avatar" android:layout_toEndOf="@+id/img_upload_avatar">
+                    <TextView android:ellipsize="end" android:gravity="bottom" android:id="@+id/tv_upload_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" style="@style/subtitle2"/>
+                    <com.one.cucumber.widget.UserBadgeView android:id="@+id/badge_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_4"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_focus_fans_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:layout_below="@+id/ll_user_name_zone" android:layout_toStartOf="@+id/tv_focus_button" android:layout_toEndOf="@+id/img_upload_avatar" style="@style/desc3"/>
+                <com.one.cucumber.widget.component.AttentionStateButton android:id="@+id/tv_focus_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <FrameLayout android:id="@+id/girl_data_contrain" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <LinearLayout android:orientation="vertical" android:id="@+id/guess_like_zone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="@dimen/dp_50" android:text="@string/guess_like" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" style="@style/title1"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/guess_like_recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:overScrollMode="never"/>
+                <RelativeLayout android:id="@+id/guess_more" android:visibility="gone" android:layout_width="match_parent" android:layout_height="20dp">
+                    <TextView android:id="@+id/more_guess" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/view_more" android:layout_centerInParent="true" style="@style/subtitle3"/>
+                    <ImageView android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginLeft="@dimen/dp_5" android:src="@drawable/common_icon_more_down" android:layout_toRightOf="@+id/more_guess"/>
+                </RelativeLayout>
+                <View android:layout_width="match_parent" android:layout_height="18dp"/>
+            </LinearLayout>
+            <View android:id="@+id/view_comment" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginLeft="10dp" android:layout_marginRight="10dp"/>
+            <include layout="@layout/layout_comment"/>
+        </LinearLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+    <include android:layout_width="match_parent" android:layout_height="50dp" android:layout_below="@+id/view_top" layout="@layout/layout_suspension_title"/>
+    <RelativeLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.one.cucumber.video.VideoPlayer android:id="@+id/video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+        <com.one.cucumber.video.HeadVideoPlayer android:id="@+id/head_video_player" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/video_ad" android:background="@color/transparent" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp">
+        <ImageView android:id="@+id/ad_image" android:layout_width="match_parent" android:layout_height="240dp" android:scaleType="fitXY"/>
+        <TextView android:gravity="center" android:id="@+id/know_detail" android:layout_width="@dimen/dp_76" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_10" android:text="@string/click_details" android:layout_marginEnd="@dimen/dp_10" android:layout_alignParentEnd="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/tv_jump_ad" android:background="#99000000" android:layout_width="wrap_content" android:layout_height="@dimen/dp_30" android:layout_marginBottom="@dimen/dp_7" android:minWidth="@dimen/dp_90" android:layout_alignParentBottom="true" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" android:layout_alignParentEnd="true" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/ad_count_down" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_12" android:layout_alignParentStart="true" style="@style/pic_desc"/>
+        <ImageView android:id="@+id/img_ad_back" style="@style/VideoBackImg"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_bottom" android:layout_width="match_parent" android:layout_height="55dp" android:layout_alignParentBottom="true">
+        <include android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true" layout="@layout/layout_xuanfukuang"/>
+    </LinearLayout>
+    <View android:id="@+id/temp" android:layout_width="match_parent" android:layout_height="240dp" android:layout_marginBottom="8dp"/>
+</RelativeLayout>

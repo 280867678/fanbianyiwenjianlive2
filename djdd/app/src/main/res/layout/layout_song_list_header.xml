@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/layout_search_title" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:orientation="horizontal" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="@dimen/common_status_bar_height">
+        <ImageView android:id="@+id/iv_back" android:paddingLeft="5dp" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="25dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/back" android:scaleType="centerInside"/>
+        <EditText android:textSize="14sp" android:textColor="@color/mine_list_item_title" android:textColorHint="@color/search_hint_color" android:layout_gravity="center" android:id="@+id/ev_search_query" android:background="@drawable/search_input_selector" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:hint="@string/text_search_hint" android:singleLine="true" android:layout_toRightOf="@+id/iv_back" android:layout_centerVertical="true" android:imeOptions="actionSearch"/>
+        <ImageView android:id="@+id/iv_right_btn" android:padding="7dp" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginRight="5dp" android:src="@drawable/search_white" android:scaleType="centerCrop" android:layout_alignRight="@+id/ev_search_query" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <View android:background="@color/header_separator" android:layout_width="match_parent" android:layout_height="1dp"/>
+</LinearLayout>

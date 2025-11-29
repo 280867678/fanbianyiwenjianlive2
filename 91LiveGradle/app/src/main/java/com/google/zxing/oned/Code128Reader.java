@@ -1,0 +1,369 @@
+package com.google.zxing.oned;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.ChecksumException;
+import com.google.zxing.DecodeHintType;
+import com.google.zxing.FormatException;
+import com.google.zxing.NotFoundException;
+import com.google.zxing.Result;
+import com.google.zxing.ResultPoint;
+import com.google.zxing.common.BitArray;
+import java.util.ArrayList;
+import java.util.Map;
+
+/* loaded from: classes3.dex */
+public final class Code128Reader extends OneDReader {
+    static final int[][] CODE_PATTERNS = {new int[]{2, 1, 2, 2, 2, 2}, new int[]{2, 2, 2, 1, 2, 2}, new int[]{2, 2, 2, 2, 2, 1}, new int[]{1, 2, 1, 2, 2, 3}, new int[]{1, 2, 1, 3, 2, 2}, new int[]{1, 3, 1, 2, 2, 2}, new int[]{1, 2, 2, 2, 1, 3}, new int[]{1, 2, 2, 3, 1, 2}, new int[]{1, 3, 2, 2, 1, 2}, new int[]{2, 2, 1, 2, 1, 3}, new int[]{2, 2, 1, 3, 1, 2}, new int[]{2, 3, 1, 2, 1, 2}, new int[]{1, 1, 2, 2, 3, 2}, new int[]{1, 2, 2, 1, 3, 2}, new int[]{1, 2, 2, 2, 3, 1}, new int[]{1, 1, 3, 2, 2, 2}, new int[]{1, 2, 3, 1, 2, 2}, new int[]{1, 2, 3, 2, 2, 1}, new int[]{2, 2, 3, 2, 1, 1}, new int[]{2, 2, 1, 1, 3, 2}, new int[]{2, 2, 1, 2, 3, 1}, new int[]{2, 1, 3, 2, 1, 2}, new int[]{2, 2, 3, 1, 1, 2}, new int[]{3, 1, 2, 1, 3, 1}, new int[]{3, 1, 1, 2, 2, 2}, new int[]{3, 2, 1, 1, 2, 2}, new int[]{3, 2, 1, 2, 2, 1}, new int[]{3, 1, 2, 2, 1, 2}, new int[]{3, 2, 2, 1, 1, 2}, new int[]{3, 2, 2, 2, 1, 1}, new int[]{2, 1, 2, 1, 2, 3}, new int[]{2, 1, 2, 3, 2, 1}, new int[]{2, 3, 2, 1, 2, 1}, new int[]{1, 1, 1, 3, 2, 3}, new int[]{1, 3, 1, 1, 2, 3}, new int[]{1, 3, 1, 3, 2, 1}, new int[]{1, 1, 2, 3, 1, 3}, new int[]{1, 3, 2, 1, 1, 3}, new int[]{1, 3, 2, 3, 1, 1}, new int[]{2, 1, 1, 3, 1, 3}, new int[]{2, 3, 1, 1, 1, 3}, new int[]{2, 3, 1, 3, 1, 1}, new int[]{1, 1, 2, 1, 3, 3}, new int[]{1, 1, 2, 3, 3, 1}, new int[]{1, 3, 2, 1, 3, 1}, new int[]{1, 1, 3, 1, 2, 3}, new int[]{1, 1, 3, 3, 2, 1}, new int[]{1, 3, 3, 1, 2, 1}, new int[]{3, 1, 3, 1, 2, 1}, new int[]{2, 1, 1, 3, 3, 1}, new int[]{2, 3, 1, 1, 3, 1}, new int[]{2, 1, 3, 1, 1, 3}, new int[]{2, 1, 3, 3, 1, 1}, new int[]{2, 1, 3, 1, 3, 1}, new int[]{3, 1, 1, 1, 2, 3}, new int[]{3, 1, 1, 3, 2, 1}, new int[]{3, 3, 1, 1, 2, 1}, new int[]{3, 1, 2, 1, 1, 3}, new int[]{3, 1, 2, 3, 1, 1}, new int[]{3, 3, 2, 1, 1, 1}, new int[]{3, 1, 4, 1, 1, 1}, new int[]{2, 2, 1, 4, 1, 1}, new int[]{4, 3, 1, 1, 1, 1}, new int[]{1, 1, 1, 2, 2, 4}, new int[]{1, 1, 1, 4, 2, 2}, new int[]{1, 2, 1, 1, 2, 4}, new int[]{1, 2, 1, 4, 2, 1}, new int[]{1, 4, 1, 1, 2, 2}, new int[]{1, 4, 1, 2, 2, 1}, new int[]{1, 1, 2, 2, 1, 4}, new int[]{1, 1, 2, 4, 1, 2}, new int[]{1, 2, 2, 1, 1, 4}, new int[]{1, 2, 2, 4, 1, 1}, new int[]{1, 4, 2, 1, 1, 2}, new int[]{1, 4, 2, 2, 1, 1}, new int[]{2, 4, 1, 2, 1, 1}, new int[]{2, 2, 1, 1, 1, 4}, new int[]{4, 1, 3, 1, 1, 1}, new int[]{2, 4, 1, 1, 1, 2}, new int[]{1, 3, 4, 1, 1, 1}, new int[]{1, 1, 1, 2, 4, 2}, new int[]{1, 2, 1, 1, 4, 2}, new int[]{1, 2, 1, 2, 4, 1}, new int[]{1, 1, 4, 2, 1, 2}, new int[]{1, 2, 4, 1, 1, 2}, new int[]{1, 2, 4, 2, 1, 1}, new int[]{4, 1, 1, 2, 1, 2}, new int[]{4, 2, 1, 1, 1, 2}, new int[]{4, 2, 1, 2, 1, 1}, new int[]{2, 1, 2, 1, 4, 1}, new int[]{2, 1, 4, 1, 2, 1}, new int[]{4, 1, 2, 1, 2, 1}, new int[]{1, 1, 1, 1, 4, 3}, new int[]{1, 1, 1, 3, 4, 1}, new int[]{1, 3, 1, 1, 4, 1}, new int[]{1, 1, 4, 1, 1, 3}, new int[]{1, 1, 4, 3, 1, 1}, new int[]{4, 1, 1, 1, 1, 3}, new int[]{4, 1, 1, 3, 1, 1}, new int[]{1, 1, 3, 1, 4, 1}, new int[]{1, 1, 4, 1, 3, 1}, new int[]{3, 1, 1, 1, 4, 1}, new int[]{4, 1, 1, 1, 3, 1}, new int[]{2, 1, 1, 4, 1, 2}, new int[]{2, 1, 1, 2, 1, 4}, new int[]{2, 1, 1, 2, 3, 2}, new int[]{2, 3, 3, 1, 1, 1, 2}};
+
+    private static int[] findStartPattern(BitArray bitArray) throws NotFoundException {
+        int size = bitArray.getSize();
+        int nextSet = bitArray.getNextSet(0);
+        int[] iArr = new int[6];
+        int i = nextSet;
+        boolean z = false;
+        int i2 = 0;
+        while (nextSet < size) {
+            if (bitArray.get(nextSet) != z) {
+                iArr[i2] = iArr[i2] + 1;
+            } else {
+                if (i2 == 5) {
+                    float f = 0.25f;
+                    int i3 = -1;
+                    for (int i4 = 103; i4 <= 105; i4++) {
+                        float patternMatchVariance = OneDReader.patternMatchVariance(iArr, CODE_PATTERNS[i4], 0.7f);
+                        if (patternMatchVariance < f) {
+                            i3 = i4;
+                            f = patternMatchVariance;
+                        }
+                    }
+                    if (i3 >= 0 && bitArray.isRange(Math.max(0, i - ((nextSet - i) / 2)), i, false)) {
+                        return new int[]{i, nextSet, i3};
+                    }
+                    i += iArr[0] + iArr[1];
+                    int i5 = i2 - 1;
+                    System.arraycopy(iArr, 2, iArr, 0, i5);
+                    iArr[i5] = 0;
+                    iArr[i2] = 0;
+                    i2--;
+                } else {
+                    i2++;
+                }
+                iArr[i2] = 1;
+                z = !z;
+            }
+            nextSet++;
+        }
+        throw NotFoundException.getNotFoundInstance();
+    }
+
+    private static int decodeCode(BitArray bitArray, int[] iArr, int i) throws NotFoundException {
+        OneDReader.recordPattern(bitArray, i, iArr);
+        float f = 0.25f;
+        int i2 = -1;
+        int i3 = 0;
+        while (true) {
+            int[][] iArr2 = CODE_PATTERNS;
+            if (i3 >= iArr2.length) {
+                break;
+            }
+            float patternMatchVariance = OneDReader.patternMatchVariance(iArr, iArr2[i3], 0.7f);
+            if (patternMatchVariance < f) {
+                i2 = i3;
+                f = patternMatchVariance;
+            }
+            i3++;
+        }
+        if (i2 >= 0) {
+            return i2;
+        }
+        throw NotFoundException.getNotFoundInstance();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x00e2, code lost:
+        if (r5 != false) goto L_0x0136;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x0134, code lost:
+        if (r5 != false) goto L_0x0136;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0136, code lost:
+        r5 = false;
+        r11 = false;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0140 A[PHI: r19 
+      PHI: (r19v13 boolean) = (r19v18 boolean), (r19v20 boolean) binds: [B:66:0x010f, B:44:0x00c2] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x014a A[PHI: r6 r19 
+      PHI: (r6v12 boolean) = (r6v13 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean), (r6v2 boolean) binds: [B:83:0x0149, B:66:0x010f, B:67:0x0113, B:71:0x011f, B:70:0x011b, B:44:0x00c2, B:45:0x00c7, B:49:0x00d4, B:48:0x00cf] A[DONT_GENERATE, DONT_INLINE]
+      PHI: (r19v10 boolean) = (r19v11 boolean), (r19v18 boolean), (r19v18 boolean), (r19v18 boolean), (r19v18 boolean), (r19v20 boolean), (r19v20 boolean), (r19v20 boolean), (r19v20 boolean) binds: [B:83:0x0149, B:66:0x010f, B:67:0x0113, B:71:0x011f, B:70:0x011b, B:44:0x00c2, B:45:0x00c7, B:49:0x00d4, B:48:0x00cf] A[DONT_GENERATE, DONT_INLINE]] */
+    @Override // com.google.zxing.oned.OneDReader
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) throws NotFoundException, FormatException, ChecksumException {
+        char c;
+        boolean z = map != null && map.containsKey(DecodeHintType.ASSUME_GS1);
+        int[] findStartPattern = findStartPattern(bitArray);
+        int i2 = findStartPattern[2];
+        ArrayList arrayList = new ArrayList(20);
+        arrayList.add(Byte.valueOf((byte) i2));
+        switch (i2) {
+            case 103:
+                c = 'e';
+                break;
+            case 104:
+                c = 'd';
+                break;
+            case 105:
+                c = 'c';
+                break;
+            default:
+                throw FormatException.getFormatInstance();
+        }
+        StringBuilder sb = new StringBuilder(20);
+        int i3 = 6;
+        int[] iArr = new int[6];
+        int i4 = i2;
+        boolean z2 = false;
+        boolean z3 = false;
+        int i5 = 0;
+        boolean z4 = false;
+        i5 = 0;
+        int i6 = 0;
+        boolean z5 = true;
+        int i7 = findStartPattern[0];
+        int i8 = findStartPattern[1];
+        boolean z6 = false;
+        while (!z3) {
+            int decodeCode = decodeCode(bitArray, iArr, i8);
+            arrayList.add(Byte.valueOf((byte) decodeCode));
+            if (decodeCode != 106) {
+                z5 = true;
+            }
+            if (decodeCode != 106) {
+                i6++;
+                i4 += i6 * decodeCode;
+            }
+            int i9 = i8;
+            for (int i10 = 0; i10 < i3; i10++) {
+                i9 += iArr[i10];
+            }
+            switch (decodeCode) {
+                case 103:
+                case 104:
+                case 105:
+                    throw FormatException.getFormatInstance();
+                default:
+                    switch (c) {
+                        case 'c':
+                            if (decodeCode >= 100) {
+                                if (decodeCode != 106) {
+                                    z5 = false;
+                                }
+                                if (decodeCode != 106) {
+                                    switch (decodeCode) {
+                                        case 100:
+                                            z2 = z2;
+                                            c = 'd';
+                                            break;
+                                        case 101:
+                                            z2 = z2;
+                                            c = 'e';
+                                            break;
+                                        case 102:
+                                            if (z) {
+                                                if (sb.length() == 0) {
+                                                    sb.append("]C1");
+                                                } else {
+                                                    sb.append((char) 29);
+                                                }
+                                            }
+                                        default:
+                                            z2 = z2;
+                                            break;
+                                    }
+                                    z6 = false;
+                                    break;
+                                } else {
+                                    z2 = z2;
+                                    z6 = false;
+                                    z3 = true;
+                                    break;
+                                }
+                            } else {
+                                if (decodeCode < 10) {
+                                    sb.append('0');
+                                }
+                                sb.append(decodeCode);
+                            }
+                            z2 = z2;
+                            z6 = false;
+                        case 'd':
+                            if (decodeCode < 96) {
+                                if (z2 == z4) {
+                                    sb.append((char) (decodeCode + 32));
+                                } else {
+                                    sb.append((char) (decodeCode + 32 + 128));
+                                }
+                                z6 = false;
+                                z2 = false;
+                                break;
+                            } else {
+                                if (decodeCode != 106) {
+                                    z5 = false;
+                                }
+                                if (decodeCode != 106) {
+                                    switch (decodeCode) {
+                                        case 96:
+                                        case 97:
+                                        default:
+                                            z2 = z2;
+                                            z6 = false;
+                                            break;
+                                        case 98:
+                                            z2 = z2;
+                                            c = 'e';
+                                            z6 = true;
+                                            break;
+                                        case 99:
+                                            z2 = z2;
+                                            c = 'c';
+                                            z6 = false;
+                                            break;
+                                        case 100:
+                                            if (z4 || !z2) {
+                                                if (z4) {
+                                                }
+                                                z6 = false;
+                                                z2 = true;
+                                                break;
+                                            }
+                                            z6 = false;
+                                            z4 = true;
+                                            z2 = false;
+                                            break;
+                                        case 101:
+                                            z2 = z2;
+                                            c = 'e';
+                                            z6 = false;
+                                            break;
+                                        case 102:
+                                            if (z) {
+                                                if (sb.length() == 0) {
+                                                    sb.append("]C1");
+                                                } else {
+                                                    sb.append((char) 29);
+                                                }
+                                            }
+                                            z2 = z2;
+                                            z6 = false;
+                                            break;
+                                    }
+                                }
+                                z3 = true;
+                                z2 = z2;
+                                z6 = false;
+                            }
+                            break;
+                        case 'e':
+                            if (decodeCode < 64) {
+                                if (z2 == z4) {
+                                    sb.append((char) (decodeCode + 32));
+                                } else {
+                                    sb.append((char) (decodeCode + 32 + 128));
+                                }
+                            } else if (decodeCode >= 96) {
+                                if (decodeCode != 106) {
+                                    z5 = false;
+                                }
+                                if (decodeCode != 106) {
+                                    switch (decodeCode) {
+                                        case 98:
+                                            z2 = z2;
+                                            c = 'd';
+                                            z6 = true;
+                                            break;
+                                        case 100:
+                                            z2 = z2;
+                                            c = 'd';
+                                            z6 = false;
+                                            break;
+                                        case 101:
+                                            if (z4 || !z2) {
+                                                if (z4) {
+                                                }
+                                                z6 = false;
+                                                z2 = true;
+                                                break;
+                                            }
+                                            z6 = false;
+                                            z4 = true;
+                                            z2 = false;
+                                            break;
+                                        case 102:
+                                            if (z) {
+                                                if (sb.length() == 0) {
+                                                    sb.append("]C1");
+                                                } else {
+                                                    sb.append((char) 29);
+                                                }
+                                            }
+                                            z2 = z2;
+                                            z6 = false;
+                                            break;
+                                    }
+                                }
+                                z3 = true;
+                                z2 = z2;
+                                z6 = false;
+                            } else if (z2 == z4) {
+                                sb.append((char) (decodeCode - 64));
+                            } else {
+                                sb.append((char) (decodeCode + 64));
+                            }
+                            z6 = false;
+                            z2 = false;
+                            break;
+                        default:
+                            z2 = z2;
+                            z6 = false;
+                            break;
+                    }
+                    if (z6) {
+                        c = c == 'e' ? 'd' : 'e';
+                    }
+                    i3 = 6;
+                    i7 = i8;
+                    i8 = i9;
+                    i5 = decodeCode;
+                    break;
+            }
+        }
+        int i11 = i8 - i7;
+        int nextUnset = bitArray.getNextUnset(i8);
+        if (!bitArray.isRange(nextUnset, Math.min(bitArray.getSize(), ((nextUnset - i7) / 2) + nextUnset), false)) {
+            throw NotFoundException.getNotFoundInstance();
+        } else if ((i4 - (i6 * i5)) % 103 == i5) {
+            int length = sb.length();
+            if (length != 0) {
+                if (length > 0 && z5) {
+                    if (c == 'c') {
+                        sb.delete(length - 2, length);
+                    } else {
+                        sb.delete(length - 1, length);
+                    }
+                }
+                float f = (findStartPattern[1] + findStartPattern[0]) / 2.0f;
+                float f2 = i7 + (i11 / 2.0f);
+                int size = arrayList.size();
+                byte[] bArr = new byte[size];
+                for (int i12 = 0; i12 < size; i12++) {
+                    bArr[i12] = ((Byte) arrayList.get(i12)).byteValue();
+                }
+                float f3 = i;
+                return new Result(sb.toString(), bArr, new ResultPoint[]{new ResultPoint(f, f3), new ResultPoint(f2, f3)}, BarcodeFormat.CODE_128);
+            }
+            throw NotFoundException.getNotFoundInstance();
+        } else {
+            throw ChecksumException.getChecksumInstance();
+        }
+    }
+}

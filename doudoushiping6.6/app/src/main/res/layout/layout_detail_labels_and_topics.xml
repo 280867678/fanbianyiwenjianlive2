@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_tag_name" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/view_tag" android:visibility="gone" android:layout_width="match_parent" android:layout_height="12dp"/>
+    <TextView android:textColor="@color/save_success" android:id="@+id/tv_topics_name" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginBottom="10dp" android:text="#情趣大作战" android:layout_below="@+id/view_tag"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/labels_recycler" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginBottom="10dp" android:layout_below="@+id/tv_topics_name"/>
+    <TextView android:gravity="center" android:id="@+id/tv_related_original_video" android:background="@drawable/shape_30_theme" android:visibility="gone" android:layout_width="100dp" android:layout_height="30dp" android:layout_marginLeft="10dp" android:layout_marginBottom="10dp" android:text="观看完整影片" android:layout_below="@+id/labels_recycler" style="@style/desc1"/>
+</RelativeLayout>

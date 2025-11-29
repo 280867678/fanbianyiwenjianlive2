@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/item_bg_selector" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_cover" android:layout_width="140dp" android:layout_height="78dp" android:layout_marginRight="10dp" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:contentDescription="@string/app_name"/>
+    <RelativeLayout android:id="@+id/frame_info" android:background="@drawable/list_item_mv_vbg" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignLeft="@+id/iv_cover" android:layout_alignRight="@+id/iv_cover" android:layout_alignBottom="@+id/iv_cover">
+        <ImageView android:id="@+id/list_view_ic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_plcnt" android:scaleType="centerCrop" android:layout_centerVertical="true" android:contentDescription="@string/song_playing"/>
+        <TextView android:textColor="#eeeeee" android:gravity="center_vertical" android:id="@+id/list_song_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:text="@string/app_name" android:layout_toRightOf="@+id/list_view_ic" android:layout_centerVertical="true" style="@style/MineListItemSubTitle"/>
+    </RelativeLayout>
+    <TextView android:textColor="@color/tab_normal_color" android:gravity="left" android:id="@+id/tv_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/song_name" android:layout_toRightOf="@+id/iv_cover" android:layout_alignTop="@+id/iv_cover" style="@style/MineListItemTitle"/>
+    <LinearLayout android:gravity="left" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toRightOf="@+id/iv_cover" android:layout_below="@+id/tv_name" android:layout_alignParentBottom="true">
+        <TextView android:textColor="@color/tab_normal_color" android:id="@+id/tv_song1" android:layout_width="match_parent" android:layout_height="0dp" android:text="@string/song_info" android:lines="2" android:layout_weight="1" style="@style/MineListItemSubTitle"/>
+    </LinearLayout>
+    <View android:background="@drawable/list_item_open" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+</RelativeLayout>

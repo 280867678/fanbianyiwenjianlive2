@@ -1,0 +1,140 @@
+package androidx.core.view;
+
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+
+/* compiled from: DragStartHelper.java */
+/* loaded from: classes.dex */
+public class f {
+
+    /* renamed from: a  reason: collision with root package name */
+    private final View f1089a;
+
+    /* renamed from: b  reason: collision with root package name */
+    private final c f1090b;
+
+    /* renamed from: c  reason: collision with root package name */
+    private int f1091c;
+
+    /* renamed from: d  reason: collision with root package name */
+    private int f1092d;
+    private boolean e;
+    private final View.OnLongClickListener f = new a();
+    private final View.OnTouchListener g = new b();
+
+    /* compiled from: DragStartHelper.java */
+    /* loaded from: classes.dex */
+    class a implements View.OnLongClickListener {
+        a() {
+        }
+
+        @Override // android.view.View.OnLongClickListener
+        public boolean onLongClick(View view) {
+            return f.this.a(view);
+        }
+    }
+
+    /* compiled from: DragStartHelper.java */
+    /* loaded from: classes.dex */
+    class b implements View.OnTouchListener {
+        b() {
+        }
+
+        @Override // android.view.View.OnTouchListener
+        public boolean onTouch(View view, MotionEvent motionEvent) {
+            return f.this.a(view, motionEvent);
+        }
+    }
+
+    /* compiled from: DragStartHelper.java */
+    /* loaded from: classes.dex */
+    public interface c {
+        boolean a(View view, f fVar);
+    }
+
+    public f(View view, c cVar) {
+        this.f1089a = view;
+        this.f1090b = cVar;
+    }
+
+    public void a() {
+        this.f1089a.setOnLongClickListener(this.f);
+        this.f1089a.setOnTouchListener(this.g);
+    }
+
+    public void b() {
+        this.f1089a.setOnLongClickListener(null);
+        this.f1089a.setOnTouchListener(null);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0018, code lost:
+        if (r2 != 3) goto L_0x004f;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public boolean a(android.view.View r7, android.view.MotionEvent r8) {
+        /*
+            r6 = this;
+            float r0 = r8.getX()
+            int r0 = (int) r0
+            float r1 = r8.getY()
+            int r1 = (int) r1
+            int r2 = r8.getAction()
+            r3 = 0
+            if (r2 == 0) goto L_0x004b
+            r4 = 1
+            if (r2 == r4) goto L_0x0048
+            r5 = 2
+            if (r2 == r5) goto L_0x001b
+            r7 = 3
+            if (r2 == r7) goto L_0x0048
+            goto L_0x004f
+        L_0x001b:
+            r2 = 8194(0x2002, float:1.1482E-41)
+            boolean r2 = androidx.core.view.p.f(r8, r2)
+            if (r2 == 0) goto L_0x004f
+            int r8 = r8.getButtonState()
+            r8 = r8 & r4
+            if (r8 != 0) goto L_0x002b
+            goto L_0x004f
+        L_0x002b:
+            boolean r8 = r6.e
+            if (r8 == 0) goto L_0x0030
+            goto L_0x004f
+        L_0x0030:
+            int r8 = r6.f1091c
+            if (r8 != r0) goto L_0x0039
+            int r8 = r6.f1092d
+            if (r8 != r1) goto L_0x0039
+            goto L_0x004f
+        L_0x0039:
+            r6.f1091c = r0
+            r6.f1092d = r1
+            androidx.core.view.f$c r8 = r6.f1090b
+            boolean r7 = r8.a(r7, r6)
+            r6.e = r7
+            boolean r7 = r6.e
+            return r7
+        L_0x0048:
+            r6.e = r3
+            goto L_0x004f
+        L_0x004b:
+            r6.f1091c = r0
+            r6.f1092d = r1
+        L_0x004f:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.view.f.a(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    public boolean a(View view) {
+        return this.f1090b.a(view, this);
+    }
+
+    public void a(Point point) {
+        point.set(this.f1091c, this.f1092d);
+    }
+}

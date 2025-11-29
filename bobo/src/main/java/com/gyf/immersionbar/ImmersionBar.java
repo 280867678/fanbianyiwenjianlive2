@@ -1,0 +1,1502 @@
+package com.gyf.immersionbar;
+
+import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
+import android.app.Activity;
+import android.app.Dialog;
+import android.app.Fragment;
+import android.graphics.Color;
+import android.os.Build;
+import android.support.annotation.ColorInt;
+import android.support.annotation.ColorRes;
+import android.support.annotation.FloatRange;
+import android.support.annotation.IdRes;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+import android.support.annotation.RequiresApi;
+import android.support.v4.app.DialogFragment;
+import android.support.v4.content.ContextCompat;
+import android.support.v4.graphics.ColorUtils;
+import android.support.v4.view.GravityCompat;
+import android.support.v4.widget.DrawerLayout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import com.slzhibo.library.ui.view.widget.pop.basepopup.BasePopupFlag;
+import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
+
+@TargetApi(19)
+public final class ImmersionBar implements ImmersionCallback {
+    private Activity mActivity;
+    private BarConfig mBarConfig;
+    private BarParams mBarParams;
+    private ViewGroup mContentView;
+    private ViewGroup mDecorView;
+    private Dialog mDialog;
+    private FitsKeyboard mFitsKeyboard;
+    private int mFitsStatusBarType;
+    private Fragment mFragment;
+    private boolean mHasNavigationBarColor;
+    private boolean mInitialized;
+    private boolean mIsActivity;
+    private boolean mIsDialog;
+    private boolean mIsFitsLayoutOverlap;
+    private boolean mIsFitsNotch;
+    private boolean mIsFragment;
+    private boolean mKeyboardTempEnable;
+    private int mNavigationBarHeight;
+    private int mNavigationBarWidth;
+    private int mPaddingBottom;
+    private int mPaddingLeft;
+    private int mPaddingRight;
+    private int mPaddingTop;
+    private android.support.v4.app.Fragment mSupportFragment;
+    private Map<String, BarParams> mTagMap;
+    private Window mWindow;
+
+    public static ImmersionBar with(@NonNull Activity activity) {
+        return getRetriever().get(activity);
+    }
+
+    public static ImmersionBar with(@NonNull android.support.v4.app.Fragment fragment) {
+        return getRetriever().get(fragment);
+    }
+
+    public static ImmersionBar with(@NonNull Fragment fragment) {
+        return getRetriever().get(fragment);
+    }
+
+    public static ImmersionBar with(@NonNull DialogFragment dialogFragment) {
+        return getRetriever().get(dialogFragment);
+    }
+
+    public static ImmersionBar with(@NonNull android.app.DialogFragment dialogFragment) {
+        return getRetriever().get(dialogFragment);
+    }
+
+    public static ImmersionBar with(@NonNull Activity activity, @NonNull Dialog dialog) {
+        return getRetriever().get(activity, dialog);
+    }
+
+    public static void destroy(@NonNull Activity activity, @NonNull Dialog dialog) {
+        getRetriever().destroy(activity, dialog);
+    }
+
+    ImmersionBar(Activity activity) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsActivity = true;
+        this.mActivity = activity;
+        initCommonParameter(this.mActivity.getWindow());
+    }
+
+    ImmersionBar(android.support.v4.app.Fragment fragment) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsFragment = true;
+        this.mActivity = fragment.getActivity();
+        this.mSupportFragment = fragment;
+        checkInitWithActivity();
+        initCommonParameter(this.mActivity.getWindow());
+    }
+
+    ImmersionBar(Fragment fragment) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsFragment = true;
+        this.mActivity = fragment.getActivity();
+        this.mFragment = fragment;
+        checkInitWithActivity();
+        initCommonParameter(this.mActivity.getWindow());
+    }
+
+    ImmersionBar(DialogFragment dialogFragment) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsDialog = true;
+        this.mActivity = dialogFragment.getActivity();
+        this.mSupportFragment = dialogFragment;
+        this.mDialog = dialogFragment.getDialog();
+        checkInitWithActivity();
+        initCommonParameter(this.mDialog.getWindow());
+    }
+
+    ImmersionBar(android.app.DialogFragment dialogFragment) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsDialog = true;
+        this.mActivity = dialogFragment.getActivity();
+        this.mFragment = dialogFragment;
+        this.mDialog = dialogFragment.getDialog();
+        checkInitWithActivity();
+        initCommonParameter(this.mDialog.getWindow());
+    }
+
+    ImmersionBar(Activity activity, Dialog dialog) {
+        this.mNavigationBarHeight = 0;
+        this.mNavigationBarWidth = 0;
+        this.mIsActivity = false;
+        this.mIsFragment = false;
+        this.mIsDialog = false;
+        this.mFitsKeyboard = null;
+        this.mTagMap = new HashMap();
+        this.mIsFitsLayoutOverlap = false;
+        this.mFitsStatusBarType = 0;
+        this.mHasNavigationBarColor = false;
+        this.mIsFitsNotch = false;
+        this.mInitialized = false;
+        this.mKeyboardTempEnable = false;
+        this.mPaddingLeft = 0;
+        this.mPaddingTop = 0;
+        this.mPaddingRight = 0;
+        this.mPaddingBottom = 0;
+        this.mIsDialog = true;
+        this.mActivity = activity;
+        this.mDialog = dialog;
+        checkInitWithActivity();
+        initCommonParameter(this.mDialog.getWindow());
+    }
+
+    private void checkInitWithActivity() {
+        if (!with(this.mActivity).initialized()) {
+            with(this.mActivity).init();
+        }
+    }
+
+    private void initCommonParameter(Window window) {
+        this.mWindow = window;
+        this.mBarParams = new BarParams();
+        this.mDecorView = (ViewGroup) this.mWindow.getDecorView();
+        this.mContentView = (ViewGroup) this.mDecorView.findViewById(16908290);
+    }
+
+    public ImmersionBar transparentStatusBar() {
+        this.mBarParams.statusBarColor = 0;
+        return this;
+    }
+
+    public ImmersionBar transparentNavigationBar() {
+        BarParams barParams = this.mBarParams;
+        barParams.navigationBarColor = 0;
+        barParams.fullScreen = true;
+        return this;
+    }
+
+    public ImmersionBar transparentBar() {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = 0;
+        barParams.navigationBarColor = 0;
+        barParams.fullScreen = true;
+        return this;
+    }
+
+    public ImmersionBar statusBarColor(@ColorRes int i) {
+        return statusBarColorInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar statusBarColor(@ColorRes int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return statusBarColorInt(ContextCompat.getColor(this.mActivity, i), f);
+    }
+
+    public ImmersionBar statusBarColor(@ColorRes int i, @ColorRes int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return statusBarColorInt(ContextCompat.getColor(this.mActivity, i), ContextCompat.getColor(this.mActivity, i2), f);
+    }
+
+    public ImmersionBar statusBarColor(String str) {
+        return statusBarColorInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar statusBarColor(String str, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return statusBarColorInt(Color.parseColor(str), f);
+    }
+
+    public ImmersionBar statusBarColor(String str, String str2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return statusBarColorInt(Color.parseColor(str), Color.parseColor(str2), f);
+    }
+
+    public ImmersionBar statusBarColorInt(@ColorInt int i) {
+        this.mBarParams.statusBarColor = i;
+        return this;
+    }
+
+    public ImmersionBar statusBarColorInt(@ColorInt int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = i;
+        barParams.statusBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar statusBarColorInt(@ColorInt int i, @ColorInt int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = i;
+        barParams.statusBarColorTransform = i2;
+        barParams.statusBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar navigationBarColor(@ColorRes int i) {
+        return navigationBarColorInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar navigationBarColor(@ColorRes int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return navigationBarColorInt(ContextCompat.getColor(this.mActivity, i), f);
+    }
+
+    public ImmersionBar navigationBarColor(@ColorRes int i, @ColorRes int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return navigationBarColorInt(ContextCompat.getColor(this.mActivity, i), ContextCompat.getColor(this.mActivity, i2), f);
+    }
+
+    public ImmersionBar navigationBarColor(String str) {
+        return navigationBarColorInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar navigationBarColor(String str, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return navigationBarColorInt(Color.parseColor(str), f);
+    }
+
+    public ImmersionBar navigationBarColor(String str, String str2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return navigationBarColorInt(Color.parseColor(str), Color.parseColor(str2), f);
+    }
+
+    public ImmersionBar navigationBarColorInt(@ColorInt int i) {
+        this.mBarParams.navigationBarColor = i;
+        return this;
+    }
+
+    public ImmersionBar navigationBarColorInt(@ColorInt int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.navigationBarColor = i;
+        barParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar navigationBarColorInt(@ColorInt int i, @ColorInt int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.navigationBarColor = i;
+        barParams.navigationBarColorTransform = i2;
+        barParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar barColor(@ColorRes int i) {
+        return barColorInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar barColor(@ColorRes int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return barColorInt(ContextCompat.getColor(this.mActivity, i), (float) i);
+    }
+
+    public ImmersionBar barColor(@ColorRes int i, @ColorRes int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return barColorInt(ContextCompat.getColor(this.mActivity, i), ContextCompat.getColor(this.mActivity, i2), f);
+    }
+
+    public ImmersionBar barColor(String str) {
+        return barColorInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar barColor(String str, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return barColorInt(Color.parseColor(str), f);
+    }
+
+    public ImmersionBar barColor(String str, String str2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return barColorInt(Color.parseColor(str), Color.parseColor(str2), f);
+    }
+
+    public ImmersionBar barColorInt(@ColorInt int i) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = i;
+        barParams.navigationBarColor = i;
+        return this;
+    }
+
+    public ImmersionBar barColorInt(@ColorInt int i, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = i;
+        barParams.navigationBarColor = i;
+        barParams.statusBarAlpha = f;
+        barParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar barColorInt(@ColorInt int i, @ColorInt int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColor = i;
+        barParams.navigationBarColor = i;
+        barParams.statusBarColorTransform = i2;
+        barParams.navigationBarColorTransform = i2;
+        barParams.statusBarAlpha = f;
+        barParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar statusBarColorTransform(@ColorRes int i) {
+        return statusBarColorTransformInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar statusBarColorTransform(String str) {
+        return statusBarColorTransformInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar statusBarColorTransformInt(@ColorInt int i) {
+        this.mBarParams.statusBarColorTransform = i;
+        return this;
+    }
+
+    public ImmersionBar navigationBarColorTransform(@ColorRes int i) {
+        return navigationBarColorTransformInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar navigationBarColorTransform(String str) {
+        return navigationBarColorTransformInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar navigationBarColorTransformInt(@ColorInt int i) {
+        this.mBarParams.navigationBarColorTransform = i;
+        return this;
+    }
+
+    public ImmersionBar barColorTransform(@ColorRes int i) {
+        return barColorTransformInt(ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar barColorTransform(String str) {
+        return barColorTransformInt(Color.parseColor(str));
+    }
+
+    public ImmersionBar barColorTransformInt(@ColorInt int i) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarColorTransform = i;
+        barParams.navigationBarColorTransform = i;
+        return this;
+    }
+
+    public ImmersionBar addViewSupportTransformColor(View view) {
+        return addViewSupportTransformColorInt(view, this.mBarParams.statusBarColorTransform);
+    }
+
+    public ImmersionBar addViewSupportTransformColor(View view, @ColorRes int i) {
+        return addViewSupportTransformColorInt(view, ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar addViewSupportTransformColor(View view, @ColorRes int i, @ColorRes int i2) {
+        return addViewSupportTransformColorInt(view, ContextCompat.getColor(this.mActivity, i), ContextCompat.getColor(this.mActivity, i2));
+    }
+
+    public ImmersionBar addViewSupportTransformColor(View view, String str) {
+        return addViewSupportTransformColorInt(view, Color.parseColor(str));
+    }
+
+    public ImmersionBar addViewSupportTransformColor(View view, String str, String str2) {
+        return addViewSupportTransformColorInt(view, Color.parseColor(str), Color.parseColor(str2));
+    }
+
+    public ImmersionBar addViewSupportTransformColorInt(View view, @ColorInt int i) {
+        if (view != null) {
+            HashMap hashMap = new HashMap();
+            hashMap.put(Integer.valueOf(this.mBarParams.statusBarColor), Integer.valueOf(i));
+            this.mBarParams.viewMap.put(view, hashMap);
+            return this;
+        }
+        throw new IllegalArgumentException("View参数不能为空");
+    }
+
+    public ImmersionBar addViewSupportTransformColorInt(View view, @ColorInt int i, @ColorInt int i2) {
+        if (view != null) {
+            HashMap hashMap = new HashMap();
+            hashMap.put(Integer.valueOf(i), Integer.valueOf(i2));
+            this.mBarParams.viewMap.put(view, hashMap);
+            return this;
+        }
+        throw new IllegalArgumentException("View参数不能为空");
+    }
+
+    public ImmersionBar viewAlpha(@FloatRange(from = 0.0d, to = 1.0d) float f) {
+        this.mBarParams.viewAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar removeSupportView(View view) {
+        if (view != null) {
+            Map<Integer, Integer> map = this.mBarParams.viewMap.get(view);
+            if (!(map == null || map.size() == 0)) {
+                this.mBarParams.viewMap.remove(view);
+            }
+            return this;
+        }
+        throw new IllegalArgumentException("View参数不能为空");
+    }
+
+    public ImmersionBar removeSupportAllView() {
+        if (this.mBarParams.viewMap.size() != 0) {
+            this.mBarParams.viewMap.clear();
+        }
+        return this;
+    }
+
+    public ImmersionBar fullScreen(boolean z) {
+        this.mBarParams.fullScreen = z;
+        return this;
+    }
+
+    public ImmersionBar statusBarAlpha(@FloatRange(from = 0.0d, to = 1.0d) float f) {
+        this.mBarParams.statusBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar navigationBarAlpha(@FloatRange(from = 0.0d, to = 1.0d) float f) {
+        this.mBarParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar barAlpha(@FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.statusBarAlpha = f;
+        barParams.navigationBarAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar autoDarkModeEnable(boolean z) {
+        return autoDarkModeEnable(z, 0.0f);
+    }
+
+    public ImmersionBar autoDarkModeEnable(boolean z, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.autoStatusBarDarkModeEnable = z;
+        barParams.autoStatusBarDarkModeAlpha = f;
+        barParams.autoNavigationBarDarkModeEnable = z;
+        barParams.autoNavigationBarDarkModeAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar autoStatusBarDarkModeEnable(boolean z) {
+        return autoStatusBarDarkModeEnable(z, 0.0f);
+    }
+
+    public ImmersionBar autoStatusBarDarkModeEnable(boolean z, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.autoStatusBarDarkModeEnable = z;
+        barParams.autoStatusBarDarkModeAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar autoNavigationBarDarkModeEnable(boolean z) {
+        return autoNavigationBarDarkModeEnable(z, 0.0f);
+    }
+
+    public ImmersionBar autoNavigationBarDarkModeEnable(boolean z, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.autoNavigationBarDarkModeEnable = z;
+        barParams.autoNavigationBarDarkModeAlpha = f;
+        return this;
+    }
+
+    public ImmersionBar statusBarDarkFont(boolean z) {
+        return statusBarDarkFont(z, 0.0f);
+    }
+
+    public ImmersionBar statusBarDarkFont(boolean z, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        this.mBarParams.statusBarDarkFont = z;
+        if (!z || isSupportStatusBarDarkFont()) {
+            BarParams barParams = this.mBarParams;
+            barParams.flymeOSStatusBarFontColor = 0;
+            barParams.statusBarAlpha = 0.0f;
+        } else {
+            this.mBarParams.statusBarAlpha = f;
+        }
+        return this;
+    }
+
+    public ImmersionBar navigationBarDarkIcon(boolean z) {
+        return navigationBarDarkIcon(z, 0.0f);
+    }
+
+    public ImmersionBar navigationBarDarkIcon(boolean z, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        this.mBarParams.navigationBarDarkIcon = z;
+        if (!z || isSupportNavigationIconDark()) {
+            this.mBarParams.navigationBarAlpha = 0.0f;
+        } else {
+            this.mBarParams.navigationBarAlpha = f;
+        }
+        return this;
+    }
+
+    public ImmersionBar flymeOSStatusBarFontColor(@ColorRes int i) {
+        this.mBarParams.flymeOSStatusBarFontColor = ContextCompat.getColor(this.mActivity, i);
+        return this;
+    }
+
+    public ImmersionBar flymeOSStatusBarFontColor(String str) {
+        this.mBarParams.flymeOSStatusBarFontColor = Color.parseColor(str);
+        return this;
+    }
+
+    public ImmersionBar flymeOSStatusBarFontColorInt(@ColorInt int i) {
+        this.mBarParams.flymeOSStatusBarFontColor = i;
+        return this;
+    }
+
+    public ImmersionBar hideBar(BarHide barHide) {
+        this.mBarParams.barHide = barHide;
+        if (Build.VERSION.SDK_INT == 19 || OSUtils.isEMUI3_x()) {
+            if (this.mBarParams.barHide == BarHide.FLAG_HIDE_NAVIGATION_BAR || this.mBarParams.barHide == BarHide.FLAG_HIDE_BAR) {
+                this.mBarParams.hideNavigationBar = true;
+            } else {
+                this.mBarParams.hideNavigationBar = false;
+            }
+        }
+        return this;
+    }
+
+    public ImmersionBar fitsSystemWindows(boolean z) {
+        BarParams barParams = this.mBarParams;
+        barParams.fits = z;
+        if (!barParams.fits) {
+            this.mFitsStatusBarType = 0;
+        } else if (this.mFitsStatusBarType == 0) {
+            this.mFitsStatusBarType = 4;
+        }
+        return this;
+    }
+
+    public ImmersionBar fitsSystemWindows(boolean z, @ColorRes int i) {
+        return fitsSystemWindowsInt(z, ContextCompat.getColor(this.mActivity, i));
+    }
+
+    public ImmersionBar fitsSystemWindows(boolean z, @ColorRes int i, @ColorRes int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        return fitsSystemWindowsInt(z, ContextCompat.getColor(this.mActivity, i), ContextCompat.getColor(this.mActivity, i2), f);
+    }
+
+    public ImmersionBar fitsSystemWindowsInt(boolean z, @ColorInt int i) {
+        return fitsSystemWindowsInt(z, i, -16777216, 0.0f);
+    }
+
+    public ImmersionBar fitsSystemWindowsInt(boolean z, @ColorInt int i, @ColorInt int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
+        BarParams barParams = this.mBarParams;
+        barParams.fits = z;
+        barParams.contentColor = i;
+        barParams.contentColorTransform = i2;
+        barParams.contentAlpha = f;
+        if (!barParams.fits) {
+            this.mFitsStatusBarType = 0;
+        } else if (this.mFitsStatusBarType == 0) {
+            this.mFitsStatusBarType = 4;
+        }
+        this.mContentView.setBackgroundColor(ColorUtils.blendARGB(this.mBarParams.contentColor, this.mBarParams.contentColorTransform, this.mBarParams.contentAlpha));
+        return this;
+    }
+
+    public ImmersionBar statusBarView(View view) {
+        if (view == null) {
+            return this;
+        }
+        this.mBarParams.statusBarView = view;
+        if (this.mFitsStatusBarType == 0) {
+            this.mFitsStatusBarType = 3;
+        }
+        return this;
+    }
+
+    public ImmersionBar statusBarView(@IdRes int i) {
+        return statusBarView(this.mActivity.findViewById(i));
+    }
+
+    public ImmersionBar statusBarView(@IdRes int i, View view) {
+        return statusBarView(view.findViewById(i));
+    }
+
+    public ImmersionBar supportActionBar(boolean z) {
+        this.mBarParams.isSupportActionBar = z;
+        return this;
+    }
+
+    public ImmersionBar titleBar(View view) {
+        return view == null ? this : titleBar(view, true);
+    }
+
+    public ImmersionBar titleBar(View view, boolean z) {
+        if (view == null) {
+            return this;
+        }
+        if (this.mFitsStatusBarType == 0) {
+            this.mFitsStatusBarType = 1;
+        }
+        BarParams barParams = this.mBarParams;
+        barParams.titleBarView = view;
+        barParams.statusBarColorEnabled = z;
+        return this;
+    }
+
+    public ImmersionBar titleBar(@IdRes int i) {
+        return titleBar(i, true);
+    }
+
+    public ImmersionBar titleBar(@IdRes int i, boolean z) {
+        android.support.v4.app.Fragment fragment = this.mSupportFragment;
+        if (fragment != null && fragment.getView() != null) {
+            return titleBar(this.mSupportFragment.getView().findViewById(i), z);
+        }
+        Fragment fragment2 = this.mFragment;
+        if (fragment2 == null || fragment2.getView() == null) {
+            return titleBar(this.mActivity.findViewById(i), z);
+        }
+        return titleBar(this.mFragment.getView().findViewById(i), z);
+    }
+
+    public ImmersionBar titleBar(@IdRes int i, View view) {
+        return titleBar(view.findViewById(i), true);
+    }
+
+    public ImmersionBar titleBar(@IdRes int i, View view, boolean z) {
+        return titleBar(view.findViewById(i), z);
+    }
+
+    public ImmersionBar titleBarMarginTop(@IdRes int i) {
+        android.support.v4.app.Fragment fragment = this.mSupportFragment;
+        if (fragment != null && fragment.getView() != null) {
+            return titleBarMarginTop(this.mSupportFragment.getView().findViewById(i));
+        }
+        Fragment fragment2 = this.mFragment;
+        if (fragment2 == null || fragment2.getView() == null) {
+            return titleBarMarginTop(this.mActivity.findViewById(i));
+        }
+        return titleBarMarginTop(this.mFragment.getView().findViewById(i));
+    }
+
+    public ImmersionBar titleBarMarginTop(@IdRes int i, View view) {
+        return titleBarMarginTop(view.findViewById(i));
+    }
+
+    public ImmersionBar titleBarMarginTop(View view) {
+        if (view == null) {
+            return this;
+        }
+        if (this.mFitsStatusBarType == 0) {
+            this.mFitsStatusBarType = 2;
+        }
+        this.mBarParams.titleBarView = view;
+        return this;
+    }
+
+    public ImmersionBar statusBarColorTransformEnable(boolean z) {
+        this.mBarParams.statusBarColorEnabled = z;
+        return this;
+    }
+
+    public ImmersionBar reset() {
+        this.mBarParams = new BarParams();
+        this.mFitsStatusBarType = 0;
+        return this;
+    }
+
+    public ImmersionBar addTag(String str) {
+        if (!isEmpty(str)) {
+            this.mTagMap.put(str, this.mBarParams.clone());
+            return this;
+        }
+        throw new IllegalArgumentException("tag不能为空");
+    }
+
+    public ImmersionBar getTag(String str) {
+        if (!isEmpty(str)) {
+            BarParams barParams = this.mTagMap.get(str);
+            if (barParams != null) {
+                this.mBarParams = barParams.clone();
+            }
+            return this;
+        }
+        throw new IllegalArgumentException("tag不能为空");
+    }
+
+    public ImmersionBar keyboardEnable(boolean z) {
+        return keyboardEnable(z, this.mBarParams.keyboardMode);
+    }
+
+    public ImmersionBar keyboardEnable(boolean z, int i) {
+        BarParams barParams = this.mBarParams;
+        barParams.keyboardEnable = z;
+        barParams.keyboardMode = i;
+        this.mKeyboardTempEnable = z;
+        return this;
+    }
+
+    public ImmersionBar keyboardMode(int i) {
+        this.mBarParams.keyboardMode = i;
+        return this;
+    }
+
+    public ImmersionBar setOnKeyboardListener(@Nullable OnKeyboardListener onKeyboardListener) {
+        if (this.mBarParams.onKeyboardListener == null) {
+            this.mBarParams.onKeyboardListener = onKeyboardListener;
+        }
+        return this;
+    }
+
+    public ImmersionBar setOnNavigationBarListener(OnNavigationBarListener onNavigationBarListener) {
+        if (onNavigationBarListener != null) {
+            if (this.mBarParams.onNavigationBarListener == null) {
+                this.mBarParams.onNavigationBarListener = onNavigationBarListener;
+                NavigationBarObserver.getInstance().addOnNavigationBarListener(this.mBarParams.onNavigationBarListener);
+            }
+        } else if (this.mBarParams.onNavigationBarListener != null) {
+            NavigationBarObserver.getInstance().removeOnNavigationBarListener(this.mBarParams.onNavigationBarListener);
+            this.mBarParams.onNavigationBarListener = null;
+        }
+        return this;
+    }
+
+    public ImmersionBar navigationBarEnable(boolean z) {
+        this.mBarParams.navigationBarEnable = z;
+        return this;
+    }
+
+    public ImmersionBar navigationBarWithKitkatEnable(boolean z) {
+        this.mBarParams.navigationBarWithKitkatEnable = z;
+        return this;
+    }
+
+    public ImmersionBar navigationBarWithEMUI3Enable(boolean z) {
+        if (OSUtils.isEMUI3_x()) {
+            BarParams barParams = this.mBarParams;
+            barParams.navigationBarWithEMUI3Enable = z;
+            barParams.navigationBarWithKitkatEnable = z;
+        }
+        return this;
+    }
+
+    public void init() {
+        updateBarParams();
+        setBar();
+        fitsLayoutOverlap();
+        fitsKeyboard();
+        transformView();
+        this.mInitialized = true;
+    }
+
+    /* access modifiers changed from: package-private */
+    public void destroy() {
+        ImmersionBar with;
+        cancelListener();
+        if (this.mIsDialog && (with = with(this.mActivity)) != null) {
+            with.mBarParams.keyboardEnable = with.mKeyboardTempEnable;
+        }
+        this.mInitialized = false;
+    }
+
+    private void updateBarParams() {
+        ImmersionBar with;
+        ImmersionBar with2;
+        adjustDarkModeParams();
+        if (Build.VERSION.SDK_INT >= 19) {
+            this.mBarConfig = new BarConfig(this.mActivity);
+            if (this.mIsFragment && (with2 = with(this.mActivity)) != null) {
+                with2.mBarParams = this.mBarParams;
+            }
+            if (this.mIsDialog && (with = with(this.mActivity)) != null && with.mKeyboardTempEnable) {
+                with.mBarParams.keyboardEnable = false;
+            }
+        }
+    }
+
+    private void setBar() {
+        if (Build.VERSION.SDK_INT >= 19) {
+            int i = 256;
+            if (Build.VERSION.SDK_INT < 21 || OSUtils.isEMUI3_x()) {
+                initBarBelowLOLLIPOP();
+            } else {
+                fitsNotchScreen();
+                i = setNavigationIconDark(setStatusBarDarkFont(initBarAboveLOLLIPOP(256)));
+            }
+            int hideBar = hideBar(i);
+            fitsWindows();
+            this.mDecorView.setSystemUiVisibility(hideBar);
+        }
+        if (OSUtils.isMIUI6Later()) {
+            setMIUIBarDark(this.mWindow, "EXTRA_FLAG_STATUS_BAR_DARK_MODE", this.mBarParams.statusBarDarkFont);
+            if (this.mBarParams.navigationBarEnable) {
+                setMIUIBarDark(this.mWindow, "EXTRA_FLAG_NAVIGATION_BAR_DARK_MODE", this.mBarParams.navigationBarDarkIcon);
+            }
+        }
+        if (OSUtils.isFlymeOS4Later()) {
+            if (this.mBarParams.flymeOSStatusBarFontColor != 0) {
+                FlymeOSStatusBarFontUtils.setStatusBarDarkIcon(this.mActivity, this.mBarParams.flymeOSStatusBarFontColor);
+            } else {
+                FlymeOSStatusBarFontUtils.setStatusBarDarkIcon(this.mActivity, this.mBarParams.statusBarDarkFont);
+            }
+        }
+        if (this.mBarParams.onNavigationBarListener != null) {
+            NavigationBarObserver.getInstance().register(this.mActivity.getApplication());
+        }
+    }
+
+    private void fitsNotchScreen() {
+        if (Build.VERSION.SDK_INT >= 28 && !this.mIsFitsNotch) {
+            WindowManager.LayoutParams attributes = this.mWindow.getAttributes();
+            attributes.layoutInDisplayCutoutMode = 1;
+            this.mWindow.setAttributes(attributes);
+            this.mIsFitsNotch = true;
+        }
+    }
+
+    @RequiresApi(api = 21)
+    private int initBarAboveLOLLIPOP(int i) {
+        if (!this.mHasNavigationBarColor) {
+            this.mBarParams.defaultNavigationBarColor = this.mWindow.getNavigationBarColor();
+            this.mHasNavigationBarColor = true;
+        }
+        int i2 = i | 1024;
+        if (this.mBarParams.fullScreen && this.mBarParams.navigationBarEnable) {
+            i2 |= 512;
+        }
+        this.mWindow.clearFlags(BasePopupFlag.AS_HEIGHT_AS_ANCHOR);
+        if (this.mBarConfig.hasNavigationBar()) {
+            this.mWindow.clearFlags(BasePopupFlag.TOUCHABLE);
+        }
+        this.mWindow.addFlags(Integer.MIN_VALUE);
+        if (this.mBarParams.statusBarColorEnabled) {
+            this.mWindow.setStatusBarColor(ColorUtils.blendARGB(this.mBarParams.statusBarColor, this.mBarParams.statusBarColorTransform, this.mBarParams.statusBarAlpha));
+        } else {
+            this.mWindow.setStatusBarColor(ColorUtils.blendARGB(this.mBarParams.statusBarColor, 0, this.mBarParams.statusBarAlpha));
+        }
+        if (this.mBarParams.navigationBarEnable) {
+            this.mWindow.setNavigationBarColor(ColorUtils.blendARGB(this.mBarParams.navigationBarColor, this.mBarParams.navigationBarColorTransform, this.mBarParams.navigationBarAlpha));
+        } else {
+            this.mWindow.setNavigationBarColor(this.mBarParams.defaultNavigationBarColor);
+        }
+        return i2;
+    }
+
+    private void initBarBelowLOLLIPOP() {
+        this.mWindow.addFlags(BasePopupFlag.AS_HEIGHT_AS_ANCHOR);
+        setupStatusBarView();
+        if (this.mBarConfig.hasNavigationBar() || OSUtils.isEMUI3_x()) {
+            if (!this.mBarParams.navigationBarEnable || !this.mBarParams.navigationBarWithKitkatEnable) {
+                this.mWindow.clearFlags(BasePopupFlag.TOUCHABLE);
+            } else {
+                this.mWindow.addFlags(BasePopupFlag.TOUCHABLE);
+            }
+            if (this.mNavigationBarHeight == 0) {
+                this.mNavigationBarHeight = this.mBarConfig.getNavigationBarHeight();
+            }
+            if (this.mNavigationBarWidth == 0) {
+                this.mNavigationBarWidth = this.mBarConfig.getNavigationBarWidth();
+            }
+            setupNavBarView();
+        }
+    }
+
+    private void setupStatusBarView() {
+        View findViewById = this.mDecorView.findViewById(Constants.IMMERSION_ID_STATUS_BAR_VIEW);
+        if (findViewById == null) {
+            findViewById = new View(this.mActivity);
+            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, this.mBarConfig.getStatusBarHeight());
+            layoutParams.gravity = 48;
+            findViewById.setLayoutParams(layoutParams);
+            findViewById.setVisibility(0);
+            findViewById.setId(Constants.IMMERSION_ID_STATUS_BAR_VIEW);
+            this.mDecorView.addView(findViewById);
+        }
+        if (this.mBarParams.statusBarColorEnabled) {
+            findViewById.setBackgroundColor(ColorUtils.blendARGB(this.mBarParams.statusBarColor, this.mBarParams.statusBarColorTransform, this.mBarParams.statusBarAlpha));
+        } else {
+            findViewById.setBackgroundColor(ColorUtils.blendARGB(this.mBarParams.statusBarColor, 0, this.mBarParams.statusBarAlpha));
+        }
+    }
+
+    private void setupNavBarView() {
+        FrameLayout.LayoutParams layoutParams;
+        View findViewById = this.mDecorView.findViewById(Constants.IMMERSION_ID_NAVIGATION_BAR_VIEW);
+        if (findViewById == null) {
+            findViewById = new View(this.mActivity);
+            findViewById.setId(Constants.IMMERSION_ID_NAVIGATION_BAR_VIEW);
+            this.mDecorView.addView(findViewById);
+        }
+        if (this.mBarConfig.isNavigationAtBottom()) {
+            layoutParams = new FrameLayout.LayoutParams(-1, this.mBarConfig.getNavigationBarHeight());
+            layoutParams.gravity = 80;
+        } else {
+            layoutParams = new FrameLayout.LayoutParams(this.mBarConfig.getNavigationBarWidth(), -1);
+            layoutParams.gravity = GravityCompat.END;
+        }
+        findViewById.setLayoutParams(layoutParams);
+        findViewById.setBackgroundColor(ColorUtils.blendARGB(this.mBarParams.navigationBarColor, this.mBarParams.navigationBarColorTransform, this.mBarParams.navigationBarAlpha));
+        if (!this.mBarParams.navigationBarEnable || !this.mBarParams.navigationBarWithKitkatEnable || this.mBarParams.hideNavigationBar) {
+            findViewById.setVisibility(8);
+        } else {
+            findViewById.setVisibility(0);
+        }
+    }
+
+    private void adjustDarkModeParams() {
+        boolean z = true;
+        if (this.mBarParams.autoStatusBarDarkModeEnable && this.mBarParams.statusBarColor != 0) {
+            statusBarDarkFont(this.mBarParams.statusBarColor > -4539718, this.mBarParams.autoStatusBarDarkModeAlpha);
+        }
+        if (this.mBarParams.autoNavigationBarDarkModeEnable && this.mBarParams.navigationBarColor != 0) {
+            if (this.mBarParams.navigationBarColor <= -4539718) {
+                z = false;
+            }
+            navigationBarDarkIcon(z, this.mBarParams.autoNavigationBarDarkModeAlpha);
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    /* renamed from: com.gyf.immersionbar.ImmersionBar$2  reason: invalid class name */
+    public static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$gyf$immersionbar$BarHide = new int[BarHide.values().length];
+
+        /* JADX WARNING: Can't wrap try/catch for region: R(10:0|1|2|3|4|5|6|7|8|10) */
+        /* JADX WARNING: Can't wrap try/catch for region: R(8:0|1|2|3|4|5|6|(3:7|8|10)) */
+        /* JADX WARNING: Failed to process nested try/catch */
+        /* JADX WARNING: Missing exception handler attribute for start block: B:3:0x0014 */
+        /* JADX WARNING: Missing exception handler attribute for start block: B:5:0x001f */
+        /* JADX WARNING: Missing exception handler attribute for start block: B:7:0x002a */
+        static {
+            $SwitchMap$com$gyf$immersionbar$BarHide[BarHide.FLAG_HIDE_BAR.ordinal()] = 1;
+            $SwitchMap$com$gyf$immersionbar$BarHide[BarHide.FLAG_HIDE_STATUS_BAR.ordinal()] = 2;
+            $SwitchMap$com$gyf$immersionbar$BarHide[BarHide.FLAG_HIDE_NAVIGATION_BAR.ordinal()] = 3;
+            try {
+                $SwitchMap$com$gyf$immersionbar$BarHide[BarHide.FLAG_SHOW_BAR.ordinal()] = 4;
+            } catch (NoSuchFieldError unused) {
+            }
+        }
+    }
+
+    private int hideBar(int i) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            int i2 = AnonymousClass2.$SwitchMap$com$gyf$immersionbar$BarHide[this.mBarParams.barHide.ordinal()];
+            if (i2 == 1) {
+                i |= 518;
+            } else if (i2 == 2) {
+                i |= 1028;
+            } else if (i2 == 3) {
+                i |= 514;
+            } else if (i2 == 4) {
+                i |= 0;
+            }
+        }
+        return i | 4096;
+    }
+
+    private void fitsWindows() {
+        if (Build.VERSION.SDK_INT < 21 || OSUtils.isEMUI3_x()) {
+            fitsWindowsBelowLOLLIPOP();
+            if (!this.mIsFragment && OSUtils.isEMUI3_x()) {
+                fitsWindowsEMUI();
+                return;
+            }
+            return;
+        }
+        fitsWindowsAboveLOLLIPOP();
+    }
+
+    private void fitsWindowsAboveLOLLIPOP() {
+        if (!checkFitsSystemWindows(this.mDecorView.findViewById(16908290))) {
+            int statusBarHeight = (!this.mBarParams.fits || this.mFitsStatusBarType != 4) ? 0 : this.mBarConfig.getStatusBarHeight();
+            if (this.mBarParams.isSupportActionBar) {
+                statusBarHeight = this.mBarConfig.getStatusBarHeight() + this.mBarConfig.getActionBarHeight();
+            }
+            setPadding(0, statusBarHeight, 0, 0);
+        } else if (this.mBarParams.isSupportActionBar) {
+            setPadding(0, this.mBarConfig.getActionBarHeight(), 0, 0);
+        }
+    }
+
+    /* JADX WARNING: Removed duplicated region for block: B:30:0x0080  */
+    /* JADX WARNING: Removed duplicated region for block: B:33:0x008b  */
+    private void fitsWindowsBelowLOLLIPOP() {
+        int i;
+        int i2;
+        if (!checkFitsSystemWindows(this.mDecorView.findViewById(16908290))) {
+            int statusBarHeight = (!this.mBarParams.fits || this.mFitsStatusBarType != 4) ? 0 : this.mBarConfig.getStatusBarHeight();
+            if (this.mBarParams.isSupportActionBar) {
+                statusBarHeight = this.mBarConfig.getStatusBarHeight() + this.mBarConfig.getActionBarHeight();
+            }
+            if (!this.mBarConfig.hasNavigationBar() || !this.mBarParams.navigationBarEnable || !this.mBarParams.navigationBarWithKitkatEnable) {
+                i2 = 0;
+            } else {
+                if (this.mBarParams.fullScreen) {
+                    i2 = 0;
+                } else if (this.mBarConfig.isNavigationAtBottom()) {
+                    i = this.mBarConfig.getNavigationBarHeight();
+                    i2 = 0;
+                    if (!this.mBarParams.hideNavigationBar) {
+                        if (!this.mBarConfig.isNavigationAtBottom()) {
+                            i2 = 0;
+                        }
+                    } else if (!this.mBarConfig.isNavigationAtBottom()) {
+                        i2 = this.mBarConfig.getNavigationBarWidth();
+                    }
+                    setPadding(0, statusBarHeight, i2, i);
+                } else {
+                    i2 = this.mBarConfig.getNavigationBarWidth();
+                }
+                i = 0;
+                if (!this.mBarParams.hideNavigationBar) {
+                }
+                setPadding(0, statusBarHeight, i2, i);
+            }
+            i = 0;
+            setPadding(0, statusBarHeight, i2, i);
+        } else if (this.mBarParams.isSupportActionBar) {
+            setPadding(0, this.mBarConfig.getActionBarHeight(), 0, 0);
+        }
+    }
+
+    private void fitsWindowsEMUI() {
+        View findViewById = this.mDecorView.findViewById(Constants.IMMERSION_ID_NAVIGATION_BAR_VIEW);
+        if (!this.mBarParams.navigationBarEnable || !this.mBarParams.navigationBarWithKitkatEnable) {
+            EMUI3NavigationBarObserver.getInstance().removeOnNavigationBarListener(this);
+            findViewById.setVisibility(8);
+        } else if (findViewById != null) {
+            EMUI3NavigationBarObserver.getInstance().addOnNavigationBarListener(this);
+            EMUI3NavigationBarObserver.getInstance().register(this.mActivity.getApplication());
+        }
+    }
+
+    @Override // com.gyf.immersionbar.OnNavigationBarListener
+    public void onNavigationBarChange(boolean z) {
+        View findViewById = this.mDecorView.findViewById(Constants.IMMERSION_ID_NAVIGATION_BAR_VIEW);
+        if (findViewById != null) {
+            this.mBarConfig = new BarConfig(this.mActivity);
+            int paddingBottom = this.mContentView.getPaddingBottom();
+            int paddingRight = this.mContentView.getPaddingRight();
+            if (!z) {
+                findViewById.setVisibility(8);
+            } else {
+                findViewById.setVisibility(0);
+                if (!checkFitsSystemWindows(this.mDecorView.findViewById(16908290))) {
+                    if (this.mNavigationBarHeight == 0) {
+                        this.mNavigationBarHeight = this.mBarConfig.getNavigationBarHeight();
+                    }
+                    if (this.mNavigationBarWidth == 0) {
+                        this.mNavigationBarWidth = this.mBarConfig.getNavigationBarWidth();
+                    }
+                    if (!this.mBarParams.hideNavigationBar) {
+                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) findViewById.getLayoutParams();
+                        if (this.mBarConfig.isNavigationAtBottom()) {
+                            layoutParams.gravity = 80;
+                            layoutParams.height = this.mNavigationBarHeight;
+                            paddingBottom = !this.mBarParams.fullScreen ? this.mNavigationBarHeight : 0;
+                            paddingRight = 0;
+                        } else {
+                            layoutParams.gravity = GravityCompat.END;
+                            layoutParams.width = this.mNavigationBarWidth;
+                            paddingRight = !this.mBarParams.fullScreen ? this.mNavigationBarWidth : 0;
+                            paddingBottom = 0;
+                        }
+                        findViewById.setLayoutParams(layoutParams);
+                    }
+                    setPadding(0, this.mContentView.getPaddingTop(), paddingRight, paddingBottom);
+                }
+            }
+            paddingBottom = 0;
+            paddingRight = 0;
+            setPadding(0, this.mContentView.getPaddingTop(), paddingRight, paddingBottom);
+        }
+    }
+
+    private int setStatusBarDarkFont(int i) {
+        return (Build.VERSION.SDK_INT < 23 || !this.mBarParams.statusBarDarkFont) ? i : i | 8192;
+    }
+
+    private int setNavigationIconDark(int i) {
+        return (Build.VERSION.SDK_INT < 26 || !this.mBarParams.navigationBarDarkIcon) ? i : i | 16;
+    }
+
+    @SuppressLint({"PrivateApi"})
+    private void setMIUIBarDark(Window window, String str, boolean z) {
+        if (window != null) {
+            Class<?> cls = window.getClass();
+            try {
+                Class<?> cls2 = Class.forName("android.view.MiuiWindowManager$LayoutParams");
+                int i = cls2.getField(str).getInt(cls2);
+                Method method = cls.getMethod("setExtraFlags", Integer.TYPE, Integer.TYPE);
+                if (z) {
+                    method.invoke(window, Integer.valueOf(i), Integer.valueOf(i));
+                    return;
+                }
+                method.invoke(window, 0, Integer.valueOf(i));
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    private void fitsLayoutOverlap() {
+        if (Build.VERSION.SDK_INT >= 19 && !this.mIsFitsLayoutOverlap) {
+            int i = this.mFitsStatusBarType;
+            if (i == 1) {
+                setTitleBar(this.mActivity, this.mBarParams.titleBarView);
+                this.mIsFitsLayoutOverlap = true;
+            } else if (i == 2) {
+                setTitleBarMarginTop(this.mActivity, this.mBarParams.titleBarView);
+                this.mIsFitsLayoutOverlap = true;
+            } else if (i == 3) {
+                setStatusBarView(this.mActivity, this.mBarParams.statusBarView);
+                this.mIsFitsLayoutOverlap = true;
+            }
+        }
+    }
+
+    private void transformView() {
+        if (this.mBarParams.viewMap.size() != 0) {
+            for (Map.Entry<View, Map<Integer, Integer>> entry : this.mBarParams.viewMap.entrySet()) {
+                View key = entry.getKey();
+                Integer valueOf = Integer.valueOf(this.mBarParams.statusBarColor);
+                Integer valueOf2 = Integer.valueOf(this.mBarParams.statusBarColorTransform);
+                for (Map.Entry<Integer, Integer> entry2 : entry.getValue().entrySet()) {
+                    Integer key2 = entry2.getKey();
+                    valueOf2 = entry2.getValue();
+                    valueOf = key2;
+                }
+                if (key != null) {
+                    if (Math.abs(this.mBarParams.viewAlpha - 0.0f) == 0.0f) {
+                        key.setBackgroundColor(ColorUtils.blendARGB(valueOf.intValue(), valueOf2.intValue(), this.mBarParams.statusBarAlpha));
+                    } else {
+                        key.setBackgroundColor(ColorUtils.blendARGB(valueOf.intValue(), valueOf2.intValue(), this.mBarParams.viewAlpha));
+                    }
+                }
+            }
+        }
+    }
+
+    private void cancelListener() {
+        if (this.mActivity != null) {
+            FitsKeyboard fitsKeyboard = this.mFitsKeyboard;
+            if (fitsKeyboard != null) {
+                fitsKeyboard.cancel();
+                this.mFitsKeyboard = null;
+            }
+            EMUI3NavigationBarObserver.getInstance().removeOnNavigationBarListener(this);
+            NavigationBarObserver.getInstance().removeOnNavigationBarListener(this.mBarParams.onNavigationBarListener);
+        }
+    }
+
+    private void fitsKeyboard() {
+        if (Build.VERSION.SDK_INT < 19) {
+            return;
+        }
+        if (this.mIsFragment) {
+            ImmersionBar with = with(this.mActivity);
+            if (with == null) {
+                return;
+            }
+            if (with.mBarParams.keyboardEnable) {
+                if (with.mFitsKeyboard == null) {
+                    with.mFitsKeyboard = new FitsKeyboard(with, with.mActivity, with.mWindow);
+                }
+                with.mFitsKeyboard.enable(with.mBarParams.keyboardMode);
+                return;
+            }
+            FitsKeyboard fitsKeyboard = with.mFitsKeyboard;
+            if (fitsKeyboard != null) {
+                fitsKeyboard.disable();
+            }
+        } else if (this.mBarParams.keyboardEnable) {
+            if (this.mFitsKeyboard == null) {
+                this.mFitsKeyboard = new FitsKeyboard(this, this.mActivity, this.mWindow);
+            }
+            this.mFitsKeyboard.enable(this.mBarParams.keyboardMode);
+        } else {
+            FitsKeyboard fitsKeyboard2 = this.mFitsKeyboard;
+            if (fitsKeyboard2 != null) {
+                fitsKeyboard2.disable();
+            }
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public boolean isFragment() {
+        return this.mIsFragment;
+    }
+
+    /* access modifiers changed from: package-private */
+    public boolean initialized() {
+        return this.mInitialized;
+    }
+
+    public BarParams getBarParams() {
+        return this.mBarParams;
+    }
+
+    private void setPadding(int i, int i2, int i3, int i4) {
+        ViewGroup viewGroup = this.mContentView;
+        if (viewGroup != null) {
+            viewGroup.setPadding(i, i2, i3, i4);
+        }
+        this.mPaddingLeft = i;
+        this.mPaddingTop = i2;
+        this.mPaddingRight = i3;
+        this.mPaddingBottom = i4;
+    }
+
+    /* access modifiers changed from: package-private */
+    public int getPaddingLeft() {
+        return this.mPaddingLeft;
+    }
+
+    /* access modifiers changed from: package-private */
+    public int getPaddingTop() {
+        return this.mPaddingTop;
+    }
+
+    /* access modifiers changed from: package-private */
+    public int getPaddingRight() {
+        return this.mPaddingRight;
+    }
+
+    /* access modifiers changed from: package-private */
+    public int getPaddingBottom() {
+        return this.mPaddingBottom;
+    }
+
+    public static boolean isSupportStatusBarDarkFont() {
+        return OSUtils.isMIUI6Later() || OSUtils.isFlymeOS4Later() || Build.VERSION.SDK_INT >= 23;
+    }
+
+    public static boolean isSupportNavigationIconDark() {
+        return OSUtils.isMIUI6Later() || Build.VERSION.SDK_INT >= 26;
+    }
+
+    public static void setTitleBar(final Activity activity, View... viewArr) {
+        for (final View view : viewArr) {
+            if (activity != null && view != null) {
+                if (Build.VERSION.SDK_INT >= 19) {
+                    final ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                    if (layoutParams == null) {
+                        layoutParams = new ViewGroup.LayoutParams(-1, -2);
+                    }
+                    if (layoutParams.height == -2 || layoutParams.height == -1) {
+                        view.post(new Runnable() {
+                            /* class com.gyf.immersionbar.ImmersionBar.AnonymousClass1 */
+
+                            public void run() {
+                                layoutParams.height = view.getHeight() + ImmersionBar.getStatusBarHeight(activity);
+                                View view = view;
+                                view.setPadding(view.getPaddingLeft(), view.getPaddingTop() + ImmersionBar.getStatusBarHeight(activity), view.getPaddingRight(), view.getPaddingBottom());
+                                view.setLayoutParams(layoutParams);
+                            }
+                        });
+                    } else {
+                        layoutParams.height += getStatusBarHeight(activity);
+                        view.setPadding(view.getPaddingLeft(), view.getPaddingTop() + getStatusBarHeight(activity), view.getPaddingRight(), view.getPaddingBottom());
+                        view.setLayoutParams(layoutParams);
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public static void setTitleBar(android.support.v4.app.Fragment fragment, View... viewArr) {
+        setTitleBar(fragment.getActivity(), viewArr);
+    }
+
+    public static void setTitleBar(Fragment fragment, View... viewArr) {
+        setTitleBar(fragment.getActivity(), viewArr);
+    }
+
+    public static void setTitleBarMarginTop(Activity activity, View... viewArr) {
+        for (View view : viewArr) {
+            if (activity != null && view != null) {
+                if (Build.VERSION.SDK_INT >= 19) {
+                    ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                    if (layoutParams == null) {
+                        layoutParams = new ViewGroup.MarginLayoutParams(-1, -2);
+                    }
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
+                    marginLayoutParams.setMargins(marginLayoutParams.leftMargin, marginLayoutParams.topMargin + getStatusBarHeight(activity), marginLayoutParams.rightMargin, marginLayoutParams.bottomMargin);
+                    view.setLayoutParams(marginLayoutParams);
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public static void setTitleBarMarginTop(android.support.v4.app.Fragment fragment, View... viewArr) {
+        setTitleBarMarginTop(fragment.getActivity(), viewArr);
+    }
+
+    public static void setTitleBarMarginTop(Fragment fragment, View... viewArr) {
+        setTitleBarMarginTop(fragment.getActivity(), viewArr);
+    }
+
+    public static void setStatusBarView(Activity activity, View view) {
+        if (activity != null && view != null && Build.VERSION.SDK_INT >= 19) {
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (layoutParams == null) {
+                layoutParams = new ViewGroup.LayoutParams(-1, 0);
+            }
+            layoutParams.height = getStatusBarHeight(activity);
+            view.setLayoutParams(layoutParams);
+        }
+    }
+
+    public static void setFitsSystemWindows(Activity activity) {
+        if (activity != null) {
+            ViewGroup viewGroup = (ViewGroup) activity.findViewById(16908290);
+            int childCount = viewGroup.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = viewGroup.getChildAt(i);
+                if ((childAt instanceof ViewGroup) && !(childAt instanceof DrawerLayout)) {
+                    childAt.setFitsSystemWindows(true);
+                    ((ViewGroup) childAt).setClipToPadding(true);
+                }
+            }
+        }
+    }
+
+    public static boolean checkFitsSystemWindows(View view) {
+        if (view == null) {
+            return false;
+        }
+        if (view.getFitsSystemWindows()) {
+            return true;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            int childCount = viewGroup.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = viewGroup.getChildAt(i);
+                if (((childAt instanceof DrawerLayout) && checkFitsSystemWindows(childAt)) || childAt.getFitsSystemWindows()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @TargetApi(14)
+    public static boolean hasNavigationBar(@NonNull Activity activity) {
+        return new BarConfig(activity).hasNavigationBar();
+    }
+
+    @TargetApi(14)
+    public static int getNavigationBarHeight(@NonNull Activity activity) {
+        return new BarConfig(activity).getNavigationBarHeight();
+    }
+
+    @TargetApi(14)
+    public static int getNavigationBarWidth(@NonNull Activity activity) {
+        return new BarConfig(activity).getNavigationBarWidth();
+    }
+
+    @TargetApi(14)
+    public static boolean isNavigationAtBottom(@NonNull Activity activity) {
+        return new BarConfig(activity).isNavigationAtBottom();
+    }
+
+    @TargetApi(14)
+    public static int getStatusBarHeight(@NonNull Activity activity) {
+        return new BarConfig(activity).getStatusBarHeight();
+    }
+
+    @TargetApi(14)
+    public static int getActionBarHeight(@NonNull Activity activity) {
+        return new BarConfig(activity).getActionBarHeight();
+    }
+
+    public static boolean hasNotchScreen(@NonNull Activity activity) {
+        return new BarConfig(activity).hasNotchScreen();
+    }
+
+    public static boolean hasNotchScreen(@NonNull View view) {
+        return NotchUtils.hasNotchScreen(view);
+    }
+
+    public static void hideStatusBar(@NonNull Window window) {
+        window.setFlags(1024, 1024);
+    }
+
+    public static void showStatusBar(@NonNull Window window) {
+        window.clearFlags(1024);
+    }
+
+    private static RequestManagerRetriever getRetriever() {
+        return RequestManagerRetriever.getInstance();
+    }
+
+    private static boolean isEmpty(String str) {
+        return str == null || str.trim().length() == 0;
+    }
+}

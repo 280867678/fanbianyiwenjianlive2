@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="60dp" android:src="@drawable/fq_ic_ml_default_grab_order"/>
+    <TextView android:textSize="14sp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center" android:id="@+id/tv_order_tips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp"/>
+    <TextView android:textSize="12sp" android:textColor="@color/fq_ml_text_gray" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/fq_ml_grab_order_count_over_tips"/>
+</LinearLayout>

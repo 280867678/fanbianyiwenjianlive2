@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/layout_item" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_title" android:layout_width="match_parent" android:layout_height="@dimen/dp_40">
+        <TextView android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12" style="@style/title2"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/view_more" android:layout_marginEnd="@dimen/dp_12" style="@style/subtitle3"/>
+    </LinearLayout>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_list" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

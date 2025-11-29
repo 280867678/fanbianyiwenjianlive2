@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_head" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginLeft="12dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="2dp" android:layout_weight="1">
+        <TextView android:textSize="14sp" android:textColor="@color/color_grey99" android:id="@+id/tv_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="3dp" android:drawableEnd="@drawable/icon_mine_name_vip"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="这个也太好看了吧"/>
+        <TextView android:textSize="12sp" android:textColor="@color/color_grey99" android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="刚刚"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="12dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:textSize="18sp" android:textColor="#609b9b9b" android:id="@+id/iv_like" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/image_comment_zan_normal" android:scaleType="centerInside"/>
+        <TextView android:id="@+id/tv_like_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="89"/>
+    </LinearLayout>
+</LinearLayout>

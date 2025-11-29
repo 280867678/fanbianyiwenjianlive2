@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_22" android:layout_marginRight="@dimen/dp_22">
+        <ImageView android:layout_width="match_parent" android:layout_height="@dimen/dimen_60" android:src="@drawable/checki_top" android:scaleType="fitXY"/>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/shape_0_0_4_4_layer_background" android:paddingBottom="@dimen/dp_16" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dimen_12" android:paddingEnd="@dimen/dimen_12">
+            <TextView android:textSize="@dimen/sp_18" android:id="@+id/tv_sign_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="7天连续签到领好礼" style="@style/title"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:overScrollMode="never"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sp_20" android:text="连续签到可获得对应奖励" style="@style/subtitle3"/>
+            <TextView android:gravity="center" android:id="@+id/tv_sign" android:background="@drawable/shape_30_theme" android:paddingTop="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:text="@string/sign" style="@style/title2"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_close" android:layout_width="@dimen/dp_28" android:layout_height="@dimen/dp_28" android:layout_marginTop="@dimen/dimen_40" android:src="@drawable/pop_close"/>
+</LinearLayout>

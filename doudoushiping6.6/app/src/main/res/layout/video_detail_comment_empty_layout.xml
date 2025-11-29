@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/rl_comment_empty_layout" android:background="@color/layer_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/rl_comment_empty_show" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="303dp" android:layout_centerHorizontal="true">
+        <ImageView android:id="@+id/img_comment_empty" android:layout_width="236dp" android:layout_height="196dp" android:layout_marginTop="20dp" android:src="@drawable/icon_comment_empty"/>
+        <TextView android:gravity="center_horizontal" android:id="@+id/tv_comment_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/comment_empty" android:layout_below="@+id/img_comment_empty" android:layout_centerHorizontal="true" style="@style/title3"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_comment_loading_show" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="200dp" android:layout_centerInParent="true">
+        <TextView android:gravity="center_horizontal" android:id="@+id/tv_comment_loading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="评论数据请求中" android:layout_centerHorizontal="true" style="@style/title3"/>
+        <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@+id/loading" android:visibility="visible" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginTop="20dp" android:layout_below="@+id/tv_comment_loading" android:layout_centerHorizontal="true" android:layout_centerVertical="true" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/loading"/>
+    </RelativeLayout>
+</RelativeLayout>

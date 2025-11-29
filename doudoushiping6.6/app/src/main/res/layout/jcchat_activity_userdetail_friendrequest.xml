@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jcchat_ToolbarThemeDefault"/>
+    <ScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_logo" android:layout_width="70dp" android:layout_height="70dp" android:layout_marginTop="20dp" android:src="@drawable/jcchat_photo_left_circle" android:scaleType="fitXY"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp">
+                    <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="用户ID" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#ff999999" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="/" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp">
+                    <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="昵称" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#ff999999" android:id="@+id/tv_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="/" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+                <RelativeLayout android:id="@+id/layout_remark" android:layout_width="match_parent" android:layout_height="48dp">
+                    <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="备注名" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#ff999999" android:id="@+id/tv_remark" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="/" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#0ba1f8" android:id="@+id/tv_remarkAdd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="添加" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp">
+                    <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="性别" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#ff999999" android:id="@+id/tv_sex" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="/" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="44dp">
+                    <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="生日" android:layout_centerVertical="true"/>
+                    <TextView android:textSize="16sp" android:textColor="#ff999999" android:id="@+id/tv_birthday" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="/" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+                <Switch android:textSize="17sp" android:textColor="#ff333333" android:id="@+id/sw_blacklist" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="7dp" android:visibility="visible" android:layout_width="match_parent" android:layout_height="44dp" android:text="黑名单"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                <TextView android:textColor="#ffac48" android:gravity="center" android:id="@+id/tv_chat" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="发起会话"/>
+                <TextView android:textColor="#ff5224" android:gravity="center" android:id="@+id/tv_delete" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="删除会话和好友"/>
+                <TextView android:textColor="#ffac48" android:gravity="center" android:id="@+id/tv_passFriendRequest" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="通过好友请求"/>
+                <TextView android:textColor="#0ba1f8" android:gravity="center" android:id="@+id/tv_overLook" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="忽略"/>
+                <TextView android:textColor="#999999" android:gravity="center" android:id="@+id/tv_dealed" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="已忽略"/>
+                <TextView android:textColor="#0ba1f8" android:gravity="center" android:id="@+id/tv_quickchat" android:background="@drawable/jcchat_button_item" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="0.5dp" android:text="临时会话"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

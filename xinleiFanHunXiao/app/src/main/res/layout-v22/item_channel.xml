@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.flyco.roundview.RoundRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/rl_layout" android:layout_width="match_parent" android:layout_height="48dp" android:layout_margin="6dp" app:rv_backgroundColor="@color/public_white" app:rv_cornerRadius="8dp" app:rv_strokeColor="@color/color_e5e5e5" app:rv_strokeWidth="1dp">
+    <TextView android:textAppearance="@style/text_main_14_regular" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_reduction" android:paddingLeft="17dp" android:paddingRight="17dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="还原预设" android:singleLine="true" android:layout_centerInParent="true" android:paddingHorizontal="17dp"/>
+    <RelativeLayout android:id="@+id/rl_img" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true">
+        <com.flyco.roundview.RoundRelativeLayout android:id="@+id/rl_sub" android:visibility="gone" android:layout_width="20dp" android:layout_height="16dp" app:rv_backgroundColor="@color/color_999" app:rv_cornerRadius_BL="8dp" app:rv_cornerRadius_TR="8dp">
+            <LinearLayout android:background="@color/public_white" android:layout_width="8dp" android:layout_height="2dp" android:layout_centerInParent="true"/>
+        </com.flyco.roundview.RoundRelativeLayout>
+        <com.flyco.roundview.RoundRelativeLayout android:id="@+id/rl_add" android:visibility="gone" android:layout_width="20dp" android:layout_height="16dp" app:rv_backgroundColor="@color/color_theme1" app:rv_cornerRadius_BL="8dp" app:rv_cornerRadius_TR="8dp">
+            <LinearLayout android:background="@color/public_white" android:layout_width="8dp" android:layout_height="2dp" android:layout_centerInParent="true"/>
+            <LinearLayout android:background="@color/public_white" android:layout_width="2dp" android:layout_height="8dp" android:layout_centerInParent="true"/>
+        </com.flyco.roundview.RoundRelativeLayout>
+    </RelativeLayout>
+    <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_white_9_bold" android:gravity="center" android:id="@+id/tv_new" android:visibility="gone" android:layout_width="24dp" android:layout_height="16dp" android:text="New" app:rv_backgroundColor="@color/color_red" app:rv_cornerRadius="8dp"/>
+</com.flyco.roundview.RoundRelativeLayout>

@@ -1,0 +1,286 @@
+<countrylist>
+    <group sort="热门">
+        <country name="china">86,11,China,中国</country>
+        <country name="hong kong">852,8,Hong Kong,香港</country>
+        <country name="macao">853,8,Macao,澳门</country>
+        <country name="taiwan">886,9,Taiwan,台湾</country>
+    </group>
+    <group sort="A">
+        <country name="afghanistan">93,9,Afghanistan,阿富汗</country>
+        <country name="åland islands">358,6,Åland Islands,奥兰群岛</country>
+        <country name="albania">355,9,Albania,阿尔巴尼亚</country>
+        <country name="algeria">213,9,Algeria,阿尔及利亚</country>
+        <country name="american samoa">1684,7,American Samoa,美属萨摩亚</country>
+        <country name="andorra">376,6,Andorra,安道尔</country>
+        <country name="angola">244,9,Angola,安哥拉</country>
+        <country name="anguilla">1264,7,Anguilla,安圭拉</country>
+        <country name="antigua &amp; barbuda">1268,7,Antigua &amp; Barbuda,安提瓜和巴布达</country>
+        <country name="argentina">54,6,Argentina,阿根廷</country>
+        <country name="armenia">374,8,Armenia,亚美尼亚</country>
+        <country name="aruba">297,7,Aruba,阿鲁巴</country>
+        <country name="australia">61,9,Australia,澳大利亚</country>
+        <country name="austria">43,10,Austria,奥地利</country>
+        <country name="azerbaijan">994,9,Azerbaijan,阿塞拜疆</country>
+    </group>
+    <group sort="B">
+        <country name="bahamas">1242,7,Bahama1242s,巴哈马</country>
+        <country name="bahrain">973,8,Bahrain,巴林</country>
+        <country name="bangladesh">880,9,Bangladesh,孟加拉国</country>
+        <country name="barbados">1246,7,Barbados,巴巴多斯</country>
+        <country name="belarus">375,9,Belarus,白俄罗斯</country>
+        <country name="belgium">32,9,Belgium,比利时</country>
+        <country name="belize">501,7,Belize,伯利兹</country>
+        <country name="benin">229,8,Benin,贝宁</country>
+        <country name="bermuda">1441,7,Bermuda,百慕大</country>
+        <country name="bhutan">975,8,Bhutan,不丹</country>
+        <country name="bolivia">591,8,Bolivia,玻利维亚</country>
+        <country name="bosnia &amp; herzegovina">387,8,Bosnia &amp; Herzegovina,波斯尼亚和黑塞哥维那</country>
+        <country name="botswana">267,8,Botswana,博茨瓦纳</country>
+        <country name="brazil">55,11,Brazil,巴西</country>
+        <country name="brunei darussalam">673,7,Brunei Darussalam,文莱达鲁萨兰国</country>
+        <country name="bulgaria">359,9,Bulgaria,保加利亚</country>
+        <country name="burkina faso">226,8,Burkina Faso,布基纳法索</country>
+        <country name="burundi">257,8,Burundi,布隆迪</country>
+    </group>
+    <group sort="C">
+        <country name="cambodia">855,9,Cambodia,柬埔寨</country>
+        <country name="cameroon">237,8,Cameroon,喀麦隆</country>
+        <country name="canada">1,10,Canada,加拿大</country>
+        <country name="cape verde">238,7,Cape Verde,佛得角</country>
+        <country name="cayman islands">1345,7,Cayman Islands,开曼群岛</country>
+        <country name="central african rep.">236,8,Central African Rep.,中非共和国</country>
+        <country name="chad">235,8,Chad,乍得</country>
+        <country name="chile">56,9,Chile,智利</country>
+        <country name="china">86,11,China,中国</country>
+        <country name="colombia">57,10,Colombia,哥伦比亚</country>
+        <country name="comoros">269,7,Comoros,科摩罗</country>
+        <country name="congo">243,9,Congo,刚果</country>
+        <country name="congo">242,9,Congo,刚果</country>
+        <country name="cook islands">682,5,Cook Islands,库克群岛</country>
+        <country name="costa rica">506,8,Costa Rica,哥斯达黎加</country>
+        <country name="côte d'ivoire">225,8,Côte D'Ivoire,象牙海岸</country>
+        <country name="croatia">385,9,Croatia,克罗地亚</country>
+        <country name="cuba">53,8,Cuba,古巴</country>
+        <country name="cyprus">357,8,Cyprus,塞浦路斯</country>
+        <country name="czech republic">420,9,Czech Republic,捷克共和国</country>
+    </group>
+    <group sort="D">
+        <country name="denmark">45,8,Denmark,丹麦</country>
+        <country name="djibouti">253,8,Djibouti,吉布提</country>
+        <country name="dominica">1767,7,Dominica,多米尼加</country>
+        <country name="dominican republic">1,10,Dominican Republic,多米尼加共和国</country>
+    </group>
+    <group sort="E">
+        <country name="ecuador">593,9,Ecuador,厄瓜多尔</country>
+        <country name="egypt">20,10,Egypt,埃及</country>
+        <country name="el salvador">503,8,El Salvador,萨尔瓦多</country>
+        <country name="equatorial guinea">240,9,Equatorial Guinea,赤道几内亚</country>
+        <country name="eritrea">291,7,Eritrea,厄立特里亚</country>
+        <country name="estonia">372,8,Estonia,爱沙尼亚</country>
+        <country name="ethiopia">251,9,Ethiopia,埃塞俄比亚</country>
+    </group>
+    <group sort="F">
+        <country name="falkland islands (malvinas)">500,5,Falkland Islands (Malvinas),福克兰群岛（马尔维纳斯群岛）</country>
+        <country name="faroe islands">298,6,Faroe Islands,法罗群岛</country>
+        <country name="fiji">679,7,Fiji,斐济</country>
+        <country name="finland">358,10,Finland,芬兰</country>
+        <country name="france">33,9,France,法国</country>
+        <country name="french guiana">594,9,French Guiana,法属圭亚那</country>
+        <country name="french polynesia">689,6,French Polynesia,法属波利尼西亚</country>
+    </group>
+    <group sort="G">
+        <country name="gabon">241,8,Gabon,加蓬</country>
+        <country name="gambia">220,7,Gambia,冈比亚</country>
+        <country name="georgia">995,9,Georgia,格鲁吉亚</country>
+        <country name="germany">49,11,Germany,德国</country>
+        <country name="ghana">233,9,Ghana,加纳</country>
+        <country name="gibraltar">350,8,Gibraltar,直布罗陀</country>
+        <country name="greece">30,10,Greece,希腊</country>
+        <country name="greenland">299,6,Greenland,格陵兰岛</country>
+        <country name="grenada">1473,7,Grenada,格林纳达</country>
+        <country name="guadeloupe">590,9,Guadeloupe,瓜德罗普岛</country>
+        <country name="guam">1671,7,Guam,关岛</country>
+        <country name="guatemala">502,8,Guatemala,危地马拉</country>
+        <country name="guinea-bissau">245,7,Guinea-Bissau,几内亚比绍</country>
+        <country name="guinea">224,8,Guinea,几内亚</country>
+        <country name="guyana">592,7,Guyana,圭亚那</country>
+    </group>
+    <group sort="H">
+        <country name="haiti">509,8,Haiti,海地</country>
+        <country name="honduras">504,8,Honduras,洪都拉斯</country>
+        <country name="hong kong">852,8,Hong Kong,香港</country>
+        <country name="hungary">36,9,Hungary,匈牙利</country>
+    </group>
+    <group sort="I">
+        <country name="iceland">354,7,Iceland,冰岛</country>
+        <country name="india">91,10,India,印度</country>
+        <country name="indonesia">62,9,Indonesia,印度尼西亚</country>
+        <country name="iran">98,10,Iran,伊朗</country>
+        <country name="iraq">964,10,Iraq,伊拉克</country>
+        <country name="ireland">353,9,Ireland,爱尔兰</country>
+        <country name="israel">972,9,Israel,以色列</country>
+        <country name="italy">39,10,Italy,意大利</country>
+    </group>
+    <group sort="J">
+        <country name="jamaica">1876,7,Jamaica,牙买加</country>
+        <country name="japan">81,10,Japan,日本</country>
+        <country name="jordan">962,9,Jordan,约旦</country>
+    </group>
+    <group sort="K">
+        <country name="kazakhstan">7,10,Kazakhstan,哈萨克斯坦</country>
+        <country name="kenya">254,9,Kenya,肯尼亚</country>
+        <country name="kiribati">686,5,Kiribati,基里巴斯</country>
+        <country name="korea">82,10,Korea,韩国</country>
+        <country name="kuwait">965,8,Kuwait,科威特</country>
+        <country name="kyrgyzstan">996,9,Kyrgyzstan,吉尔吉斯斯坦</country>
+    </group>
+    <group sort="L">
+        <country name="lao people's democratic rep.">856,10,Lao People's Democratic Rep.,老挝</country>
+        <country name="latvia">371,8,Latvia,拉脱维亚</country>
+        <country name="lebanon">961,8,Lebanon,黎巴嫩</country>
+        <country name="lesotho">266,8,Lesotho,莱索托</country>
+        <country name="liberia">231,8,Liberia,利比里亚</country>
+        <country name="libyan arab jamahiriya">218,9,Libyan Arab Jamahiriya,阿拉伯利比亚民众国</country>
+        <country name="liechtenstein">423,7,Liechtenstein,列支敦士登</country>
+        <country name="lithuania">370,8,Lithuania,立陶宛</country>
+        <country name="luxembourg">352,9,Luxembourg,卢森堡</country>
+    </group>
+    <group sort="M">
+        <country name="macao">853,8,Macao,澳门</country>
+        <country name="macedonia">389,8,Macedonia,马其顿</country>
+        <country name="madagascar">261,9,Madagascar,马达加斯加</country>
+        <country name="malawi">265,9,Malawi,马拉维</country>
+        <country name="malaysia">60,10,Malaysia,马来西亚</country>
+        <country name="maldives">960,7,Maldives,马尔代夫</country>
+        <country name="mali">223,8,Mali,马里</country>
+        <country name="malta">356,8,Malta,马耳他</country>
+        <country name="marshall islands">692,7,Marshall Islands,马绍尔群岛</country>
+        <country name="martinique">596,9,Martinique,马提尼克岛</country>
+        <country name="mauritania">222,8,Mauritania,毛里塔尼亚</country>
+        <country name="mauritius">230,7,Mauritius,毛里求斯</country>
+        <country name="mayotte">269,9,Mayotte,马约特岛</country>
+        <country name="mexico">52,11,Mexico,墨西哥</country>
+        <country name="micronesia">691,7,Micronesia,密克罗尼西亚</country>
+        <country name="moldova">373,8,Moldova,摩尔多瓦</country>
+        <country name="monaco">377,9,Monaco,摩纳哥</country>
+        <country name="mongolia">976,8,Mongolia,蒙古</country>
+        <country name="montenegro">382,8,Montenegro,黑山</country>
+        <country name="montserrat">1664,7,Montserrat,蒙特塞拉特</country>
+        <country name="morocco">212,9,Morocco,摩洛哥</country>
+        <country name="mozambique">258,9,Mozambique,莫桑比克</country>
+        <country name="myanmar">95,8,Myanmar,缅甸</country>
+    </group>
+    <group sort="N">
+        <country name="namibia">264,9,Namibia,纳米比亚</country>
+        <country name="nauru">674,7,Nauru,瑙鲁</country>
+        <country name="nepal">977,10,Nepal,尼泊尔</country>
+        <country name="netherlands">31,9,Netherlands,荷兰</country>
+        <country name="new caledonia">687,6,New Caledonia,新喀里多尼亚</country>
+        <country name="new zealand">64,9,New Zealand,新西兰</country>
+        <country name="nicaragua">505,8,Nicaragua,尼加拉瓜</country>
+        <country name="niger">227,8,Niger,尼日尔</country>
+        <country name="nigeria">234,10,Nigeria,尼日利亚</country>
+        <country name="niue">683,4,Niue,纽埃</country>
+        <country name="norfolk island">672,5,Norfolk Island,诺福克岛</country>
+        <country name="northern mariana islands">1670,7,Northern Mariana Islands,北马里亚纳群岛</country>
+        <country name="norway">47,8,Norway,挪威</country>
+    </group>
+    <group sort="O">
+        <country name="oman">968,8,Oman,阿曼</country>
+    </group>
+    <group sort="P">
+        <country name="pakistan">92,10,Pakistan,巴基斯坦</country>
+        <country name="palau">680,7,Palau,帕劳</country>
+        <country name="palestinian">970,9,Palestinian,巴勒斯坦</country>
+        <country name="panama">507,8,Panama,巴拿马</country>
+        <country name="papua new guinea">675,8,Papua New Guinea,巴布亚新几内亚</country>
+        <country name="paraguay">595,9,Paraguay,巴拉圭</country>
+        <country name="peru">51,9,Peru,秘鲁</country>
+        <country name="philippines">63,10,Philippines,菲律宾</country>
+        <country name="poland">48,9,Poland,波兰</country>
+        <country name="portugal">351,9,Portugal,葡萄牙</country>
+        <country name="puerto rico">1,10,Puerto Rico,波多黎各</country>
+    </group>
+    <group sort="Q">
+        <country name="qatar">974,8,Qatar,卡塔尔</country>
+    </group>
+    <group sort="R">
+        <country name="réunion">262,9,Réunion,留尼汪</country>
+        <country name="romania">40,9,Romania,罗马尼亚</country>
+        <country name="russian federation">7,10,Russian Federation,俄罗斯</country>
+        <country name="rwanda">250,9,Rwanda,卢旺达</country>
+    </group>
+    <group sort="S">
+        <country name="saint helena">290,4,Saint Helena,圣赫勒拿</country>
+        <country name="saint kitts &amp; nevis">1869,7,Saint Kitts &amp; Nevis,圣基茨和尼维斯</country>
+        <country name="saint lucia">1758,7,Saint Lucia,圣卢西亚</country>
+        <country name="saint pierre &amp; miquelon">508,6,Saint Pierre &amp; Miquelon,圣皮埃尔和密克隆</country>
+        <country name="saint vincent &amp; the grenedines">1784,7,Saint Vincent &amp; The Grenedines,圣文森特和格雷尼丁</country>
+        <country name="samoa">685,7,Samoa,萨摩亚</country>
+        <country name="san marino">378,10,San Marino,圣马力诺</country>
+        <country name="sao tome &amp; principe">239,7,Sao Tome &amp; Principe,圣多美和普林西比</country>
+        <country name="saudi arabia">966,9,Saudi Arabia,沙特阿拉伯</country>
+        <country name="senegal">221,9,Senegal,塞内加尔</country>
+        <country name="serbia">381,9,Serbia,塞尔维亚</country>
+        <country name="seychelles">248,7,Seychelles,塞舌尔</country>
+        <country name="sierra leone">232,8,Sierra Leone,塞拉利昂</country>
+        <country name="singapore">65,8,Singapore,新加坡</country>
+        <country name="sint maarten">1721,7,Sint Maarten,圣马丁岛</country>
+        <country name="slovakia">421,9,Slovakia,斯洛伐克</country>
+        <country name="slovenia">386,8,Slovenia,斯洛文尼亚</country>
+        <country name="solomon islands">677,7,Solomon Islands,所罗门群岛</country>
+        <country name="somalia">252,8,Somalia,索马里</country>
+        <country name="south africa">27,9,South Africa,南非</country>
+        <country name="spain">34,9,Spain,西班牙</country>
+        <country name="sri lanka">94,9,Sri Lanka,斯里兰卡</country>
+        <country name="sudan">249,9,Sudan,苏丹</country>
+        <country name="suriname">597,7,Suriname,苏里南</country>
+        <country name="svalbard &amp; jan mayen">47,8,Svalbard &amp; Jan Mayen,斯瓦巴和扬马延</country>
+        <country name="sweden">46,9,Sweden,瑞典</country>
+        <country name="switzerland">41,9,Switzerland,瑞士</country>
+        <country name="syrian arab republic">963,9,Syrian Arab Republic,阿拉伯叙利亚共和国</country>
+    </group>
+    <group sort="T">
+        <country name="taiwan">886,9,Taiwan,台湾</country>
+        <country name="tajikistan">992,9,Tajikistan,塔吉克斯坦</country>
+        <country name="tanzania">255,9,Tanzania,坦桑尼亚</country>
+        <country name="thailand">66,9,Thailand,泰国</country>
+        <country name="timor-leste">670,8,Timor-Leste,东帝汶</country>
+        <country name="togo">228,8,Togo,多哥</country>
+        <country name="tokelau">690,4,Tokelau,托克劳</country>
+        <country name="tonga">676,5,Tonga,汤加</country>
+        <country name="trinidad &amp; tobago">1868,7,Trinidad &amp; Tobago,特立尼达和多巴哥</country>
+        <country name="tunisia">216,8,Tunisia,突尼斯</country>
+        <country name="turkey">90,10,Turkey,土耳其</country>
+        <country name="turkmenistan">993,8,Turkmenistan,土库曼斯坦</country>
+        <country name="turks &amp; caicos islands">1649,7,Turks &amp; Caicos Islands,特克斯和凯科斯群岛</country>
+        <country name="tuvalu">688,5,Tuvalu,图瓦卢</country>
+    </group>
+    <group sort="U">
+        <country name="uganda">256,9,Uganda,乌干达</country>
+        <country name="ukraine">380,9,Ukraine,乌克兰</country>
+        <country name="united arab emirates">971,9,United Arab Emirates,阿拉伯联合酋长国</country>
+        <country name="united kingdom">44,10,United Kingdom,英国</country>
+        <country name="united states">1,10,United States,美国</country>
+        <country name="uruguay">598,8,Uruguay,乌拉圭</country>
+        <country name="uzbekistan">998,9,Uzbekistan,乌兹别克斯坦</country>
+    </group>
+    <group sort="V">
+        <country name="vanuatu">678,7,Vanuatu,瓦努阿图</country>
+        <country name="venezuela">58,10,Venezuela,委内瑞拉</country>
+        <country name="viet nam">84,10,Viet Nam,越南</country>
+        <country name="virgin islands british">1284,7,Virgin Islands British,英属维尔京群岛</country>
+        <country name="virgin islands u.s.">1340,7,Virgin Islands U.S.,美属维尔京群岛</country>
+    </group>
+    <group sort="W">
+        <country name="wallis &amp; futuna">681,6,Wallis &amp; Futuna,瓦利斯和富图纳群岛</country>
+    </group>
+    <group sort="Y">
+        <country name="yemen">967,9,Yemen,也门</country>
+    </group>
+    <group sort="Z">
+        <country name="zambia">260,9,Zambia,赞比亚</country>
+        <country name="zimbabwe">263,9,Zimbabwe,津巴布韦</country>
+    </group>
+</countrylist>
+

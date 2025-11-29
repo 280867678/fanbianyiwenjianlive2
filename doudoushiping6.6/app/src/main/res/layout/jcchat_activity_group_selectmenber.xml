@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:popupTheme="@style/jcchat_ToolbarPopupTheme" app:theme="@style/jcchat_ToolbarThemeDefault"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tv_next"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tv_next">
+            <FrameLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="7dp" android:layout_alignParentRight="true">
+                <p477jc.slidebar.SlideBar android:textSize="16sp" android:textColor="#151515" android:layout_gravity="center_vertical" android:id="@+id/slideBar" android:layout_width="wrap_content" android:layout_height="wrap_content" app:jccore_slideBar_backgroundColor="#00000000" app:jccore_slideBar_chooseTextBackgroundColor="#ffac48" app:jccore_slideBar_chooseTextColor="#ffffff"/>
+            </FrameLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/jccore_layout_empty" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/jccore_default_bg_result"/>
+                <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="没有找到相关内容"/>
+            </LinearLayout>
+            <TextView android:textSize="24sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/tvLetter" android:background="@drawable/jcchat_shape_a_z_index" android:visibility="gone" android:layout_width="40dp" android:layout_height="40dp" android:layout_centerHorizontal="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <TextView android:enabled="false" android:textSize="17sp" android:textColor="@color/jcchat_button_menbersselect_next_text" android:gravity="center" android:id="@+id/tv_next" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="15dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="50dp" android:text="添加群成员（2），完成" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</LinearLayout>

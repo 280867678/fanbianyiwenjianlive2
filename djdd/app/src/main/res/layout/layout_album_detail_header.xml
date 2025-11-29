@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="260dp" android:scaleType="centerCrop"/>
+    <View android:background="#88666666" android:layout_width="match_parent" android:layout_height="260dp"/>
+    <TextView android:textColor="@color/mine_list_item_sub_title" android:id="@+id/tv_album_artist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="70dp" android:layout_centerHorizontal="true"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="20dp" android:layout_below="@+id/tv_album_artist" android:layout_centerHorizontal="true">
+        <TextView android:gravity="center_horizontal" android:id="@+id/tv_collect" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:text="248" android:drawableTop="@drawable/driving_collect" android:layout_weight="1"/>
+        <ImageView android:id="@+id/iv_album_play" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/player_start" android:layout_weight="1"/>
+        <TextView android:gravity="center_horizontal" android:id="@+id/tv_comment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginRight="30dp" android:text="6" android:drawableTop="@drawable/ic_cnt_cmt_2" android:layout_weight="1"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/layout_buy" android:background="@color/play_list_item_bg" android:paddingLeft="15dp" android:paddingTop="10dp" android:paddingRight="15dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/iv_cover">
+        <TextView android:textColor="@color/white_color" android:id="@+id/tv_buy_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hi-Res数字专辑" android:drawableLeft="@drawable/ic_hifi" android:drawablePadding="5dp"/>
+        <TextView android:textColor="#ffdd65" android:gravity="center" android:id="@+id/tv_buy_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignBottom="@+id/tv_buy_title" android:layout_alignParentRight="true"/>
+        <TextView android:textSize="11sp" android:textColor="@color/mine_list_item_sub_title" android:id="@+id/tv_buy_intro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="应版权方要求，本专辑需购买后才可下载" android:layout_below="@+id/tv_buy_title" android:layout_alignLeft="@+id/tv_buy_title"/>
+        <TextView android:textSize="12sp" android:textColor="@color/mine_list_item_sub_title" android:id="@+id/tv_buy_tips" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="如何使用手机收听HiFi音乐?" android:layout_below="@+id/tv_buy_intro" android:layout_alignLeft="@+id/tv_buy_title"/>
+        <View android:layout_alignLeft="@+id/tv_buy_tips" android:layout_alignRight="@+id/tv_buy_tips" android:layout_alignBottom="@+id/tv_buy_tips" style="@style/HorizontalLine"/>
+        <TextView android:gravity="center" android:id="@+id/tv_buy" android:layout_width="70dp" android:layout_height="25dp" android:layout_marginTop="5dp" android:text="立即购买" android:layout_below="@+id/tv_buy_price" android:layout_alignParentRight="true" style="@style/RedButton"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/layout_album_intro" android:background="@color/play_list_item_bg" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_below="@+id/layout_buy">
+        <View android:id="@+id/view_red_line" android:background="@color/red_color" android:layout_width="4dp" android:layout_height="17dp" android:layout_marginTop="4dp"/>
+        <TextView android:textSize="18sp" android:textColor="@color/white_text_color" android:id="@+id/tv_album_detail_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="5dp" android:text="专辑详情" android:layout_toRightOf="@+id/view_red_line"/>
+        <View android:id="@+id/horizontal_line" android:layout_marginTop="5dp" android:layout_below="@+id/tv_album_detail_title" android:layout_alignLeft="@+id/tv_album_detail_title" style="@style/HorizontalLine"/>
+        <TextView android:textColor="@color/mine_list_item_sub_title" android:ellipsize="end" android:id="@+id/tv_album_detail_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="6dp" android:maxLines="20" android:layout_below="@+id/horizontal_line" android:layout_alignLeft="@+id/horizontal_line"/>
+        <ImageView android:id="@+id/iv_unfold" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5dp" android:src="@drawable/ic_arrows_right" android:scaleType="center" android:layout_alignRight="@+id/tv_album_detail_content" android:layout_alignBottom="@+id/tv_album_detail_content"/>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_play" android:paddingTop="10dp" android:paddingBottom="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/layout_album_intro">
+        <ImageView android:id="@+id/iv_random_play" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="20dp" android:src="@drawable/player_start"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="随机播放"/>
+    </LinearLayout>
+    <View android:visibility="gone" android:layout_below="@+id/layout_play" style="@style/HorizontalLine"/>
+</RelativeLayout>

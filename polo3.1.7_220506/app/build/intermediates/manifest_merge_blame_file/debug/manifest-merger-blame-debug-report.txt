@@ -1,0 +1,1322 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="us.ceubf.qeqeff"
+4    android:compileSdkVersion="29"
+5    android:compileSdkVersionCodename="10"
+6    android:versionCode="317"
+7    android:versionName="3.1.7" >
+8
+9    <uses-sdk
+9-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:9:5-11:41
+10        android:minSdkVersion="20"
+10-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:10:9-35
+11        android:targetSdkVersion="29" />
+11-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:11:9-38
+12
+13    <uses-permission android:name="android.permission.INTERNET" />
+13-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:13:5-67
+13-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:13:22-64
+14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+14-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:14:5-79
+14-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:14:22-76
+15    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+15-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:15:5-76
+15-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:15:22-73
+16    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+16-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:16:5-83
+16-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:16:22-80
+17    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+17-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:17:5-86
+17-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:17:22-83
+18    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+18-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:18:5-75
+18-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:18:22-72
+19    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+19-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:19:5-80
+19-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:19:22-77
+20    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+20-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:20:5-81
+20-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:20:22-78
+21    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+21-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:21:5-71
+21-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:21:22-68
+22    <uses-permission android:name="android.permission.CAMERA" />
+22-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:22:5-65
+22-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:22:22-62
+23    <uses-permission android:name="android.permission.NETWORK_PROVIDER" />
+23-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:23:5-75
+23-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:23:22-72
+24    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
+24-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:24:5-84
+24-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:24:22-81
+25    <uses-permission android:name="android.permission.BLUETOOTH" />
+25-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:25:5-68
+25-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:25:22-65
+26    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+26-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:26:5-79
+26-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:26:22-76
+27    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+27-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:27:5-80
+27-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:27:22-77
+28    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+28-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:28:5-81
+28-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:28:22-78
+29    <uses-permission android:name="android.permission.WAKE_LOCK" />
+29-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:29:5-68
+29-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:29:22-65
+30    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+30-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:30:5-78
+30-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:30:22-75
+31
+32    <uses-feature android:name="android.hardware.Camera" />
+32-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:32:5-60
+32-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:32:19-57
+33    <uses-feature android:name="android.hardware.camera.autofocus" />
+33-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:33:5-70
+33-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:33:19-67
+34
+35    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+35-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:35:5-79
+35-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:35:22-76
+36    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+36-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:36:5-81
+36-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:36:22-78
+37    <uses-permission android:name="android.permission.FLASHLIGHT" />
+37-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:37:5-69
+37-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:37:22-66
+38
+39    <uses-feature
+39-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:39:5-41:36
+40        android:name="android.hardware.camera.flash"
+40-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:40:9-53
+41        android:required="false" />
+41-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:41:9-33
+42
+43    <application
+43-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:42:5-667:19
+44        android:name="com.blmvl.blvl.AppContext"
+44-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:43:9-49
+45        android:allowBackup="false"
+45-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:44:9-36
+46        android:appComponentFactory="android.support.v4.app.CoreComponentFactory"
+46-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:45:9-82
+47        android:debuggable="true"
+48        android:icon="@mipmap/ic_launcher"
+48-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:46:9-43
+49        android:label="@string/app_name"
+49-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:47:9-41
+50        android:largeHeap="true"
+50-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:48:9-33
+51        android:networkSecurityConfig="@xml/network_security_config"
+51-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:49:9-69
+52        android:requestLegacyExternalStorage="true"
+52-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:50:9-52
+53        android:supportsRtl="true"
+53-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:51:9-35
+54        android:testOnly="true"
+55        android:theme="@style/AppTheme"
+55-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:52:9-40
+56        android:usesCleartextTraffic="true" >
+56-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:53:9-44
+57        <meta-data
+57-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:54:9-56:35
+58            android:name="android.max_aspect"
+58-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:55:13-46
+59            android:value="2.4" />
+59-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:56:13-32
+60        <meta-data
+60-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:57:9-59:36
+61            android:name="android.notch_support"
+61-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:58:13-49
+62            android:value="true" />
+62-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:59:13-33
+63        <meta-data
+63-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:60:9-62:50
+64            android:name="notch.config"
+64-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:61:13-40
+65            android:value="portrait|landscape" />
+65-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:62:13-47
+66
+67        <provider
+67-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:64:9-72:20
+68            android:name="android.support.p001v4.content.FileProvider"
+68-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:65:13-71
+69            android:authorities="us.ceubf.qeqeff.provider"
+69-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:66:13-59
+70            android:exported="false"
+70-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:67:13-37
+71            android:grantUriPermissions="true" >
+71-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:68:13-47
+72            <meta-data
+72-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:69:13-71:54
+73                android:name="android.support.FILE_PROVIDER_PATHS"
+73-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:70:17-67
+74                android:resource="@xml/file_paths" />
+74-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:71:17-51
+75        </provider>
+76
+77        <activity
+77-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:74:9-82:20
+78            android:name="com.blmvl.blvl.activity.SplashActivity"
+78-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:75:13-66
+79            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+79-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:76:13-83
+80            android:screenOrientation="portrait" >
+80-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:77:13-49
+81            <intent-filter>
+81-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:78:13-81:29
+82                <action android:name="android.intent.action.MAIN" />
+82-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:79:17-69
+82-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:79:25-66
+83
+84                <category android:name="android.intent.category.LAUNCHER" />
+84-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:80:17-77
+84-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:80:27-74
+85            </intent-filter>
+86        </activity>
+87        <activity
+87-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:83:9-86:52
+88            android:name="com.blmvl.blvl.activity.MainActivity"
+88-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:84:13-64
+89            android:launchMode="singleTask"
+89-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:85:13-44
+90            android:screenOrientation="portrait" />
+90-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:86:13-49
+91
+92        <service android:name="com.blmvl.blvl.service.DownloadAdImgService" />
+92-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:88:9-79
+92-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:88:18-76
+93        <service android:name="com.blmvl.blvl.service.UploadService" />
+93-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:89:9-72
+93-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:89:18-69
+94
+95        <activity
+95-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:91:9-94:52
+96            android:name="com.blmvl.blvl.activity.WebViewActivity"
+96-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:92:13-67
+97            android:launchMode="singleTask"
+97-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:93:13-44
+98            android:screenOrientation="portrait" />
+98-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:94:13-49
+99        <activity
+99-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:95:9-98:52
+100            android:name="com.blmvl.blvl.activity.AppCenterActivity"
+100-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:96:13-69
+101            android:launchMode="singleTask"
+101-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:97:13-44
+102            android:screenOrientation="portrait" />
+102-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:98:13-49
+103        <activity
+103-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:99:9-101:52
+104            android:name="com.blmvl.blvl.activity.HomePageActivity"
+104-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:100:13-68
+105            android:screenOrientation="portrait" />
+105-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:101:13-49
+106        <activity
+106-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:102:9-105:52
+107            android:name="com.blmvl.blvl.activity.EditProfileActivity"
+107-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:103:13-71
+108            android:launchMode="singleTask"
+108-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:104:13-44
+109            android:screenOrientation="portrait" />
+109-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:105:13-49
+110        <activity
+110-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:106:9-109:52
+111            android:name="com.blmvl.blvl.activity.MyQRCodeActivity"
+111-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:107:13-68
+112            android:launchMode="singleTask"
+112-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:108:13-44
+113            android:screenOrientation="portrait" />
+113-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:109:13-49
+114        <activity
+114-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:110:9-113:52
+115            android:name="com.blmvl.blvl.activity.SettingActivity"
+115-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:111:13-67
+116            android:launchMode="singleTask"
+116-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:112:13-44
+117            android:screenOrientation="portrait" />
+117-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:113:13-49
+118        <activity
+118-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:114:9-117:52
+119            android:name="com.blmvl.blvl.activity.WriteExchangeCodeActivity"
+119-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:115:13-77
+120            android:launchMode="singleTask"
+120-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:116:13-44
+121            android:screenOrientation="portrait" />
+121-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:117:13-49
+122        <activity
+122-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:118:9-121:52
+123            android:name="com.blmvl.blvl.activity.WriteInviteCodeActivity"
+123-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:119:13-75
+124            android:launchMode="singleTask"
+124-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:120:13-44
+125            android:screenOrientation="portrait" />
+125-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:121:13-49
+126        <activity
+126-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:122:9-125:52
+127            android:name="com.blmvl.blvl.activity.ModifyPwdActivity"
+127-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:123:13-69
+128            android:launchMode="singleTask"
+128-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:124:13-44
+129            android:screenOrientation="portrait" />
+129-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:125:13-49
+130        <activity
+130-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:126:9-129:52
+131            android:name="com.blmvl.blvl.activity.FansActivity"
+131-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:127:13-64
+132            android:launchMode="singleTask"
+132-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:128:13-44
+133            android:screenOrientation="portrait" />
+133-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:129:13-49
+134        <activity
+134-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:130:9-133:52
+135            android:name="com.blmvl.blvl.activity.FollowActivity"
+135-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:131:13-66
+136            android:launchMode="singleTask"
+136-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:132:13-44
+137            android:screenOrientation="portrait" />
+137-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:133:13-49
+138        <activity
+138-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:134:9-137:52
+139            android:name="com.blmvl.blvl.activity.SystemNoticeActivity"
+139-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:135:13-72
+140            android:launchMode="singleTask"
+140-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:136:13-44
+141            android:screenOrientation="portrait" />
+141-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:137:13-49
+142        <activity
+142-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:138:9-141:52
+143            android:name="com.blmvl.blvl.activity.BuyMemberActivity"
+143-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:139:13-69
+144            android:launchMode="singleTask"
+144-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:140:13-44
+145            android:screenOrientation="portrait" />
+145-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:141:13-49
+146        <activity
+146-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:142:9-145:52
+147            android:name="com.blmvl.blvl.activity.RechargeResultActivity"
+147-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:143:13-74
+148            android:launchMode="singleTask"
+148-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:144:13-44
+149            android:screenOrientation="portrait" />
+149-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:145:13-49
+150        <activity
+150-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:146:9-149:52
+151            android:name="com.blmvl.blvl.activity.RechargeRecordActivity"
+151-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:147:13-74
+152            android:launchMode="singleTask"
+152-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:148:13-44
+153            android:screenOrientation="portrait" />
+153-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:149:13-49
+154        <activity
+154-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:150:9-153:52
+155            android:name="com.blmvl.blvl.activity.HelpCenterActivity"
+155-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:151:13-70
+156            android:launchMode="singleTask"
+156-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:152:13-44
+157            android:screenOrientation="portrait" />
+157-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:153:13-49
+158        <activity
+158-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:154:9-158:70
+159            android:name="com.blmvl.blvl.activity.CustomerServiceActivity"
+159-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:155:13-75
+160            android:launchMode="singleTask"
+160-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:156:13-44
+161            android:screenOrientation="portrait"
+161-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:157:13-49
+162            android:windowSoftInputMode="adjustResize|stateHidden" />
+162-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:158:13-67
+163        <activity
+163-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:159:9-162:52
+164            android:name="com.blmvl.blvl.activity.WorkManageActivity"
+164-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:160:13-70
+165            android:launchMode="singleTask"
+165-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:161:13-44
+166            android:screenOrientation="portrait" />
+166-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:162:13-49
+167        <activity
+167-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:163:9-166:52
+168            android:name="com.blmvl.blvl.activity.PromoteEarnActivity"
+168-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:164:13-71
+169            android:launchMode="singleTask"
+169-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:165:13-44
+170            android:screenOrientation="portrait" />
+170-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:166:13-49
+171        <activity
+171-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:167:9-170:52
+172            android:name="com.blmvl.blvl.activity.MyIncomeActivity"
+172-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:168:13-68
+173            android:launchMode="singleTask"
+173-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:169:13-44
+174            android:screenOrientation="portrait" />
+174-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:170:13-49
+175        <activity
+175-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:171:9-174:52
+176            android:name="com.blmvl.blvl.activity.WithdrawActivity"
+176-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:172:13-68
+177            android:launchMode="singleTask"
+177-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:173:13-44
+178            android:screenOrientation="portrait" />
+178-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:174:13-49
+179        <activity
+179-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:175:9-178:52
+180            android:name="com.blmvl.blvl.activity.WithdrawAccountActivity"
+180-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:176:13-75
+181            android:launchMode="singleTask"
+181-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:177:13-44
+182            android:screenOrientation="portrait" />
+182-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:178:13-49
+183        <activity
+183-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:179:9-182:52
+184            android:name="com.blmvl.blvl.activity.WithdrawRecordActivity"
+184-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:180:13-74
+185            android:launchMode="singleTask"
+185-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:181:13-44
+186            android:screenOrientation="portrait" />
+186-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:182:13-49
+187        <activity
+187-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:183:9-186:52
+188            android:name="com.blmvl.blvl.activity.IncomeDetailActivity"
+188-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:184:13-72
+189            android:launchMode="singleTask"
+189-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:185:13-44
+190            android:screenOrientation="portrait" />
+190-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:186:13-49
+191        <activity
+191-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:187:9-190:52
+192            android:name="com.blmvl.blvl.activity.VideoMakerHomePageActivity"
+192-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:188:13-78
+193            android:launchMode="singleTask"
+193-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:189:13-44
+194            android:screenOrientation="portrait" />
+194-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:190:13-49
+195        <activity
+195-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:191:9-194:52
+196            android:name="com.blmvl.blvl.activity.BecomeVideoMakerActivity"
+196-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:192:13-76
+197            android:launchMode="singleTask"
+197-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:193:13-44
+198            android:screenOrientation="portrait" />
+198-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:194:13-49
+199        <activity
+199-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:195:9-198:52
+200            android:name="com.blmvl.blvl.activity.VideoMakerApplySubmitResultActivity"
+200-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:196:13-87
+201            android:launchMode="singleTask"
+201-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:197:13-44
+202            android:screenOrientation="portrait" />
+202-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:198:13-49
+203        <activity
+203-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:199:9-202:52
+204            android:name="com.blmvl.blvl.activity.PlainTextActivity"
+204-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:200:13-69
+205            android:launchMode="singleTask"
+205-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:201:13-44
+206            android:screenOrientation="portrait" />
+206-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:202:13-49
+207        <activity
+207-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:203:9-206:52
+208            android:name="com.blmvl.blvl.activity.PromoteMethodActivity"
+208-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:204:13-73
+209            android:launchMode="singleTask"
+209-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:205:13-44
+210            android:screenOrientation="portrait" />
+210-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:206:13-49
+211        <activity
+211-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:207:9-210:52
+212            android:name="com.blmvl.blvl.activity.InviteRecordActivity"
+212-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:208:13-72
+213            android:launchMode="singleTask"
+213-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:209:13-44
+214            android:screenOrientation="portrait" />
+214-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:210:13-49
+215        <activity
+215-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:211:9-214:52
+216            android:name="com.blmvl.blvl.activity.CoinRechargeActivity"
+216-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:212:13-72
+217            android:launchMode="singleTask"
+217-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:213:13-44
+218            android:screenOrientation="portrait" />
+218-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:214:13-49
+219        <activity
+219-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:215:9-218:52
+220            android:name="com.blmvl.blvl.activity.CoinDetailActivity"
+220-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:216:13-70
+221            android:launchMode="singleTask"
+221-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:217:13-44
+222            android:screenOrientation="portrait" />
+222-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:218:13-49
+223        <activity
+223-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:219:9-222:52
+224            android:name="com.blmvl.blvl.activity.VerifyPhoneNumberActivity"
+224-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:220:13-77
+225            android:launchMode="singleTask"
+225-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:221:13-44
+226            android:screenOrientation="portrait" />
+226-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:222:13-49
+227        <activity
+227-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:223:9-226:52
+228            android:name="com.blmvl.blvl.activity.SelectCountryCodeActivity"
+228-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:224:13-77
+229            android:launchMode="singleTask"
+229-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:225:13-44
+230            android:screenOrientation="portrait" />
+230-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:226:13-49
+231        <activity
+231-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:227:9-230:52
+232            android:name="com.blmvl.blvl.activity.RegisterOrLoginActivity"
+232-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:228:13-75
+233            android:launchMode="singleTask"
+233-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:229:13-44
+234            android:screenOrientation="portrait" />
+234-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:230:13-49
+235        <activity
+235-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:231:9-234:52
+236            android:name="com.blmvl.blvl.activity.SwitchAccountActivity"
+236-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:232:13-73
+237            android:launchMode="singleTask"
+237-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:233:13-44
+238            android:screenOrientation="portrait" />
+238-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:234:13-49
+239        <activity
+239-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:235:9-238:52
+240            android:name="com.blmvl.blvl.activity.RetrievePwdVerifyActivity"
+240-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:236:13-77
+241            android:launchMode="singleTask"
+241-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:237:13-44
+242            android:screenOrientation="portrait" />
+242-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:238:13-49
+243        <activity
+243-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:239:9-242:52
+244            android:name="com.blmvl.blvl.activity.RetrievePwdActivity"
+244-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:240:13-71
+245            android:launchMode="singleTask"
+245-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:241:13-44
+246            android:screenOrientation="portrait" />
+246-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:242:13-49
+247        <activity
+247-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:243:9-246:52
+248            android:name="com.blmvl.blvl.activity.PostVideoActivity"
+248-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:244:13-69
+249            android:launchMode="singleTask"
+249-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:245:13-44
+250            android:screenOrientation="portrait" />
+250-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:246:13-49
+251        <activity
+251-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:247:9-250:52
+252            android:name="com.blmvl.blvl.activity.SelectVideoCoverActivity"
+252-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:248:13-76
+253            android:launchMode="singleTask"
+253-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:249:13-44
+254            android:screenOrientation="portrait" />
+254-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:250:13-49
+255        <activity
+255-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:251:9-254:52
+256            android:name="com.blmvl.blvl.activity.UploadRuleAnswerActivity"
+256-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:252:13-76
+257            android:launchMode="singleTask"
+257-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:253:13-44
+258            android:screenOrientation="portrait" />
+258-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:254:13-49
+259        <activity
+259-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:255:9-258:52
+260            android:name="com.blmvl.blvl.activity.UploadManageActivity"
+260-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:256:13-72
+261            android:launchMode="singleTask"
+261-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:257:13-44
+262            android:screenOrientation="portrait" />
+262-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:258:13-49
+263        <activity
+263-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:259:9-262:52
+264            android:name="com.blmvl.blvl.activity.CreateCourseActivity"
+264-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:260:13-72
+265            android:launchMode="singleTask"
+265-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:261:13-44
+266            android:screenOrientation="portrait" />
+266-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:262:13-49
+267        <activity
+267-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:263:9-266:52
+268            android:name="com.blmvl.blvl.activity.VideoCreatorActivity"
+268-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:264:13-72
+269            android:launchMode="singleTask"
+269-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:265:13-44
+270            android:screenOrientation="portrait" />
+270-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:266:13-49
+271        <activity
+271-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:267:9-270:52
+272            android:name="com.blmvl.blvl.activity.LatestUploadActivity"
+272-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:268:13-72
+273            android:launchMode="singleTask"
+273-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:269:13-44
+274            android:screenOrientation="portrait" />
+274-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:270:13-49
+275        <activity
+275-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:271:9-274:52
+276            android:name="com.blmvl.blvl.activity.DiscoverVideoActivity"
+276-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:272:13-73
+277            android:launchMode="singleTask"
+277-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:273:13-44
+278            android:screenOrientation="portrait" />
+278-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:274:13-49
+279        <activity
+279-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:275:9-278:52
+280            android:name="com.blmvl.blvl.activity.CoinVideoActivity"
+280-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:276:13-69
+281            android:launchMode="singleTask"
+281-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:277:13-44
+282            android:screenOrientation="portrait" />
+282-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:278:13-49
+283        <activity
+283-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:279:9-282:52
+284            android:name="com.blmvl.blvl.activity.VideoHotRankActivity"
+284-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:280:13-72
+285            android:launchMode="singleTask"
+285-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:281:13-44
+286            android:screenOrientation="portrait" />
+286-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:282:13-49
+287        <activity
+287-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:283:9-286:52
+288            android:name="com.blmvl.blvl.activity.VideoDailyMoreActivity"
+288-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:284:13-74
+289            android:launchMode="singleTask"
+289-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:285:13-44
+290            android:screenOrientation="portrait" />
+290-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:286:13-49
+291        <activity
+291-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:287:9-290:52
+292            android:name="com.blmvl.blvl.activity.VideoTagMoreActivity"
+292-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:288:13-72
+293            android:launchMode="singleTask"
+293-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:289:13-44
+294            android:screenOrientation="portrait" />
+294-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:290:13-49
+295        <activity
+295-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:291:9-294:52
+296            android:name="com.blmvl.blvl.activity.VideoCollectMoreActivity"
+296-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:292:13-76
+297            android:launchMode="singleTask"
+297-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:293:13-44
+298            android:screenOrientation="portrait" />
+298-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:294:13-49
+299        <activity
+299-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:295:9-297:52
+300            android:name="com.blmvl.blvl.activity.TagVideoActivity"
+300-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:296:13-68
+301            android:screenOrientation="portrait" />
+301-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:297:13-49
+302        <activity
+302-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:298:9-301:52
+303            android:name="com.blmvl.blvl.activity.VideoCollectActivity"
+303-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:299:13-72
+304            android:launchMode="singleTask"
+304-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:300:13-44
+305            android:screenOrientation="portrait" />
+305-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:301:13-49
+306        <activity
+306-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:302:9-305:52
+307            android:name="com.blmvl.blvl.activity.SearchActivity"
+307-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:303:13-66
+308            android:launchMode="singleTask"
+308-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:304:13-44
+309            android:screenOrientation="portrait" />
+309-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:305:13-49
+310        <activity
+310-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:306:9-309:76
+311            android:name="com.blmvl.blvl.activity.ShortVideoPlayActivity"
+311-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:307:13-74
+312            android:screenOrientation="portrait"
+312-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:308:13-49
+313            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+313-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:309:13-73
+314        <activity
+314-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:310:9-313:76
+315            android:name="com.blmvl.blvl.activity.VideoSimplePlayActivity"
+315-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:311:13-75
+316            android:screenOrientation="portrait"
+316-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:312:13-49
+317            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+317-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:313:13-73
+318        <activity
+318-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:314:9-317:76
+319            android:name="com.blmvl.blvl.activity.LiveCenterActivity"
+319-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:315:13-70
+320            android:screenOrientation="portrait"
+320-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:316:13-49
+321            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+321-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:317:13-73
+322        <activity
+322-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:318:9-322:76
+323            android:name="com.blmvl.blvl.activity.LongVideoPlayActivity"
+323-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:319:13-73
+324            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"
+324-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:320:13-122
+325            android:screenOrientation="portrait"
+325-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:321:13-49
+326            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+326-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:322:13-73
+327        <activity
+327-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:323:9-326:52
+328            android:name="com.blmvl.blvl.activity.CreateVideoCollectActivity"
+328-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:324:13-78
+329            android:launchMode="singleTask"
+329-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:325:13-44
+330            android:screenOrientation="portrait" />
+330-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:326:13-49
+331        <activity
+331-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:327:9-329:52
+332            android:name="com.blmvl.blvl.activity.VideoCollectDetailActivity"
+332-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:328:13-78
+333            android:screenOrientation="portrait" />
+333-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:329:13-49
+334        <activity
+334-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:330:9-333:52
+335            android:name="com.blmvl.blvl.activity.VideoCollectDetailEditActivity"
+335-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:331:13-82
+336            android:launchMode="singleTask"
+336-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:332:13-44
+337            android:screenOrientation="portrait" />
+337-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:333:13-49
+338        <activity
+338-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:334:9-337:52
+339            android:name="com.blmvl.blvl.activity.MyLikeActivity"
+339-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:335:13-66
+340            android:launchMode="singleTask"
+340-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:336:13-44
+341            android:screenOrientation="portrait" />
+341-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:337:13-49
+342        <activity
+342-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:338:9-341:52
+343            android:name="com.blmvl.blvl.activity.MyBoughtActivity"
+343-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:339:13-68
+344            android:launchMode="singleTask"
+344-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:340:13-44
+345            android:screenOrientation="portrait" />
+345-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:341:13-49
+346        <activity
+346-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:342:9-345:52
+347            android:name="com.blmvl.blvl.activity.MyTicketActivity"
+347-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:343:13-68
+348            android:launchMode="singleTask"
+348-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:344:13-44
+349            android:screenOrientation="portrait" />
+349-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:345:13-49
+350        <activity
+350-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:346:9-349:52
+351            android:name="com.blmvl.blvl.activity.VideoSortTagActivity"
+351-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:347:13-72
+352            android:launchMode="singleTask"
+352-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:348:13-44
+353            android:screenOrientation="portrait" />
+353-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:349:13-49
+354        <activity
+354-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:350:9-355:76
+355            android:name="com.blmvl.blvl.activity.VideoDetailInfoActivity"
+355-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:351:13-75
+356            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"
+356-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:352:13-122
+357            android:launchMode="singleTask"
+357-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:353:13-44
+358            android:screenOrientation="portrait"
+358-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:354:13-49
+359            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+359-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:355:13-73
+360        <activity
+360-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:356:9-359:52
+361            android:name="com.blmvl.blvl.activity.GameRechargeActivity"
+361-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:357:13-72
+362            android:launchMode="singleTask"
+362-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:358:13-44
+363            android:screenOrientation="portrait" />
+363-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:359:13-49
+364        <activity
+364-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:360:9-363:52
+365            android:name="com.blmvl.blvl.activity.GameRechargeRecordActivity"
+365-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:361:13-78
+366            android:launchMode="singleTask"
+366-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:362:13-44
+367            android:screenOrientation="portrait" />
+367-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:363:13-49
+368        <activity
+368-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:364:9-367:52
+369            android:name="com.blmvl.blvl.activity.RegisterLoginActivity"
+369-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:365:13-73
+370            android:launchMode="singleTask"
+370-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:366:13-44
+371            android:screenOrientation="portrait" />
+371-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:367:13-49
+372        <activity
+372-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:368:9-371:52
+373            android:name="com.blmvl.blvl.activity.GameWithdrawActivity"
+373-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:369:13-72
+374            android:launchMode="singleTask"
+374-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:370:13-44
+375            android:screenOrientation="portrait" />
+375-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:371:13-49
+376        <activity
+376-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:372:9-375:52
+377            android:name="com.blmvl.blvl.activity.GameWithdrawRecordActivity"
+377-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:373:13-78
+378            android:launchMode="singleTask"
+378-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:374:13-44
+379            android:screenOrientation="portrait" />
+379-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:375:13-49
+380        <activity
+380-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:376:9-378:47
+381            android:name="com.blmvl.blvl.activity.GameWebViewActivity"
+381-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:377:13-71
+382            android:launchMode="singleTask" />
+382-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:378:13-44
+383        <activity
+383-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:379:9-381:47
+384            android:name="com.blmvl.blvl.activity.WithdrawApplySuccessActivity"
+384-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:380:13-80
+385            android:launchMode="singleTask" />
+385-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:381:13-44
+386
+387        <uses-library
+387-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:383:9-385:40
+388            android:name="org.apache.http.legacy"
+388-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:384:13-50
+389            android:required="false" />
+389-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:385:13-37
+390
+391        <provider
+391-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:387:9-395:20
+392            android:name="com.slzhibo.library.utils.PictureFileProvider"
+392-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:388:13-73
+393            android:authorities="us.ceubf.qeqeff.provider"
+393-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:389:13-59
+394            android:exported="false"
+394-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:390:13-37
+395            android:grantUriPermissions="true" >
+395-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:391:13-47
+396            <meta-data
+396-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:69:13-71:54
+397                android:name="android.support.FILE_PROVIDER_PATHS"
+397-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:70:17-67
+398                android:resource="@xml/file_paths" />
+398-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:71:17-51
+399        </provider>
+400        <provider
+400-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:396:9-400:40
+401            android:name="com.slzhibo.library.analytics.data.SensorsDataContentProvider"
+401-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:397:13-89
+402            android:authorities="us.ceubf.qeqeff.SensorsDataContentProvider"
+402-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:398:13-77
+403            android:enabled="true"
+403-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:399:13-35
+404            android:exported="false" />
+404-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:400:13-37
+405
+406        <service android:name="com.slzhibo.library.service.KickDialogService" />
+406-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:402:9-81
+406-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:402:18-78
+407        <service android:name="com.slzhibo.library.service.TokenDialogService" />
+407-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:403:9-82
+407-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:403:18-79
+408
+409        <activity
+409-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:405:9-407:52
+410            android:name="com.slzhibo.library.ui.view.widget.matisse.p022ui.MatisseActivity"
+410-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:406:13-93
+411            android:screenOrientation="portrait" />
+411-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:407:13-49
+412        <activity
+412-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:408:9-410:52
+413            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.p021ui.AlbumPreviewActivity"
+413-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:409:13-107
+414            android:screenOrientation="portrait" />
+414-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:410:13-49
+415        <activity
+415-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:411:9-413:52
+416            android:name="com.slzhibo.library.ui.view.widget.matisse.internal.p021ui.SelectedPreviewActivity"
+416-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:412:13-110
+417            android:screenOrientation="portrait" />
+417-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:413:13-49
+418        <activity
+418-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:414:9-417:52
+419            android:name="com.slzhibo.library.ui.activity.live.SLLiveActivity"
+419-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:415:13-79
+420            android:launchMode="singleTask"
+420-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:416:13-44
+421            android:screenOrientation="portrait" />
+421-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:417:13-49
+422        <activity
+422-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:418:9-420:52
+423            android:name="com.slzhibo.library.ui.activity.home.SearchActivity"
+423-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:419:13-79
+424            android:screenOrientation="portrait" />
+424-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:420:13-49
+425        <activity
+425-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:421:9-424:72
+426            android:name="com.slzhibo.library.utils.ucrop.UCropActivity"
+426-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:422:13-73
+427            android:screenOrientation="portrait"
+427-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:423:13-49
+428            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+428-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:424:13-69
+429        <activity
+429-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:425:9-429:59
+430            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthActivity"
+430-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:426:13-83
+431            android:label="@string/fq_anchor_identy"
+431-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:427:13-53
+432            android:screenOrientation="portrait"
+432-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:428:13-49
+433            android:windowSoftInputMode="adjustNothing" />
+433-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:429:13-56
+434        <activity
+434-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:430:9-433:52
+435            android:name="com.slzhibo.library.ui.activity.home.AnchorAuthResultActivity"
+435-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:431:13-89
+436            android:label="@string/fq_anchor_identy"
+436-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:432:13-53
+437            android:screenOrientation="portrait" />
+437-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:433:13-49
+438        <activity
+438-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:434:9-436:52
+439            android:name="com.slzhibo.library.ui.activity.home.WebViewActivity"
+439-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:435:13-80
+440            android:screenOrientation="portrait" />
+440-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:436:13-49
+441        <activity
+441-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:437:9-440:52
+442            android:name="com.slzhibo.library.ui.activity.mylive.MyLiveActivity"
+442-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:438:13-81
+443            android:label="@string/fq_my_live"
+443-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:439:13-47
+444            android:screenOrientation="portrait" />
+444-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:440:13-49
+445        <activity
+445-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:441:9-444:52
+446            android:name="com.slzhibo.library.ui.activity.mylive.MyIncomeActivity"
+446-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:442:13-83
+447            android:label="@string/fq_my_live_my_income"
+447-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:443:13-57
+448            android:screenOrientation="portrait" />
+448-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:444:13-49
+449        <activity
+449-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:445:9-447:52
+450            android:name="com.slzhibo.library.ui.activity.mylive.IncomeRecordActivity"
+450-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:446:13-87
+451            android:screenOrientation="portrait" />
+451-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:447:13-49
+452        <activity
+452-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:448:9-451:52
+453            android:name="com.slzhibo.library.ui.activity.mylive.DedicateTopActivity"
+453-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:449:13-86
+454            android:label="@string/fq_my_live_dedicate"
+454-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:450:13-56
+455            android:screenOrientation="portrait" />
+455-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:451:13-49
+456        <activity
+456-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:452:9-455:52
+457            android:name="com.slzhibo.library.ui.activity.mylive.HouseSettingActivity"
+457-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:453:13-87
+458            android:label="@string/fq_my_live_house_setting"
+458-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:454:13-61
+459            android:screenOrientation="portrait" />
+459-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:455:13-49
+460        <activity
+460-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:456:9-459:52
+461            android:name="com.slzhibo.library.ui.activity.mylive.BannedSettingActivity"
+461-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:457:13-88
+462            android:label="@string/fq_my_live_banned_setting"
+462-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:458:13-62
+463            android:screenOrientation="portrait" />
+463-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:459:13-49
+464        <activity
+464-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:460:9-463:52
+465            android:name="com.slzhibo.library.ui.activity.mylive.WatchRecordActivity"
+465-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:461:13-86
+466            android:label="@string/fq_my_live_watch_record"
+466-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:462:13-60
+467            android:screenOrientation="portrait" />
+467-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:463:13-49
+468        <activity
+468-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:464:9-467:52
+469            android:name="com.slzhibo.library.ui.activity.home.RankingActivity"
+469-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:465:13-80
+470            android:label="@string/fq_home_top"
+470-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:466:13-48
+471            android:screenOrientation="portrait" />
+471-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:467:13-49
+472        <activity
+472-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:468:9-471:52
+473            android:name="com.slzhibo.library.ui.activity.mylive.LivePreNoticeActivity"
+473-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:469:13-88
+474            android:label="@string/fq_my_live_pre_notice"
+474-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:470:13-58
+475            android:screenOrientation="portrait" />
+475-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:471:13-49
+476        <activity
+476-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:472:9-475:52
+477            android:name="com.slzhibo.library.ui.activity.mylive.UserGradeActivity"
+477-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:473:13-84
+478            android:label="@string/fq_my_live_user_grade"
+478-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:474:13-58
+479            android:screenOrientation="portrait" />
+479-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:475:13-49
+480        <activity
+480-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:476:9-479:52
+481            android:name="com.slzhibo.library.ui.activity.mylive.AnchorGradeActivity"
+481-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:477:13-86
+482            android:label="@string/fq_my_live_anchor_grade"
+482-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:478:13-60
+483            android:screenOrientation="portrait" />
+483-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:479:13-49
+484        <activity
+484-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:480:9-483:52
+485            android:name="com.slzhibo.library.ui.activity.mylive.CarMallActivity"
+485-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:481:13-82
+486            android:label="@string/fq_my_live_car_mall"
+486-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:482:13-56
+487            android:screenOrientation="portrait" />
+487-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:483:13-49
+488        <activity
+488-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:484:9-487:52
+489            android:name="com.slzhibo.library.ui.activity.mylive.MyCarActivity"
+489-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:485:13-80
+490            android:label="@string/fq_my_live_my_garage"
+490-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:486:13-57
+491            android:screenOrientation="portrait" />
+491-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:487:13-49
+492        <activity
+492-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:488:9-491:52
+493            android:name="com.slzhibo.library.ui.activity.mylive.CarMallDetailActivity"
+493-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:489:13-88
+494            android:label="@string/fq_my_live_car_mall_detail"
+494-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:490:13-63
+495            android:screenOrientation="portrait" />
+495-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:491:13-49
+496        <activity
+496-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:492:9-494:52
+497            android:name="com.slzhibo.library.ui.activity.mylive.IncomeDetailActivity"
+497-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:493:13-87
+498            android:screenOrientation="portrait" />
+498-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:494:13-49
+499        <activity
+499-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:495:9-497:52
+500            android:name="com.slzhibo.library.ui.activity.live.ReportLiveActivity"
+500-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:496:13-83
+501            android:screenOrientation="portrait" />
+501-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:497:13-49
+502        <activity
+502-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:498:9-500:52
+503            android:name="com.slzhibo.library.ui.activity.noble.NobilityPrivilegeActivity"
+503-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:499:13-91
+504            android:screenOrientation="portrait" />
+504-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:500:13-49
+505        <activity
+505-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:501:9-503:52
+506            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenActivity"
+506-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:502:13-86
+507            android:screenOrientation="portrait" />
+507-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:503:13-49
+508        <activity
+508-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:504:9-506:52
+509            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenOrderActivity"
+509-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:505:13-91
+510            android:screenOrientation="portrait" />
+510-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:506:13-49
+511        <activity
+511-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:507:9-510:52
+512            android:name="com.slzhibo.library.ui.activity.mylive.MyAccountActivity"
+512-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:508:13-84
+513            android:label="@string/fq_my_account"
+513-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:509:13-50
+514            android:screenOrientation="portrait" />
+514-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:510:13-49
+515        <activity
+515-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:511:9-513:52
+516            android:name="com.slzhibo.library.ui.activity.noble.NobleHiddenInRankListActivity"
+516-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:512:13-95
+517            android:screenOrientation="portrait" />
+517-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:513:13-49
+518        <activity
+518-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:514:9-516:52
+519            android:name="com.slzhibo.library.ui.activity.noble.NobleRecommendActivity"
+519-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:515:13-88
+520            android:screenOrientation="portrait" />
+520-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:516:13-49
+521        <activity
+521-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:517:9-519:52
+522            android:name="com.slzhibo.library.ui.activity.noble.NobilityOpenRecordActivity"
+522-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:518:13-92
+523            android:screenOrientation="portrait" />
+523-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:519:13-49
+524        <activity
+524-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:520:9-522:52
+525            android:name="com.slzhibo.library.ui.activity.noble.NobilityRecommendHistoryActivity"
+525-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:521:13-98
+526            android:screenOrientation="portrait" />
+526-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:522:13-49
+527        <activity
+527-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:523:9-525:52
+528            android:name="com.slzhibo.library.ui.activity.mylive.MyTicketActivity"
+528-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:524:13-83
+529            android:screenOrientation="portrait" />
+529-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:525:13-49
+530        <activity
+530-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:526:9-528:52
+531            android:name="com.slzhibo.library.ui.activity.mylive.AwardHistoryActivity"
+531-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:527:13-87
+532            android:screenOrientation="portrait" />
+532-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:528:13-49
+533        <activity
+533-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:529:9-531:52
+534            android:name="com.slzhibo.library.ui.activity.mylive.AwardDetailActivity"
+534-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:530:13-86
+535            android:screenOrientation="portrait" />
+535-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:531:13-49
+536        <activity
+536-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:532:9-534:52
+537            android:name="com.slzhibo.library.ui.activity.mylive.SubmitAppealActivity"
+537-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:533:13-87
+538            android:screenOrientation="portrait" />
+538-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:534:13-49
+539        <activity
+539-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:535:9-537:52
+540            android:name="com.slzhibo.library.ui.activity.mylive.AppealHistoryActivity"
+540-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:536:13-88
+541            android:screenOrientation="portrait" />
+541-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:537:13-49
+542        <activity
+542-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:538:9-540:52
+543            android:name="com.slzhibo.library.ui.activity.mylive.AppealDetailActivity"
+543-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:539:13-87
+544            android:screenOrientation="portrait" />
+544-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:540:13-49
+545        <activity
+545-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:541:9-543:52
+546            android:name="com.slzhibo.library.ui.activity.home.RankingNewActivity"
+546-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:542:13-83
+547            android:screenOrientation="portrait" />
+547-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:543:13-49
+548        <activity
+548-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:544:9-546:52
+549            android:name="com.slzhibo.library.ui.activity.home.TargetFragmentActivity"
+549-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:545:13-87
+550            android:screenOrientation="portrait" />
+550-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:546:13-49
+551        <activity
+551-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:547:9-550:57
+552            android:name="com.slzhibo.library.ui.activity.home.TransparentDialogActivity"
+552-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:548:13-90
+553            android:screenOrientation="portrait"
+553-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:549:13-49
+554            android:theme="@style/MyTranslucentTheme" />
+554-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:550:13-54
+555        <activity
+555-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:551:9-553:52
+556            android:name="com.slzhibo.library.ui.activity.live.AnchorImpressionActivity"
+556-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:552:13-89
+557            android:screenOrientation="portrait" />
+557-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:553:13-49
+558        <activity
+558-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:554:9-556:52
+559            android:name="com.slzhibo.library.ui.activity.mylive.WearCenterActivity"
+559-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:555:13-85
+560            android:screenOrientation="portrait" />
+560-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:556:13-49
+561        <activity
+561-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:557:9-559:52
+562            android:name="com.slzhibo.library.ui.activity.mylive.UserIncomeDetailActivity"
+562-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:558:13-91
+563            android:screenOrientation="portrait" />
+563-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:559:13-49
+564        <activity
+564-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:560:9-562:52
+565            android:name="com.slzhibo.library.ui.activity.mylive.MyClanActivity"
+565-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:561:13-81
+566            android:screenOrientation="portrait" />
+566-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:562:13-49
+567        <activity
+567-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:563:9-565:52
+568            android:name="com.slzhibo.library.ui.activity.mylive.BusinessIncomeActivity"
+568-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:564:13-89
+569            android:screenOrientation="portrait" />
+569-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:565:13-49
+570        <activity
+570-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:566:9-568:52
+571            android:name="com.slzhibo.library.ui.activity.home.FastAuthLoginActivity"
+571-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:567:13-86
+572            android:screenOrientation="portrait" />
+572-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:568:13-49
+573        <activity
+573-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:569:9-571:52
+574            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyActivity"
+574-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:570:13-86
+575            android:screenOrientation="portrait" />
+575-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:571:13-49
+576        <activity
+576-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:572:9-574:52
+577            android:name="com.slzhibo.library.ui.activity.shelf.HJProductBuyDetailActivity"
+577-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:573:13-92
+578            android:screenOrientation="portrait" />
+578-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:574:13-49
+579        <activity
+579-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:575:9-577:52
+580            android:name="com.slzhibo.library.ui.activity.shelf.HJProductDynamicActivity"
+580-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:576:13-90
+581            android:screenOrientation="portrait" />
+581-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:577:13-49
+582        <activity
+582-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:578:9-580:52
+583            android:name="com.slzhibo.library.ui.activity.shelf.HJApplyOpenActivity"
+583-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:579:13-85
+584            android:screenOrientation="portrait" />
+584-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:580:13-49
+585        <activity
+585-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:581:9-583:52
+586            android:name="com.slzhibo.library.ui.activity.shelf.HJProductConfigActivity"
+586-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:582:13-89
+587            android:screenOrientation="portrait" />
+587-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:583:13-49
+588        <activity
+588-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:584:9-586:52
+589            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentActivity"
+589-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:585:13-88
+590            android:screenOrientation="portrait" />
+590-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:586:13-49
+591        <activity
+591-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:587:9-589:52
+592            android:name="com.slzhibo.library.ui.activity.shelf.ProductContentUploadActivity"
+592-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:588:13-94
+593            android:screenOrientation="portrait" />
+593-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:589:13-49
+594        <activity
+594-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:590:9-592:52
+595            android:name="com.slzhibo.library.ui.activity.shelf.HJProductAddActivity"
+595-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:591:13-86
+596            android:screenOrientation="portrait" />
+596-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:592:13-49
+597        <activity
+597-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:593:9-596:52
+598            android:name="com.slzhibo.library.ui.activity.shelf.VodPreviewPlayerActivity"
+598-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:594:13-90
+599            android:launchMode="singleTask"
+599-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:595:13-44
+600            android:screenOrientation="portrait" />
+600-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:596:13-49
+601        <activity
+601-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:597:9-600:47
+602            android:name="com.slzhibo.library.ui.activity.home.VodPlayerActivity"
+602-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:598:13-82
+603            android:configChanges="screenSize|orientation|keyboardHidden"
+603-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:599:13-74
+604            android:launchMode="singleTask" />
+604-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:600:13-44
+605        <activity
+605-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:601:9-605:66
+606            android:name="pub.devrel.easypermissions.AppSettingsDialogHolderActivity"
+606-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:602:13-86
+607            android:exported="false"
+607-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:603:13-37
+608            android:label=""
+608-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:604:13-29
+609            android:theme="@style/EasyPermissions.Transparent" />
+609-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:605:13-63
+610
+611        <provider
+611-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:607:9-615:20
+612            android:name="com.luck.picture.lib.PictureFileProvider"
+612-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:608:13-68
+613            android:authorities="us.ceubf.qeqeff.provider"
+613-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:609:13-59
+614            android:exported="false"
+614-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:610:13-37
+615            android:grantUriPermissions="true" >
+615-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:611:13-47
+616            <meta-data
+616-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:69:13-71:54
+617                android:name="android.support.FILE_PROVIDER_PATHS"
+617-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:70:17-67
+618                android:resource="@xml/file_paths" />
+618-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:71:17-51
+619        </provider>
+620
+621        <activity
+621-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:617:9-619:55
+622            android:name="com.luck.picture.lib.PictureSelectorActivity"
+622-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:618:13-72
+623            android:windowSoftInputMode="adjustPan" />
+623-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:619:13-52
+624        <activity android:name="com.luck.picture.lib.PicturePreviewActivity" />
+624-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:620:9-80
+624-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:620:19-77
+625        <activity
+625-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:621:9-624:50
+626            android:name="com.luck.picture.lib.PictureVideoPlayActivity"
+626-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:622:13-73
+627            android:configChanges="screenSize|orientation|keyboardHidden"
+627-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:623:13-74
+628            android:screenOrientation="sensor" />
+628-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:624:13-47
+629        <activity android:name="com.luck.picture.lib.PictureExternalPreviewActivity" />
+629-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:625:9-88
+629-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:625:19-85
+630        <activity android:name="com.yalantis.ucrop.UCropActivity" />
+630-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:626:9-69
+630-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:626:19-66
+631        <activity android:name="com.yalantis.ucrop.PictureMultiCuttingActivity" />
+631-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:627:9-83
+631-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:627:19-80
+632        <activity android:name="com.luck.picture.lib.PicturePlayAudioActivity" />
+632-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:628:9-82
+632-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:628:19-79
+633        <!-- <activity -->
+634        <!-- android:name="com.lxj.xpermission.XPermission.PermissionActivity" -->
+635        <!-- android:theme="@android:style/Theme.Translucent.NoTitleBar" /> -->
+636
+637        <provider
+637-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:633:9-636:40
+638            android:name="com.flurry.android.agent.FlurryContentProvider"
+638-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:634:13-74
+639            android:authorities="us.ceubf.qeqeff.FlurryContentProvider"
+639-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:635:13-72
+640            android:exported="false" />
+640-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:636:13-37
+641
+642        <meta-data
+642-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:637:9-639:43
+643            android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+643-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:638:13-84
+644            android:value="GlideModule" />
+644-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:639:13-40
+645
+646        <activity android:name="com.tencent.qcloud.logutils.LogActivity" />
+646-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:641:9-76
+646-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:641:19-73
+647        <!-- <activity -->
+648        <!-- android:name="com.blankj.utilcode.util.PermissionUtils.PermissionActivity" -->
+649        <!-- android:configChanges="screenSize|orientation|keyboardHidden" -->
+650        <!-- android:multiprocess="true" -->
+651        <!-- android:theme="@style/ActivityTranslucent" -->
+652        <!-- android:windowSoftInputMode="stateAlwaysHidden" /> -->
+653
+654
+655        <!-- <provider -->
+656        <!-- android:name="com.blankj.utilcode.util.Utils.FileProvider4UtilCode" -->
+657        <!-- android:authorities="us.ceubf.qeqeff.utilcode.provider" -->
+658        <!-- android:exported="false" -->
+659        <!-- android:grantUriPermissions="true" -->
+660        <!-- android:multiprocess="true"> -->
+661        <!-- <meta-data -->
+662        <!-- android:name="android.support.FILE_PROVIDER_PATHS" -->
+663        <!-- android:resource="@xml/util_code_provider_paths" /> -->
+664        <!-- </provider> -->
+665        <!-- <service android:name="com.blankj.utilcode.util.MessengerUtils.ServerService"> -->
+666        <!-- <intent-filter> -->
+667        <!-- <action android:name="us.ceubf.qeqeff.messenger" /> -->
+668        <!-- </intent-filter> -->
+669        <!-- </service> -->
+670        <meta-data
+670-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:664:9-666:43
+671            android:name="com.bumptech.glide.integration.webp.WebpGlideModule"
+671-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:665:13-79
+672            android:value="GlideModule" />
+672-->C:\Users\Alan\Desktop\新建文件夹\polo3.1.7_220506\app\src\main\AndroidManifest.xml:666:13-40
+673    </application>
+674
+675</manifest>

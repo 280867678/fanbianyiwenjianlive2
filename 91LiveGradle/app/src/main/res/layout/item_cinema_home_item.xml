@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <android.support.v7.widget.CardView android:id="@+id/relate_hot_compilation" android:layout_width="match_parent" android:layout_height="63dp" app:cardCornerRadius="@dimen/dimen_4">
+        <ImageView android:id="@+id/hot_round" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@color/color_D8D8D8"/>
+        <View android:background="#4d000000" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <TextView android:textSize="@dimen/text_size_16" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/hot_text_title" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </android.support.v7.widget.CardView>
+    <RelativeLayout android:id="@+id/relate_peri" android:layout_width="84dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dimen_8">
+        <com.one.tomato.thirdpart.roundimage.RoundedImageView android:id="@+id/peri_round" android:layout_width="match_parent" android:layout_height="113dp" android:src="@color/color_D8D8D8" app:riv_corner_radius="@dimen/dimen_4"/>
+        <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:ellipsize="end" android:id="@+id/peri_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_8" android:lines="1" android:layout_below="@+id/peri_round"/>
+    </RelativeLayout>
+</LinearLayout>

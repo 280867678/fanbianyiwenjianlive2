@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_comment_layout" android:background="@color/layer_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="50dp">
+    <TextView android:gravity="center" android:id="@+id/tv_comment_input_hint" android:background="@drawable/shape_30_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="38dp" android:layout_marginLeft="12dp" android:layout_marginRight="10dp" android:text="@string/video_comment_input_hint" android:layout_weight="1" android:layout_toLeftOf="@+id/rl_bottom" android:layout_centerVertical="true" style="@style/subtitle3"/>
+    <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/img_user_header" android:background="@drawable/icon_pay_head" android:visibility="visible" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="15dp" android:layout_centerVertical="true"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/rl_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:layout_alignParentRight="true">
+        <RelativeLayout android:id="@+id/rl_favorite" android:layout_width="44dp" android:layout_height="match_parent" android:layout_alignParentRight="true">
+            <ImageView android:id="@+id/img_favorite" android:visibility="visible" android:layout_width="24dp" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:src="@drawable/common_icon_collect_normal" android:scaleType="centerInside" android:layout_weight="1" android:layout_centerHorizontal="true"/>
+            <TextView android:textSize="10dp" android:id="@+id/tv_favor_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:layout_below="@+id/img_favorite" android:layout_centerHorizontal="true" style="@style/title1"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_download" android:visibility="gone" android:layout_width="44dp" android:layout_height="match_parent" android:layout_alignParentRight="true">
+            <ImageView android:layout_gravity="center" android:id="@+id/img_download" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginTop="4dp" android:src="@drawable/common_shortvideo_icon_download_normal" android:scaleType="centerInside" android:layout_weight="1" android:layout_centerHorizontal="true"/>
+            <TextView android:textSize="10dp" android:id="@+id/tv_download_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:layout_below="@+id/img_download" android:layout_centerHorizontal="true" style="@style/title1"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

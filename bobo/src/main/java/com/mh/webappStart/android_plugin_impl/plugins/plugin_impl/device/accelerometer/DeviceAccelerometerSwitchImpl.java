@@ -1,0 +1,53 @@
+package com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.device.accelerometer;
+
+import com.gen.mh.webapps.Plugin;
+import com.gen.mh.webapps.listener.IWebFragmentController;
+import com.gen.mh.webapps.utils.Logger;
+import com.gg.ssp.video.a.x;
+import com.mh.webappStart.android_plugin_impl.beans.StartDeviceAccelerometerParamsBean;
+import com.mh.webappStart.android_plugin_impl.callback.JsCallBackKeys;
+import com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.base.BasePairSharePluginImpl;
+import com.mh.webappStart.util.sensor.accelerometer.AccelerometerSensorManager;
+import java.util.HashMap;
+import java.util.Map;
+
+public class DeviceAccelerometerSwitchImpl extends BasePairSharePluginImpl {
+    private final Map map = new HashMap();
+
+    public DeviceAccelerometerSwitchImpl(Boolean bool) {
+        super(bool.booleanValue());
+    }
+
+    @Override // com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.base.BasePluginImpl
+    public void action(IWebFragmentController iWebFragmentController, Object obj, Plugin.PluginCallback pluginCallback) {
+        if (!this.isOn || obj == null) {
+            AccelerometerSensorManager.getInstance().stopListen();
+            responseSuccess(pluginCallback);
+        } else if (AccelerometerSensorManager.getInstance().startListen(new AccelerometerSensorManager.AccelerometerSensorEventValueListener() {
+            /* class com.mh.webappStart.android_plugin_impl.plugins.plugin_impl.device.accelerometer.DeviceAccelerometerSwitchImpl.AnonymousClass1 */
+
+            @Override // com.mh.webappStart.util.sensor.accelerometer.AccelerometerSensorManager.AccelerometerSensorEventValueListener
+            public void onSensorValueChanged(float[] fArr) {
+                if (DeviceAccelerometerCallBackController.getInstance().isOn()) {
+                    DeviceAccelerometerSwitchImpl.this.map.clear();
+                    DeviceAccelerometerSwitchImpl.this.map.put(x.a, Float.valueOf(fArr[0] / -10.0f));
+                    DeviceAccelerometerSwitchImpl.this.map.put("y", Float.valueOf(fArr[1] / -10.0f));
+                    DeviceAccelerometerSwitchImpl.this.map.put("z", Float.valueOf(fArr[2] / -10.0f));
+                    DeviceAccelerometerSwitchImpl.this.map.put("success", true);
+                    DeviceAccelerometerSwitchImpl.this.map.put("complete", true);
+                    String str = DeviceAccelerometerSwitchImpl.this.TAG;
+                    Logger.i(str, "onSensorValueChanged: x " + fArr[0]);
+                    String str2 = DeviceAccelerometerSwitchImpl.this.TAG;
+                    Logger.i(str2, "onSensorValueChanged: y " + fArr[1]);
+                    String str3 = DeviceAccelerometerSwitchImpl.this.TAG;
+                    Logger.i(str3, "onSensorValueChanged: z " + fArr[2]);
+                    DeviceAccelerometerSwitchImpl.this.executor.executeEvent(JsCallBackKeys.ON_ACCE_LEROMETER, DeviceAccelerometerSwitchImpl.this.map, null);
+                }
+            }
+        }, ((StartDeviceAccelerometerParamsBean) obj).getInterval())) {
+            responseSuccess(pluginCallback);
+        } else {
+            responseFailure(pluginCallback);
+        }
+    }
+}

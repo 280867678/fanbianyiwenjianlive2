@@ -1,0 +1,24 @@
+package com.mh.webappStart.android_plugin_impl.beans;
+
+import java.util.List;
+
+public class ScanCodeParamsBean {
+    private boolean onlyFromCamera = false;
+    private List<String> scanType;
+
+    public boolean isOnlyFromCamera() {
+        return this.onlyFromCamera;
+    }
+
+    public void setOnlyFromCamera(boolean z) {
+        this.onlyFromCamera = z;
+    }
+
+    public List<String> getScanType() {
+        return this.scanType;
+    }
+
+    public void setScanType(List<String> list) {
+        this.scanType = list;
+    }
+}

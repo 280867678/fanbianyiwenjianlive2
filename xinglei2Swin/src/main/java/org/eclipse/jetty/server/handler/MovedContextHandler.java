@@ -1,0 +1,98 @@
+package org.eclipse.jetty.server.handler;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import org.eclipse.jetty.server.HandlerContainer;
+import org.eclipse.jetty.server.Request;
+import org.eclipse.jetty.util.URIUtil;
+
+public class MovedContextHandler extends ContextHandler {
+    boolean _discardPathInfo;
+    boolean _discardQuery;
+    String _expires;
+    String _newContextURL;
+    boolean _permanent;
+    final Redirector _redirector = new Redirector();
+
+    private class Redirector extends AbstractHandler {
+        private Redirector() {
+        }
+
+        public void handle(String str, Request request, HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws IOException, ServletException {
+            str = MovedContextHandler.this;
+            String str2 = str._newContextURL;
+            if (str2 != null) {
+                if (str._discardPathInfo == null && httpServletRequest.getPathInfo() != null) {
+                    str2 = URIUtil.addPaths(str2, httpServletRequest.getPathInfo());
+                }
+                str = URIUtil.hasScheme(str2) != null ? new StringBuilder() : request.getRootURL();
+                str.append(str2);
+                if (!(MovedContextHandler.this._discardQuery || httpServletRequest.getQueryString() == null)) {
+                    str.append('?');
+                    str.append(httpServletRequest.getQueryString().replaceAll("\r\n?&=", "!"));
+                }
+                httpServletResponse.setHeader("Location", str.toString());
+                str = MovedContextHandler.this._expires;
+                if (str != null) {
+                    httpServletResponse.setHeader("Expires", str);
+                }
+                httpServletResponse.setStatus(MovedContextHandler.this._permanent != null ? 301 : 302);
+                httpServletResponse.setContentLength(null);
+                request.setHandled(true);
+            }
+        }
+    }
+
+    public MovedContextHandler() {
+        setHandler(this._redirector);
+        setAllowNullPathInfo(true);
+    }
+
+    public MovedContextHandler(HandlerContainer handlerContainer, String str, String str2) {
+        super(handlerContainer, str);
+        this._newContextURL = str2;
+        setHandler(this._redirector);
+    }
+
+    public boolean isDiscardPathInfo() {
+        return this._discardPathInfo;
+    }
+
+    public void setDiscardPathInfo(boolean z) {
+        this._discardPathInfo = z;
+    }
+
+    public String getNewContextURL() {
+        return this._newContextURL;
+    }
+
+    public void setNewContextURL(String str) {
+        this._newContextURL = str;
+    }
+
+    public boolean isPermanent() {
+        return this._permanent;
+    }
+
+    public void setPermanent(boolean z) {
+        this._permanent = z;
+    }
+
+    public boolean isDiscardQuery() {
+        return this._discardQuery;
+    }
+
+    public void setDiscardQuery(boolean z) {
+        this._discardQuery = z;
+    }
+
+    public String getExpires() {
+        return this._expires;
+    }
+
+    public void setExpires(String str) {
+        this._expires = str;
+    }
+}

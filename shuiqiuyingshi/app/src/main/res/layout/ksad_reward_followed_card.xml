@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kwad.sdk.widget.KSFrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/ksad_reward_followed_root" android:background="@android:color/white" android:layout_width="@dimen/ksad_reward_followed_card_width" android:layout_height="@dimen/ksad_reward_followed_card_height" app:ksad_radius="10dp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.kwad.components.core.widget.KSCornerImageView android:id="@+id/ksad_reward_followed_icon" android:layout_width="40dp" android:layout_height="40dp" app:ksad_radius="200dp"/>
+        <com.kwad.components.core.widget.KsStyledTextButton android:textSize="12sp" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/ksad_reward_followed_btn_follow" android:background="@drawable/ksad_ksad_reward_follow_btn_follow_bg" android:layout_width="95dp" android:layout_height="30dp" android:layout_marginLeft="8dp"/>
+    </LinearLayout>
+    <com.kwad.components.core.widget.KSCornerImageView android:layout_gravity="top|right" android:id="@+id/ksad_reward_followed_kwai_logo" android:layout_width="20dp" android:layout_height="20dp" app:ksad_radius="10dp"/>
+</com.kwad.sdk.widget.KSFrameLayout>

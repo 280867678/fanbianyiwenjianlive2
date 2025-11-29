@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:id="@+id/aurora_ll_menuitem_photo_container" android:tag="gallery" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1">
+    <FrameLayout android:id="@+id/aurora_framelayout_menuitem_photo" android:background="@drawable/jccore_button_circle_chataction_bg" android:layout_width="48dp" android:layout_height="48dp">
+        <ImageButton android:layout_gravity="center" android:id="@+id/aurora_menuitem_ib_photo" android:background="@android:color/transparent" android:clickable="false" android:src="@drawable/jccore_inputtoolbar_photo" style="@style/jccore_ChatInputIcon"/>
+    </FrameLayout>
+</LinearLayout>

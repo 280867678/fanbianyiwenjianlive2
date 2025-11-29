@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/activity_title"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_95">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/user_icon" android:layout_width="@dimen/dp_54" android:layout_height="@dimen/dp_54" android:src="@drawable/icon_pay_head" android:layout_marginStart="@dimen/dp_12"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextView android:id="@+id/user_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="小泽玛丽亚" android:layout_marginStart="@dimen/dp_12" style="@style/title1"/>
+                <TextView android:id="@+id/tv_level" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LV2.进阶" android:layout_marginStart="@dimen/dp_12" style="@style/desc3"/>
+                <TextView android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vip_signal" android:layout_marginStart="@dimen/dp_12" style="@style/desc3"/>
+            </LinearLayout>
+        </LinearLayout>
+        <RelativeLayout android:background="@drawable/shape_4_form_bg" android:layout_width="@dimen/dp_336" android:layout_height="@dimen/dp_88" android:layout_marginStart="@dimen/dp_12">
+            <TextView android:gravity="center" android:id="@+id/rule" android:background="@drawable/shape_0_4_0_4_theme" android:layout_width="@dimen/dp_75" android:layout_height="@dimen/dp_24" android:layout_marginTop="16dp" android:text="@string/rules_introduction" style="@style/subtitle2"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_55" android:text="@string/rules_detail" android:layout_marginStart="@dimen/dp_16" style="@style/desc2"/>
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16">
+            <FrameLayout android:layout_width="180dp" android:layout_height="wrap_content">
+                <com.one.cucumber.widget.CodeInputView android:id="@+id/confim_code_edit_show" android:layout_width="180dp" android:layout_height="wrap_content"/>
+                <EditText android:id="@+id/confim_code_edit" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLength="3" android:alpha="0"/>
+            </FrameLayout>
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+            <TextView android:textColor="@color/dd_title" android:gravity="center" android:id="@+id/confim_code_show" android:background="@drawable/shape_4_form_bg" android:layout_width="@dimen/dp_110" android:layout_height="@dimen/dp_40" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dimen_10" style="@style/title3"/>
+        </LinearLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.one.cucumber.widget.CodeInputView android:id="@+id/activie_code_edit_show" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <EditText android:id="@+id/activie_code_edit" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLength="12" android:alpha="0"/>
+            </FrameLayout>
+        </RelativeLayout>
+        <TextView android:enabled="false" android:id="@+id/tv_change" android:layout_width="match_parent" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="@dimen/dimen_50" android:layout_marginRight="@dimen/dp_10" android:text="@string/immediate_exchange" android:layout_weight="0" style="@style/BtnTheme"/>
+    </LinearLayout>
+    <include android:id="@+id/exchange_success" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/dialog_sigle_button"/>
+    <include android:id="@+id/exchange_fail" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/dialog_two_button"/>
+</RelativeLayout>

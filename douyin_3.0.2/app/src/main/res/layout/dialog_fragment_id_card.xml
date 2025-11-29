@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/rootContainer" android:background="@drawable/shape_white_r10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="28dp" android:layout_marginEnd="28dp">
+        <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/color_text_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="抖阴身份卡"/>
+        <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/color_text_black" android:gravity="center" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp" android:text="可用於切換賬號，切勿泄露" android:layout_weight="1" android:layout_marginStart="30dp" android:layout_marginEnd="30dp"/>
+        <com.niming.weipa.widget.CircleImageView android:id="@+id/ivAvatar" android:layout_width="87dp" android:layout_height="87dp" android:layout_marginTop="30dp"/>
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="#ff222222" android:gravity="center" android:id="@+id/tvUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"/>
+        <ImageView android:id="@+id/ivQRCode" android:layout_width="137dp" android:layout_height="137dp" android:layout_marginTop="16dp"/>
+        <TextView android:textSize="13sp" android:textColor="#ff222222" android:id="@+id/tvWebsiteAddress" android:background="@drawable/shape_color_white_a10r14" android:paddingTop="7dp" android:paddingBottom="7dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="23dp" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+        <TextView android:textSize="16sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_save_id_card" android:background="@drawable/shape_blue2_r24" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="19dp" android:layout_marginBottom="17dp" android:text="保存至相冊" android:layout_marginStart="14dp" android:layout_marginEnd="14dp"/>
+    </LinearLayout>
+</FrameLayout>

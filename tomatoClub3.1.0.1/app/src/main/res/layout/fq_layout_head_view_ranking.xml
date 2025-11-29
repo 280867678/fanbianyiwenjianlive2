@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/fq_colorWhite" android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="12dp" android:src="@drawable/fq_ic_top_brand_no_1" android:layout_centerVertical="true"/>
+    <RelativeLayout android:id="@+id/rl_avatar_grade_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+        <RelativeLayout android:id="@+id/fl_avatar_bg" android:layout_width="wrap_content" android:layout_height="110dp" android:layout_centerHorizontal="true">
+            <ImageView android:id="@+id/iv_avatar" android:layout_width="76dp" android:layout_height="76dp" android:layout_marginTop="32dp" android:src="@drawable/fq_ic_placeholder_avatar" android:layout_centerHorizontal="true"/>
+            <ImageView android:layout_width="170dp" android:layout_height="110dp" android:src="@drawable/fq_ic_live_top_crown_wing"/>
+            <ImageView android:id="@+id/iv_live" android:visibility="invisible" android:layout_width="16dp" android:layout_height="16dp" android:layout_margin="4dp" android:src="@drawable/fq_ic_living_icon_circle" android:layout_alignRight="@+id/iv_avatar" android:layout_alignParentBottom="true"/>
+        </RelativeLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/fq_colorBlack" android:gravity="center_vertical" android:id="@+id/tv_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_below="@+id/fl_avatar_bg" android:layout_centerHorizontal="true"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_grade_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_below="@+id/tv_nick_name" android:layout_centerHorizontal="true">
+            <ImageView android:id="@+id/iv_gender_sex" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="3dp"/>
+            <FrameLayout android:id="@+id/fl_grade_view_bg" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <com.tomatolive.library.ui.view.custom.UserGradeView android:id="@+id/grade_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <com.tomatolive.library.ui.view.custom.AnchorGradeView android:id="@+id/anchor_grade_view" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </FrameLayout>
+        </LinearLayout>
+        <TextView android:textSize="11sp" android:textColor="@color/fq_text_gray" android:id="@+id/tv_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_below="@+id/ll_grade_bg" android:layout_centerHorizontal="true"/>
+    </RelativeLayout>
+    <ImageView android:id="@+id/iv_attention" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/fq_icon_list_follow_selector" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <View android:background="@color/fq_view_divider_color" android:layout_width="match_parent" android:layout_height="@dimen/fq_divider_height" android:layout_marginTop="20dp" android:layout_toRightOf="@+id/iv_brand" android:layout_below="@+id/rl_avatar_grade_bg"/>
+</RelativeLayout>

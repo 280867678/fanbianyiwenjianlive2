@@ -1,0 +1,90 @@
+package cn.bertsir.zbar.view;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.widget.SeekBar;
+import com.gen.mh.webapp_extensions.R;
+
+@SuppressLint({"AppCompatCustomView"})
+public class VerticalSeekBar extends SeekBar {
+    public static final int ROTATION_ANGLE_CW_270 = 270;
+    public static final int ROTATION_ANGLE_CW_90 = 90;
+    private static final String TAG = VerticalSeekBar.class.getSimpleName();
+    private int mRotationAngle = 90;
+
+    private static boolean isValidRotationAngle(int i) {
+        if (i != 90) {
+            if (i != 270) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public VerticalSeekBar(Context context) {
+        super(context);
+        initialize(context, null, 0, 0);
+    }
+
+    public VerticalSeekBar(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        initialize(context, attributeSet, 0, 0);
+    }
+
+    public VerticalSeekBar(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        initialize(context, attributeSet, i, 0);
+    }
+
+    private void initialize(Context context, AttributeSet attributeSet, int i, int i2) {
+        if (attributeSet != null) {
+            context = context.obtainStyledAttributes(attributeSet, R.styleable.SDK_VerticalSeekBar, i, i2);
+            attributeSet = context.getInteger(R.styleable.SDK_VerticalSeekBar_seekBarRotation, 0);
+            if (isValidRotationAngle(attributeSet) != 0) {
+                this.mRotationAngle = attributeSet;
+            }
+            context.recycle();
+        }
+    }
+
+    protected void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i2, i, i4, i3);
+    }
+
+    protected synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i2, i);
+        setMeasuredDimension(getMeasuredHeight(), getMeasuredWidth());
+    }
+
+    protected void onDraw(Canvas canvas) {
+        int i = this.mRotationAngle;
+        if (i == 270) {
+            canvas.rotate(270.0f);
+            canvas.translate((float) (-getHeight()), 0.0f);
+        } else if (i == 90) {
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (float) (-getWidth()));
+        }
+        super.onDraw(canvas);
+    }
+
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        if (action == 0 || action == 1 || action == 2) {
+            action = this.mRotationAngle;
+            if (action == 270) {
+                setProgress(getMax() - ((int) ((((float) getMax()) * motionEvent.getY()) / ((float) getHeight()))));
+            } else if (action == 90) {
+                setProgress((int) ((((float) getMax()) * motionEvent.getY()) / ((float) getHeight())));
+            }
+            onSizeChanged(getWidth(), getHeight(), 0, 0);
+        }
+        return true;
+    }
+}

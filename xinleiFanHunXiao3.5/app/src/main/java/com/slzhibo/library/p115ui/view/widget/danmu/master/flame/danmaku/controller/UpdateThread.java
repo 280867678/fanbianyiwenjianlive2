@@ -1,0 +1,25 @@
+package com.slzhibo.library.p115ui.view.widget.danmu.master.flame.danmaku.controller;
+
+/* renamed from: com.slzhibo.library.ui.view.widget.danmu.master.flame.danmaku.controller.UpdateThread */
+/* loaded from: classes6.dex */
+public class UpdateThread extends Thread {
+    volatile boolean mIsQuited;
+
+    public UpdateThread(String str) {
+        super(str);
+    }
+
+    public void quit() {
+        this.mIsQuited = true;
+    }
+
+    public boolean isQuited() {
+        return this.mIsQuited;
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        if (this.mIsQuited) {
+        }
+    }
+}

@@ -1,0 +1,104 @@
+package com.kwad.sdk.pngencrypt.chunk;
+
+import com.kwad.sdk.pngencrypt.PngjException;
+import java.io.ByteArrayInputStream;
+import java.util.zip.CRC32;
+
+/* loaded from: classes6.dex */
+public final class d {
+
+    /* renamed from: a */
+    public final int f3671a;
+
+    /* renamed from: b */
+    public final byte[] f3672b;
+    public final String c;
+    private CRC32 g;
+    public byte[] d = null;
+    private long f = 0;
+    public byte[] e = new byte[4];
+
+    public d(int i, String str, boolean z) {
+        this.f3671a = i;
+        this.c = str;
+        this.f3672b = b.a(str);
+        for (int i2 = 0; i2 < 4; i2++) {
+            byte[] bArr = this.f3672b;
+            if (bArr[i2] < 65 || bArr[i2] > 122 || (bArr[i2] > 90 && bArr[i2] < 97)) {
+                com.kwad.sdk.core.d.b.a(new PngjException("Bad id chunk: must be ascii letters " + str));
+            }
+        }
+        if (z) {
+            c();
+        }
+    }
+
+    private void c() {
+        byte[] bArr = this.d;
+        if (bArr == null || bArr.length < this.f3671a) {
+            this.d = new byte[this.f3671a];
+        }
+    }
+
+    public final ByteArrayInputStream a() {
+        return new ByteArrayInputStream(this.d);
+    }
+
+    public final void a(long j) {
+        this.f = j;
+    }
+
+    public final void a(boolean z) {
+        int value = (int) this.g.getValue();
+        int c = com.kwad.sdk.pngencrypt.n.c(this.e, 0);
+        if (value != c) {
+            String format = String.format("Bad CRC in chunk: %s (offset:%d). Expected:%x Got:%x", this.c, Long.valueOf(this.f), Integer.valueOf(c), Integer.valueOf(value));
+            if (z) {
+                com.kwad.sdk.core.d.b.a(new PngjException(format));
+            } else {
+                com.kwad.sdk.core.d.b.a("PNG_ENCRYPT", format);
+            }
+        }
+    }
+
+    public final void a(byte[] bArr, int i, int i2) {
+        if (this.g == null) {
+            this.g = new CRC32();
+        }
+        this.g.update(bArr, i, i2);
+    }
+
+    public final long b() {
+        return this.f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        d dVar = (d) obj;
+        String str = this.c;
+        if (str == null) {
+            if (dVar.c != null) {
+                return false;
+            }
+        } else if (!str.equals(dVar.c)) {
+            return false;
+        }
+        return this.f == dVar.f;
+    }
+
+    public final int hashCode() {
+        String str = this.c;
+        int hashCode = str == null ? 0 : str.hashCode();
+        long j = this.f;
+        return ((hashCode + 31) * 31) + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "chunkid=" + b.a(this.f3672b) + " len=" + this.f3671a;
+    }
+}

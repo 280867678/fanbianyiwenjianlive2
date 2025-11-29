@@ -1,0 +1,56 @@
+package org.apache.http.client.fluent;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import org.apache.http.entity.AbstractHttpEntity;
+import org.apache.http.util.Args;
+
+/* loaded from: classes3.dex */
+public class InternalFileEntity extends AbstractHttpEntity implements Cloneable {
+
+    /* renamed from: d */
+    public final File f42691d;
+
+    @Override // org.apache.http.HttpEntity
+    public InputStream getContent() throws IOException {
+        return new FileInputStream(this.f42691d);
+    }
+
+    @Override // org.apache.http.HttpEntity
+    public long getContentLength() {
+        return this.f42691d.length();
+    }
+
+    @Override // org.apache.http.HttpEntity
+    public boolean isRepeatable() {
+        return true;
+    }
+
+    @Override // org.apache.http.HttpEntity
+    public boolean isStreaming() {
+        return false;
+    }
+
+    @Override // org.apache.http.HttpEntity
+    public void writeTo(OutputStream outputStream) throws IOException {
+        Args.m475a(outputStream, "Output stream");
+        FileInputStream fileInputStream = new FileInputStream(this.f42691d);
+        try {
+            byte[] bArr = new byte[4096];
+            while (true) {
+                int read = fileInputStream.read(bArr);
+                if (read != -1) {
+                    outputStream.write(bArr, 0, read);
+                } else {
+                    outputStream.flush();
+                    return;
+                }
+            }
+        } finally {
+            fileInputStream.close();
+        }
+    }
+}

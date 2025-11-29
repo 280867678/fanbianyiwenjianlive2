@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:id="@+id/image_country_back" android:background="@drawable/icon_back_cor_white" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="12dp" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/country_code_title" android:layout_centerInParent="true" style="@style/tab_title"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview_countrycode_list" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.one.cucumber.widget.SideBar android:textSize="@dimen/textSize_12" android:textColor="@color/title" android:id="@+id/side_bar" android:paddingRight="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="64dp" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+</LinearLayout>

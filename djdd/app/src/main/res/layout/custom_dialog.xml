@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/custom_dialog_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:minWidth="280dp">
+    <RelativeLayout android:id="@+id/top_title_layout" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@+id/title" android:background="@android:color/transparent" android:paddingLeft="8dp" android:paddingTop="8dp" android:paddingRight="8dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_centerHorizontal="true" style="@style/MineListItemTitle"/>
+        <Button android:id="@+id/close" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginTop="5dp" android:layout_marginRight="5dp" android:layout_alignParentRight="true" style="@style/DefaultButton"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/top_divider" android:background="@color/dialog_divider_color" android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:layout_below="@+id/title"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/content" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="7dp" android:layout_marginRight="8dp" android:layout_marginBottom="7dp">
+        <TextView android:id="@+id/message" android:padding="5dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/confirm_cancel_layout" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="15dp">
+        <View android:id="@+id/divider" android:background="@color/dialog_divider_color" android:layout_width="match_parent" android:layout_height="1px" android:layout_alignParentTop="true"/>
+        <LinearLayout android:padding="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/divider">
+            <Button android:id="@+id/positiveButton" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/alert_dialog_ok" android:layout_weight="2" style="@style/DefaultButton"/>
+            <View android:layout_width="20dp" android:layout_height="match_parent"/>
+            <Button android:id="@+id/negativeButton" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/alert_dialog_cancel" android:layout_weight="2" style="@style/DefaultButton"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

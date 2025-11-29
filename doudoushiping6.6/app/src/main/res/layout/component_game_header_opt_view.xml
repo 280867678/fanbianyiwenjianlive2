@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/dp_10" android:paddingBottom="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_4" android:paddingEnd="@dimen/dp_4">
+    <FrameLayout android:id="@+id/btn_recharge" android:layout_width="0dp" android:layout_height="@dimen/dp_44" android:layout_weight="1">
+        <TextView android:enabled="true" android:textColor="@color/dd_title" android:gravity="center" android:background="@drawable/shape_game_recharge" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" android:text="@string/recharge" style="@style/title2"/>
+        <ImageView android:id="@+id/iv_give_vip" android:visibility="gone" android:layout_width="@dimen/dp_43" android:layout_height="@dimen/dp_43" android:src="@drawable/give_vip"/>
+    </FrameLayout>
+    <View android:layout_width="@dimen/dp_10" android:layout_height="@dimen/dp_1"/>
+    <TextView android:enabled="true" android:textColor="@color/dd_title" android:gravity="center" android:id="@+id/btn_withdraw" android:background="@drawable/shape_game_withdraw" android:layout_width="0dp" android:layout_height="@dimen/dp_44" android:text="@string/withdraw" android:layout_weight="1" style="@style/title2"/>
+    <View android:layout_width="@dimen/dp_10" android:layout_height="@dimen/dp_1"/>
+    <TextView android:enabled="true" android:textColor="@color/dd_title" android:gravity="center" android:id="@+id/btn_exchange" android:background="@drawable/shape_game_exchange" android:layout_width="0dp" android:layout_height="@dimen/dp_44" android:text="兑换" android:layout_weight="1" style="@style/title2"/>
+</LinearLayout>

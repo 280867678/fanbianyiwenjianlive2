@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_top" android:layout_width="match_parent" android:layout_height="200dp"/>
+    <LinearLayout android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <TextView android:gravity="center" android:id="@+id/tv_agency_inquiry_order" android:layout_width="match_parent" android:layout_height="50dp" android:text="官方客服订单" android:layout_centerInParent="true" style="@style/title2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_other_inquiry_order" android:visibility="visible" android:layout_width="match_parent" android:layout_height="50dp" android:text="其他订单" android:layout_centerInParent="true" style="@style/title2"/>
+        <View android:background="@color/background" android:layout_width="match_parent" android:layout_height="10dp"/>
+        <TextView android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/cancel" android:layout_centerInParent="true" style="@style/title2"/>
+    </LinearLayout>
+</RelativeLayout>

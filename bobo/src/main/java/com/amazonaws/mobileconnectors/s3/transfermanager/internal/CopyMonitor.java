@@ -1,0 +1,170 @@
+package com.amazonaws.mobileconnectors.s3.transfermanager.internal;
+
+import com.amazonaws.AmazonClientException;
+import com.amazonaws.event.ProgressEvent;
+import com.amazonaws.event.ProgressListenerCallbackExecutor;
+import com.amazonaws.event.ProgressListenerChain;
+import com.amazonaws.mobileconnectors.s3.transfermanager.Transfer;
+import com.amazonaws.mobileconnectors.s3.transfermanager.TransferManager;
+import com.amazonaws.mobileconnectors.s3.transfermanager.model.CopyResult;
+import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.model.CompleteMultipartUploadRequest;
+import com.amazonaws.services.s3.model.CompleteMultipartUploadResult;
+import com.amazonaws.services.s3.model.CopyObjectRequest;
+import com.amazonaws.services.s3.model.PartETag;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+public class CopyMonitor implements Callable<CopyResult>, TransferMonitor {
+    private final CopyObjectRequest copyObjectRequest;
+    private final List<Future<PartETag>> futures = new ArrayList();
+    private boolean isCopyDone = false;
+    private final CopyCallable multipartCopyCallable;
+    private Future<CopyResult> nextFuture;
+    private int pollInterval = 5000;
+    private final ProgressListenerCallbackExecutor progressListenerChainCallbackExecutor;
+    private final AmazonS3 s3;
+    private final ExecutorService threadPool;
+    private ScheduledExecutorService timedThreadPool;
+    private final CopyImpl transfer;
+    private String uploadId;
+
+    @Override // com.amazonaws.mobileconnectors.s3.transfermanager.internal.TransferMonitor
+    public synchronized Future<CopyResult> getFuture() {
+        return this.nextFuture;
+    }
+
+    /* access modifiers changed from: private */
+    /* access modifiers changed from: public */
+    private synchronized void setNextFuture(Future<CopyResult> future) {
+        this.nextFuture = future;
+    }
+
+    @Override // com.amazonaws.mobileconnectors.s3.transfermanager.internal.TransferMonitor
+    public synchronized boolean isDone() {
+        return this.isCopyDone;
+    }
+
+    private synchronized void markAllDone() {
+        this.isCopyDone = true;
+    }
+
+    public CopyMonitor(TransferManager transferManager, CopyImpl copyImpl, ExecutorService executorService, CopyCallable copyCallable, CopyObjectRequest copyObjectRequest2, ProgressListenerChain progressListenerChain) {
+        this.s3 = transferManager.getAmazonS3Client();
+        this.multipartCopyCallable = copyCallable;
+        this.threadPool = executorService;
+        this.copyObjectRequest = copyObjectRequest2;
+        this.transfer = copyImpl;
+        this.progressListenerChainCallbackExecutor = ProgressListenerCallbackExecutor.wrapListener(progressListenerChain);
+        setNextFuture(executorService.submit(this));
+    }
+
+    @Override // java.util.concurrent.Callable
+    public CopyResult call() throws Exception {
+        try {
+            if (this.uploadId == null) {
+                return copy();
+            }
+            return poll();
+        } catch (CancellationException unused) {
+            this.transfer.setState(Transfer.TransferState.Canceled);
+            fireProgressEvent(16);
+            throw new AmazonClientException("Upload canceled");
+        } catch (Exception e) {
+            this.transfer.setState(Transfer.TransferState.Failed);
+            fireProgressEvent(8);
+            throw e;
+        }
+    }
+
+    public void setTimedThreadPool(ScheduledExecutorService scheduledExecutorService) {
+        this.timedThreadPool = scheduledExecutorService;
+    }
+
+    private CopyResult poll() throws InterruptedException {
+        for (Future<PartETag> future : this.futures) {
+            if (!future.isDone()) {
+                reschedule();
+                return null;
+            }
+        }
+        for (Future<PartETag> future2 : this.futures) {
+            if (future2.isCancelled()) {
+                throw new CancellationException();
+            }
+        }
+        return completeMultipartUpload();
+    }
+
+    private void fireProgressEvent(int i) {
+        if (this.progressListenerChainCallbackExecutor != null) {
+            ProgressEvent progressEvent = new ProgressEvent(0);
+            progressEvent.setEventCode(i);
+            this.progressListenerChainCallbackExecutor.progressChanged(progressEvent);
+        }
+    }
+
+    private CopyResult copy() throws Exception, InterruptedException {
+        CopyResult call = this.multipartCopyCallable.call();
+        if (call != null) {
+            copyComplete();
+        } else {
+            this.uploadId = this.multipartCopyCallable.getMultipartUploadId();
+            this.futures.addAll(this.multipartCopyCallable.getFutures());
+            reschedule();
+        }
+        return call;
+    }
+
+    private void copyComplete() {
+        markAllDone();
+        this.transfer.setState(Transfer.TransferState.Completed);
+        if (this.multipartCopyCallable.isMultipartCopy()) {
+            fireProgressEvent(4);
+        }
+    }
+
+    private void reschedule() {
+        setNextFuture(this.timedThreadPool.schedule(new Callable<CopyResult>() {
+            /* class com.amazonaws.mobileconnectors.s3.transfermanager.internal.CopyMonitor.AnonymousClass1 */
+
+            @Override // java.util.concurrent.Callable
+            public CopyResult call() throws Exception {
+                CopyMonitor copyMonitor = CopyMonitor.this;
+                copyMonitor.setNextFuture(copyMonitor.threadPool.submit(CopyMonitor.this));
+                return null;
+            }
+        }, (long) this.pollInterval, TimeUnit.MILLISECONDS));
+    }
+
+    private CopyResult completeMultipartUpload() {
+        CompleteMultipartUploadResult completeMultipartUpload = this.s3.completeMultipartUpload(new CompleteMultipartUploadRequest(this.copyObjectRequest.getDestinationBucketName(), this.copyObjectRequest.getDestinationKey(), this.uploadId, collectPartETags()));
+        copyComplete();
+        CopyResult copyResult = new CopyResult();
+        copyResult.setSourceBucketName(this.copyObjectRequest.getSourceBucketName());
+        copyResult.setSourceKey(this.copyObjectRequest.getSourceKey());
+        copyResult.setDestinationBucketName(completeMultipartUpload.getBucketName());
+        copyResult.setDestinationKey(completeMultipartUpload.getKey());
+        copyResult.setETag(completeMultipartUpload.getETag());
+        copyResult.setVersionId(completeMultipartUpload.getVersionId());
+        return copyResult;
+    }
+
+    private List<PartETag> collectPartETags() {
+        ArrayList arrayList = new ArrayList(this.futures.size());
+        for (Future<PartETag> future : this.futures) {
+            try {
+                arrayList.add(future.get());
+            } catch (Exception e) {
+                throw new AmazonClientException("Unable to copy part: " + e.getCause().getMessage(), e.getCause());
+            }
+        }
+        return arrayList;
+    }
+}

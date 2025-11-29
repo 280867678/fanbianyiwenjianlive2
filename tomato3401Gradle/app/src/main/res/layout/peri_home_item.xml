@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <com.one.tomato.thirdpart.roundimage.RoundedImageView android:layout_gravity="center_horizontal" android:id="@+id/round_view" android:layout_width="match_parent" android:layout_height="217dp" app:riv_corner_radius="@dimen/dimen_4"/>
+    <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:ellipsize="end" android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_2" android:lines="1"/>
+    <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/text_light" android:ellipsize="end" android:id="@+id/text_des" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_2" android:lines="1"/>
+    <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/color_FC4C7B" android:ellipsize="end" android:id="@+id/text_des1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_2" android:lines="1"/>
+</LinearLayout>

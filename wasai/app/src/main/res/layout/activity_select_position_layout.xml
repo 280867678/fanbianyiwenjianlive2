@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="50dp">
+        <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:id="@+id/cancel_tv" android:padding="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cancel" android:layout_centerVertical="true" android:layout_marginStart="10dp"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_text" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/my_position" android:singleLine="true" android:layout_centerInParent="true" android:layout_centerVertical="true"/>
+        <TextView android:textSize="14sp" android:textColor="@color/main" android:id="@+id/finish_tv" android:padding="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finish" android:layout_centerVertical="true" android:layout_marginEnd="10dp" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <FrameLayout android:background="@color/gray_ebebeb" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:id="@+id/search_rl" android:background="@drawable/shape_year_month_dialog_background" android:layout_width="match_parent" android:layout_height="35dp" android:layout_margin="10dp">
+            <TextView android:textSize="15sp" android:textColor="@color/gray_868686" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/search_position" android:drawablePadding="16dp" android:layout_centerInParent="true" android:drawableStart="@drawable/search_gray"/>
+        </RelativeLayout>
+    </FrameLayout>
+    <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

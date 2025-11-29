@@ -1,0 +1,47 @@
+package com.slzhibo.library.p018ui.view.divider;
+
+import android.content.Context;
+import android.support.annotation.ColorRes;
+import android.support.p001v4.content.ContextCompat;
+import com.slzhibo.library.p018ui.view.divider.decoration.Y_DividerItemDecoration;
+import p067e.p304t.p305a.p316h.p328f.p335c.p336a.Y_Divider;
+import p067e.p304t.p305a.p316h.p328f.p335c.p336a.Y_DividerBuilder;
+
+/* renamed from: com.slzhibo.library.ui.view.divider.RVDividerRecommendSearchGrid */
+/* loaded from: classes2.dex */
+public class RVDividerRecommendSearchGrid extends Y_DividerItemDecoration {
+
+    /* renamed from: a */
+    public Context f7732a;
+
+    /* renamed from: b */
+    public int f7733b;
+
+    public RVDividerRecommendSearchGrid(Context context, @ColorRes int i) {
+        super(context);
+        this.f7732a = context;
+        this.f7733b = i;
+    }
+
+    @Override // com.slzhibo.library.p018ui.view.divider.decoration.Y_DividerItemDecoration
+    public Y_Divider getDivider(int i) {
+        int i2 = i % 3;
+        if (i2 == 0) {
+            Y_DividerBuilder cVar = new Y_DividerBuilder();
+            cVar.m3321c(true, ContextCompat.getColor(this.f7732a, this.f7733b), 10.0f, 0.0f, 0.0f);
+            cVar.m3323a(true, ContextCompat.getColor(this.f7732a, this.f7733b), 10.0f, 0.0f, 0.0f);
+            return cVar.m3324a();
+        } else if (i2 == 1) {
+            Y_DividerBuilder cVar2 = new Y_DividerBuilder();
+            cVar2.m3321c(true, ContextCompat.getColor(this.f7732a, this.f7733b), 10.0f, 0.0f, 0.0f);
+            cVar2.m3323a(true, ContextCompat.getColor(this.f7732a, this.f7733b), 10.0f, 0.0f, 0.0f);
+            return cVar2.m3324a();
+        } else if (i2 != 2) {
+            return null;
+        } else {
+            Y_DividerBuilder cVar3 = new Y_DividerBuilder();
+            cVar3.m3323a(true, ContextCompat.getColor(this.f7732a, this.f7733b), 10.0f, 0.0f, 0.0f);
+            return cVar3.m3324a();
+        }
+    }
+}

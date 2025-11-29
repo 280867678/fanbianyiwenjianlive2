@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_container" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/title_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="0dp">
+        <TextView android:textSize="13sp" android:textColor="@color/color_text_white" android:gravity="center" android:visibility="gone" android:layout_width="0dp" android:layout_height="wrap_content" android:text="用户编码" android:includeFontPadding="false" android:layout_weight="1" android:lineHeight="50dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="用户名" android:includeFontPadding="false" android:layout_weight="1" android:lineHeight="50dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="邀请时间" android:includeFontPadding="false" android:layout_weight="1" android:lineHeight="50dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:background="@color/main_color" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </com.niming.framework.widget.XRefreshLayout>
+        <View android:background="@drawable/shape_top_line_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="20dp" android:scaleType="fitXY"/>
+    </FrameLayout>
+    <TextView android:textSize="16sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_invite" android:background="@color/brightBlue" android:visibility="gone" android:layout_width="match_parent" android:layout_height="52dp" android:text="立即邀请" android:layout_alignParentBottom="true" android:lineHeight="35dp"/>
+</LinearLayout>

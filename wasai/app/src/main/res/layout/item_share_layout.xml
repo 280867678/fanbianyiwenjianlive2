@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/content_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/content_iv" android:background="@drawable/share_weibo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:contentDescription="@null"/>
+    <TextView android:textSize="14sp" android:textColor="@color/gray_666666" android:id="@+id/content_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="15dp" android:text="@string/cancel"/>
+</LinearLayout>

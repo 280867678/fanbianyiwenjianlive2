@@ -1,0 +1,142 @@
+package b.b.a.c.c;
+
+import android.text.TextUtils;
+import com.tencent.smtt.sdk.TbsListener;
+import java.util.ArrayList;
+import java.util.Hashtable;
+import java.util.Iterator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/* loaded from: classes2.dex */
+public class q implements t {
+
+    /* renamed from: a */
+    public static Hashtable<String, String> f94a = new Hashtable<>();
+    public final ArrayList<c> d = new ArrayList<>();
+
+    /* loaded from: classes2.dex */
+    abstract class a extends m {
+        public a(q qVar) {
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* loaded from: classes2.dex */
+    public class b implements s, t {
+        public b() {
+            q.this = r1;
+        }
+
+        @Override // b.b.a.c.c.t
+        public d a(String str, String str2) {
+            return q.this.a(str, str2);
+        }
+
+        @Override // b.b.a.c.c.s
+        public void a(j jVar, n nVar) {
+            d a2 = a(jVar.getMethod(), jVar.getPath());
+            if (a2 == null) {
+                nVar.a(TbsListener.ErrorCode.INFO_DISABLE_X5);
+                nVar.end();
+                return;
+            }
+            a2.d.a(jVar, nVar);
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    public static class c {
+
+        /* renamed from: a */
+        public String f96a;
+
+        /* renamed from: b */
+        public Pattern f97b;
+        public s c;
+        public b.b.a.c.c.a d;
+
+        public c() {
+        }
+
+        public /* synthetic */ c(p pVar) {
+            this();
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    public static class d {
+        public final Matcher c;
+        public final s d;
+        public final b.b.a.c.c.a e;
+
+        public d(String str, String str2, Matcher matcher, s sVar, b.b.a.c.c.a aVar) {
+            this.c = matcher;
+            this.d = sVar;
+            this.e = aVar;
+        }
+
+        public /* synthetic */ d(String str, String str2, Matcher matcher, s sVar, b.b.a.c.c.a aVar, p pVar) {
+            this(str, str2, matcher, sVar, aVar);
+        }
+    }
+
+    static {
+        q.class.desiredAssertionStatus();
+        new Hashtable();
+    }
+
+    public q() {
+        f94a.put("js", "application/javascript");
+        f94a.put("json", "application/json");
+        f94a.put("png", "image/png");
+        f94a.put("jpg", "image/jpeg");
+        f94a.put("jpeg", "image/jpeg");
+        f94a.put("html", "text/html");
+        f94a.put("css", "text/css");
+        f94a.put("mp4", "video/mp4");
+        f94a.put("mov", "video/quicktime");
+        f94a.put("wmv", "video/x-ms-wmv");
+        f94a.put("txt", "text/plain");
+        new b();
+    }
+
+    @Override // b.b.a.c.c.t
+    public d a(String str, String str2) {
+        synchronized (this.d) {
+            Iterator<c> it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                c next = it2.next();
+                if (TextUtils.equals(str, next.f96a) || next.f96a == null) {
+                    Matcher matcher = next.f97b.matcher(str2);
+                    if (matcher.matches()) {
+                        if (next.c instanceof t) {
+                            return ((t) next.c).a(str, matcher.group(1));
+                        }
+                        return new d(str, str2, matcher, next.c, next.d, null);
+                    }
+                }
+            }
+            return null;
+        }
+    }
+
+    public void a(String str, s sVar) {
+        a("GET", str, sVar);
+    }
+
+    public void a(String str, String str2, s sVar) {
+        a(str, str2, sVar, null);
+    }
+
+    public void a(String str, String str2, s sVar, b.b.a.c.c.a aVar) {
+        c cVar = new c(null);
+        cVar.f97b = Pattern.compile("^" + str2);
+        cVar.c = sVar;
+        cVar.f96a = str;
+        cVar.d = aVar;
+        synchronized (this.d) {
+            this.d.add(cVar);
+        }
+    }
+}

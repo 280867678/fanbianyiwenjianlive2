@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/ll_pay_coins_num" android:background="#ff000000" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/tvPayCoinsNumContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="金币视频查看完整版需支付5金币"/>
+    <TextView android:textSize="13sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/tvGoToRecharge" android:background="@drawable/shape_green_bg_r16" android:layout_width="200dp" android:layout_height="33dp" android:layout_marginTop="20dp" android:text="去充值"/>
+    <TextView android:textSize="13sp" android:textColor="#ff000000" android:gravity="center" android:id="@+id/tvConfirmCoins" android:background="@drawable/shape_white_bg_r16" android:layout_width="200dp" android:layout_height="33dp" android:layout_marginTop="11dp" android:text="确认支付(金币余额:20个)"/>
+</LinearLayout>

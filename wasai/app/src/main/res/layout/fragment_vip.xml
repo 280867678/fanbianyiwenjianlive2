@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:orientation="vertical" android:background="@drawable/bg_vip_top" android:layout_width="match_parent" android:layout_height="200dp">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/bg_ll" android:background="@drawable/bg_charge_vip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="20dp">
+            <TextView android:textSize="12sp" android:textColor="#ab8a5f" android:ellipsize="end" android:gravity="bottom" android:id="@+id/vip_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:maxLines="1" android:drawableLeft="@drawable/charge_vip" android:drawablePadding="8dp" android:layout_weight="1"/>
+            <TextView android:textSize="12sp" android:textColor="#925815" android:id="@+id/vip_btn" android:background="@drawable/corner_solid_white" android:paddingLeft="13dp" android:paddingTop="7dp" android:paddingRight="13dp" android:paddingBottom="7dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="16dp" android:text="开通超级会员"/>
+        </LinearLayout>
+    </FrameLayout>
+    <android.support.p025v4.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:fadeScrollbars="false">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center_horizontal" android:id="@+id/rights_interests_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:src="@drawable/vip_rights_interests"/>
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/rights_interests_rv" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <ImageView android:layout_gravity="center_horizontal" android:id="@+id/open_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25dp" android:src="@drawable/vip_open"/>
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/package_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="12dp"/>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="#653100" android:gravity="center" android:id="@+id/vip_pay" android:background="@drawable/bg_vip_pay" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="30dp" android:layout_marginRight="20dp" android:text="立即支付"/>
+        </LinearLayout>
+    </android.support.p025v4.widget.NestedScrollView>
+</LinearLayout>

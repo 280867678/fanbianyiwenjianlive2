@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/tag_7535f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p036v7.widget.Toolbar android:background="@color/white" android:layout_width="match_parent" android:layout_height="50dp" app:layout_collapseMode="1" app:layout_scrollFlags="0x3" app:title="@string/no_text">
+        <ImageView android:id="@+id/back_black_iv" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/back_black_new" android:contentDescription="@null" android:paddingEnd="10dp"/>
+        <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/black_333333" android:layout_gravity="center" android:id="@+id/title_nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="违规公告"/>
+    </android.support.p036v7.widget.Toolbar>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp">
+        <FrameLayout android:background="@drawable/violation_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14dp" android:textColor="@color/white" android:id="@+id/illegal_word" android:padding="50dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:text="为积极落实净网行动，瓜分违规用户为积极落实净网行动，瓜分违规用户为积极落实净网行动，瓜分违规用户为积极落实净网行动，分违规用户为积"/>
+        </FrameLayout>
+        <ImageView android:layout_gravity="bottom|center_horizontal" android:id="@+id/illegal_tv" android:layout_width="100dp" android:layout_height="30dp" android:src="@drawable/violation_tittle_1" android:scaleType="fitCenter"/>
+        <FrameLayout android:id="@+id/illegal_content_fl" android:background="@drawable/bg_rectangle" android:padding="5dp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginLeft="32dp" android:layout_marginTop="10dp" android:layout_marginRight="32dp" android:layout_weight="1">
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/illegal_content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </FrameLayout>
+        <ImageView android:layout_gravity="bottom|center_horizontal" android:id="@+id/serious_tv" android:layout_width="100dp" android:layout_height="30dp" android:layout_marginTop="20dp" android:src="@drawable/serious" android:scaleType="fitCenter"/>
+        <FrameLayout android:id="@+id/serious_content_fl" android:background="@drawable/bg_rectangle" android:padding="5dp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginLeft="32dp" android:layout_marginTop="10dp" android:layout_marginRight="32dp" android:layout_weight="1">
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/serious_content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

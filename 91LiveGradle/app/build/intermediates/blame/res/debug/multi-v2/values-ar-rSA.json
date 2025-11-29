@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-ar-rSA\\values-ar-rSA.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Alan\\Desktop\\新建文件夹\\91LiveGradle\\app\\src\\main\\res\\values-ar-rSA\\strings.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7",
+                        "startColumns": "4,4,4,4,4,4",
+                        "startOffsets": "57,103,185,251,312,413",
+                        "endColumns": "44,80,64,59,99,94",
+                        "endOffsets": "97,179,245,306,407,503"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7",
+                        "startColumns": "4,4,4,4,4,4",
+                        "startOffsets": "55,100,181,246,306,406",
+                        "endColumns": "44,80,64,59,99,94",
+                        "endOffsets": "95,176,241,301,401,496"
+                    }
+                }
+            ]
+        }
+    ]
+}

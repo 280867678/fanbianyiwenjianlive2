@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/dialog_alert_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dimen_20" android:layout_marginEnd="@dimen/dimen_20">
+        <TextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:text="Title" style="@style/qr_btn_unselect"/>
+        <TextView android:textColor="@color/dd_black_desc" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_24" android:layout_marginTop="@dimen/dp_24" android:layout_marginRight="@dimen/dp_24" style="@style/subtitle3"/>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_20">
+            <TextView android:id="@+id/tv_cancel" android:text="@string/cancel" style="@style/DialogBtnNegative"/>
+            <View android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_1"/>
+            <TextView android:id="@+id/tv_sure" android:text="@string/sure" style="@style/DialogBtnPositive"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

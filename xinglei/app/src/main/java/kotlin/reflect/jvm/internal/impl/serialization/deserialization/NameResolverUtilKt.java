@@ -1,0 +1,26 @@
+package kotlin.reflect.jvm.internal.impl.serialization.deserialization;
+
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver;
+import kotlin.reflect.jvm.internal.impl.name.ClassId;
+import kotlin.reflect.jvm.internal.impl.name.Name;
+import org.jetbrains.annotations.NotNull;
+
+/* loaded from: classes2.dex */
+public final class NameResolverUtilKt {
+    @NotNull
+    public static final ClassId getClassId(@NotNull NameResolver getClassId, int i) {
+        Intrinsics.checkNotNullParameter(getClassId, "$this$getClassId");
+        ClassId fromString = ClassId.fromString(getClassId.getQualifiedClassName(i), getClassId.isLocalClassName(i));
+        Intrinsics.checkNotNullExpressionValue(fromString, "ClassId.fromString(getQu… isLocalClassName(index))");
+        return fromString;
+    }
+
+    @NotNull
+    public static final Name getName(@NotNull NameResolver getName, int i) {
+        Intrinsics.checkNotNullParameter(getName, "$this$getName");
+        Name guessByFirstCharacter = Name.guessByFirstCharacter(getName.getString(i));
+        Intrinsics.checkNotNullExpressionValue(guessByFirstCharacter, "Name.guessByFirstCharacter(getString(index))");
+        return guessByFirstCharacter;
+    }
+}

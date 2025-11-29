@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/video_mask_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/second_guide_zone" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:id="@+id/iv_guide_back" android:focusable="true" android:clickable="true" android:layout_width="@dimen/dp_72" android:layout_height="@dimen/dp_102" android:src="@drawable/video_guide_back"/>
+        <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3"/>
+        <ImageView android:id="@+id/iv_guide_forward" android:focusable="true" android:clickable="true" android:layout_width="@dimen/dp_72" android:layout_height="@dimen/dp_102" android:src="@drawable/video_guide_forward"/>
+        <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/first_guide_zone" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <RelativeLayout android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/img_double_clickpause" android:visibility="visible" android:layout_width="@dimen/dp_68" android:layout_height="@dimen/dp_68" android:src="@drawable/double_clickpause" android:scaleType="centerCrop" android:layout_centerHorizontal="true"/>
+            <TextView android:id="@+id/tv_double_clickpause" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="屏幕中心" android:layout_below="@+id/img_double_clickpause" android:layout_centerHorizontal="true" style="@style/pic_desc"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="进度" android:layout_below="@+id/tv_double_clickpause" android:layout_centerHorizontal="true" style="@style/theme_desc"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/img_brightness" android:visibility="visible" android:layout_width="@dimen/dp_68" android:layout_height="@dimen/dp_68" android:src="@drawable/brightness" android:scaleType="centerCrop" android:layout_centerHorizontal="true"/>
+            <TextView android:id="@+id/tv_brightness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="屏幕左侧" android:layout_below="@+id/img_brightness" android:layout_centerHorizontal="true" style="@style/pic_desc"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="亮度" android:layout_below="@+id/tv_brightness" android:layout_centerHorizontal="true" style="@style/theme_desc"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/img_schedule" android:visibility="visible" android:layout_width="@dimen/dp_68" android:layout_height="@dimen/dp_68" android:src="@drawable/schedule" android:scaleType="centerCrop" android:layout_centerHorizontal="true"/>
+            <TextView android:id="@+id/tv_schedule" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="双击" android:layout_below="@+id/img_schedule" android:layout_centerHorizontal="true" style="@style/pic_desc"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="播放暂停" android:layout_below="@+id/tv_schedule" android:layout_centerHorizontal="true" style="@style/theme_desc"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/img_volume" android:visibility="visible" android:layout_width="@dimen/dp_68" android:layout_height="@dimen/dp_68" android:src="@drawable/volume" android:scaleType="centerCrop" android:layout_centerHorizontal="true"/>
+            <TextView android:id="@+id/tv_volume" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="屏幕右侧" android:layout_below="@+id/img_volume" android:layout_centerHorizontal="true" style="@style/pic_desc"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="音量" android:layout_below="@+id/tv_volume" android:layout_centerHorizontal="true" style="@style/theme_desc"/>
+        </RelativeLayout>
+    </LinearLayout>
+</RelativeLayout>

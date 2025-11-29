@@ -1,0 +1,64 @@
+package com.one.tomato.utils;
+
+import android.os.Handler;
+
+public class TimerTaskUtil {
+    private static TimerTaskUtil timerTaskUtil;
+    private Handler handler = null;
+    private int num = 0;
+    private Runnable runnable = null;
+
+    public interface TimeTask {
+        void position(int i);
+
+        void stop();
+    }
+
+    static /* synthetic */ int access$010(TimerTaskUtil timerTaskUtil2) {
+        int i = timerTaskUtil2.num;
+        timerTaskUtil2.num = i - 1;
+        return i;
+    }
+
+    public static TimerTaskUtil getInstance() {
+        if (timerTaskUtil == null) {
+            timerTaskUtil = new TimerTaskUtil();
+        }
+        return timerTaskUtil;
+    }
+
+    public void onStart(int i, final TimeTask timeTask) {
+        this.num = i;
+        if (this.handler == null) {
+            this.handler = new Handler();
+        }
+        if (this.runnable == null) {
+            this.runnable = new Runnable() {
+                /* class com.one.tomato.utils.TimerTaskUtil.RunnableC26661 */
+
+                public void run() {
+                    if (TimerTaskUtil.this.num == 0) {
+                        timeTask.stop();
+                        TimerTaskUtil.this.onStop();
+                        return;
+                    }
+                    timeTask.position(TimerTaskUtil.this.num);
+                    TimerTaskUtil.access$010(TimerTaskUtil.this);
+                    if (TimerTaskUtil.this.handler != null) {
+                        TimerTaskUtil.this.handler.postDelayed(this, 1000);
+                    }
+                }
+            };
+        }
+        this.handler.postDelayed(this.runnable, 1000);
+    }
+
+    public void onStop() {
+        Handler handler2 = this.handler;
+        if (handler2 != null) {
+            handler2.removeCallbacks(this.runnable);
+            this.runnable = null;
+            this.handler = null;
+        }
+    }
+}

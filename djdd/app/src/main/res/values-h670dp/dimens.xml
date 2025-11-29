@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="lock_screen_bottom_margin">50dp</dimen>
+    <dimen name="lock_screen_time_size">48sp</dimen>
+    <dimen name="lock_screen_top_margin">50dp</dimen>
+    <dimen name="theme_sel_btn_bottom_margin">50dp</dimen>
+    <dimen name="theme_sel_sample_height">448dp</dimen>
+    <dimen name="theme_sel_sample_width">252dp</dimen>
+</resources>

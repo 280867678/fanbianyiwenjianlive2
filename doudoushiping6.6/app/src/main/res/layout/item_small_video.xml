@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_short" android:layout_width="match_parent" android:layout_height="@dimen/dp_162">
+    <ImageView android:id="@+id/iv_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <com.one.cucumber.widget.component.VideoTagView android:id="@+id/video_tag_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_alignParentStart="true"/>
+    <TextView android:layout_gravity="bottom" android:background="@drawable/shape_fade" android:padding="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" style="@style/pic_subtitle"/>
+    <ImageView android:id="@+id/iv_like" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_7" android:src="@drawable/like_short" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_6"/>
+    <TextView android:textColor="@color/pic_text" android:id="@+id/tv_like_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_6" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dimen_5" android:layout_toEndOf="@+id/iv_like" style="@style/desc3"/>
+    <ImageView android:id="@+id/iv_check" android:visibility="gone" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_margin="@dimen/dp_5" android:src="@drawable/common_icon_selected_circle_yellow" android:layout_alignParentEnd="true"/>
+</RelativeLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:id="@+id/rl_user_cache" android:background="#fff" android:layout_width="match_parent" android:layout_height="110dp">
+    <ImageView android:layout_gravity="center_vertical" android:id="@+id/img_edit" android:visibility="gone" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="12dp" android:src="@mipmap/common_tick_nor_gray" android:layout_centerVertical="true"/>
+    <androidx.cardview.widget.CardView android:id="@+id/cv_view" android:layout_width="150dp" android:layout_height="100dp" android:layout_marginLeft="12dp" android:layout_toRightOf="@+id/img_edit" app:cardCornerRadius="4dp">
+        <RelativeLayout android:id="@+id/fl_poster" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_poster" android:background="@color/black" android:layout_width="150dp" android:layout_height="100dp"/>
+            <TextView android:textSize="@dimen/public_font_12dp" android:textColor="@color/public_white" android:id="@+id/tv_card_video_duration" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="6dp" android:layout_marginBottom="2dp" android:text="12:33" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+            <ImageView android:id="@+id/iv_label" android:layout_width="56dp" android:layout_height="56dp"/>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/ll_movie_detail" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginLeft="10dp" android:layout_marginRight="12dp" android:layout_toRightOf="@+id/cv_view">
+        <TextView android:textSize="15sp" android:textColor="#303133" android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="大圣归来: 大圣归来大圣归来大圣归来wewerwer" android:maxLines="2"/>
+        <TextView android:textColor="#b2b2b2" android:ellipsize="end" android:id="@+id/tv_type" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="藤江史帆，自拍，口交" android:singleLine="true" android:layout_below="@+id/tv_title"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="21dp" android:layout_alignParentBottom="true">
+            <TextView android:textSize="12sp" android:textColor="@color/theme" android:id="@+id/tv_proportion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="观看15%" android:singleLine="true"/>
+            <View android:layout_gravity="center_vertical" android:background="#333" android:layout_width="0.75dp" android:layout_height="11dp" android:layout_marginLeft="6dp" android:layout_marginRight="6dp"/>
+            <TextView android:textSize="12sp" android:textColor="#2a2a2a" android:ellipsize="end" android:id="@+id/tv_length" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="20.7M" android:singleLine="true" android:layout_weight="1" android:layout_alignParentRight="true"/>
+            <TextView android:textSize="10sp" android:textColor="@color/text_blue" android:gravity="center" android:id="@+id/tv_download_album" android:background="@drawable/tv_download_pic_bg" android:paddingLeft="5dp" android:paddingRight="5dp" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_marginLeft="@dimen/public_mar_left_6dp" android:text="下载到相册"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,26 @@
+package com.seven.movie.lvideo.mvp.model;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.seven.movie.common.model.HBaseModel_MembersInjector;
+import dagger.MembersInjector;
+import javax.inject.Provider;
+
+public final class MyLVideoWorksModel_MembersInjector implements MembersInjector<MyLVideoWorksModel> {
+    private final Provider<Application> mApplicationProvider;
+    private final Provider<Gson> mGsonProvider;
+
+    public MyLVideoWorksModel_MembersInjector(Provider<Gson> provider, Provider<Application> provider2) {
+        this.mGsonProvider = provider;
+        this.mApplicationProvider = provider2;
+    }
+
+    public static MembersInjector<MyLVideoWorksModel> create(Provider<Gson> provider, Provider<Application> provider2) {
+        return new MyLVideoWorksModel_MembersInjector(provider, provider2);
+    }
+
+    public void injectMembers(MyLVideoWorksModel myLVideoWorksModel) {
+        HBaseModel_MembersInjector.injectMGson(myLVideoWorksModel, (Gson) this.mGsonProvider.get());
+        HBaseModel_MembersInjector.injectMApplication(myLVideoWorksModel, (Application) this.mApplicationProvider.get());
+    }
+}

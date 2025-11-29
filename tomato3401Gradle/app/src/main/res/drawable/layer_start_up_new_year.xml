@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/new_year_splash"/>
+    </item>
+    <item>
+        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/new_year_bottom"/>
+    </item>
+    <item android:top="@dimen/dimen_50">
+        <bitmap android:gravity="top|center_horizontal" android:src="@drawable/new_year_title"/>
+    </item>
+</layer-list>

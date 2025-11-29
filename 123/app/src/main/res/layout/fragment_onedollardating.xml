@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.seven.movie.commonres.widget.StatusBar android:id="@+id/sb_title" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <com.seven.movie.commonres.widget.marquee.MarqueeLayout android:id="@+id/marquee" android:background="@color/public_white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="30dp"/>
+    <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.seven.movie.commonres.recyclerview.PullToRefreshRecyclerView android:id="@+id/ptr_recycler_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_33_14_regular" android:gravity="center_vertical" android:id="@+id/tv_history_record" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="96dp" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="往期活动" android:drawablePadding="4dp" android:layout_alignParentRight="true" app:rv_cornerRadius_BL="16dp" app:rv_cornerRadius_TL="16dp" app:rv_imgHeight="16dp" app:rv_imgSrc="@mipmap/date_history" app:rv_imgWidth="16dp" style="@style/gradient_1yuan_history_bg"/>
+    </RelativeLayout>
+</LinearLayout>

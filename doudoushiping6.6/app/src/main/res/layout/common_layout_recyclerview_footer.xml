@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="horizontal" android:id="@+id/common_cl_footer" android:paddingBottom="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <TextView android:gravity="center" android:id="@+id/tv_vip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_vip" android:drawableStart="@drawable/home_vip" style="@style/desc3"/>
+    </LinearLayout>
+    <com.one.cucumber.widget.component.ChangeRefreshView android:gravity="center" android:id="@+id/change_refresh_view" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+</LinearLayout>

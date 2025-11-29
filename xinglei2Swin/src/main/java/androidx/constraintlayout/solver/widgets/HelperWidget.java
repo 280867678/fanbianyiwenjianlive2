@@ -1,0 +1,42 @@
+package androidx.constraintlayout.solver.widgets;
+
+import java.util.Arrays;
+import java.util.HashMap;
+
+public class HelperWidget extends ConstraintWidget implements Helper {
+    public ConstraintWidget[] mWidgets = new ConstraintWidget[4];
+    public int mWidgetsCount = 0;
+
+    public void updateConstraints(ConstraintWidgetContainer constraintWidgetContainer) {
+    }
+
+    public void add(ConstraintWidget constraintWidget) {
+        int i = this.mWidgetsCount + 1;
+        ConstraintWidget[] constraintWidgetArr = this.mWidgets;
+        if (i > constraintWidgetArr.length) {
+            this.mWidgets = (ConstraintWidget[]) Arrays.copyOf(constraintWidgetArr, constraintWidgetArr.length * 2);
+        }
+        ConstraintWidget[] constraintWidgetArr2 = this.mWidgets;
+        int i2 = this.mWidgetsCount;
+        constraintWidgetArr2[i2] = constraintWidget;
+        this.mWidgetsCount = i2 + 1;
+    }
+
+    public void copy(ConstraintWidget constraintWidget, HashMap<ConstraintWidget, ConstraintWidget> hashMap) {
+        super.copy(constraintWidget, hashMap);
+        HelperWidget helperWidget = (HelperWidget) constraintWidget;
+        int i = 0;
+        this.mWidgetsCount = 0;
+        int i2 = helperWidget.mWidgetsCount;
+        while (i < i2) {
+            add((ConstraintWidget) hashMap.get(helperWidget.mWidgets[i]));
+            i++;
+        }
+        this.mWidgetsCount = helperWidget.mWidgetsCount;
+    }
+
+    public void removeAllIds() {
+        this.mWidgetsCount = 0;
+        Arrays.fill(this.mWidgets, null);
+    }
+}

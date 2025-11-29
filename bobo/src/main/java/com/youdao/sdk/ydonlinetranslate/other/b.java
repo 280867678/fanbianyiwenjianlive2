@@ -1,0 +1,61 @@
+package com.youdao.sdk.ydonlinetranslate.other;
+
+import android.content.Context;
+import com.youdao.sdk.app.EncryptHelper;
+import com.youdao.sdk.app.HttpHelper;
+import com.youdao.sdk.app.YouDaoApplication;
+import com.youdao.sdk.common.YoudaoParams;
+import com.youdao.sdk.ydonlinetranslate.OcrTranslateListener;
+import com.youdao.sdk.ydonlinetranslate.OcrTranslateParameters;
+import com.youdao.sdk.ydtranslate.TranslateErrorCode;
+import java.util.HashMap;
+
+public class b {
+    public static void a(String str, OcrTranslateListener ocrTranslateListener, OcrTranslateParameters ocrTranslateParameters, Context context, String str2) {
+        HashMap hashMap = new HashMap();
+        String[] generateEncryptV1 = EncryptHelper.generateEncryptV1(ocrTranslateParameters.paramString(context, str));
+        hashMap.put("s", generateEncryptV1[0]);
+        hashMap.put("et", generateEncryptV1[1]);
+        String str3 = YouDaoApplication.isForeignVersion() ? YoudaoParams.HOST_FOREIGN : YoudaoParams.HOST_OCR_TRANSLATE;
+        HttpHelper.postRequest(str3 + "/ocrtransopenapi", hashMap, new c(ocrTranslateListener, str, str2), ocrTranslateParameters.getTimeout());
+    }
+
+    /* access modifiers changed from: private */
+    public static TranslateErrorCode b(int i) {
+        TranslateErrorCode a = g.a(i);
+        if (a != TranslateErrorCode.UN_SPECIFIC_ERROR) {
+            return a;
+        }
+        if (i == 5001) {
+            return TranslateErrorCode.TRANS_UNSUPPORT_OCRTYPE;
+        }
+        if (i == 5002) {
+            return TranslateErrorCode.TRANS_UNSUPPORT_OCR_IMG_TYPE;
+        }
+        if (i == 5003) {
+            return TranslateErrorCode.TRANS_UNSUPPORT_OCR_LANG_TYPE;
+        }
+        if (i == 5004) {
+            return TranslateErrorCode.TRANS_QUERY_IMAGE_TOO_LARGE;
+        }
+        if (i == 5005) {
+            return TranslateErrorCode.TRANS_UNSUPPORT_OCR_IMG_FILE;
+        }
+        if (i == 5006) {
+            return TranslateErrorCode.TRANS_EMPTY_IMG_FILE;
+        }
+        if (i == 5201) {
+            return TranslateErrorCode.TRANS_IMG_DECRYPT_ERROR;
+        }
+        if (i == 5301) {
+            return TranslateErrorCode.TRANS_OCR_PARA_QUERY_FAILED;
+        }
+        if (i == 5411) {
+            return TranslateErrorCode.TRANS_OCR_MAX_QUERY_COUNT_ERROR;
+        }
+        if (i == 5412) {
+            return TranslateErrorCode.TRANS_OCR_MAX_QUERY_SIZE_ERROR;
+        }
+        return TranslateErrorCode.UN_SPECIFIC_ERROR;
+    }
+}

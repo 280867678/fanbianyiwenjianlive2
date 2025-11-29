@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#fafafa" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_item" android:background="@drawable/ui_button_goods" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="9dp">
+        <TextView android:textSize="12sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_title" android:background="@drawable/ui_shape_item_goods_lefttop_1" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="54dp" android:text="-" android:maxLines="1"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="7dp" android:layout_marginBottom="11dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/iv_logo" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ui_bg_pictureloading_small" android:scaleType="fitXY" app:jccore_riv_corner_radius="4dp"/>
+                <LinearLayout android:orientation="vertical" android:paddingLeft="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="17sp" android:textColor="#333333" android:id="@+id/tv_num" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:singleLine="true"/>
+                    <TextView android:textSize="13sp" android:id="@+id/tv_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="9dp" android:text="¥ 0.00" android:singleLine="true" android:drawableRight="@drawable/ui_icon_enter_grey"/>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+</FrameLayout>

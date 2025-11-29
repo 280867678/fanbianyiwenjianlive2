@@ -1,0 +1,458 @@
+package com.squareup.okhttp.internal.spdy;
+
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.util.ArrayList;
+import java.util.List;
+import okio.AsyncTimeout;
+import okio.Buffer;
+import okio.BufferedSource;
+import okio.Sink;
+import okio.Source;
+import okio.Timeout;
+
+public final class SpdyStream {
+    long bytesLeftInWriteWindow;
+    private final SpdyConnection connection;
+    private ErrorCode errorCode = null;
+
+    /* renamed from: id */
+    private final int f2002id;
+    private final SpdyTimeout readTimeout = new SpdyTimeout();
+    private List<Header> responseHeaders;
+    final SpdyDataSink sink;
+    private final SpdyDataSource source;
+    long unacknowledgedBytesRead = 0;
+    private final SpdyTimeout writeTimeout = new SpdyTimeout();
+
+    SpdyStream(int i, SpdyConnection spdyConnection, boolean z, boolean z2, List<Header> list) {
+        if (spdyConnection == null) {
+            throw new NullPointerException("connection == null");
+        } else if (list != null) {
+            this.f2002id = i;
+            this.connection = spdyConnection;
+            this.bytesLeftInWriteWindow = (long) spdyConnection.peerSettings.getInitialWindowSize(65536);
+            this.source = new SpdyDataSource((long) spdyConnection.okHttpSettings.getInitialWindowSize(65536));
+            this.sink = new SpdyDataSink();
+            this.source.finished = z2;
+            this.sink.finished = z;
+        } else {
+            throw new NullPointerException("requestHeaders == null");
+        }
+    }
+
+    public synchronized boolean isOpen() {
+        if (this.errorCode != null) {
+            return false;
+        }
+        if ((this.source.finished || this.source.closed) && ((this.sink.finished || this.sink.closed) && this.responseHeaders != null)) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean isLocallyInitiated() {
+        if (this.connection.client == ((this.f2002id & 1) == 1)) {
+            return true;
+        }
+        return false;
+    }
+
+    /* JADX INFO: finally extract failed */
+    public synchronized List<Header> getResponseHeaders() throws IOException {
+        this.readTimeout.enter();
+        while (this.responseHeaders == null && this.errorCode == null) {
+            try {
+                waitForIo();
+            } catch (Throwable th) {
+                this.readTimeout.exitAndThrowIfTimedOut();
+                throw th;
+            }
+        }
+        this.readTimeout.exitAndThrowIfTimedOut();
+        if (this.responseHeaders != null) {
+        } else {
+            throw new IOException("stream was reset: " + this.errorCode);
+        }
+        return this.responseHeaders;
+    }
+
+    public Timeout readTimeout() {
+        return this.readTimeout;
+    }
+
+    public Source getSource() {
+        return this.source;
+    }
+
+    public Sink getSink() {
+        synchronized (this) {
+            if (this.responseHeaders == null) {
+                if (!isLocallyInitiated()) {
+                    throw new IllegalStateException("reply before requesting the sink");
+                }
+            }
+        }
+        return this.sink;
+    }
+
+    public void close(ErrorCode errorCode2) throws IOException {
+        if (closeInternal(errorCode2)) {
+            this.connection.writeSynReset(this.f2002id, errorCode2);
+        }
+    }
+
+    public void closeLater(ErrorCode errorCode2) {
+        if (closeInternal(errorCode2)) {
+            this.connection.writeSynResetLater(this.f2002id, errorCode2);
+        }
+    }
+
+    private boolean closeInternal(ErrorCode errorCode2) {
+        synchronized (this) {
+            if (this.errorCode != null) {
+                return false;
+            }
+            if (this.source.finished && this.sink.finished) {
+                return false;
+            }
+            this.errorCode = errorCode2;
+            notifyAll();
+            this.connection.removeStream(this.f2002id);
+            return true;
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public void receiveHeaders(List<Header> list, HeadersMode headersMode) {
+        ErrorCode errorCode2 = null;
+        boolean z = true;
+        synchronized (this) {
+            if (this.responseHeaders == null) {
+                if (headersMode.failIfHeadersAbsent()) {
+                    errorCode2 = ErrorCode.PROTOCOL_ERROR;
+                } else {
+                    this.responseHeaders = list;
+                    z = isOpen();
+                    notifyAll();
+                }
+            } else if (headersMode.failIfHeadersPresent()) {
+                errorCode2 = ErrorCode.STREAM_IN_USE;
+            } else {
+                ArrayList arrayList = new ArrayList();
+                arrayList.addAll(this.responseHeaders);
+                arrayList.addAll(list);
+                this.responseHeaders = arrayList;
+            }
+        }
+        if (errorCode2 != null) {
+            closeLater(errorCode2);
+        } else if (!z) {
+            this.connection.removeStream(this.f2002id);
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public void receiveData(BufferedSource bufferedSource, int i) throws IOException {
+        this.source.receive(bufferedSource, (long) i);
+    }
+
+    /* access modifiers changed from: package-private */
+    public void receiveFin() {
+        boolean isOpen;
+        synchronized (this) {
+            this.source.finished = true;
+            isOpen = isOpen();
+            notifyAll();
+        }
+        if (!isOpen) {
+            this.connection.removeStream(this.f2002id);
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public synchronized void receiveRstStream(ErrorCode errorCode2) {
+        if (this.errorCode == null) {
+            this.errorCode = errorCode2;
+            notifyAll();
+        }
+    }
+
+    /* access modifiers changed from: private */
+    public final class SpdyDataSource implements Source {
+        private boolean closed;
+        private boolean finished;
+        private final long maxByteCount;
+        private final Buffer readBuffer;
+        private final Buffer receiveBuffer;
+
+        private SpdyDataSource(long j) {
+            this.receiveBuffer = new Buffer();
+            this.readBuffer = new Buffer();
+            this.maxByteCount = j;
+        }
+
+        /* JADX WARNING: Code restructure failed: missing block: B:14:0x0065, code lost:
+            r11 = r8.this$0.connection;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:15:0x006b, code lost:
+            monitor-enter(r11);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:17:?, code lost:
+            r8.this$0.connection.unacknowledgedBytesRead += r9;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:18:0x0090, code lost:
+            if (r8.this$0.connection.unacknowledgedBytesRead < ((long) (r8.this$0.connection.okHttpSettings.getInitialWindowSize(65536) / 2))) goto L_0x00ac;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:19:0x0092, code lost:
+            r8.this$0.connection.writeWindowUpdateLater(0, r8.this$0.connection.unacknowledgedBytesRead);
+            r8.this$0.connection.unacknowledgedBytesRead = 0;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:20:0x00ac, code lost:
+            monitor-exit(r11);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:21:0x00ad, code lost:
+            return r9;
+         */
+        @Override // okio.Source
+        public long read(Buffer buffer, long j) throws IOException {
+            if (j >= 0) {
+                synchronized (SpdyStream.this) {
+                    waitUntilReadable();
+                    checkNotClosed();
+                    if (this.readBuffer.size() == 0) {
+                        return -1;
+                    }
+                    long read = this.readBuffer.read(buffer, Math.min(j, this.readBuffer.size()));
+                    SpdyStream.this.unacknowledgedBytesRead += read;
+                    if (SpdyStream.this.unacknowledgedBytesRead >= ((long) (SpdyStream.this.connection.okHttpSettings.getInitialWindowSize(65536) / 2))) {
+                        SpdyStream.this.connection.writeWindowUpdateLater(SpdyStream.this.f2002id, SpdyStream.this.unacknowledgedBytesRead);
+                        SpdyStream.this.unacknowledgedBytesRead = 0;
+                    }
+                }
+            } else {
+                throw new IllegalArgumentException("byteCount < 0: " + j);
+            }
+        }
+
+        private void waitUntilReadable() throws IOException {
+            SpdyStream.this.readTimeout.enter();
+            while (this.readBuffer.size() == 0 && !this.finished && !this.closed && SpdyStream.this.errorCode == null) {
+                try {
+                    SpdyStream.this.waitForIo();
+                } finally {
+                    SpdyStream.this.readTimeout.exitAndThrowIfTimedOut();
+                }
+            }
+        }
+
+        /* access modifiers changed from: package-private */
+        public void receive(BufferedSource bufferedSource, long j) throws IOException {
+            boolean z;
+            boolean z2;
+            boolean z3;
+            while (j > 0) {
+                synchronized (SpdyStream.this) {
+                    z = this.finished;
+                    z2 = true;
+                    z3 = this.readBuffer.size() + j > this.maxByteCount;
+                }
+                if (z3) {
+                    bufferedSource.skip(j);
+                    SpdyStream.this.closeLater(ErrorCode.FLOW_CONTROL_ERROR);
+                    return;
+                } else if (z) {
+                    bufferedSource.skip(j);
+                    return;
+                } else {
+                    long read = bufferedSource.read(this.receiveBuffer, j);
+                    if (read != -1) {
+                        j -= read;
+                        synchronized (SpdyStream.this) {
+                            if (this.readBuffer.size() != 0) {
+                                z2 = false;
+                            }
+                            this.readBuffer.writeAll(this.receiveBuffer);
+                            if (z2) {
+                                SpdyStream.this.notifyAll();
+                            }
+                        }
+                    } else {
+                        throw new EOFException();
+                    }
+                }
+            }
+        }
+
+        @Override // okio.Source
+        public Timeout timeout() {
+            return SpdyStream.this.readTimeout;
+        }
+
+        @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
+        public void close() throws IOException {
+            synchronized (SpdyStream.this) {
+                this.closed = true;
+                this.readBuffer.clear();
+                SpdyStream.this.notifyAll();
+            }
+            SpdyStream.this.cancelStreamIfNecessary();
+        }
+
+        private void checkNotClosed() throws IOException {
+            if (this.closed) {
+                throw new IOException("stream closed");
+            } else if (SpdyStream.this.errorCode != null) {
+                throw new IOException("stream was reset: " + SpdyStream.this.errorCode);
+            }
+        }
+    }
+
+    /* access modifiers changed from: private */
+    /* access modifiers changed from: public */
+    private void cancelStreamIfNecessary() throws IOException {
+        boolean z;
+        boolean isOpen;
+        synchronized (this) {
+            z = !this.source.finished && this.source.closed && (this.sink.finished || this.sink.closed);
+            isOpen = isOpen();
+        }
+        if (z) {
+            close(ErrorCode.CANCEL);
+        } else if (!isOpen) {
+            this.connection.removeStream(this.f2002id);
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public final class SpdyDataSink implements Sink {
+        private boolean closed;
+        private boolean finished;
+
+        SpdyDataSink() {
+        }
+
+        /* JADX INFO: finally extract failed */
+        @Override // okio.Sink
+        public void write(Buffer buffer, long j) throws IOException {
+            long min;
+            while (j > 0) {
+                synchronized (SpdyStream.this) {
+                    SpdyStream.this.writeTimeout.enter();
+                    while (SpdyStream.this.bytesLeftInWriteWindow <= 0 && !this.finished && !this.closed && SpdyStream.this.errorCode == null) {
+                        try {
+                            SpdyStream.this.waitForIo();
+                        } catch (Throwable th) {
+                            SpdyStream.this.writeTimeout.exitAndThrowIfTimedOut();
+                            throw th;
+                        }
+                    }
+                    SpdyStream.this.writeTimeout.exitAndThrowIfTimedOut();
+                    SpdyStream.this.checkOutNotClosed();
+                    min = Math.min(SpdyStream.this.bytesLeftInWriteWindow, j);
+                    SpdyStream.this.bytesLeftInWriteWindow -= min;
+                }
+                j -= min;
+                SpdyStream.this.connection.writeData(SpdyStream.this.f2002id, false, buffer, min);
+            }
+        }
+
+        @Override // okio.Sink, java.io.Flushable
+        public void flush() throws IOException {
+            synchronized (SpdyStream.this) {
+                SpdyStream.this.checkOutNotClosed();
+            }
+            SpdyStream.this.connection.flush();
+        }
+
+        @Override // okio.Sink
+        public Timeout timeout() {
+            return SpdyStream.this.writeTimeout;
+        }
+
+        /* JADX WARNING: Code restructure failed: missing block: B:10:0x0012, code lost:
+            r0.connection.writeData(r8.this$0.f2002id, true, null, 0);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:11:0x0023, code lost:
+            r1 = r8.this$0;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:12:0x0025, code lost:
+            monitor-enter(r1);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:15:?, code lost:
+            r8.closed = true;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:16:0x0029, code lost:
+            monitor-exit(r1);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:17:0x002a, code lost:
+            r8.this$0.connection.flush();
+            r8.this$0.cancelStreamIfNecessary();
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:18:0x0038, code lost:
+            return;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:8:0x000a, code lost:
+            r0 = r8.this$0;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:9:0x0010, code lost:
+            if (r0.sink.finished != false) goto L_0x0023;
+         */
+        @Override // java.io.Closeable, java.lang.AutoCloseable, okio.Sink
+        public void close() throws IOException {
+            synchronized (SpdyStream.this) {
+                if (this.closed) {
+                }
+            }
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public void addBytesToWriteWindow(long j) {
+        this.bytesLeftInWriteWindow += j;
+        if (j > 0) {
+            notifyAll();
+        }
+    }
+
+    /* access modifiers changed from: private */
+    /* access modifiers changed from: public */
+    private void checkOutNotClosed() throws IOException {
+        if (this.sink.closed) {
+            throw new IOException("stream closed");
+        } else if (this.sink.finished) {
+            throw new IOException("stream finished");
+        } else if (this.errorCode != null) {
+            throw new IOException("stream was reset: " + this.errorCode);
+        }
+    }
+
+    /* access modifiers changed from: private */
+    /* access modifiers changed from: public */
+    private void waitForIo() throws InterruptedIOException {
+        try {
+            wait();
+        } catch (InterruptedException unused) {
+            throw new InterruptedIOException();
+        }
+    }
+
+    /* access modifiers changed from: package-private */
+    public class SpdyTimeout extends AsyncTimeout {
+        SpdyTimeout() {
+        }
+
+        /* access modifiers changed from: protected */
+        @Override // okio.AsyncTimeout
+        public void timedOut() {
+            SpdyStream.this.closeLater(ErrorCode.CANCEL);
+        }
+
+        public void exitAndThrowIfTimedOut() throws InterruptedIOException {
+            if (exit()) {
+                throw new InterruptedIOException("timeout");
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.airbnb.lottie.LottieAnimationView android:id="@+id/animation_view" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:layout_margin="@dimen/dp_10" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/loading"/>
+    <TextView android:textColor="@color/dd_desc" android:id="@+id/tv_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle2"/>
+</LinearLayout>

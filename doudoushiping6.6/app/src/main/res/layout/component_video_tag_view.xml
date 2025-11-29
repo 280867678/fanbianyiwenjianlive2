@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="horizontal" android:padding="@dimen/dp_4" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <TextView android:id="@+id/tv_tag_combine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dp_3" style="@style/VideoTagViewBaseFlag"/>
+    <TextView android:id="@+id/tv_tag_original" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="0dp" style="@style/VideoItemOriginalFlag"/>
+</LinearLayout>

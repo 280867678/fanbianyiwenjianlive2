@@ -1,0 +1,27 @@
+package com.seven.movie.lvideo.mvp.model;
+
+import com.jess.arms.integration.IRepositoryManager;
+import com.jess.arms.p047di.scope.ActivityScope;
+import com.seven.movie.common.model.HBaseModel;
+import com.seven.movie.commonservice.api.BasePageReq;
+import com.seven.movie.commonservice.api.BaseRep;
+import com.seven.movie.commonservice.content.bean.LVideoPage;
+import com.seven.movie.lvideo.mvp.contract.UploadLAreaContract;
+import com.seven.movie.lvideo.mvp.model.api.Api;
+import io.reactivex.Observable;
+import java.util.List;
+import javax.inject.Inject;
+
+@ActivityScope
+/* loaded from: classes14.dex */
+public class UploadLAreaModel extends HBaseModel implements UploadLAreaContract.Model {
+    @Inject
+    public UploadLAreaModel(IRepositoryManager iRepositoryManager) {
+        super(iRepositoryManager);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLAreaContract.Model
+    public Observable<BaseRep<List<LVideoPage>>> queryUserUploadArea(BasePageReq basePageReq) {
+        return ((Api) this.mRepositoryManager.obtainRetrofitService(Api.class)).queryUserUploadArea(basePageReq);
+    }
+}

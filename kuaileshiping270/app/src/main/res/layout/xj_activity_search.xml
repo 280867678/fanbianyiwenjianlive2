@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#1c1c22" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/bar" android:background="#272b2e" android:layout_width="match_parent" android:layout_height="50dp">
+        <com.noober.background.view.BLLinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginStart="12dp" android:layout_marginEnd="50dp" app:bl_corners_radius="32dp" app:bl_solid_color="#151c1c">
+            <ImageView android:padding="6dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@mipmap/search"/>
+            <EditText android:textColor="#fff" android:textColorHint="#fff" android:id="@+id/wd" android:background="@null" android:layout_width="match_parent" android:layout_height="38dp" android:hint="输入关键词查找片源"/>
+        </com.noober.background.view.BLLinearLayout>
+        <TextView android:textSize="14sp" android:textColor="#fff" android:gravity="center" android:layout_gravity="end" android:id="@+id/search" android:layout_width="50dp" android:layout_height="match_parent" android:text="搜索"/>
+    </FrameLayout>
+    <com.google.android.gms.ads.AdView android:layout_gravity="bottom|center_horizontal" android:id="@+id/ad_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:adSize="BANNER" app:adUnitId="@string/ad_id"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:padding="8dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

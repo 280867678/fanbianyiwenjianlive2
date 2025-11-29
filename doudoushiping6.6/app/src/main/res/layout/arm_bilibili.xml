@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.C11223pT xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:tag="root" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <TextView android:gravity="center" android:tag="title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAlignment="center" style="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle"/>
+    <TextView android:gravity="center" android:tag="msg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textAlignment="center" style="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Subtitle"/>
+    <EditText android:gravity="center" android:tag="et" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:singleLine="true" android:inputType="text" style="@android:style/Widget.DeviceDefault.Light.EditText"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+        <Button android:gravity="center" android:tag="bt1" android:background="@null" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <Button android:gravity="center" android:tag="bt2" android:background="@null" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <Button android:gravity="center" android:tag="bt3" android:background="@null" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+    </LinearLayout>
+</com.C11223pT>

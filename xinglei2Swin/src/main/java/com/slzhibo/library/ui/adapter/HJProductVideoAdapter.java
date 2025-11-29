@@ -1,0 +1,34 @@
+package com.slzhibo.library.ui.adapter;
+
+import android.widget.ImageView;
+import com.slzhibo.library.R;
+import com.slzhibo.library.model.HJProductContentEntity;
+import com.slzhibo.library.utils.GlideUtils;
+import com.slzhibo.library.utils.adapter.BaseQuickAdapter;
+import com.slzhibo.library.utils.adapter.BaseViewHolder;
+import java.util.List;
+
+public class HJProductVideoAdapter extends BaseQuickAdapter<HJProductContentEntity, BaseViewHolder> {
+    private boolean isImgUploadMode;
+    private List<HJProductContentEntity> selectList;
+
+    public HJProductVideoAdapter(int i, boolean z) {
+        super(i);
+        this.isImgUploadMode = z;
+    }
+
+    protected void convert(BaseViewHolder baseViewHolder, HJProductContentEntity hJProductContentEntity) {
+        GlideUtils.loadLocalImage(this.mContext, (ImageView) baseViewHolder.getView(R.id.iv_product_img), hJProductContentEntity.getUri() != null ? hJProductContentEntity.getUri() : hJProductContentEntity.path, 6, R.drawable.fq_ic_hj_cover_default_big);
+        baseViewHolder.setText(R.id.tv_time, hJProductContentEntity.getDurationStr()).setVisible(R.id.tv_time, this.isImgUploadMode ^ true).setVisible(R.id.view_overlay, hJProductContentEntity.selectStatus == 1).setVisible(R.id.tv_index, true).setText(R.id.tv_index, hJProductContentEntity.selectStatus == 1 ? String.valueOf(this.selectList.indexOf(hJProductContentEntity) + 1) : "");
+        baseViewHolder.getView(R.id.tv_index).setSelected(hJProductContentEntity.selectStatus == 1 ? true : null);
+        baseViewHolder.addOnClickListener(new int[]{R.id.tv_index});
+    }
+
+    public void setSelectList(List<HJProductContentEntity> list) {
+        this.selectList = list;
+    }
+
+    public long getItemId(int i) {
+        return (long) ((HJProductContentEntity) this.mData.get(i)).hashCode();
+    }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/radio_head_bg" android:layout_width="match_parent" android:layout_height="250dp" android:scaleType="fitXY" android:alpha="0.8"/>
+    <FrameLayout android:id="@+id/bar" android:layout_width="match_parent" android:layout_height="250dp">
+        <com.cxw.comment.ext.view.CustomRoundAngleImageView android:layout_gravity="center_vertical" android:id="@+id/thumb" android:layout_width="100dp" android:layout_height="100dp" android:src="#fff" android:layout_marginStart="30dp" app:radius="8dp"/>
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="140dp">
+            <TextView android:textSize="16sp" android:textColor="#fff" android:id="@+id/radio_name" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="8dp">
+                <FrameLayout android:layout_width="25dp" android:layout_height="25dp">
+                    <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/author_img" android:layout_width="25dp" android:layout_height="25dp"/>
+                    <ImageView android:layout_gravity="end|bottom" android:layout_width="10dp" android:layout_height="10dp" android:src="@mipmap/yxfm_radio_v"/>
+                </FrameLayout>
+                <TextView android:textSize="14sp" android:id="@+id/author_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/desc" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/back" android:padding="15dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/yxfm_ic_back"/>
+    </FrameLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="250dp" android:overScrollMode="never"/>
+</FrameLayout>

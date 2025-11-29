@@ -1,0 +1,19 @@
+package com.dueeeke.videocontroller;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ImageView;
+
+public class BatteryReceiver extends BroadcastReceiver {
+    public BatteryReceiver(ImageView imageView) {
+    }
+
+    public void onReceive(Context context, Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            int i = (extras.getInt("level") * 100) / extras.getInt("scale");
+        }
+    }
+}

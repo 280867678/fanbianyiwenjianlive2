@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/slide_itemView" android:tag="slide_flag" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="91dp">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/item_content" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+            <FrameLayout android:layout_gravity="center_vertical" android:id="@+id/layout_logo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp">
+                <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/avatar" android:clickable="true" android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/jcchat_photo_right_circle" android:scaleType="fitXY"/>
+                <ImageView android:layout_gravity="bottom|right" android:id="@+id/iv_online" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="2dp" android:layout_marginBottom="2dp" android:src="@drawable/jcchat_shape_icon_online"/>
+            </FrameLayout>
+            <FrameLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp">
+                <FrameLayout android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_group_flag" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:src="@drawable/jcchat_icon_chat_group"/>
+                        <TextView android:textSize="16sp" android:textColor="#333333" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="玩家昵称玩家昵称" android:singleLine="true"/>
+                    </LinearLayout>
+                    <TextView android:textSize="14sp" android:textColor="#ffffac48" android:layout_gravity="center" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:text="待通过"/>
+                </FrameLayout>
+                <View android:layout_gravity="bottom" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/slide" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toRightOf="@+id/item_content">
+            <TextView android:textSize="16sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_delete" android:background="#ff5224" android:layout_width="80dp" android:layout_height="match_parent" android:text="删除"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

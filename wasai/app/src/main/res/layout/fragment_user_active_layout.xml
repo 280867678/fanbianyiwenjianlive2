@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/post_tv" android:background="@drawable/shape_upload_text_back" android:layout_width="wrap_content" android:layout_height="30dp" android:text="@string/post_active" android:drawablePadding="6dp" android:drawableStart="@drawable/white_arrow" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+    <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+    <TextView android:gravity="center" android:id="@+id/more_tv" android:paddingTop="10dp" android:paddingBottom="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/more_one"/>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:orientation="horizontal" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="@dimen/common_status_bar_height">
+                <ImageView android:id="@+id/iv_back" android:paddingLeft="5dp" android:focusable="true" android:visibility="visible" android:clickable="true" android:layout_width="25dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/back" android:scaleType="centerInside"/>
+                <EditText android:textSize="14sp" android:textColor="@color/mine_list_item_title" android:textColorHint="@color/search_hint_color" android:layout_gravity="center" android:id="@+id/ev_search_query" android:background="@drawable/search_input_selector" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:hint="@string/text_search_hint" android:singleLine="true" android:layout_toRightOf="@+id/iv_back" android:layout_centerVertical="true" android:imeOptions="actionSearch"/>
+                <ImageView android:id="@+id/iv_right_btn" android:padding="7dp" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginRight="5dp" android:src="@drawable/search_white" android:scaleType="centerCrop" android:layout_alignRight="@+id/ev_search_query" android:layout_centerVertical="true" android:contentDescription="@string/app_name"/>
+            </RelativeLayout>
+            <TextView android:textSize="14sp" android:textColor="@color/white_text_color" android:gravity="center" android:layout_gravity="left" android:id="@+id/tv_fragment_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="5dp" android:layout_marginBottom="8dp" android:text="@string/search_result_title"/>
+            <View android:background="@color/header_separator" android:layout_width="match_parent" android:layout_height="1dp"/>
+        </LinearLayout>
+        <RelativeLayout android:id="@+id/sub_content_layout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ListView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" style="@style/MineListView"/>
+            <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/user_page_place_holder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

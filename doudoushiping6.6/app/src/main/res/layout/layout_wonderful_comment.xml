@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_comment_switch" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:visibility="visible" android:layout_width="match_parent" android:layout_height="46dp">
+        <TextView android:id="@+id/tv_comment_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="@string/comment_area" android:layout_centerVertical="true" style="@style/title1"/>
+        <TextView android:id="@+id/tv_comment_count" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="0" android:layout_toRightOf="@+id/tv_comment_title" android:layout_centerVertical="true" style="@style/desc3"/>
+        <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+        <TextView android:id="@+id/tv_shinfan_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="0" android:layout_toRightOf="@+id/tv_comment_title" android:layout_centerVertical="true" style="@style/desc3"/>
+        <com.flyco.tablayout.SlidingTabLayout android:id="@+id/st_tab" android:visibility="gone" android:layout_width="200dp" android:layout_height="1dp" android:layout_marginRight="20dp" android:layout_alignParentRight="true" app:tl_indicator_color="@color/theme" app:tl_indicator_width="16dp" app:tl_tab_space_equal="true" app:tl_textBold="1" app:tl_textSelectColor="@color/title" app:tl_textUnselectColor="@color/desc" app:tl_textsize="16sp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="200dp" android:layout_height="54dp" android:layout_marginRight="20dp" android:layout_alignParentRight="true">
+            <RelativeLayout android:layout_width="0dp" android:layout_height="54dp" android:layout_weight="1">
+                <TextView android:id="@+id/tv_normal_center" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment" android:layout_centerInParent="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="0dp" android:layout_height="54dp" android:layout_weight="1">
+                <TextView android:id="@+id/tv_shinfan_center" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/number_information" android:layout_centerInParent="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </RelativeLayout>
+    <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

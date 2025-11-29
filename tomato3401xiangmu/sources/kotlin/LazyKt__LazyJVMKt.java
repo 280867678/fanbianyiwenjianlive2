@@ -1,0 +1,13 @@
+package kotlin;
+
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: LazyJVM.kt */
+/* loaded from: classes4.dex */
+public class LazyKt__LazyJVMKt {
+    public static <T> Lazy<T> lazy(Function0<? extends T> initializer) {
+        Intrinsics.checkParameterIsNotNull(initializer, "initializer");
+        return new SynchronizedLazyImpl(initializer, null, 2, null);
+    }
+}

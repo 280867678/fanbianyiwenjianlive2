@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="banned_text">
+        <item>15分钟</item>
+        <item>30分钟</item>
+        <item>1个小时</item>
+        <item>8个小时</item>
+        <item>1天</item>
+        <item>3天</item>
+        <item>7天</item>
+        <item>30天</item>
+    </array>
+    <array name="fq_gift_desc_array">
+        <item>(一生一世)</item>
+        <item>(我爱你)</item>
+        <item>(要抱抱)</item>
+        <item>(一切顺利)</item>
+        <item>(想你)</item>
+        <item>(十全十美)</item>
+        <item>(一心一意)</item>
+    </array>
+    <array name="fq_gift_num_array">
+        <item>1314</item>
+        <item>520</item>
+        <item>188</item>
+        <item>66</item>
+        <item>30</item>
+        <item>10</item>
+        <item>1</item>
+    </array>
+    <array name="fq_search_tab_menu">
+        <item>All</item>
+        <item>Host</item>
+        <item>Broadcast</item>
+    </array>
+    <array name="level_description_content">
+        <item>read plenty of articles</item>
+        <item>find true love in the circle</item>
+        <item>Chat with other players</item>
+        <item>Share to everyone</item>
+        <item>save video</item>
+    </array>
+    <array name="level_description_title">
+        <item>see the article is rights</item>
+        <item>circle rights</item>
+        <item>comment rights</item>
+        <item>post rights</item>
+        <item>download video</item>
+    </array>
+    <array name="live_more_menu_title">
+        <item>Beautify</item>
+        <item>Mike</item>
+        <item>Flashlight</item>
+        <item>Big caption</item>
+        <item>Mirror</item>
+        <item>Speech setting</item>
+        <item>Change theme</item>
+        <item>贴片控件</item>
+    </array>
+    <array name="phone_country_code_key">
+        <item>82</item>
+        <item>86</item>
+        <item>81</item>
+        <item>66</item>
+        <item>1</item>
+    </array>
+    <array name="phone_country_code_value">
+        <item>Korea（+82）</item>
+        <item>China（+86）</item>
+        <item>Japan（+81）</item>
+        <item>Thailand（+66）</item>
+        <item>U.S.A（+1）</item>
+    </array>
+    <array name="pullToRefresh_head_text">
+        <item>Your heart has reasons, your head does not know</item>
+        <item>Love is everywhere, look for it</item>
+        <item>This is a good moment, do not forget this moment</item>
+        <item>Once you have made friends, please do not leave</item>
+        <item>Do not let your dreams be dreams.</item>
+        <item>They told me I could not. That is why I did</item>
+        <item>Courage is being afraid but going on anyhow</item>
+        <item>Do not regret anything that ever made you smile</item>
+        <item>Not all the people in your life are meant to stay</item>
+        <item>Not all the people in your life are meant to stay</item>
+        <item>Forget what hurt you but never forget what it taught you</item>
+        <item>View the vast, the more lonely in my heart.</item>
+        <item>It is just a shallow, it is condensed into sorrow.</item>
+        <item>They told me I could not. That is why I did</item>
+        <item>Love is everywhere, look for it.</item>
+        <item>This is a good moment, do not forget this moment</item>
+        <item>Love is everywhere, look for it.</item>
+        <item>Love is everywhere, look for it.</item>
+    </array>
+    <array name="report_member_content">
+        <item>Scrambled Ad</item>
+        <item>illegal</item>
+        <item>Suspected fraud</item>
+        <item>Insult</item>
+        <item>rumor</item>
+        <item>others</item>
+    </array>
+    <array name="report_papa_item_content1">
+        <item>Politically Sensitive</item>
+        <item>Bloody violence、illegal</item>
+        <item>Spam</item>
+        <item>Achievement, suspected of fraud</item>
+        <item>Insult</item>
+    </array>
+    <array name="report_papa_item_content2">
+        <item>Stealing TA is work collection</item>
+        <item>Violation TA is privacy</item>
+    </array>
+    <array name="report_papa_item_content3">
+        <item>Child pornography</item>
+    </array>
+    <array name="report_papa_item_content4">
+        <item>let people feel unconfortable</item>
+        <item>title file</item>
+        <item>label incorrect</item>
+        <item>others</item>
+    </array>
+    <array name="report_post_content">
+        <item>spam</item>
+        <item>Fraud information</item>
+        <item>Harmful message</item>
+        <item>Personal attack</item>
+    </array>
+    <array name="take_photo_text">
+        <item>Photograph</item>
+        <item>Capture from local database</item>
+    </array>
+</resources>

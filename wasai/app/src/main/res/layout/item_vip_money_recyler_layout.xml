@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/content_rl" android:layout_width="match_parent" android:layout_height="75dp">
+    <FrameLayout android:id="@+id/aa" android:background="@drawable/vip_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="15dp">
+        <TextView android:textSize="28sp" android:textStyle="bold" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/month_big_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="10dp" android:layout_toEndOf="@+id/aa">
+        <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/black_333333" android:id="@+id/month_small_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:id="@+id/old_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"/>
+    </LinearLayout>
+    <TextView android:textSize="17sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@+id/open_tv" android:background="@drawable/selector_vip_select_image" android:paddingTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open" android:layout_centerVertical="true" android:layout_marginEnd="15dp" android:layout_alignParentEnd="true"/>
+    <TextView android:textSize="22sp" android:textColor="@color/red_fe2947" android:id="@+id/real_money_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="35dp" android:layout_toStartOf="@+id/open_tv"/>
+    <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true" android:layout_marginStart="15dp"/>
+</RelativeLayout>

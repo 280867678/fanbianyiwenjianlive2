@@ -1,0 +1,21 @@
+package com.seven.movie.pay.mvp.presenter;
+
+import com.seven.movie.commonsdk.core.RouterHub;
+import com.seven.movie.commonservice.user.service.AvatarServiceBizService;
+import com.seven.movie.commonservice.utils.ARouterUtils;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Lambda;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "Lcom/seven/movie/commonservice/user/service/AvatarServiceBizService;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 4, 0})
+final class UploadRechargeRecordPresenter$mAvatarModelService$2 extends Lambda implements Function0<AvatarServiceBizService> {
+    public static final UploadRechargeRecordPresenter$mAvatarModelService$2 INSTANCE = new UploadRechargeRecordPresenter$mAvatarModelService$2();
+
+    UploadRechargeRecordPresenter$mAvatarModelService$2() {
+        super(0);
+    }
+
+    public final AvatarServiceBizService invoke() {
+        return (AvatarServiceBizService) ARouterUtils.convertServiceForUri(RouterHub.USER_AVATAR_SERVICE_MODEL_SERVICEIMPL);
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p005v7.widget.CardView android:layout_width="match_parent" android:layout_height="match_parent" app:cardCornerRadius="@dimen/dimen_8">
+        <ImageView android:id="@+id/banner_image" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@color/color_D8D8D8"/>
+    </android.support.p005v7.widget.CardView>
+    <View android:id="@+id/view_bg" android:background="@drawable/common_shape_solid_corner8_45457d" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

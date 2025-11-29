@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/dialog_currency_bg" android:layout_width="280dp" android:layout_height="wrap_content">
+    <TextView android:textSize="16dp" android:textColor="@color/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="稽核说明"/>
+    <TextView android:scrollbarSize="2dp" android:scrollbarStyle="outsideOverlay" android:textSize="14dp" android:textColor="@color/text_66" android:id="@+id/tv_desc" android:paddingLeft="20dp" android:paddingRight="20dp" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginTop="16dp" android:layout_marginRight="4dp" android:layout_marginBottom="16dp" android:maxHeight="326dp" android:text="xxxxxx\10" android:fadeScrollbars="false" android:layout_marginHorizontal="4dp" android:paddingHorizontal="20dp" android:lineHeight="20dp"/>
+</LinearLayout>

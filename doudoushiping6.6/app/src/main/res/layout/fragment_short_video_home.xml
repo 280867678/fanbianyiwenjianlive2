@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/dp_24" android:layout_alignParentTop="true"/>
+    <com.one.cucumber.p292ui.video.CustomScrollViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/fake_status_bar"/>
+    <com.one.cucumber.main.SlidingTabLayout android:id="@+id/st_tab" android:background="@color/transparent" android:layout_width="wrap_content" android:layout_height="@dimen/dp_44" android:layout_below="@+id/fake_status_bar" android:layout_centerHorizontal="true" app:tl_indicator_color="@color/theme" app:tl_indicator_corner_radius="@dimen/dp_2" app:tl_indicator_height="@dimen/dp_2" app:tl_indicator_style="0" app:tl_indicator_width="@dimen/dp_24" app:tl_tab_padding="@dimen/dp_24" app:tl_textSelectColor="@color/dd_theme" app:tl_textUnselectColor="@color/dd_desc" app:tl_textsize="@dimen/sp_18"/>
+</RelativeLayout>

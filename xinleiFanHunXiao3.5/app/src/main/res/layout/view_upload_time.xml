@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/public_white" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp">
+        <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="收费视频可指定精采试看片段"/>
+        <TextView android:textAppearance="@style/text_66_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=""/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:enabled="false" android:textSize="@dimen/public_font_14sp" android:textColor="@color/select_upload_time_title" android:gravity="center" android:id="@+id/tv_start_time" android:background="@drawable/tv_upload_time_bg" android:paddingLeft="16dp" android:paddingTop="4dp" android:paddingRight="16dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00"/>
+        <TextView android:layout_gravity="center" android:background="@color/color_999" android:layout_width="8dp" android:layout_height="1dp" android:layout_marginLeft="8dp" android:layout_marginRight="8dp"/>
+        <TextView android:enabled="false" android:textSize="@dimen/public_font_14sp" android:textColor="@color/select_upload_time_title" android:gravity="center" android:id="@+id/tv_end_time" android:background="@drawable/tv_upload_time_bg" android:paddingLeft="16dp" android:paddingTop="4dp" android:paddingRight="16dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00"/>
+        <TextView android:enabled="false" android:textSize="@dimen/public_font_14sp" android:textColor="@color/select_upload_time_title" android:id="@+id/tv_try_clip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:text="为试看视频"/>
+    </LinearLayout>
+</LinearLayout>

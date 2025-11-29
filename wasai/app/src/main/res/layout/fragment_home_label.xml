@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.wasai.apk.view.NestedRadioGroup android:orientation="horizontal" android:id="@+id/home_page_rg" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/divider_vertical1_eb" android:showDividers="middle" android:elevation="1dp">
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <RadioButton android:textSize="15sp" android:textColor="@color/color_radio_33_86" android:gravity="center" android:layout_gravity="center" android:id="@+id/home_type1" android:tag="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:text="推荐" android:drawableLeft="@drawable/home_page_recommend" android:drawablePadding="7dp"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <RadioButton android:textSize="15sp" android:textColor="@color/color_radio_33_86" android:gravity="center" android:layout_gravity="center" android:tag="2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:text="活跃" android:drawableLeft="@drawable/home_page_active" android:drawablePadding="7dp"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <RadioButton android:textSize="15sp" android:textColor="@color/color_radio_33_86" android:gravity="center" android:layout_gravity="center" android:tag="3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:text="女神" android:drawableLeft="@drawable/home_page_girl" android:drawablePadding="7dp"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <RadioButton android:textSize="15sp" android:textColor="@color/color_radio_33_86" android:gravity="center" android:layout_gravity="center" android:tag="0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:text="新人" android:drawableLeft="@drawable/home_page_new_man" android:drawablePadding="7dp"/>
+        </FrameLayout>
+    </com.wasai.apk.view.NestedRadioGroup>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="1dp">
+        <com.scwang.smartrefresh.layout.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="40dp"/>
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.scwang.smartrefresh.layout.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="40dp"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

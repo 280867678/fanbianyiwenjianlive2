@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.CoordinatorLayout android:id="@+id/coordinator_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.design.widget.AppBarLayout android:id="@+id/app_bar_layout" android:background="@color/transparent" android:fadingEdge="none" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+            <android.support.design.widget.CollapsingToolbarLayout android:id="@+id/collapsing_toolbar_layout" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="@color/layer_background" app:expandedTitleMarginStart="320dp" app:layout_scrollFlags="0x1">
+                <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/transparent" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1dp" app:layout_collapseMode="1"/>
+                <android.support.p019v4.widget.NestedScrollView android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_title" android:background="@color/line" android:visibility="visible" android:layout_width="match_parent" android:layout_height="100dp">
+                            <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                                <ImageView android:id="@+id/img_title_beg_number" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="16dp" android:src="@drawable/icon_ask" android:layout_centerHorizontal="true"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="求番" android:layout_below="@+id/img_title_beg_number" android:layout_centerHorizontal="true" style="@style/desc1"/>
+                            </RelativeLayout>
+                            <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                                <ImageView android:id="@+id/img_title_gif" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="16dp" android:src="@drawable/icon_gif" android:layout_centerHorizontal="true"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/gif" android:layout_below="@+id/img_title_gif" android:layout_centerHorizontal="true" style="@style/desc1"/>
+                            </RelativeLayout>
+                            <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                                <ImageView android:id="@+id/img_title_short_essay" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="16dp" android:src="@drawable/tractate" android:layout_centerHorizontal="true"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="短文" android:layout_below="@+id/img_title_short_essay" android:layout_centerHorizontal="true" style="@style/desc1"/>
+                            </RelativeLayout>
+                            <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                                <ImageView android:id="@+id/img_title_graphic" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="16dp" android:src="@drawable/icon_graphic" android:layout_centerHorizontal="true"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="图文" android:layout_below="@+id/img_title_graphic" android:layout_centerHorizontal="true" style="@style/desc1"/>
+                            </RelativeLayout>
+                            <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                                <ImageView android:id="@+id/img_title_start" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="16dp" android:src="@drawable/icon_beauty" android:layout_centerHorizontal="true"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="网红/明星" android:layout_below="@+id/img_title_start" android:layout_centerHorizontal="true" style="@style/desc1"/>
+                            </RelativeLayout>
+                        </LinearLayout>
+                        <RelativeLayout android:id="@+id/rl_topic" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/ll_title">
+                            <TextView android:id="@+id/tv_topic_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="10dp" android:text="话题：" style="@style/title2"/>
+                            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_topic_list" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/tv_topic_title"/>
+                            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="10dp" android:layout_below="@+id/rv_topic_list"/>
+                        </RelativeLayout>
+                    </RelativeLayout>
+                </android.support.p019v4.widget.NestedScrollView>
+            </android.support.design.widget.CollapsingToolbarLayout>
+        </android.support.design.widget.AppBarLayout>
+        <RelativeLayout android:id="@+id/rl_empty" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnableOverScrollBounce="false">
+                <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_community_home" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+                <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+        </RelativeLayout>
+    </android.support.design.widget.CoordinatorLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_upload" android:background="@drawable/icon_post" android:layout_width="80dp" android:layout_height="80dp" android:layout_marginBottom="46dp" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:srcCompat="@drawable/bg_circle"/>
+    <RelativeLayout android:id="@+id/rl_bottom_marquee" android:background="#ffe9e9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="34dp" android:layout_alignParentBottom="true">
+        <com.one.cucumber.widget.MarqueeView android:textColor="@color/remind" android:layout_gravity="center" android:id="@+id/marqueeView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="10dp" android:layout_marginEnd="36dp"/>
+        <ImageView android:id="@+id/img_close_marquee" android:background="@drawable/icon_shutdown_button" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_marginEnd="10dp" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+</RelativeLayout>

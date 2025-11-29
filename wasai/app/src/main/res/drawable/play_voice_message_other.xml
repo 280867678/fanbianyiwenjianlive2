@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:duration="400" android:drawable="@drawable/voice_msg_other1"/>
+    <item android:duration="400" android:drawable="@drawable/voice_msg_other2"/>
+    <item android:duration="400" android:drawable="@drawable/voice_msg_other3"/>
+</animation-list>

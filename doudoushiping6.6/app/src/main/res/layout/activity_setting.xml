@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/layer_background" style="@style/root">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/activity_title"/>
+        <RelativeLayout android:id="@+id/rl_userinfo" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_9">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/user_info" style="@style/subtitle2"/>
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:layout_centerVertical="true" android:layout_alignParentEnd="true" app:srcCompat="@drawable/common_icon_more_right"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_phone" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/phone_num" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_phone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/unknown" android:drawablePadding="@dimen/dp_4" android:layout_centerVertical="true" android:drawableEnd="@drawable/common_icon_more_right" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_password" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/password_change" style="@style/subtitle2"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:layout_centerVertical="true" android:drawableEnd="@drawable/common_icon_more_right" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_clear" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_11">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/clear_cache" style="@style/subtitle2"/>
+            <TextView android:id="@+id/setting_size_pg_t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="0.0 KB" android:layout_centerVertical="true" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_language" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/language" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_language" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/simplified_chinese" android:drawablePadding="@dimen/dp_4" android:layout_centerVertical="true" android:drawableEnd="@drawable/common_icon_more_right" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_curr_version" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:id="@+id/setting_version_t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/now_version" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_isUpdate" android:layout_width="@dimen/dp_65" android:layout_height="@dimen/dp_28" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dimen_15" android:layout_alignParentEnd="true" style="@style/BtnTheme"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_protocol" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:text="@string/protocol" style="@style/subtitle2"/>
+            <ImageView android:id="@+id/imageView21" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_15" android:layout_centerVertical="true" android:layout_alignParentEnd="true" app:srcCompat="@drawable/common_icon_more_right"/>
+        </RelativeLayout>
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:gravity="center" android:id="@+id/tv_signout" android:layout_width="match_parent" android:layout_margin="@dimen/dp_24" android:text="@string/logout" android:layout_weight="0" style="@style/BtnTheme"/>
+    </LinearLayout>
+</LinearLayout>

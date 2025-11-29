@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/ll_top" app:layout_constraintTop_toTopOf="0" layout="@layout/pay_layout_top_item"/>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/nestedScrollView" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/ll_top">
+        <android.support.constraint.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:id="@+id/ll_list" android:paddingTop="@dimen/dp_10" android:paddingBottom="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0">
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_question" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+                    <TextView android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/txt_question" android:layout_weight="1" style="@style/title2"/>
+                    <TextView android:layout_gravity="center" android:id="@+id/tv_question" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未到账" style="@style/title3"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_order" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+                    <TextView android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/txt_order_num" android:layout_weight="1" style="@style/title2"/>
+                    <TextView android:layout_gravity="center" android:id="@+id/tv_order" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/title3"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_account" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+                    <TextView android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/txt_alipay_num" android:layout_weight="1" style="@style/title2"/>
+                    <TextView android:layout_gravity="center" android:id="@+id/tv_account" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/title3"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_date" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+                    <TextView android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/txt_withdraw_date" android:layout_weight="1" style="@style/title2"/>
+                    <TextView android:layout_gravity="center" android:id="@+id/tv_date" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/title3"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/ll_information" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+                    <TextView android:layout_gravity="center" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/txt_order_information" android:layout_weight="1" style="@style/title2"/>
+                    <TextView android:layout_gravity="center" android:id="@+id/tv_information" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="上述订单有误，点击重选" style="@style/title3"/>
+                    <ImageView android:layout_gravity="center" android:id="@+id/iv_feedback_nav" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/common_icon_more_right"/>
+                </LinearLayout>
+            </LinearLayout>
+            <android.support.constraint.ConstraintLayout android:id="@+id/cl_input" android:background="@drawable/shape_4_form_bg" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/ll_list">
+                <EditText android:textColorHint="@color/desc" android:gravity="top" android:id="@+id/et_feedback" android:background="@color/transparent" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_10" android:hint="@string/pay_txt_agency_feedback_detail_des" android:maxLength="100" app:layout_constraintTop_toTopOf="0" style="@style/subtitle2"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_img" android:padding="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toBottomOf="@+id/et_feedback"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_input_length" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintRight_toRightOf="0" style="@style/subtitle3"/>
+            </android.support.constraint.ConstraintLayout>
+            <TextView android:id="@+id/tv_submit" android:layout_width="match_parent" android:layout_margin="@dimen/dp_10" android:text="@string/commit" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/cl_input" style="@style/BtnTheme"/>
+        </android.support.constraint.ConstraintLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+</android.support.constraint.ConstraintLayout>

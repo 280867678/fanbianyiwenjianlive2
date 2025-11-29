@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingRight="8dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/image_photoselect_photo" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/jccore_aurora_picture_not_found" android:scaleType="centerCrop"/>
+    <ImageView android:id="@+id/image_photoselect_shadow" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/jccore_aurora_selectphoto_shadow"/>
+    <ImageView android:layout_gravity="center" android:id="@+id/image_photoselect_tick" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/jccore_aurora_selectphoto_checked_icon" android:layout_centerInParent="true"/>
+    <TextView android:textColor="@android:color/white" android:id="@+id/text_photoselect_duration" android:background="@drawable/jccore_aurora_selectphoto_time_duration" android:paddingLeft="8dp" android:paddingTop="4dp" android:paddingRight="8dp" android:paddingBottom="4dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginRight="16dp" android:layout_alignParentRight="true"/>
+</RelativeLayout>

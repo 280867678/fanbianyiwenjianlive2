@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="16dp" android:textColor="@color/fq_text_gray_dark" android:gravity="center" android:id="@+id/tv_num" android:layout_width="20dp" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_centerVertical="true"/>
+    <RelativeLayout android:id="@+id/rl_avatar_grade_bg" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="70dp" android:layout_marginLeft="20dp" android:layout_toRightOf="@+id/tv_num">
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_avatar" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginRight="7dp" android:layout_centerVertical="true"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_rank_playing" android:background="@drawable/fq_sj_rank_tag_bg" android:layout_width="47dp" android:layout_height="18dp" android:layout_alignParentBottom="true">
+            <View android:layout_gravity="center_vertical" android:background="@drawable/fq_sj_rank_tag_oval" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginLeft="4dp"/>
+            <TextView android:textSize="11sp" android:textColor="@color/fq_colorWhite" android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@+id/tv_rank_playing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2dp"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_content_bg" android:paddingLeft="8dp" android:paddingTop="4dp" android:paddingRight="10dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@+id/iv_avatar" android:layout_centerVertical="true">
+            <TextView android:textSize="14dp" android:textColor="@color/fq_sj_rank_name_text" android:ellipsize="end" android:id="@+id/tv_product_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+            <TextView android:textSize="12dp" android:textColor="@color/fq_sj_rank_product_text" android:ellipsize="end" android:id="@+id/tv_product_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="1"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="14dp" android:textColor="@color/fq_sj_rank_name_text" android:id="@+id/tv_hot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="14dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <View android:background="@color/fq_view_divider_color" android:layout_width="match_parent" android:layout_height="@dimen/fq_divider_height" android:layout_marginLeft="24dp" android:layout_toRightOf="@+id/tv_num" android:layout_below="@+id/rl_avatar_grade_bg"/>
+</RelativeLayout>

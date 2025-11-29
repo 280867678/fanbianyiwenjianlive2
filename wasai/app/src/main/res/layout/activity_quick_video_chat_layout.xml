@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/black_4d000000" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.constraint.ConstraintLayout android:id="@+id/content_fl" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <View android:id="@+id/big_cover_black_v" android:background="@color/black" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="14sp" android:textColor="@color/yellow_f9fb44" android:layout_gravity="start" android:id="@+id/hint_tv" android:background="@drawable/shape_video_text_back" android:padding="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="30dp" android:lineSpacingExtra="5dp" android:layout_marginStart="10dp" android:layout_marginEnd="55dp"/>
+        <TextView android:textSize="13sp" android:textColor="@color/white" android:gravity="center_vertical" android:layout_gravity="center" android:id="@+id/have_off_camera_tv" android:background="@drawable/shape_have_off_camera_back" android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="5dp" android:text="@string/have_off_camera" android:drawablePadding="5dp" android:drawableStart="@drawable/have_off_camera" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/micro_iv" android:background="@drawable/selector_micro_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="35dp" android:contentDescription="@null"/>
+            <ImageView android:id="@+id/change_camera_iv" android:background="@drawable/change_camera" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="35dp" android:contentDescription="@null" android:layout_marginStart="100dp"/>
+        </LinearLayout>
+        <TextView android:textSize="13sp" android:textColor="@color/white" android:layout_gravity="bottom|center_horizontal" android:id="@+id/time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/start_quick_tv" android:background="@drawable/shape_verify_submit_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginTop="20dp" android:layout_marginBottom="49dp" android:text="@string/start_quick" android:layout_marginStart="38dp" android:layout_marginEnd="38dp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="horizontal" android:id="@+id/little_ll" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="60dp" android:layout_marginBottom="15dp" android:baselineAligned="false">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3">
+                        <ImageView android:id="@+id/change_iv" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/camera_new" android:layout_weight="1" android:contentDescription="@null"/>
+                        <ImageView android:id="@+id/close_video_iv" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/selector_close_video_image" android:layout_weight="1" android:contentDescription="@null"/>
+                        <ImageView android:id="@+id/close_micro_iv" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/selector_close_micro_image" android:layout_weight="1" android:contentDescription="@null"/>
+                        <ImageView android:id="@+id/message_iv" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/text_message" android:layout_weight="1" android:contentDescription="@null"/>
+                        <ImageView android:id="@+id/reward_iv" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/reward_red" android:layout_weight="1" android:contentDescription="@null"/>
+                    </LinearLayout>
+                    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <ImageView android:layout_gravity="end" android:id="@+id/hang_up_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/hang_up_small" android:contentDescription="@null" android:layout_marginEnd="20dp"/>
+                    </FrameLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/input_ll" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <EditText android:textSize="14sp" android:id="@+id/input_et" android:background="@drawable/shape_chat_edit_text_back" android:paddingLeft="10dp" android:paddingRight="10dp" android:layout_width="0dp" android:layout_height="35dp" android:layout_weight="1" android:inputType="text" android:textCursorDrawable="@null" android:layout_marginStart="10dp"/>
+                    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/btn_send" android:background="@drawable/shape_send_text_back" android:layout_width="50dp" android:layout_height="30dp" android:text="@string/send" android:contentDescription="@null" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/info_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="15dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <FrameLayout android:layout_width="wrap_content" android:layout_height="43dp">
+                <FrameLayout android:id="@+id/aa" android:background="@drawable/shape_user_head_background" android:layout_width="40dp" android:layout_height="40dp">
+                    <ImageView android:layout_gravity="center_horizontal" android:id="@+id/head_iv" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginTop="1dp" android:contentDescription="@null"/>
+                </FrameLayout>
+                <TextView android:textSize="9sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/focus_tv" android:background="@drawable/shape_focus_small_text_background" android:visibility="gone" android:layout_width="30dp" android:layout_height="14dp" android:text="@string/focus"/>
+            </FrameLayout>
+            <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="12sp" android:textColor="@color/white_fefefe" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <ImageView android:id="@+id/verify_iv" android:background="@drawable/verify_quick" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:layout_marginStart="5dp"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp">
+                    <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/age_tv" android:background="@drawable/shape_blue_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp"/>
+                    <TextView android:textSize="10sp" android:textColor="@color/white" android:id="@+id/job_tv" android:background="@drawable/shape_yellow_back" android:paddingTop="2dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:paddingEnd="6dp" android:layout_marginStart="5dp"/>
+                    <ImageView android:id="@+id/gold_iv" android:background="@drawable/gold_one" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/white_fefefe" android:id="@+id/city_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="12sp" android:textColor="@color/white_fefefe" android:id="@+id/left_gold_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/time_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@+id/today_time_tv" android:background="@drawable/shape_time_text_background" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginTop="26dp" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@+id/month_time_tv" android:background="@drawable/shape_time_text_background" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginTop="14dp" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+    </LinearLayout>
+    <android.support.p036v7.widget.RecyclerView android:layout_gravity="bottom" android:id="@+id/text_list_rv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginBottom="190dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+    <View android:layout_gravity="bottom" android:id="@+id/text_cover_v" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginBottom="190dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@+id/gift_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:background="@drawable/shape_gift_back" android:layout_width="wrap_content" android:layout_height="32dp" android:paddingStart="8dp" android:paddingEnd="60dp">
+            <ImageView android:id="@+id/gift_head_iv" android:background="@drawable/default_head_img" android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp">
+                <TextView android:textSize="10sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/me"/>
+                <TextView android:textSize="10sp" android:textColor="@color/main" android:id="@+id/gift_des_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:layout_gravity="end" android:id="@+id/gift_iv" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="@null" android:layout_marginStart="-50dp"/>
+        <TextView android:textSize="30sp" android:textColor="@color/yellow_fff000" android:layout_gravity="bottom" android:id="@+id/gift_number_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/multi_one" android:layout_marginStart="5dp"/>
+    </LinearLayout>
+    <com.opensource.svgaplayer.SVGAImageView android:layout_gravity="center" android:id="@+id/gif_sv" android:layout_width="match_parent" android:layout_height="match_parent" app:autoPlay="true" app:loopCount="1"/>
+    <android.support.constraint.ConstraintLayout android:layout_gravity="end" android:id="@+id/remote_fl" android:layout_width="92dp" android:layout_height="172dp" android:layout_marginTop="10dp" android:layout_marginEnd="10dp"/>
+    <View android:layout_gravity="end" android:id="@+id/small_cover_black_v" android:background="@color/black" android:visibility="gone" android:layout_width="92dp" android:layout_height="172dp" android:layout_marginTop="10dp" android:layout_marginEnd="10dp"/>
+    <ImageView android:layout_gravity="end" android:id="@+id/finish_iv" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:src="@drawable/cancel_white_big" android:contentDescription="@null" android:layout_marginEnd="10dp"/>
+</FrameLayout>

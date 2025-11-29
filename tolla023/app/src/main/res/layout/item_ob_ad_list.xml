@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/rootView" android:background="@drawable/common_bg_selector" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="@dimen/dp_6">
+    <ImageView android:id="@+id/iv_item_ob_ad_list" android:background="@drawable/loading_img_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginBottom="@dimen/dp_1" android:scaleType="centerCrop" app:layout_constraintBottom_toTopOf="@+id/tv_item_ob_ad_list" app:layout_constraintDimensionRatio="327:88"/>
+    <TextView android:textSize="14sp" android:textColor="@color/black" android:id="@+id/tv_item_ob_ad_list" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="@+id/iv_item_ob_ad_list" app:layout_constraintStart_toEndOf="@+id/iv_item_ob_ad_list"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

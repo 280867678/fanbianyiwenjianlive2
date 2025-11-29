@@ -1,0 +1,239 @@
+package com.alipay.sdk.packet;
+
+import android.content.Context;
+import android.os.Build;
+import android.text.TextUtils;
+import com.alipay.sdk.app.C0991i;
+import com.alipay.sdk.cons.C1001a;
+import com.alipay.sdk.cons.C1002b;
+import com.alipay.sdk.data.C1007c;
+import com.alipay.sdk.net.C1015a;
+import com.alipay.sdk.sys.C1031a;
+import com.alipay.sdk.sys.C1033b;
+import com.alipay.sdk.tid.C1035b;
+import com.alipay.sdk.util.C1039b;
+import com.alipay.sdk.util.C1040c;
+import com.alipay.sdk.util.C1051m;
+import com.alipay.sdk.util.C1052n;
+import com.amazonaws.services.p025s3.util.Mimetypes;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.fourthline.cling.model.UserConstants;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* renamed from: com.alipay.sdk.packet.e */
+/* loaded from: classes.dex */
+public abstract class AbstractC1022e {
+
+    /* renamed from: a */
+    public static final String f533a = "msp-gzip";
+
+    /* renamed from: b */
+    public static final String f534b = "Msp-Param";
+
+    /* renamed from: c */
+    public static final String f535c = "Operation-Type";
+
+    /* renamed from: d */
+    public static final String f536d = "content-type";
+
+    /* renamed from: e */
+    public static final String f537e = "Version";
+
+    /* renamed from: f */
+    public static final String f538f = "AppId";
+
+    /* renamed from: g */
+    public static final String f539g = "des-mode";
+
+    /* renamed from: h */
+    public static final String f540h = "namespace";
+
+    /* renamed from: i */
+    public static final String f541i = "api_name";
+
+    /* renamed from: j */
+    public static final String f542j = "api_version";
+
+    /* renamed from: k */
+    public static final String f543k = "data";
+
+    /* renamed from: l */
+    public static final String f544l = "params";
+
+    /* renamed from: m */
+    public static final String f545m = "public_key";
+
+    /* renamed from: n */
+    public static final String f546n = "device";
+
+    /* renamed from: o */
+    public static final String f547o = "action";
+
+    /* renamed from: p */
+    public static final String f548p = "type";
+
+    /* renamed from: q */
+    public static final String f549q = "method";
+
+    /* renamed from: r */
+    protected boolean f550r = true;
+
+    /* renamed from: s */
+    protected boolean f551s = true;
+
+    /* renamed from: a */
+    protected abstract JSONObject mo2240a() throws JSONException;
+
+    /* renamed from: b */
+    protected String mo2245b() {
+        return "4.9.0";
+    }
+
+    /* renamed from: a */
+    protected Map<String, String> mo2241a(boolean z, String str) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(f533a, String.valueOf(z));
+        hashMap.put(f535c, "alipay.msp.cashier.dispatch.bytes");
+        hashMap.put(f536d, Mimetypes.MIMETYPE_OCTET_STREAM);
+        hashMap.put("Version", UserConstants.PRODUCT_TOKEN_VERSION);
+        hashMap.put(f538f, "TAOBAO");
+        hashMap.put(f534b, C1018a.m2272a(str));
+        hashMap.put(f539g, "CBC");
+        return hashMap;
+    }
+
+    /* renamed from: c */
+    protected String mo2244c() throws JSONException {
+        HashMap<String, String> hashMap = new HashMap<>();
+        hashMap.put("device", Build.MODEL);
+        hashMap.put("namespace", "com.alipay.mobilecashier");
+        hashMap.put(f541i, "com.alipay.mcpay");
+        hashMap.put(f542j, mo2245b());
+        return m2246a(hashMap, new HashMap<>());
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    /* renamed from: a */
+    public static JSONObject m2247a(String str, String str2) throws JSONException {
+        JSONObject jSONObject = new JSONObject();
+        JSONObject jSONObject2 = new JSONObject();
+        jSONObject2.put("type", str);
+        jSONObject2.put(f549q, str2);
+        jSONObject.put("action", jSONObject2);
+        return jSONObject;
+    }
+
+    /* renamed from: a */
+    protected String mo2242a(C1031a aVar, String str, JSONObject jSONObject) {
+        C1033b a = C1033b.m2214a();
+        C1035b a2 = C1035b.m2200a(a.m2212b());
+        JSONObject a3 = C1039b.m2163a(new JSONObject(), jSONObject);
+        try {
+            a3.put("tid", a2.m2201a());
+            a3.put(C1002b.f433b, a.m2211c().m2309a(aVar, a2));
+            a3.put(C1002b.f436e, C1052n.m2097b(aVar, a.m2212b(), C0991i.f306a));
+            a3.put(C1002b.f437f, C1052n.m2115a(a.m2212b()));
+            a3.put(C1002b.f435d, str);
+            a3.put(C1002b.f439h, C1001a.f413f);
+            a3.put(C1002b.f438g, a.m2209e());
+            a3.put(C1002b.f441j, a2.m2196b());
+            a3.put(C1002b.f442k, C1007c.m2311a(a.m2212b()));
+        } catch (Throwable th) {
+            C1040c.m2158a(th);
+        }
+        return a3.toString();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    /* renamed from: a */
+    public static boolean m2253a(C1015a.C1017b bVar) {
+        return Boolean.valueOf(m2252a(bVar, f533a)).booleanValue();
+    }
+
+    /* renamed from: a */
+    protected static String m2252a(C1015a.C1017b bVar, String str) {
+        Map<String, List<String>> map;
+        List<String> list;
+        if (bVar == null || str == null || (map = bVar.f524a) == null || (list = map.get(str)) == null) {
+            return null;
+        }
+        return TextUtils.join(",", list);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    /* renamed from: a */
+    public String m2246a(HashMap<String, String> hashMap, HashMap<String, String> hashMap2) throws JSONException {
+        JSONObject jSONObject = new JSONObject();
+        JSONObject jSONObject2 = new JSONObject();
+        if (hashMap != null) {
+            for (Map.Entry<String, String> entry : hashMap.entrySet()) {
+                jSONObject2.put(entry.getKey(), entry.getValue());
+            }
+        }
+        if (hashMap2 != null) {
+            JSONObject jSONObject3 = new JSONObject();
+            for (Map.Entry<String, String> entry2 : hashMap2.entrySet()) {
+                jSONObject3.put(entry2.getKey(), entry2.getValue());
+            }
+            jSONObject2.put("params", jSONObject3);
+        }
+        jSONObject.put("data", jSONObject2);
+        return jSONObject.toString();
+    }
+
+    /* renamed from: a */
+    private static boolean m2248a(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return false;
+        }
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("data");
+            if (!jSONObject.has("params")) {
+                return false;
+            }
+            String optString = jSONObject.getJSONObject("params").optString(f545m, null);
+            if (TextUtils.isEmpty(optString)) {
+                return false;
+            }
+            C1007c.m2308a(optString);
+            return true;
+        } catch (JSONException e) {
+            C1040c.m2158a(e);
+            return false;
+        }
+    }
+
+    /* renamed from: a */
+    public C1019b m2251a(C1031a aVar, Context context) throws Throwable {
+        return mo2243a(aVar, context, "");
+    }
+
+    /* renamed from: a */
+    public C1019b mo2243a(C1031a aVar, Context context, String str) throws Throwable {
+        return m2250a(aVar, context, str, C1051m.m2119a(context));
+    }
+
+    /* renamed from: a */
+    public C1019b m2250a(C1031a aVar, Context context, String str, String str2) throws Throwable {
+        return m2249a(aVar, context, str, str2, true);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    /* renamed from: a */
+    public C1019b m2249a(C1031a aVar, Context context, String str, String str2, boolean z) throws Throwable {
+        C1040c.m2160a(C1001a.f431x, "Packet: " + str2);
+        C1020c cVar = new C1020c(this.f551s);
+        C1019b bVar = new C1019b(mo2244c(), mo2242a(aVar, str, mo2240a()));
+        Map<String, String> a = mo2241a(false, str);
+        C1021d a2 = cVar.m2262a(bVar, this.f550r, a.get("iSr"));
+        C1015a.C1017b a3 = C1015a.m2276a(context, new C1015a.C1016a(str2, mo2241a(a2.m2255a(), str), a2.m2254b()));
+        if (a3 != null) {
+            C1019b a4 = cVar.m2261a(new C1021d(m2253a(a3), a3.f526c), a.get("iSr"));
+            return (a4 == null || !m2248a(a4.m2266a()) || !z) ? a4 : m2249a(aVar, context, str, str2, false);
+        }
+        throw new RuntimeException("Response is null.");
+    }
+}

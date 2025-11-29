@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/container" android:background="#f8f8f8" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <co.tinode.tinodesdk.basic.roundedimageview.RoundedImageView android:id="@+id/avatar" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginLeft="12dp" android:src="@drawable/jccustomer_photo_left" android:scaleType="fitXY" app:jccore_riv_corner_radius="22dp"/>
+        <FrameLayout android:id="@+id/messageBubble" android:background="@drawable/jccore_qipao_duifangfasong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp">
+            <TextView android:textSize="15sp" android:textColor="#333333" android:gravity="left" android:id="@+id/messageText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_marginTop="12dp" android:layout_marginRight="14dp" android:layout_marginBottom="12dp" android:maxWidth="228dp" android:minWidth="64dp" android:text="欢迎光临!"/>
+            <TextView android:textSize="12sp" android:textColor="#999999" android:layout_gravity="bottom|right" android:id="@+id/messageMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8dp" android:layout_marginBottom="8dp"/>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

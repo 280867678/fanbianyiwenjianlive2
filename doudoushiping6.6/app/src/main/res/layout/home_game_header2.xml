@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_4" android:paddingEnd="@dimen/dp_4">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_pay" android:background="@drawable/bg_home_pay_header" android:layout_width="0dp" android:layout_height="@dimen/dp_40" android:layout_weight="1">
+        <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_recharge" style="@style/subtitle3"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/game_pay" android:layout_marginStart="@dimen/dp_6"/>
+    </LinearLayout>
+    <Space android:layout_width="@dimen/dp_8" android:layout_height="wrap_content"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_withdraw" android:background="@drawable/bg_home_withdraw_header" android:layout_width="0dp" android:layout_height="@dimen/dp_40" android:layout_weight="1">
+        <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_my_live_withdraw" style="@style/subtitle3"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/game_withedraw" android:layout_marginStart="@dimen/dp_6"/>
+    </LinearLayout>
+    <Space android:layout_width="@dimen/dp_8" android:layout_height="wrap_content"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_change" android:background="@drawable/bg_home_change_header" android:layout_width="0dp" android:layout_height="@dimen/dp_40" android:layout_weight="1">
+        <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_my_live_convert" style="@style/subtitle3"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/change" android:layout_marginStart="@dimen/dp_6"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="142dp" android:scaleType="centerCrop"/>
+    <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="@color/black" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.5dp" android:maxLines="2" android:layout_below="@+id/iv_cover"/>
+    <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="#ff0629" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/tv_title" android:layout_alignLeft="@+id/iv_cover"/>
+    <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="#ffffff" android:gravity="center" android:background="@drawable/shape_buy_usb" android:paddingLeft="6dp" android:paddingTop="1.5dp" android:paddingRight="6dp" android:paddingBottom="1.5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="去购买" android:layout_below="@+id/tv_title" android:layout_alignBottom="@+id/tv_price" android:layout_alignParentRight="true"/>
+</RelativeLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/white" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44dp">
+        <ImageView android:padding="@dimen/dimen_2dp" android:layout_width="@dimen/dimen_35dp" android:layout_height="@dimen/dimen_35dp" android:src="@mipmap/ic_logo" android:layout_marginStart="@dimen/dimen_12dp"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_search" android:background="@drawable/bg_btn_search" android:paddingTop="@dimen/dimen_8dp" android:paddingBottom="@dimen/dimen_8dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="@dimen/dimen_15dp" android:paddingEnd="@dimen/dimen_15dp" android:layout_marginStart="@dimen/dimen_10dp">
+            <ImageView android:layout_width="@dimen/dimen_13dp" android:layout_height="@dimen/dimen_13dp" android:src="@mipmap/ic_search" android:scaleType="fitCenter"/>
+            <TextView android:textSize="@dimen/second_text_size" android:textColor="@color/color_b4" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_search_hint" android:lines="1" android:layout_marginStart="@dimen/dimen_3dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_post" android:background="@drawable/bg_rectangle_color_fcd935_radius_20_selector" android:paddingTop="@dimen/dimen_4dp" android:paddingBottom="@dimen/dimen_5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/dimen_15dp" android:paddingEnd="@dimen/dimen_15dp" android:layout_marginStart="@dimen/dimen_10dp" android:layout_marginEnd="@dimen/dimen_12dp">
+            <ImageView android:layout_gravity="end" android:layout_width="@dimen/dimen_5dp" android:layout_height="@dimen/dimen_5dp" android:src="@mipmap/ic_add_small" android:scaleType="fitCenter"/>
+            <TextView android:textSize="@dimen/second_text_size" android:textStyle="bold" android:textColor="@color/primary_text_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-2dp" android:text="@string/str_post"/>
+        </LinearLayout>
+    </LinearLayout>
+    <com.comod.baselib.view.MultipleStatusLayout android:id="@+id/multipleStatusLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/smartRefreshLayout" android:background="@color/white" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.cooltechworks.views.shimmer.ShimmerRecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    </com.comod.baselib.view.MultipleStatusLayout>
+</LinearLayout>

@@ -1,0 +1,58 @@
+package com.one.tomato.mvp.p080ui.peripheral.adapter;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import java.util.List;
+
+/* renamed from: com.one.tomato.mvp.ui.peripheral.adapter.CommonBaseAdapter */
+public abstract class CommonBaseAdapter<T> extends BaseAdapter {
+    protected Context mContext;
+    protected List<T> mDatas;
+    protected final int mItemLayoutId;
+
+    public abstract void convert(ViewHolder viewHolder, T t, int i);
+
+    public long getItemId(int i) {
+        return (long) i;
+    }
+
+    public int getItemViewType(int i) {
+        return 0;
+    }
+
+    public int getViewTypeCount() {
+        return 1;
+    }
+
+    public CommonBaseAdapter(Context context, List<T> list, int i) {
+        this.mContext = context;
+        LayoutInflater.from(this.mContext);
+        this.mDatas = list;
+        this.mItemLayoutId = i;
+        if (this.mDatas == null) {
+            this.mDatas = new ArrayList();
+        }
+    }
+
+    public int getCount() {
+        return this.mDatas.size();
+    }
+
+    public T getItem(int i) {
+        return this.mDatas.get(i);
+    }
+
+    public View getView(int i, View view, ViewGroup viewGroup) {
+        ViewHolder viewHolder = getViewHolder(i, view, viewGroup);
+        convert(viewHolder, getItem(i), i);
+        return viewHolder.getConvertView();
+    }
+
+    private ViewHolder getViewHolder(int i, View view, ViewGroup viewGroup) {
+        return ViewHolder.get(this.mContext, view, viewGroup, this.mItemLayoutId, i);
+    }
+}

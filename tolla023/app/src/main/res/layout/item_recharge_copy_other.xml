@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lly_item_recharge_money" android:paddingBottom="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_3">
+    <TextView android:textSize="13sp" android:textColor="@color/black" android:gravity="center_vertical" android:id="@+id/tv_item_recharge_copy_other_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="娜娜快充" android:layout_weight="1" android:layout_marginStart="@dimen/dp_20"/>
+    <LinearLayout android:gravity="center" android:id="@+id/lly_item_recharge_copy_other_vx" android:background="@drawable/bg_tag" android:paddingTop="@dimen/dp_6" android:paddingBottom="@dimen/dp_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_18" android:layout_marginEnd="@dimen/dp_18">
+        <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@mipmap/icon_recharge_weixin"/>
+        <TextView android:textSize="13sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="微信" android:layout_marginStart="@dimen/dp_10"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:id="@+id/lly_item_recharge_copy_other_qq" android:background="@drawable/bg_tag" android:paddingTop="@dimen/dp_6" android:paddingBottom="@dimen/dp_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_18" android:layout_marginEnd="@dimen/dp_18">
+        <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@mipmap/icon_qq"/>
+        <TextView android:textSize="13sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="QQ" android:layout_marginStart="@dimen/dp_10"/>
+    </LinearLayout>
+</LinearLayout>

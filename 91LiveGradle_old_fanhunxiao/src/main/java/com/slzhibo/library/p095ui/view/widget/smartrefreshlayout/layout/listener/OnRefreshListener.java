@@ -1,0 +1,9 @@
+package com.slzhibo.library.p095ui.view.widget.smartrefreshlayout.layout.listener;
+
+import android.support.annotation.NonNull;
+import com.slzhibo.library.p095ui.view.widget.smartrefreshlayout.layout.api.RefreshLayout;
+
+/* renamed from: com.slzhibo.library.ui.view.widget.smartrefreshlayout.layout.listener.OnRefreshListener */
+public interface OnRefreshListener {
+    void onRefresh(@NonNull RefreshLayout refreshLayout);
+}

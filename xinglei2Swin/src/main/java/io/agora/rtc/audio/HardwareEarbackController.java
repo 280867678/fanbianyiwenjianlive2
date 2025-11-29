@@ -1,0 +1,51 @@
+package io.agora.rtc.audio;
+
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import com.seven.movie.commonres.utils.RomUtils;
+
+public class HardwareEarbackController {
+    private static HardwareEarbackController mInstance;
+    private final String TAG = "HardwareEarbackController Java";
+    private IHardwareEarback mHardwareEarback = null;
+
+    public static HardwareEarbackController getInstance(Context context) {
+        if (mInstance == null) {
+            synchronized (HardwareEarbackController.class) {
+                if (mInstance == null) {
+                    mInstance = new HardwareEarbackController(context);
+                }
+            }
+        }
+        return mInstance;
+    }
+
+    private HardwareEarbackController(Context context) {
+        String str = Build.MANUFACTURER;
+        if (!str.trim().contains("vivo")) {
+            if (str.trim().contains("HUAWEI")) {
+                if (context.checkPermission("android.permission.INTERACT_ACROSS_USERS", Process.myPid(), Process.myUid()) == 0) {
+                    this.mHardwareEarback = new HuaweiHardwareEarback(context);
+                }
+            } else if (str.trim().contains(RomUtils.ROM_OPPO)) {
+                this.mHardwareEarback = new OppoHardwareEarback(context);
+            }
+        }
+    }
+
+    public boolean isHardwareEarbackSupported() {
+        IHardwareEarback iHardwareEarback = this.mHardwareEarback;
+        return iHardwareEarback != null ? iHardwareEarback.isHardwareEarbackSupported() : false;
+    }
+
+    public int enableHardwareEarback(boolean z) {
+        IHardwareEarback iHardwareEarback = this.mHardwareEarback;
+        return iHardwareEarback != null ? iHardwareEarback.enableEarbackFeature(z) : true;
+    }
+
+    public int setHardwareEarbackVolume(int i) {
+        IHardwareEarback iHardwareEarback = this.mHardwareEarback;
+        return iHardwareEarback != null ? iHardwareEarback.setHardwareEarbackVolume(i) : -7;
+    }
+}

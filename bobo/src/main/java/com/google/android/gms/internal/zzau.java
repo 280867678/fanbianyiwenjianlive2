@@ -1,0 +1,33 @@
+package com.google.android.gms.internal;
+
+import java.io.UnsupportedEncodingException;
+
+public class zzau extends zzr<String> {
+    private final zzy<String> zzcj;
+
+    public zzau(int i, String str, zzy<String> zzy, zzx zzx) {
+        super(i, str, zzx);
+        this.zzcj = zzy;
+    }
+
+    /* access modifiers changed from: protected */
+    @Override // com.google.android.gms.internal.zzr
+    public final zzw<String> zza(zzp zzp) {
+        String str;
+        try {
+            str = new String(zzp.data, zzao.zzb(zzp.zzac));
+        } catch (UnsupportedEncodingException unused) {
+            str = new String(zzp.data);
+        }
+        return zzw.zza(str, zzao.zzb(zzp));
+    }
+
+    /* access modifiers changed from: protected */
+    /* renamed from: zzh */
+    public void zza(String str) {
+        zzy<String> zzy = this.zzcj;
+        if (zzy != null) {
+            zzy.zzb(str);
+        }
+    }
+}

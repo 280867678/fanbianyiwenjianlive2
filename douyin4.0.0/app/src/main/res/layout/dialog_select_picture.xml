@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <Button android:textSize="18sp" android:textColor="#ff333333" android:id="@+id/btn_take_picture" android:background="@drawable/seal_dialog_select_picture_btn_selector" android:layout_width="match_parent" android:layout_height="48dp" android:text="拍照" style="?android:attr/borderlessButtonStyle"/>
+    <View android:background="#ffdfdfdd" android:layout_width="match_parent" android:layout_height="1px"/>
+    <Button android:textSize="18sp" android:textColor="#ff333333" android:id="@+id/btn_album" android:background="@drawable/seal_dialog_select_picture_btn_selector" android:layout_width="match_parent" android:layout_height="48dp" android:text="从本地导入" style="?android:attr/borderlessButtonStyle"/>
+    <View android:background="#ffdfdfdd" android:layout_width="match_parent" android:layout_height="1px"/>
+    <Button android:textSize="18sp" android:textColor="#ff333333" android:id="@+id/btn_cancel" android:background="@drawable/seal_dialog_select_picture_btn_selector" android:layout_width="match_parent" android:layout_height="48dp" android:text="取消" style="?android:attr/borderlessButtonStyle"/>
+</LinearLayout>

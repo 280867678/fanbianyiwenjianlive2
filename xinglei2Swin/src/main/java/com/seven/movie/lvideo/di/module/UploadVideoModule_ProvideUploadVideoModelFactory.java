@@ -1,0 +1,33 @@
+package com.seven.movie.lvideo.di.module;
+
+import com.seven.movie.lvideo.mvp.contract.UploadVideoContract$Model;
+import com.seven.movie.lvideo.mvp.model.UploadVideoModel;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+
+public final class UploadVideoModule_ProvideUploadVideoModelFactory implements Factory<UploadVideoContract$Model> {
+    private final Provider<UploadVideoModel> modelProvider;
+    private final UploadVideoModule module;
+
+    public UploadVideoModule_ProvideUploadVideoModelFactory(UploadVideoModule uploadVideoModule, Provider<UploadVideoModel> provider) {
+        this.module = uploadVideoModule;
+        this.modelProvider = provider;
+    }
+
+    public UploadVideoContract$Model get() {
+        return provideInstance(this.module, this.modelProvider);
+    }
+
+    public static UploadVideoContract$Model provideInstance(UploadVideoModule uploadVideoModule, Provider<UploadVideoModel> provider) {
+        return proxyProvideUploadVideoModel(uploadVideoModule, (UploadVideoModel) provider.get());
+    }
+
+    public static UploadVideoModule_ProvideUploadVideoModelFactory create(UploadVideoModule uploadVideoModule, Provider<UploadVideoModel> provider) {
+        return new UploadVideoModule_ProvideUploadVideoModelFactory(uploadVideoModule, provider);
+    }
+
+    public static UploadVideoContract$Model proxyProvideUploadVideoModel(UploadVideoModule uploadVideoModule, UploadVideoModel uploadVideoModel) {
+        return (UploadVideoContract$Model) Preconditions.checkNotNull(uploadVideoModule.provideUploadVideoModel(uploadVideoModel), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

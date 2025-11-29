@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_root" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="50dp">
+        <View android:id="@+id/v_line" android:background="#22000000" android:layout_width="match_parent" android:layout_height="0.4dp" android:layout_alignParentBottom="true"/>
+        <FrameLayout android:id="@+id/back_button" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_above="@+id/v_line" android:layout_centerVertical="true">
+            <ImageView android:layout_gravity="center_vertical" android:id="@+id/back_button_img" android:background="@drawable/icon_white_arrow_left" android:layout_width="8dp" android:layout_height="14dp"/>
+            <com.niming.framework.widget.XTextView android:textSize="14sp" android:textColor="@color/title_text" android:gravity="center" android:layout_gravity="center_vertical" android:id="@+id/back_button_text" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/right_button" android:paddingLeft="16dp" android:paddingRight="16dp" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_above="@+id/v_line" android:layout_alignParentRight="true">
+            <ImageView android:layout_gravity="center" android:id="@+id/right_button_img" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <com.niming.framework.widget.XTextView android:textSize="15sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@+id/right_button_text" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+        </FrameLayout>
+        <com.niming.framework.widget.XTextView android:textSize="18sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_title" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="75dp" android:layout_marginRight="75dp" android:lines="1" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</LinearLayout>

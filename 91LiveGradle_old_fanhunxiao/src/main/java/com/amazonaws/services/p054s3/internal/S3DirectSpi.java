@@ -1,0 +1,5 @@
+package com.amazonaws.services.p054s3.internal;
+
+/* renamed from: com.amazonaws.services.s3.internal.S3DirectSpi */
+public interface S3DirectSpi {
+}

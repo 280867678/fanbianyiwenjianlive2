@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@color/layer_background" android:padding="@dimen/dp_50" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_status_image" android:paddingBottom="@dimen/dp_16" android:layout_width="wrap_content" android:layout_height="@dimen/dp_150" android:src="@drawable/icon_comment_empty" android:scaleType="fitCenter" android:adjustViewBounds="true"/>
+    <TextView android:id="@+id/tv_status_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.2" style="@style/title3"/>
+    <TextView android:gravity="center" android:id="@+id/btn_status_retry" android:background="@drawable/btn_selector_round_theme" android:layout_width="wrap_content" android:layout_height="@dimen/dp_45" android:layout_marginTop="@dimen/dp_24" android:minWidth="@dimen/dp_160" android:maxLines="1" android:paddingStart="@dimen/dp_16" android:paddingEnd="@dimen/dp_16" style="@style/title2"/>
+</LinearLayout>

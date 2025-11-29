@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:id="@+id/app_user_feedback" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_feedback" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_privacy_policy" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_privacy_policy" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_service_policy" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:text="用户协议" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View android:id="@+id/app_service_policy_separator" android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <LinearLayout style="@style/SettingsContainerItem">
+                <TextView android:layout_width="wrap_content" android:text="@string/settings_clock_exit" style="@style/AppSettingTextView"/>
+                <Spinner android:id="@+id/spinner_clock_exit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_clear_cache" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_cache_size" android:text="@string/settings_clear_cache" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_sel_download_path" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_sel_download_path" android:text="@string/settings_sel_dl_path" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_setting_vehicle_mounted" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_setting_vehicle_mounted" android:text="@string/settings_vehicle_mounted" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_setting_equalizer" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_setting_equalizer" android:text="@string/settings_equalizer" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_lock_screen" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_lock_screen" android:text="@string/settings_lock_screen" android:layout_centerVertical="true" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_lock_screen" style="@style/SettingsCheckBox"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_play_onstart" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_play_onstart" android:text="@string/settings_play_onstart" android:layout_centerVertical="true" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_play_onstart" style="@style/SettingsCheckBox"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_play_bluetooth" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_play_bluetooth" android:text="@string/settings_play_bluetooth" android:layout_centerVertical="true" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_play_bluetooth" style="@style/SettingsCheckBox"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_play_animation" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_play_animation" android:text="@string/settings_play_animation" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/app_tv_play_animation_info" android:text="@string/settings_play_animation_info" android:layout_below="@+id/app_tv_play_animation" style="@style/AppSettingSubTextView"/>
+                <CheckBox android:id="@+id/app_cb_play_animation" style="@style/SettingsCheckBox"/>
+            </RelativeLayout>
+            <View android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_save_data" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_save_data" android:text="@string/settings_save_data" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_save_data" style="@style/SettingsCheckBox"/>
+                <TextView android:id="@+id/app_tv_save_data_info" android:text="@string/settings_save_data_info" android:layout_below="@+id/app_tv_save_data" style="@style/AppSettingSubTextView"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_cache_mv_bydata" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_cache_mv_bydata" android:text="@string/settings_cache_mv_bydata" android:layout_centerVertical="true" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_cache_mv_bydata" style="@style/SettingsCheckBox"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_close_notification_dialog" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_close_notification_dialog" android:text="@string/settings_close_notification_dialog" style="@style/AppSettingTextView"/>
+                <CheckBox android:id="@+id/app_cb_close_notification_dialog" style="@style/SettingsCheckBox"/>
+                <TextView android:id="@+id/app_tv_close_notification_info" android:text="@string/settings_close_notification_info" android:layout_below="@+id/app_tv_close_notification_dialog" style="@style/AppSettingSubTextView"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_duiba" android:visibility="gone" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_duiba" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_rate" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_rate" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_check_update_for_new" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_check_update_for_new" android:text="@string/settings_check_update" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_logout" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_logout" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_exit" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_exit_app" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_faq" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_faq" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <LinearLayout android:id="@+id/app_about_us" style="@style/SettingsContainerItem">
+                <TextView android:text="@string/settings_about_us" style="@style/AppSettingTextView"/>
+            </LinearLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/app_write_off" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/app_tv_write_off" android:text="注销账号" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/app_tv_tips_write_off" android:text="注销后无法恢复，请谨慎操作" android:layout_below="@+id/app_tv_write_off" style="@style/AppSettingSubTextView"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

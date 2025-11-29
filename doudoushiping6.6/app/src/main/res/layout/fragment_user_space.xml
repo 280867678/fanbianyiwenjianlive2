@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.CoordinatorLayout android:id="@+id/coordinator_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.design.widget.AppBarLayout android:id="@+id/app_bar_layout" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.design.widget.CollapsingToolbarLayout android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x3">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:id="@+id/iv_user_banner" android:layout_width="match_parent" android:layout_height="@dimen/dp_188" android:src="@drawable/homepage" android:scaleType="fitXY"/>
+                    <ImageView android:id="@+id/iv_back" android:padding="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_24" android:src="@drawable/common_icon_back_black"/>
+                    <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_theme_bottom_sheet" android:paddingBottom="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-20dp" android:layout_below="@+id/iv_user_banner">
+                        <com.one.cucumber.widget.component.AttentionStateButton android:id="@+id/tv_edit_info" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:text="编辑资料" android:layout_marginEnd="@dimen/dp_10" android:layout_alignParentEnd="true"/>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_user_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_52">
+                            <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <TextView android:textSize="@dimen/text_title" android:textStyle="bold" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_16" style="@style/title2"/>
+                                <com.one.cucumber.widget.UserBadgeView android:layout_gravity="center_vertical" android:id="@+id/view_badge" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <TextView android:textColor="@color/remind" android:id="@+id/tv_follow" android:background="@drawable/shape_30_transparent_remind" android:paddingLeft="@dimen/dimen_12" android:paddingTop="@dimen/dimen_3" android:paddingRight="@dimen/dimen_12" android:paddingBottom="@dimen/dimen_3" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle2"/>
+                            <View android:layout_width="@dimen/dimen_12" android:layout_height="@dimen/dp_0"/>
+                        </LinearLayout>
+                        <com.one.cucumber.widget.StretchTextView android:id="@+id/tv_intro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="此人很懒，暂时还没有设置个人简介" android:layout_below="@+id/ll_user_info" android:paddingStart="@dimen/dp_16" android:paddingEnd="@dimen/dp_16" style="@style/desc3"/>
+                        <LinearLayout android:orientation="horizontal" android:id="@+id/user_data" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_below="@+id/tv_intro">
+                            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_like" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <TextView android:id="@+id/tv_like_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+                                <TextView android:id="@+id/tv_like" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="喜欢" style="@style/desc3"/>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_follow" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <TextView android:id="@+id/tv_follow_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+                                <TextView android:id="@+id/tv_follow_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="关注" style="@style/desc3"/>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_fans" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <TextView android:id="@+id/tv_fans_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="@dimen/dimen_7" android:text="0" style="@style/title2"/>
+                                <TextView android:id="@+id/tv_fans_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:layout_marginTop="@dimen/dimen_7" android:text="粉丝" style="@style/desc3"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_head" android:layout_width="@dimen/dp_80" android:layout_height="@dimen/dp_80" android:layout_marginLeft="@dimen/dp_16" android:layout_marginTop="-60dp" android:src="@drawable/mine_default_head" android:layout_below="@+id/iv_user_banner"/>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_living" android:background="@drawable/bg_user_space_not_living" android:paddingLeft="@dimen/dp_4" android:paddingRight="@dimen/dp_4" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_marginLeft="@dimen/dp_54" android:layout_marginTop="-20dp" android:layout_below="@+id/iv_head">
+                        <com.airbnb.lottie.LottieAnimationView android:id="@+id/animation_view" android:visibility="gone" android:layout_width="@dimen/dp_10" android:layout_height="@dimen/dp_10" app:lottie_autoPlay="true" app:lottie_loop="true"/>
+                        <TextView android:textSize="@dimen/dp_10" android:textColor="@color/white" android:id="@+id/tv_living_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:text="直播中" style="@style/desc3"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <android.support.p022v7.widget.Toolbar android:gravity="bottom" android:id="@+id/toolbar" android:background="@color/dd_page_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_collapseMode="1">
+                    <RelativeLayout android:id="@+id/rl_action_bar" android:layout_width="match_parent" android:layout_height="@dimen/dp_48">
+                        <ImageView android:id="@+id/iv_return" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/common_icon_back_white" android:layout_centerVertical="true"/>
+                        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/title_head" android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_20" android:layout_marginRight="@dimen/dp_14" android:layout_toRightOf="@+id/iv_return" android:layout_centerVertical="true"/>
+                        <TextView android:id="@+id/tv_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_12" android:layout_toEndOf="@+id/title_head" style="@style/title2"/>
+                        <com.one.cucumber.widget.component.AttentionStateButton android:scrollbarTrackHorizontal="@style/desc3" android:id="@+id/tv_title_focus" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dp_10" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                </android.support.p022v7.widget.Toolbar>
+            </android.support.design.widget.CollapsingToolbarLayout>
+            <android.support.design.widget.TabLayout android:id="@+id/tabLayout" android:background="@color/dd_form_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" app:tabGravity="0" app:tabMinWidth="@dimen/dp_60" app:tabMode="1" app:tabPaddingEnd="0dp" app:tabPaddingStart="0dp" app:xTabIndicatorColor="@color/dd_theme" app:xTabSelectedTextColor="@color/dd_theme" app:xTabTextBold="true" app:xTabTextColor="@color/dd_desc" app:xTabTextSize="@dimen/textSize_14"/>
+        </android.support.design.widget.AppBarLayout>
+        <android.support.p019v4.view.ViewPager android:id="@+id/viewPager" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </android.support.design.widget.CoordinatorLayout>
+</RelativeLayout>

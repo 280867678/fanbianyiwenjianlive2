@@ -1,0 +1,52 @@
+package kotlinx.coroutines;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.jvm.internal.DebugProbesKt;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u0011\u0010\u0000\u001a\u00020\u0001H@ø\u0001\u0000¢\u0006\u0002\u0010\u0002\u001a\f\u0010\u0003\u001a\u00020\u0001*\u00020\u0004H\u0000\u0002\u0004\n\u0002\b\u0019¨\u0006\u0005"}, d2 = {"yield", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "checkCompletion", "Lkotlin/coroutines/CoroutineContext;", "kotlinx-coroutines-core"}, k = 2, mv = {1, 1, 16})
+public final class YieldKt {
+    @Nullable
+    public static final Object yield(@NotNull Continuation<? super Unit> continuation) {
+        Continuation<? super Unit> coroutine_suspended;
+        CoroutineContext context = continuation.getContext();
+        checkCompletion(context);
+        Continuation intercepted = IntrinsicsKt__IntrinsicsJvmKt.intercepted(continuation);
+        if (!(intercepted instanceof DispatchedContinuation)) {
+            intercepted = null;
+        }
+        DispatchedContinuation dispatchedContinuation = (DispatchedContinuation) intercepted;
+        if (dispatchedContinuation != null) {
+            if (dispatchedContinuation.dispatcher.isDispatchNeeded(context)) {
+                dispatchedContinuation.dispatchYield$kotlinx_coroutines_core(context, Unit.INSTANCE);
+            } else {
+                Object yieldContext = new YieldContext();
+                dispatchedContinuation.dispatchYield$kotlinx_coroutines_core(context.plus(yieldContext), Unit.INSTANCE);
+                if (yieldContext.dispatcherWasUnconfined) {
+                    coroutine_suspended = DispatchedContinuationKt.yieldUndispatched(dispatchedContinuation) ? IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED() : Unit.INSTANCE;
+                }
+            }
+            coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        } else {
+            coroutine_suspended = Unit.INSTANCE;
+        }
+        if (coroutine_suspended == IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            DebugProbesKt.probeCoroutineSuspended(continuation);
+        }
+        return coroutine_suspended == IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED() ? coroutine_suspended : Unit.INSTANCE;
+    }
+
+    public static final void checkCompletion(@NotNull CoroutineContext coroutineContext) {
+        Job job = (Job) coroutineContext.get(Job.Key);
+        if (job == null) {
+            return;
+        }
+        if (!job.isActive()) {
+            throw job.getCancellationException();
+        }
+    }
+}

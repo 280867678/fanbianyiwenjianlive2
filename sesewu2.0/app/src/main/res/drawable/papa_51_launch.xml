@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/white"/>
+        </shape>
+    </item>
+    <item android:gravity="bottom|center_horizontal" android:height="64dp" android:width="64dp" android:bottom="40dp">
+        <bitmap android:src="@drawable/papa_51_icon"/>
+    </item>
+</layer-list>

@@ -1,0 +1,9 @@
+package com.gyf.immersionbar;
+
+public final class R$id {
+    public static final int immersion_navigation_bar_view = 2131296931;
+    public static final int immersion_status_bar_view = 2131296932;
+
+    private R$id() {
+    }
+}

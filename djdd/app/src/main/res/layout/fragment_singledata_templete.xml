@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/page_bg_color" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/header_view" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <RelativeLayout android:background="@color/page_bg_color" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@color/header_subtitle_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="horizontal" android:id="@+id/titleTabsLayout" android:paddingTop="10dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_gravity="bottom" android:id="@+id/iv_bottom_line" android:layout_width="50dp" android:layout_height="5dp" android:src="@color/header_subtitle_color"/>
+                    <View android:background="@color/header_separator" android:layout_width="match_parent" android:layout_height="1dp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <android.support.v4.view.ViewPager android:layout_gravity="center" android:id="@+id/viewPager" android:persistentDrawingCache="animation" android:layout_width="match_parent" android:layout_height="0dp" android:flipInterval="30" android:layout_weight="1"/>
+        </LinearLayout>
+        <include android:id="@+id/state_loading" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+        <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_photo_picker_content" android:background="@color/jccore_bga_pp_activity_bg" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/ll_bottom" android:overScrollMode="never"/>
+        <RelativeLayout android:id="@+id/ll_bottom" android:background="#0f0f0f" android:layout_width="match_parent" android:layout_height="69dp" android:layout_alignParentBottom="true">
+            <CheckBox android:textSize="15sp" android:textColor="#ffffff" android:id="@+id/cb_issource" android:background="#0f0f0f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:checked="false" android:button="@drawable/jccore_mycheckbox_white" android:text="  原图" android:layout_centerVertical="true"/>
+            <TextView android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_photo_picker_submit" android:background="@drawable/jccore_bga_pp_selector_btn_confirm_white" android:paddingLeft="@dimen/jccore_bga_pp_size_level2" android:paddingRight="@dimen/jccore_bga_pp_size_level2" android:clickable="true" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_margin="@dimen/jccore_bga_pp_size_level2" android:minWidth="80dp" android:text="@string/jccore_send" android:singleLine="true" android:layout_alignParentRight="true" style="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

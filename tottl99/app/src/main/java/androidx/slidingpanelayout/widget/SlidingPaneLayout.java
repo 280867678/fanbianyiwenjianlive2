@@ -1,0 +1,1245 @@
+package androidx.slidingpanelayout.widget;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.core.content.C0453b;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import p006b.p028g.p038l.C1065a;
+import p006b.p028g.p038l.C1132w;
+import p006b.p028g.p038l.p039f0.C1098c;
+import p006b.p042i.p043a.AbstractC1153a;
+import p006b.p042i.p044b.C1164c;
+import p485tv.danmaku.ijk.media.player.IjkMediaCodecInfo;
+
+/* loaded from: classes.dex */
+public class SlidingPaneLayout extends ViewGroup {
+
+    /* renamed from: a */
+    private int f3885a;
+
+    /* renamed from: b */
+    private int f3886b;
+
+    /* renamed from: c */
+    private Drawable f3887c;
+
+    /* renamed from: d */
+    private Drawable f3888d;
+
+    /* renamed from: e */
+    private final int f3889e;
+
+    /* renamed from: f */
+    private boolean f3890f;
+
+    /* renamed from: g */
+    View f3891g;
+
+    /* renamed from: h */
+    float f3892h;
+
+    /* renamed from: i */
+    private float f3893i;
+
+    /* renamed from: j */
+    int f3894j;
+
+    /* renamed from: k */
+    boolean f3895k;
+
+    /* renamed from: l */
+    private int f3896l;
+
+    /* renamed from: m */
+    private float f3897m;
+
+    /* renamed from: n */
+    private float f3898n;
+
+    /* renamed from: o */
+    private AbstractC0774e f3899o;
+
+    /* renamed from: p */
+    final C1164c f3900p;
+
+    /* renamed from: q */
+    boolean f3901q;
+
+    /* renamed from: r */
+    private boolean f3902r;
+
+    /* renamed from: s */
+    private final Rect f3903s;
+
+    /* renamed from: t */
+    final ArrayList<RunnableC0771b> f3904t;
+
+    /* renamed from: u */
+    private Method f3905u;
+
+    /* renamed from: v */
+    private Field f3906v;
+
+    /* renamed from: w */
+    private boolean f3907w;
+
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$a */
+    /* loaded from: classes.dex */
+    class C0770a extends C1065a {
+
+        /* renamed from: d */
+        private final Rect f3908d = new Rect();
+
+        C0770a() {
+        }
+
+        /* renamed from: n */
+        private void m4500n(C1098c c1098c, C1098c c1098c2) {
+            Rect rect = this.f3908d;
+            c1098c2.mo6034m(rect);
+            c1098c.mo6010X(rect);
+            c1098c2.mo6036n(rect);
+            c1098c.mo6011Y(rect);
+            c1098c.mo5996F0(c1098c2.mo6005N());
+            c1098c.mo6044r0(c1098c2.mo6051v());
+            c1098c.mo6018c0(c1098c2.mo6040p());
+            c1098c.mo6025g0(c1098c2.mo6043r());
+            c1098c.mo6029i0(c1098c2.mo5995F());
+            c1098c.mo6020d0(c1098c2.mo5993E());
+            c1098c.mo6032k0(c1098c2.mo5997G());
+            c1098c.mo6033l0(c1098c2.mo5999H());
+            c1098c.mo6009V(c1098c2.mo5987B());
+            c1098c.mo6058z0(c1098c2.mo6003L());
+            c1098c.mo6039o0(c1098c2.mo6000I());
+            c1098c.mo6013a(c1098c2.mo6031k());
+            c1098c.mo6042q0(c1098c2.mo6047t());
+        }
+
+        @Override // p006b.p028g.p038l.C1065a
+        /* renamed from: f */
+        public void mo2822f(View view, AccessibilityEvent accessibilityEvent) {
+            super.mo2822f(view, accessibilityEvent);
+            accessibilityEvent.setClassName(SlidingPaneLayout.class.getName());
+        }
+
+        @Override // p006b.p028g.p038l.C1065a
+        /* renamed from: g */
+        public void mo2823g(View view, C1098c c1098c) {
+            C1098c m6093Q = C1098c.m6093Q(c1098c);
+            super.mo2823g(view, m6093Q);
+            m4500n(c1098c, m6093Q);
+            m6093Q.mo6007S();
+            c1098c.mo6018c0(SlidingPaneLayout.class.getName());
+            c1098c.mo5988B0(view);
+            ViewParent m6261H = C1132w.m6261H(view);
+            if (m6261H instanceof View) {
+                c1098c.mo6048t0((View) m6261H);
+            }
+            int childCount = SlidingPaneLayout.this.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = SlidingPaneLayout.this.getChildAt(i);
+                if (!mo4655o(childAt) && childAt.getVisibility() == 0) {
+                    C1132w.m6341y0(childAt, 1);
+                    c1098c.mo6017c(childAt);
+                }
+            }
+        }
+
+        @Override // p006b.p028g.p038l.C1065a
+        /* renamed from: i */
+        public boolean mo2929i(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
+            if (!mo4655o(view)) {
+                return super.mo2929i(viewGroup, view, accessibilityEvent);
+            }
+            return false;
+        }
+
+        /* renamed from: o */
+        public boolean mo4655o(View view) {
+            return SlidingPaneLayout.this.mo4626h(view);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$b */
+    /* loaded from: classes.dex */
+    public class RunnableC0771b implements Runnable {
+
+        /* renamed from: a */
+        final View f3910a;
+
+        RunnableC0771b(View view) {
+            this.f3910a = view;
+        }
+
+        @Override // java.lang.Runnable
+        public void run() {
+            if (this.f3910a.getParent() == SlidingPaneLayout.this) {
+                this.f3910a.setLayerType(0, null);
+                SlidingPaneLayout.this.mo4619g(this.f3910a);
+            }
+            SlidingPaneLayout.this.f3904t.remove(this);
+        }
+    }
+
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$c */
+    /* loaded from: classes.dex */
+    private class C0772c extends C1164c.AbstractC1167c {
+        C0772c() {
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: a */
+        public int mo2940a(View view, int i, int i2) {
+            C0773d c0773d = (C0773d) SlidingPaneLayout.this.f3891g.getLayoutParams();
+            if (SlidingPaneLayout.this.mo4627i()) {
+                int width = SlidingPaneLayout.this.getWidth() - ((SlidingPaneLayout.this.getPaddingRight() + ((ViewGroup.MarginLayoutParams) c0773d).rightMargin) + SlidingPaneLayout.this.f3891g.getWidth());
+                return Math.max(Math.min(i, width), width - SlidingPaneLayout.this.f3894j);
+            }
+            int paddingLeft = SlidingPaneLayout.this.getPaddingLeft() + ((ViewGroup.MarginLayoutParams) c0773d).leftMargin;
+            return Math.min(Math.max(i, paddingLeft), SlidingPaneLayout.this.f3894j + paddingLeft);
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: b */
+        public int mo2941b(View view, int i, int i2) {
+            return view.getTop();
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: d */
+        public int mo2942d(View view) {
+            return SlidingPaneLayout.this.f3894j;
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: f */
+        public void mo2943f(int i, int i2) {
+            SlidingPaneLayout slidingPaneLayout = SlidingPaneLayout.this;
+            slidingPaneLayout.f3900p.mo6186c(slidingPaneLayout.f3891g, i2);
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: i */
+        public void mo2946i(View view, int i) {
+            SlidingPaneLayout.this.mo4641p();
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: j */
+        public void mo2947j(int i) {
+            SlidingPaneLayout slidingPaneLayout;
+            boolean z;
+            if (SlidingPaneLayout.this.f3900p.mo6172A() == 0) {
+                SlidingPaneLayout slidingPaneLayout2 = SlidingPaneLayout.this;
+                if (slidingPaneLayout2.f3892h == 0.0f) {
+                    slidingPaneLayout2.mo4643r(slidingPaneLayout2.f3891g);
+                    SlidingPaneLayout slidingPaneLayout3 = SlidingPaneLayout.this;
+                    slidingPaneLayout3.mo4614d(slidingPaneLayout3.f3891g);
+                    slidingPaneLayout = SlidingPaneLayout.this;
+                    z = false;
+                } else {
+                    slidingPaneLayout2.mo4617e(slidingPaneLayout2.f3891g);
+                    slidingPaneLayout = SlidingPaneLayout.this;
+                    z = true;
+                }
+                slidingPaneLayout.f3901q = z;
+            }
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: k */
+        public void mo2948k(View view, int i, int i2, int i3, int i4) {
+            SlidingPaneLayout.this.mo4630l(i);
+            SlidingPaneLayout.this.invalidate();
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: l */
+        public void mo2949l(View view, float f, float f2) {
+            int paddingLeft;
+            C0773d c0773d = (C0773d) view.getLayoutParams();
+            if (SlidingPaneLayout.this.mo4627i()) {
+                int paddingRight = SlidingPaneLayout.this.getPaddingRight() + ((ViewGroup.MarginLayoutParams) c0773d).rightMargin;
+                if (f < 0.0f || (f == 0.0f && SlidingPaneLayout.this.f3892h > 0.5f)) {
+                    paddingRight += SlidingPaneLayout.this.f3894j;
+                }
+                paddingLeft = (SlidingPaneLayout.this.getWidth() - paddingRight) - SlidingPaneLayout.this.f3891g.getWidth();
+            } else {
+                paddingLeft = ((ViewGroup.MarginLayoutParams) c0773d).leftMargin + SlidingPaneLayout.this.getPaddingLeft();
+                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+                if (i > 0 || (i == 0 && SlidingPaneLayout.this.f3892h > 0.5f)) {
+                    paddingLeft += SlidingPaneLayout.this.f3894j;
+                }
+            }
+            SlidingPaneLayout.this.f3900p.mo6180N(paddingLeft, view.getTop());
+            SlidingPaneLayout.this.invalidate();
+        }
+
+        @Override // p006b.p042i.p044b.C1164c.AbstractC1167c
+        /* renamed from: m */
+        public boolean mo2950m(View view, int i) {
+            if (SlidingPaneLayout.this.f3895k) {
+                return false;
+            }
+            return ((C0773d) view.getLayoutParams()).f3915c;
+        }
+    }
+
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$d */
+    /* loaded from: classes.dex */
+    public static class C0773d extends ViewGroup.MarginLayoutParams {
+
+        /* renamed from: a */
+        private static final int[] f3913a = {16843137};
+
+        /* renamed from: b */
+        public float f3914b;
+
+        /* renamed from: c */
+        boolean f3915c;
+
+        /* renamed from: d */
+        boolean f3916d;
+
+        /* renamed from: e */
+        Paint f3917e;
+
+        public C0773d() {
+            super(-1, -1);
+            this.f3914b = 0.0f;
+        }
+
+        public C0773d(Context context, AttributeSet attributeSet) {
+            super(context, attributeSet);
+            this.f3914b = 0.0f;
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, f3913a);
+            this.f3914b = obtainStyledAttributes.getFloat(0, 0.0f);
+            obtainStyledAttributes.recycle();
+        }
+
+        public C0773d(ViewGroup.LayoutParams layoutParams) {
+            super(layoutParams);
+            this.f3914b = 0.0f;
+        }
+
+        public C0773d(ViewGroup.MarginLayoutParams marginLayoutParams) {
+            super(marginLayoutParams);
+            this.f3914b = 0.0f;
+        }
+    }
+
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$e */
+    /* loaded from: classes.dex */
+    public interface AbstractC0774e {
+        /* renamed from: a */
+        void mo4657a(View view, float f);
+
+        /* renamed from: b */
+        void mo4658b(View view);
+
+        /* renamed from: c */
+        void mo4659c(View view);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$f */
+    /* loaded from: classes.dex */
+    public static class C0775f extends AbstractC1153a {
+        public static final Parcelable.Creator<C0775f> CREATOR = new C0776a();
+
+        /* renamed from: c */
+        boolean f3918c;
+
+        /* renamed from: androidx.slidingpanelayout.widget.SlidingPaneLayout$f$a */
+        /* loaded from: classes.dex */
+        static class C0776a implements Parcelable.ClassLoaderCreator<C0775f> {
+            C0776a() {
+            }
+
+            @Override // android.os.Parcelable.Creator
+            /* renamed from: a */
+            public C0775f createFromParcel(Parcel parcel) {
+                return new C0775f(parcel, null);
+            }
+
+            @Override // android.os.Parcelable.ClassLoaderCreator
+            /* renamed from: b */
+            public C0775f createFromParcel(Parcel parcel, ClassLoader classLoader) {
+                return new C0775f(parcel, null);
+            }
+
+            @Override // android.os.Parcelable.Creator
+            /* renamed from: c */
+            public C0775f[] newArray(int i) {
+                return new C0775f[i];
+            }
+        }
+
+        C0775f(Parcel parcel, ClassLoader classLoader) {
+            super(parcel, classLoader);
+            this.f3918c = parcel.readInt() != 0;
+        }
+
+        C0775f(Parcelable parcelable) {
+            super(parcelable);
+        }
+
+        @Override // p006b.p042i.p043a.AbstractC1153a, android.os.Parcelable
+        public void writeToParcel(Parcel parcel, int i) {
+            super.writeToParcel(parcel, i);
+            parcel.writeInt(this.f3918c ? 1 : 0);
+        }
+    }
+
+    public SlidingPaneLayout(Context context) {
+        this(context, null);
+    }
+
+    public SlidingPaneLayout(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    public SlidingPaneLayout(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        this.f3885a = -858993460;
+        this.f3902r = true;
+        this.f3903s = new Rect();
+        this.f3904t = new ArrayList<>();
+        float f = context.getResources().getDisplayMetrics().density;
+        this.f3889e = (int) ((32.0f * f) + 0.5f);
+        setWillNotDraw(false);
+        C1132w.m6319n0(this, new C0770a());
+        C1132w.m6341y0(this, 1);
+        C1164c m6496o = C1164c.m6496o(this, 0.5f, new C0772c());
+        this.f3900p = m6496o;
+        m6496o.mo6179M(f * 400.0f);
+    }
+
+    /* renamed from: b */
+    private boolean m4481b(View view, int i) {
+        if (this.f3902r || mo4642q(0.0f, i)) {
+            this.f3901q = false;
+            return true;
+        }
+        return false;
+    }
+
+    /* renamed from: c */
+    private void m4482c(View view, float f, int i) {
+        C0773d c0773d = (C0773d) view.getLayoutParams();
+        if (f > 0.0f && i != 0) {
+            int i2 = (((int) ((((-16777216) & i) >>> 24) * f)) << 24) | (i & 16777215);
+            if (c0773d.f3917e == null) {
+                c0773d.f3917e = new Paint();
+            }
+            c0773d.f3917e.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_OVER));
+            if (view.getLayerType() != 2) {
+                view.setLayerType(2, c0773d.f3917e);
+            }
+            mo4619g(view);
+        } else if (view.getLayerType() == 0) {
+        } else {
+            Paint paint = c0773d.f3917e;
+            if (paint != null) {
+                paint.setColorFilter(null);
+            }
+            RunnableC0771b runnableC0771b = new RunnableC0771b(view);
+            this.f3904t.add(runnableC0771b);
+            C1132w.m6303f0(this, runnableC0771b);
+        }
+    }
+
+    /* renamed from: n */
+    private boolean m4483n(View view, int i) {
+        if (this.f3902r || mo4642q(1.0f, i)) {
+            this.f3901q = true;
+            return true;
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* renamed from: o */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private void m4484o(float f) {
+        boolean z;
+        int childCount;
+        boolean mo4627i = mo4627i();
+        C0773d c0773d = (C0773d) this.f3891g.getLayoutParams();
+        if (c0773d.f3916d) {
+            if ((mo4627i ? ((ViewGroup.MarginLayoutParams) c0773d).rightMargin : ((ViewGroup.MarginLayoutParams) c0773d).leftMargin) <= 0) {
+                z = true;
+                childCount = getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = getChildAt(i);
+                    if (childAt != this.f3891g) {
+                        int i2 = this.f3896l;
+                        this.f3893i = f;
+                        int i3 = ((int) ((1.0f - this.f3893i) * i2)) - ((int) ((1.0f - f) * i2));
+                        if (mo4627i) {
+                            i3 = -i3;
+                        }
+                        childAt.offsetLeftAndRight(i3);
+                        if (z) {
+                            float f2 = this.f3893i;
+                            m4482c(childAt, mo4627i ? f2 - 1.0f : 1.0f - f2, this.f3886b);
+                        }
+                    }
+                }
+            }
+        }
+        z = false;
+        childCount = getChildCount();
+        while (i < childCount) {
+        }
+    }
+
+    /* renamed from: s */
+    private static boolean m4485s(View view) {
+        Drawable background;
+        if (view.isOpaque()) {
+            return true;
+        }
+        return Build.VERSION.SDK_INT < 18 && (background = view.getBackground()) != null && background.getOpacity() == -1;
+    }
+
+    /* renamed from: a */
+    public boolean mo4611a() {
+        return m4481b(this.f3891g, 0);
+    }
+
+    @Override // android.view.ViewGroup
+    protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        return (layoutParams instanceof C0773d) && super.checkLayoutParams(layoutParams);
+    }
+
+    @Override // android.view.View
+    public void computeScroll() {
+        if (this.f3900p.mo6189n(true)) {
+            if (!this.f3890f) {
+                this.f3900p.mo6184a();
+            } else {
+                C1132w.m6299d0(this);
+            }
+        }
+    }
+
+    /* renamed from: d */
+    void mo4614d(View view) {
+        AbstractC0774e abstractC0774e = this.f3899o;
+        if (abstractC0774e != null) {
+            abstractC0774e.mo4659c(view);
+        }
+        sendAccessibilityEvent(32);
+    }
+
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        int i;
+        int i2;
+        super.draw(canvas);
+        Drawable drawable = mo4627i() ? this.f3888d : this.f3887c;
+        View childAt = getChildCount() > 1 ? getChildAt(1) : null;
+        if (childAt == null || drawable == null) {
+            return;
+        }
+        int top = childAt.getTop();
+        int bottom = childAt.getBottom();
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        if (mo4627i()) {
+            i2 = childAt.getRight();
+            i = intrinsicWidth + i2;
+        } else {
+            int left = childAt.getLeft();
+            int i3 = left - intrinsicWidth;
+            i = left;
+            i2 = i3;
+        }
+        drawable.setBounds(i2, top, i, bottom);
+        drawable.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    protected boolean drawChild(Canvas canvas, View view, long j) {
+        C0773d c0773d = (C0773d) view.getLayoutParams();
+        int save = canvas.save();
+        if (this.f3890f && !c0773d.f3915c && this.f3891g != null) {
+            canvas.getClipBounds(this.f3903s);
+            if (mo4627i()) {
+                Rect rect = this.f3903s;
+                rect.left = Math.max(rect.left, this.f3891g.getRight());
+            } else {
+                Rect rect2 = this.f3903s;
+                rect2.right = Math.min(rect2.right, this.f3891g.getLeft());
+            }
+            canvas.clipRect(this.f3903s);
+        }
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    /* renamed from: e */
+    void mo4617e(View view) {
+        AbstractC0774e abstractC0774e = this.f3899o;
+        if (abstractC0774e != null) {
+            abstractC0774e.mo4658b(view);
+        }
+        sendAccessibilityEvent(32);
+    }
+
+    /* renamed from: f */
+    void mo4618f(View view) {
+        AbstractC0774e abstractC0774e = this.f3899o;
+        if (abstractC0774e != null) {
+            abstractC0774e.mo4657a(view, this.f3892h);
+        }
+    }
+
+    /* renamed from: g */
+    void mo4619g(View view) {
+        Field field;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 17) {
+            C1132w.m6248A0(view, ((C0773d) view.getLayoutParams()).f3917e);
+            return;
+        }
+        if (i >= 16) {
+            if (!this.f3907w) {
+                try {
+                    this.f3905u = View.class.getDeclaredMethod("getDisplayList", null);
+                } catch (NoSuchMethodException e) {
+                    Log.e("SlidingPaneLayout", "Couldn't fetch getDisplayList method; dimming won't work right.", e);
+                }
+                try {
+                    Field declaredField = View.class.getDeclaredField("mRecreateDisplayList");
+                    this.f3906v = declaredField;
+                    declaredField.setAccessible(true);
+                } catch (NoSuchFieldException e2) {
+                    Log.e("SlidingPaneLayout", "Couldn't fetch mRecreateDisplayList field; dimming will be slow.", e2);
+                }
+                this.f3907w = true;
+            }
+            if (this.f3905u == null || (field = this.f3906v) == null) {
+                view.invalidate();
+                return;
+            }
+            try {
+                field.setBoolean(view, true);
+                this.f3905u.invoke(view, null);
+            } catch (Exception e3) {
+                Log.e("SlidingPaneLayout", "Error refreshing display list state", e3);
+            }
+        }
+        C1132w.m6301e0(this, view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+    }
+
+    @Override // android.view.ViewGroup
+    protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
+        return new C0773d();
+    }
+
+    @Override // android.view.ViewGroup
+    public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
+        return new C0773d(getContext(), attributeSet);
+    }
+
+    @Override // android.view.ViewGroup
+    protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        return layoutParams instanceof ViewGroup.MarginLayoutParams ? new C0773d((ViewGroup.MarginLayoutParams) layoutParams) : new C0773d(layoutParams);
+    }
+
+    public int getCoveredFadeColor() {
+        return this.f3886b;
+    }
+
+    public int getParallaxDistance() {
+        return this.f3896l;
+    }
+
+    public int getSliderFadeColor() {
+        return this.f3885a;
+    }
+
+    /* renamed from: h */
+    boolean mo4626h(View view) {
+        if (view == null) {
+            return false;
+        }
+        return this.f3890f && ((C0773d) view.getLayoutParams()).f3916d && this.f3892h > 0.0f;
+    }
+
+    /* renamed from: i */
+    boolean mo4627i() {
+        return C1132w.m6249B(this) == 1;
+    }
+
+    /* renamed from: j */
+    public boolean mo4628j() {
+        return !this.f3890f || this.f3892h == 1.0f;
+    }
+
+    /* renamed from: k */
+    public boolean mo4629k() {
+        return this.f3890f;
+    }
+
+    /* renamed from: l */
+    void mo4630l(int i) {
+        if (this.f3891g == null) {
+            this.f3892h = 0.0f;
+            return;
+        }
+        boolean mo4627i = mo4627i();
+        C0773d c0773d = (C0773d) this.f3891g.getLayoutParams();
+        int width = this.f3891g.getWidth();
+        if (mo4627i) {
+            i = (getWidth() - i) - width;
+        }
+        float paddingRight = (i - ((mo4627i ? getPaddingRight() : getPaddingLeft()) + (mo4627i ? ((ViewGroup.MarginLayoutParams) c0773d).rightMargin : ((ViewGroup.MarginLayoutParams) c0773d).leftMargin))) / this.f3894j;
+        this.f3892h = paddingRight;
+        if (this.f3896l != 0) {
+            m4484o(paddingRight);
+        }
+        if (c0773d.f3916d) {
+            m4482c(this.f3891g, this.f3892h, this.f3885a);
+        }
+        mo4618f(this.f3891g);
+    }
+
+    /* renamed from: m */
+    public boolean mo4631m() {
+        return m4483n(this.f3891g, 0);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f3902r = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f3902r = true;
+        int size = this.f3904t.size();
+        for (int i = 0; i < size; i++) {
+            this.f3904t.get(i).run();
+        }
+        this.f3904t.clear();
+    }
+
+    @Override // android.view.ViewGroup
+    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        View childAt;
+        int actionMasked = motionEvent.getActionMasked();
+        if (!this.f3890f && actionMasked == 0 && getChildCount() > 1 && (childAt = getChildAt(1)) != null) {
+            this.f3901q = !this.f3900p.mo6175E(childAt, (int) motionEvent.getX(), (int) motionEvent.getY());
+        }
+        if (!this.f3890f || (this.f3895k && actionMasked != 0)) {
+            this.f3900p.mo6185b();
+            return super.onInterceptTouchEvent(motionEvent);
+        } else if (actionMasked == 3 || actionMasked == 1) {
+            this.f3900p.mo6185b();
+            return false;
+        } else {
+            if (actionMasked == 0) {
+                this.f3895k = false;
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                this.f3897m = x;
+                this.f3898n = y;
+                if (this.f3900p.mo6175E(this.f3891g, (int) x, (int) y) && mo4626h(this.f3891g)) {
+                    z = true;
+                    return this.f3900p.mo6181O(motionEvent) || z;
+                }
+            } else if (actionMasked == 2) {
+                float x2 = motionEvent.getX();
+                float y2 = motionEvent.getY();
+                float abs = Math.abs(x2 - this.f3897m);
+                float abs2 = Math.abs(y2 - this.f3898n);
+                if (abs > this.f3900p.mo6193z() && abs2 > abs) {
+                    this.f3900p.mo6185b();
+                    this.f3895k = true;
+                    return false;
+                }
+            }
+            z = false;
+            if (this.f3900p.mo6181O(motionEvent)) {
+                return true;
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        boolean mo4627i = mo4627i();
+        C1164c c1164c = this.f3900p;
+        if (mo4627i) {
+            c1164c.mo6178L(2);
+        } else {
+            c1164c.mo6178L(1);
+        }
+        int i9 = i3 - i;
+        int paddingRight = mo4627i ? getPaddingRight() : getPaddingLeft();
+        int paddingLeft = mo4627i ? getPaddingLeft() : getPaddingRight();
+        int paddingTop = getPaddingTop();
+        int childCount = getChildCount();
+        if (this.f3902r) {
+            this.f3892h = (!this.f3890f || !this.f3901q) ? 0.0f : 1.0f;
+        }
+        int i10 = paddingRight;
+        for (int i11 = 0; i11 < childCount; i11++) {
+            View childAt = getChildAt(i11);
+            if (childAt.getVisibility() != 8) {
+                C0773d c0773d = (C0773d) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                if (c0773d.f3915c) {
+                    int i12 = i9 - paddingLeft;
+                    int min = (Math.min(paddingRight, i12 - this.f3889e) - i10) - (((ViewGroup.MarginLayoutParams) c0773d).leftMargin + ((ViewGroup.MarginLayoutParams) c0773d).rightMargin);
+                    this.f3894j = min;
+                    int i13 = mo4627i ? ((ViewGroup.MarginLayoutParams) c0773d).rightMargin : ((ViewGroup.MarginLayoutParams) c0773d).leftMargin;
+                    c0773d.f3916d = ((i10 + i13) + min) + (measuredWidth / 2) > i12;
+                    int i14 = (int) (min * this.f3892h);
+                    i10 += i13 + i14;
+                    this.f3892h = i14 / min;
+                    i5 = 0;
+                } else if (!this.f3890f || (i6 = this.f3896l) == 0) {
+                    i10 = paddingRight;
+                    i5 = 0;
+                } else {
+                    i5 = (int) ((1.0f - this.f3892h) * i6);
+                    i10 = paddingRight;
+                }
+                if (mo4627i) {
+                    i8 = (i9 - i10) + i5;
+                    i7 = i8 - measuredWidth;
+                } else {
+                    i7 = i10 - i5;
+                    i8 = i7 + measuredWidth;
+                }
+                childAt.layout(i7, paddingTop, i8, childAt.getMeasuredHeight() + paddingTop);
+                paddingRight += childAt.getWidth();
+            }
+        }
+        if (this.f3902r) {
+            if (this.f3890f) {
+                if (this.f3896l != 0) {
+                    m4484o(this.f3892h);
+                }
+                if (((C0773d) this.f3891g.getLayoutParams()).f3916d) {
+                    m4482c(this.f3891g, this.f3892h, this.f3885a);
+                }
+            } else {
+                for (int i15 = 0; i15 < childCount; i15++) {
+                    m4482c(getChildAt(i15), 0.0f, this.f3885a);
+                }
+            }
+            mo4643r(this.f3891g);
+        }
+        this.f3902r = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:112:0x01dd  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x01f3  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    protected void onMeasure(int i, int i2) {
+        int paddingTop;
+        int i3;
+        int i4;
+        int i5;
+        int measuredHeight;
+        int makeMeasureSpec;
+        int i6;
+        int i7;
+        int measuredHeight2;
+        int makeMeasureSpec2;
+        float f;
+        int i8;
+        int makeMeasureSpec3;
+        int makeMeasureSpec4;
+        int mode = View.MeasureSpec.getMode(i);
+        int size = View.MeasureSpec.getSize(i);
+        int mode2 = View.MeasureSpec.getMode(i2);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (mode != 1073741824) {
+            if (!isInEditMode()) {
+                throw new IllegalStateException("Width must have an exact value or MATCH_PARENT");
+            }
+            if (mode != Integer.MIN_VALUE && mode == 0) {
+                size = IjkMediaCodecInfo.RANK_SECURE;
+            }
+        } else if (mode2 == 0) {
+            if (!isInEditMode()) {
+                throw new IllegalStateException("Height must not be UNSPECIFIED");
+            }
+            if (mode2 == 0) {
+                mode2 = Integer.MIN_VALUE;
+                size2 = IjkMediaCodecInfo.RANK_SECURE;
+            }
+        }
+        boolean z = false;
+        if (mode2 == Integer.MIN_VALUE) {
+            paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
+            i3 = 0;
+        } else if (mode2 != 1073741824) {
+            i3 = 0;
+            paddingTop = 0;
+        } else {
+            i3 = (size2 - getPaddingTop()) - getPaddingBottom();
+            paddingTop = i3;
+        }
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        int childCount = getChildCount();
+        if (childCount > 2) {
+            Log.e("SlidingPaneLayout", "onMeasure: More than two child views are not supported.");
+        }
+        this.f3891g = null;
+        int i9 = paddingLeft;
+        int i10 = 0;
+        boolean z2 = false;
+        float f2 = 0.0f;
+        while (true) {
+            i4 = 8;
+            if (i10 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i10);
+            C0773d c0773d = (C0773d) childAt.getLayoutParams();
+            if (childAt.getVisibility() == 8) {
+                c0773d.f3916d = z;
+            } else {
+                float f3 = c0773d.f3914b;
+                if (f3 > 0.0f) {
+                    f2 += f3;
+                    if (((ViewGroup.MarginLayoutParams) c0773d).width == 0) {
+                    }
+                }
+                int i11 = ((ViewGroup.MarginLayoutParams) c0773d).leftMargin + ((ViewGroup.MarginLayoutParams) c0773d).rightMargin;
+                int i12 = ((ViewGroup.MarginLayoutParams) c0773d).width;
+                if (i12 == -2) {
+                    makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(paddingLeft - i11, Integer.MIN_VALUE);
+                    f = f2;
+                    i8 = Integer.MIN_VALUE;
+                } else {
+                    f = f2;
+                    i8 = Integer.MIN_VALUE;
+                    makeMeasureSpec3 = i12 == -1 ? View.MeasureSpec.makeMeasureSpec(paddingLeft - i11, 1073741824) : View.MeasureSpec.makeMeasureSpec(i12, 1073741824);
+                }
+                int i13 = ((ViewGroup.MarginLayoutParams) c0773d).height;
+                if (i13 == -2) {
+                    makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(paddingTop, i8);
+                } else {
+                    makeMeasureSpec4 = i13 == -1 ? View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824) : View.MeasureSpec.makeMeasureSpec(i13, 1073741824);
+                }
+                childAt.measure(makeMeasureSpec3, makeMeasureSpec4);
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                if (mode2 == i8 && measuredHeight3 > i3) {
+                    i3 = Math.min(measuredHeight3, paddingTop);
+                }
+                i9 -= measuredWidth;
+                boolean z3 = i9 < 0;
+                c0773d.f3915c = z3;
+                z2 |= z3;
+                if (z3) {
+                    this.f3891g = childAt;
+                }
+                f2 = f;
+            }
+            i10++;
+            z = false;
+        }
+        if (z2 || f2 > 0.0f) {
+            int i14 = paddingLeft - this.f3889e;
+            int i15 = 0;
+            while (i15 < childCount) {
+                View childAt2 = getChildAt(i15);
+                if (childAt2.getVisibility() != i4) {
+                    C0773d c0773d2 = (C0773d) childAt2.getLayoutParams();
+                    if (childAt2.getVisibility() != i4) {
+                        boolean z4 = ((ViewGroup.MarginLayoutParams) c0773d2).width == 0 && c0773d2.f3914b > 0.0f;
+                        int measuredWidth2 = z4 ? 0 : childAt2.getMeasuredWidth();
+                        if (!z2 || childAt2 == this.f3891g) {
+                            if (c0773d2.f3914b > 0.0f) {
+                                if (((ViewGroup.MarginLayoutParams) c0773d2).width == 0) {
+                                    measuredHeight = ((ViewGroup.MarginLayoutParams) c0773d2).height;
+                                    if (measuredHeight == -2) {
+                                        makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingTop, Integer.MIN_VALUE);
+                                    } else if (measuredHeight == -1) {
+                                        makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824);
+                                    } else {
+                                        i5 = 1073741824;
+                                    }
+                                    if (!z2) {
+                                        int i16 = paddingLeft - (((ViewGroup.MarginLayoutParams) c0773d2).leftMargin + ((ViewGroup.MarginLayoutParams) c0773d2).rightMargin);
+                                        i6 = i14;
+                                        int makeMeasureSpec5 = View.MeasureSpec.makeMeasureSpec(i16, 1073741824);
+                                        if (measuredWidth2 != i16) {
+                                            childAt2.measure(makeMeasureSpec5, makeMeasureSpec);
+                                        }
+                                        i15++;
+                                        i14 = i6;
+                                        i4 = 8;
+                                    } else {
+                                        i6 = i14;
+                                        childAt2.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth2 + ((int) ((c0773d2.f3914b * Math.max(0, i9)) / f2)), 1073741824), makeMeasureSpec);
+                                        i15++;
+                                        i14 = i6;
+                                        i4 = 8;
+                                    }
+                                } else {
+                                    i5 = 1073741824;
+                                    measuredHeight = childAt2.getMeasuredHeight();
+                                }
+                                makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredHeight, i5);
+                                if (!z2) {
+                                }
+                            }
+                        } else if (((ViewGroup.MarginLayoutParams) c0773d2).width < 0 && (measuredWidth2 > i14 || c0773d2.f3914b > 0.0f)) {
+                            if (z4) {
+                                measuredHeight2 = ((ViewGroup.MarginLayoutParams) c0773d2).height;
+                                if (measuredHeight2 == -2) {
+                                    makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingTop, Integer.MIN_VALUE);
+                                    i7 = 1073741824;
+                                } else if (measuredHeight2 == -1) {
+                                    i7 = 1073741824;
+                                    makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824);
+                                } else {
+                                    i7 = 1073741824;
+                                }
+                                childAt2.measure(View.MeasureSpec.makeMeasureSpec(i14, i7), makeMeasureSpec2);
+                            } else {
+                                i7 = 1073741824;
+                                measuredHeight2 = childAt2.getMeasuredHeight();
+                            }
+                            makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredHeight2, i7);
+                            childAt2.measure(View.MeasureSpec.makeMeasureSpec(i14, i7), makeMeasureSpec2);
+                        }
+                    }
+                }
+                i6 = i14;
+                i15++;
+                i14 = i6;
+                i4 = 8;
+            }
+        }
+        setMeasuredDimension(size, i3 + getPaddingTop() + getPaddingBottom());
+        this.f3890f = z2;
+        if (this.f3900p.mo6172A() == 0 || z2) {
+            return;
+        }
+        this.f3900p.mo6184a();
+    }
+
+    @Override // android.view.View
+    protected void onRestoreInstanceState(Parcelable parcelable) {
+        if (!(parcelable instanceof C0775f)) {
+            super.onRestoreInstanceState(parcelable);
+            return;
+        }
+        C0775f c0775f = (C0775f) parcelable;
+        super.onRestoreInstanceState(c0775f.mo6138l());
+        if (c0775f.f3918c) {
+            mo4631m();
+        } else {
+            mo4611a();
+        }
+        this.f3901q = c0775f.f3918c;
+    }
+
+    @Override // android.view.View
+    protected Parcelable onSaveInstanceState() {
+        C0775f c0775f = new C0775f(super.onSaveInstanceState());
+        c0775f.f3918c = mo4629k() ? mo4628j() : this.f3901q;
+        return c0775f;
+    }
+
+    @Override // android.view.View
+    protected void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != i3) {
+            this.f3902r = true;
+        }
+    }
+
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.f3890f) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.f3900p.mo6176F(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            this.f3897m = x;
+            this.f3898n = y;
+        } else if (actionMasked == 1 && mo4626h(this.f3891g)) {
+            float x2 = motionEvent.getX();
+            float y2 = motionEvent.getY();
+            float f = x2 - this.f3897m;
+            float f2 = y2 - this.f3898n;
+            int mo6193z = this.f3900p.mo6193z();
+            if ((f * f) + (f2 * f2) < mo6193z * mo6193z && this.f3900p.mo6175E(this.f3891g, (int) x2, (int) y2)) {
+                m4481b(this.f3891g, 0);
+            }
+        }
+        return true;
+    }
+
+    /* renamed from: p */
+    void mo4641p() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 4) {
+                childAt.setVisibility(0);
+            }
+        }
+    }
+
+    /* renamed from: q */
+    boolean mo4642q(float f, int i) {
+        int paddingLeft;
+        if (!this.f3890f) {
+            return false;
+        }
+        boolean mo4627i = mo4627i();
+        C0773d c0773d = (C0773d) this.f3891g.getLayoutParams();
+        if (mo4627i) {
+            paddingLeft = (int) (getWidth() - (((getPaddingRight() + ((ViewGroup.MarginLayoutParams) c0773d).rightMargin) + (f * this.f3894j)) + this.f3891g.getWidth()));
+        } else {
+            paddingLeft = (int) (getPaddingLeft() + ((ViewGroup.MarginLayoutParams) c0773d).leftMargin + (f * this.f3894j));
+        }
+        C1164c c1164c = this.f3900p;
+        View view = this.f3891g;
+        if (!c1164c.mo6182P(view, paddingLeft, view.getTop())) {
+            return false;
+        }
+        mo4641p();
+        C1132w.m6299d0(this);
+        return true;
+    }
+
+    /* renamed from: r */
+    void mo4643r(View view) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        View childAt;
+        boolean z;
+        View view2 = view;
+        boolean mo4627i = mo4627i();
+        int width = mo4627i ? getWidth() - getPaddingRight() : getPaddingLeft();
+        int paddingLeft = mo4627i ? getPaddingLeft() : getWidth() - getPaddingRight();
+        int paddingTop = getPaddingTop();
+        int height = getHeight() - getPaddingBottom();
+        if (view2 == null || !m4485s(view)) {
+            i = 0;
+            i2 = 0;
+            i3 = 0;
+            i4 = 0;
+        } else {
+            i = view.getLeft();
+            i2 = view.getRight();
+            i3 = view.getTop();
+            i4 = view.getBottom();
+        }
+        int childCount = getChildCount();
+        int i5 = 0;
+        while (i5 < childCount && (childAt = getChildAt(i5)) != view2) {
+            if (childAt.getVisibility() == 8) {
+                z = mo4627i;
+            } else {
+                z = mo4627i;
+                childAt.setVisibility((Math.max(mo4627i ? paddingLeft : width, childAt.getLeft()) < i || Math.max(paddingTop, childAt.getTop()) < i3 || Math.min(mo4627i ? width : paddingLeft, childAt.getRight()) > i2 || Math.min(height, childAt.getBottom()) > i4) ? 0 : 4);
+            }
+            i5++;
+            view2 = view;
+            mo4627i = z;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public void requestChildFocus(View view, View view2) {
+        super.requestChildFocus(view, view2);
+        if (isInTouchMode() || this.f3890f) {
+            return;
+        }
+        this.f3901q = view == this.f3891g;
+    }
+
+    public void setCoveredFadeColor(int i) {
+        this.f3886b = i;
+    }
+
+    public void setPanelSlideListener(AbstractC0774e abstractC0774e) {
+        this.f3899o = abstractC0774e;
+    }
+
+    public void setParallaxDistance(int i) {
+        this.f3896l = i;
+        requestLayout();
+    }
+
+    @Deprecated
+    public void setShadowDrawable(Drawable drawable) {
+        setShadowDrawableLeft(drawable);
+    }
+
+    public void setShadowDrawableLeft(Drawable drawable) {
+        this.f3887c = drawable;
+    }
+
+    public void setShadowDrawableRight(Drawable drawable) {
+        this.f3888d = drawable;
+    }
+
+    @Deprecated
+    public void setShadowResource(int i) {
+        setShadowDrawable(getResources().getDrawable(i));
+    }
+
+    public void setShadowResourceLeft(int i) {
+        setShadowDrawableLeft(C0453b.m2468d(getContext(), i));
+    }
+
+    public void setShadowResourceRight(int i) {
+        setShadowDrawableRight(C0453b.m2468d(getContext(), i));
+    }
+
+    public void setSliderFadeColor(int i) {
+        this.f3885a = i;
+    }
+}

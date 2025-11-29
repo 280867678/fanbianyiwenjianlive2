@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/public_black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:paddingLeft="10dp" android:paddingRight="10dp" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="46dp">
+        <TextView android:textSize="15sp" android:textColor="@color/public_white" android:layout_gravity="center" android:id="@+id/tvCancel" android:paddingLeft="6dp" android:paddingRight="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="取消"/>
+        <TextView android:textSize="15sp" android:textColor="@color/theme2" android:layout_gravity="center" android:id="@+id/tvSave" android:paddingLeft="6dp" android:paddingRight="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="保存"/>
+    </FrameLayout>
+    <ImageView android:layout_gravity="center" android:id="@+id/imgSelect" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:layout_marginRight="28dp" android:src="@color/underline" android:layout_weight="1"/>
+    <LinearLayout android:orientation="vertical" android:background="@color/lv_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_99" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="16dp" android:layout_marginRight="12dp" android:text="已选封面"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rlList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="16dp" android:layout_marginRight="12dp" android:layout_marginBottom="48dp"/>
+    </LinearLayout>
+</LinearLayout>

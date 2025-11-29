@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/activity_title"/>
+    <com.one.cucumber.widget.FixTabLayout android:id="@+id/tabLayout" android:clickable="false" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" app:tabBackground="@color/transparent" app:tabGravity="1" app:tabIndicatorColor="@color/dd_theme" app:tabMode="0" app:tabSelectedTextColor="@color/dd_theme" app:tabTextColor="@color/dd_desc"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/lable_recycleView" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+</LinearLayout>

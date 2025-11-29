@@ -1,0 +1,110 @@
+package com.slzhibo.library.ui.view.dialog;
+
+import android.os.Bundle;
+import android.view.View;
+import android.view.View.OnClickListener;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.slzhibo.library.R;
+import com.slzhibo.library.model.HJProductEntity;
+import com.slzhibo.library.model.MenuEntity;
+import com.slzhibo.library.ui.adapter.YYLinkActionMenuAdapter;
+import com.slzhibo.library.ui.interfaces.OnHJProductCallback;
+import com.slzhibo.library.ui.view.dialog.base.BaseBottomDialogFragment;
+import com.slzhibo.library.ui.view.divider.RVDividerLinear;
+import com.slzhibo.library.utils.ConstantUtils;
+import com.slzhibo.library.utils.adapter.BaseQuickAdapter;
+import com.slzhibo.library.utils.adapter.BaseQuickAdapter.OnItemClickListener;
+import java.util.ArrayList;
+import java.util.List;
+
+public class HJProductActionMenuDialog extends BaseBottomDialogFragment {
+    private YYLinkActionMenuAdapter actionMenuAdapter;
+    private OnHJProductCallback callback;
+    private HJProductEntity productEntity;
+    private RecyclerView recyclerView;
+
+    public static HJProductActionMenuDialog newInstance(HJProductEntity hJProductEntity, OnHJProductCallback onHJProductCallback) {
+        Bundle bundle = new Bundle();
+        Fragment hJProductActionMenuDialog = new HJProductActionMenuDialog();
+        bundle.putParcelable(ConstantUtils.RESULT_ITEM, hJProductEntity);
+        hJProductActionMenuDialog.setArguments(bundle);
+        hJProductActionMenuDialog.setCallback(onHJProductCallback);
+        return hJProductActionMenuDialog;
+    }
+
+    public void getBundle(Bundle bundle) {
+        super.getBundle(bundle);
+        this.productEntity = (HJProductEntity) bundle.getParcelable(ConstantUtils.RESULT_ITEM);
+    }
+
+    protected int getLayoutRes() {
+        return R.layout.fq_hj_dialog_action_menu;
+    }
+
+    protected void initView(View view) {
+        this.recyclerView = (RecyclerView) view.findViewById(R.id.rv_operate);
+        initActionMenuAdapter();
+    }
+
+    protected void initListener(View view) {
+        super.initListener(view);
+        view.findViewById(R.id.tv_cancel).setOnClickListener(new OnClickListener() {
+            public void onClick(View view) {
+                HJProductActionMenuDialog.this.dismiss();
+            }
+        });
+        this.actionMenuAdapter.setOnItemClickListener(new OnItemClickListener() {
+            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                MenuEntity menuEntity = (MenuEntity) baseQuickAdapter.getItem(i);
+                if (!(menuEntity == null || HJProductActionMenuDialog.this.callback == null)) {
+                    HJProductActionMenuDialog.this.callback.onProductOperationListener(menuEntity.getMenuType());
+                    HJProductActionMenuDialog.this.dismiss();
+                }
+            }
+        });
+    }
+
+    public void onResume() {
+        super.onResume();
+        this.actionMenuAdapter.setNewData(getMenuEntityList());
+    }
+
+    public void setCallback(OnHJProductCallback onHJProductCallback) {
+        this.callback = onHJProductCallback;
+    }
+
+    private void initActionMenuAdapter() {
+        this.actionMenuAdapter = new YYLinkActionMenuAdapter(R.layout.fq_item_actionsheet_text);
+        this.recyclerView.setLayoutManager(new LinearLayoutManager(this.mContext));
+        this.recyclerView.addItemDecoration(new RVDividerLinear(this.mContext, R.color.fq_view_divider_color));
+        this.actionMenuAdapter.bindToRecyclerView(this.recyclerView);
+        this.recyclerView.setAdapter(this.actionMenuAdapter);
+    }
+
+    private List<MenuEntity> getMenuEntityList() {
+        int i;
+        String[] stringArray = getResources().getStringArray(R.array.fq_hj_product_action_menu);
+        List<MenuEntity> arrayList = new ArrayList();
+        String str = stringArray[0];
+        HJProductEntity hJProductEntity = this.productEntity;
+        if (hJProductEntity == null || !hJProductEntity.isPutAwayFlag()) {
+            i = 1;
+        } else {
+            str = this.mContext.getString(R.string.fq_hj_product_shelf_down);
+            i = 2;
+        }
+        arrayList.add(getMenuEntity(str, i));
+        arrayList.add(getMenuEntity(stringArray[1], 8));
+        arrayList.add(getMenuEntity(stringArray[2], 3));
+        return arrayList;
+    }
+
+    private MenuEntity getMenuEntity(String str, int i) {
+        MenuEntity menuEntity = new MenuEntity();
+        menuEntity.menuTitle = str;
+        menuEntity.menuType = i;
+        return menuEntity;
+    }
+}

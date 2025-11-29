@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#151522" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/bar" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:id="@+id/back" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/left_back"/>
+        <com.noober.background.view.BLEditText android:textSize="16sp" android:textStyle="bold" android:textColor="#fff" android:textColorHint="#fff" android:gravity="center" android:id="@+id/k" android:background="@null" android:layout_width="0dp" android:layout_height="40dp" android:hint="输入想搜索的内容" android:maxLines="1" android:layout_weight="1" app:bl_corners_radius="30dp" app:bl_solid_color="#272735"/>
+        <TextView android:textSize="16sp" android:textColor="#fff" android:gravity="center" android:layout_gravity="end|center_vertical" android:id="@+id/search" android:layout_width="50dp" android:layout_height="match_parent" android:text="搜索" android:layout_marginEnd="12dp"/>
+    </LinearLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="2dp" android:paddingEnd="2dp">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

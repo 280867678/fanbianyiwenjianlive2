@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kwad.sdk.core.view.AdBaseFrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ksad_landing_page_root" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.kwad.components.core.webview.KsAdWebView android:id="@+id/ksad_video_webview" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <TextView android:textSize="12sp" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="top|right" android:id="@+id/ksad_reward_preview_skip_time" android:background="@drawable/ksad_reward_preload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_marginRight="16dp"/>
+    <ImageView android:layout_gravity="top|right" android:id="@+id/ksad_web_close_btn" android:visibility="gone" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginTop="16dp" android:layout_marginRight="16dp" android:src="@drawable/ksad_page_close" android:scaleType="centerInside" android:layout_alignParentRight="true"/>
+</com.kwad.sdk.core.view.AdBaseFrameLayout>

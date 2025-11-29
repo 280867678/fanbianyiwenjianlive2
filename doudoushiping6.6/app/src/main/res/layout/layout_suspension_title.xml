@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/rl_suspension" android:background="@color/layer_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+    <RelativeLayout android:id="@+id/rl_detail_title" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1" android:layout_toLeftOf="@+id/view_center">
+        <ImageView android:id="@+id/img_detail_tile" android:background="@drawable/video_detail_icon_selected" android:layout_width="17dp" android:layout_height="17dp" android:layout_toLeftOf="@+id/tv_detail_tile" android:layout_centerVertical="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_detail_tile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:text="@string/detail" android:layout_centerInParent="true" style="@style/title1"/>
+        <View android:gravity="center" android:id="@+id/view_detail_bottom" android:background="@color/theme" android:layout_width="12dp" android:layout_height="2dp" android:layout_marginTop="2dp" android:layout_below="@+id/tv_detail_tile" android:layout_centerHorizontal="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <View android:id="@+id/view_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerInParent="true"/>
+    <RelativeLayout android:id="@+id/rl_comment_title" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toRightOf="@+id/view_center">
+        <ImageView android:id="@+id/img_comment_title" android:background="@drawable/video_comment_icon_normal" android:layout_width="17dp" android:layout_height="17dp" android:layout_toLeftOf="@+id/tv_comment_title" android:layout_centerVertical="true"/>
+        <TextView android:gravity="center" android:id="@+id/tv_comment_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:text="@string/comment" android:layout_centerInParent="true" style="@style/title3"/>
+        <View android:gravity="center" android:id="@+id/view_comment_bottom" android:background="@color/theme" android:visibility="gone" android:layout_width="12dp" android:layout_height="2dp" android:layout_marginTop="2dp" android:layout_below="@+id/tv_comment_title" android:layout_centerHorizontal="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

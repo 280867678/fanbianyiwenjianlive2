@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp">
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_image" android:layout_width="110dp" android:layout_height="70dp" android:scaleType="centerCrop"/>
+        <TextView android:textSize="11sp" android:textColor="@color/white" android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-18dp" android:layout_below="@+id/iv_image" android:layout_marginEnd="6dp" android:layout_alignEnd="@+id/iv_image"/>
+    </RelativeLayout>
+    <TextView android:textSize="14sp" android:textColor="@color/tab_select" android:ellipsize="end" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="7"/>
+    <TextView android:textSize="12sp" android:textColor="@color/tab_un_select" android:id="@+id/tv_blues" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="1" android:maxLength="16"/>
+</LinearLayout>

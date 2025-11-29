@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/ivItemOne" android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/icon_renzhengbiaoshi" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:id="@+id/tvItemStr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="认证标志" android:layout_marginStart="10dp" app:layout_constraintBottom_toTopOf="@+id/tvItemStrSec" app:layout_constraintLeft_toRightOf="@+id/ivItemOne" app:layout_constraintTop_toTopOf="@+id/ivItemOne"/>
+    <TextView android:textSize="13sp" android:textColor="@color/color_text_gray" android:id="@+id/tvItemStrSec" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="用户信任度高" app:layout_constraintBottom_toBottomOf="@+id/ivItemOne" app:layout_constraintLeft_toLeftOf="@+id/tvItemStr" app:layout_constraintTop_toBottomOf="@+id/tvItemStr"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

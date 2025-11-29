@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="240dp">
+    <FrameLayout android:id="@+id/actor_layout" android:layout_width="match_parent" android:layout_height="70dp">
+        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/ci" android:layout_width="70dp" android:layout_height="70dp"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:id="@+id/actor_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="80dp"/>
+        <TextView android:textSize="12sp" android:textColor="#333" android:layout_gravity="bottom" android:id="@+id/actor_intro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:layout_marginStart="80dp"/>
+    </FrameLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="10dp"/>
+</LinearLayout>

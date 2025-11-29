@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:background="@drawable/dialog_fragment_comment_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:id="@+id/rl_title" android:layout_width="match_parent" android:layout_height="40dp">
+            <com.niming.framework.widget.XTextView android:textSize="16sp" android:textColor="#ff333333" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_centerHorizontal="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/rl_title" android:overScrollMode="never"/>
+        <RelativeLayout android:id="@+id/rl_bottom" android:layout_width="match_parent" android:layout_height="50dp" android:layout_alignParentBottom="true">
+            <com.niming.framework.widget.XTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="add a comment" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_marginStart="15dp"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_root" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.one.cucumber.widget.banner.MZBannerView android:id="@+id/banner" android:background="@drawable/main_banner" android:layout_width="match_parent" android:layout_height="@dimen/dp_114" app:canLoop="true" app:indicatorAlign="1" app:middle_page_cover="false" app:open_mz_mode="true"/>
+    <LinearLayout android:orientation="horizontal" android:background="@color/background" android:paddingTop="@dimen/dp_9" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_9">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/left_recyclerView" android:background="@color/background" android:layout_width="@dimen/dp_90" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dimen_10" android:overScrollMode="never"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/right_recyclerView" android:background="@color/background" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:overScrollMode="never" android:paddingStart="@dimen/dp_4" android:paddingEnd="@dimen/dp_4"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:id="@+id/rl_top" android:background="@drawable/corner_update_white_bg" android:layout_width="285dp" android:layout_height="wrap_content" android:layout_marginTop="40dp" app:cardCornerRadius="23dp" app:cardElevation="0dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@+id/ivTopEmoji">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="71dp" android:layout_marginTop="15dp">
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+                        <TextView android:textSize="18sp" android:textColor="@color/darkFive" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="系统公告" android:includeFontPadding="false"/>
+                        <TextView android:textSize="10sp" android:textColor="#ffffffff" android:id="@+id/tv_en_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="System Bulletin" android:includeFontPadding="false"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="14sp" android:textColor="#ff222222" android:autoLink="web" android:layout_gravity="center_horizontal" android:id="@+id/tv_des_text" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="1.增加了“蓝光”画质，提升了视觉体验。\102.发送优质弹幕或评论，管理员会奖励麻花币哦。\103.离线视频也支持投屏啦。\104.修复了一些bug。\101.增加了“蓝光”画质，提升了视觉体验。\104.修复了一些bug。\101.增加了“蓝光”画质，提升了视觉体验。\101.增加了“蓝光”画质，提升了视觉体验。\10" android:lineSpacingMultiplier="1.5" android:fadeScrollbars="false" android:layout_marginStart="25.5dp" android:layout_marginEnd="25.5dp"/>
+                    <View android:background="#ffebebeb" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="18dp" android:layout_marginBottom="17.5dp" android:layout_marginStart="28dp" android:layout_marginEnd="28dp"/>
+                    <TextView android:textSize="16sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/fl_update_btn" android:background="@drawable/shape_blue2_r24" android:visibility="visible" android:layout_width="240.5dp" android:layout_height="36dp" android:layout_marginBottom="19dp" android:text="好哒" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <ImageView android:id="@+id/ivTopEmoji" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/systom_notice_icon" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/rl_top">
+            <ImageView android:id="@+id/iv_notice_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_dialog_close"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

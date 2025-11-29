@@ -1,0 +1,15 @@
+package com.mh.webappStart.android_plugin_impl.beans;
+
+import com.mh.webappStart.android_plugin_impl.beans.base.BasePluginParamsBean;
+
+public class SetInnerAudioOptionParamsBean extends BasePluginParamsBean {
+    private boolean mixWithOther = true;
+
+    public boolean isMixWithOther() {
+        return this.mixWithOther;
+    }
+
+    public void setMixWithOther(boolean z) {
+        this.mixWithOther = z;
+    }
+}

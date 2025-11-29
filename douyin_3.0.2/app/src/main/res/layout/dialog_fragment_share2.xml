@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_color_white_r10_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
+            <TextView android:layout_width="11dp" android:layout_height="11dp" android:layout_marginStart="24dp"/>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_text_white" android:gravity="center" android:layout_gravity="center" android:layout_width="0dp" android:layout_height="40dp" android:text="選擇分享方式" android:layout_weight="1"/>
+            <ImageView android:id="@+id/ivShareCancel" android:padding="10dp" android:layout_width="31dp" android:layout_height="31dp" android:src="@drawable/icon_cancel_share" android:layout_marginEnd="14dp"/>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerViewShare" android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginTop="21dp" android:layout_marginBottom="25dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+        <LinearLayout android:orientation="horizontal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginTop="21dp" android:layout_marginBottom="25dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp">
+            <LinearLayout android:orientation="vertical" android:id="@+id/llShareTextContainer" android:background="@drawable/shape_color_dark_two_blue_line_r10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="分享链接"/>
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvTextShare" android:layout_width="match_parent" android:layout_height="0dp" android:text="抖阴短视频，各种小姐姐视频超好看，你也来一起看吧…" android:layout_weight="1" android:layout_marginStart="17dp" android:layout_marginEnd="17dp"/>
+                <ImageView android:layout_gravity="end" android:id="@+id/ivShareTextState" android:padding="10dp" android:layout_width="41dp" android:layout_height="41dp" android:src="@drawable/icon_share_item_choose"/>
+            </LinearLayout>
+            <View android:layout_width="11dp" android:layout_height="wrap_content"/>
+            <LinearLayout android:orientation="vertical" android:id="@+id/llShareImageContainer" android:background="@drawable/shape_color_dark_two_r10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="分享图片(点击浏览)"/>
+                <ImageView android:textSize="13sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/ivShareImage" android:layout_width="87dp" android:layout_height="0dp" android:layout_marginTop="13dp" android:layout_marginBottom="11dp" android:text="抖阴短视频，各种小姐姐视频超好看，你也来一起看吧…" android:layout_weight="1" android:layout_marginStart="17dp" android:layout_marginEnd="17dp"/>
+                <ImageView android:layout_gravity="end" android:id="@+id/ivShareImageState" android:padding="10dp" android:layout_width="41dp" android:layout_height="41dp" android:src="@drawable/icon_share_item_unchoose"/>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="27dp" android:layout_marginBottom="26dp" android:layout_marginStart="23dp" android:layout_marginEnd="23dp">
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvCopyLink" android:background="@drawable/shape_blue_r24" android:layout_width="0dp" android:layout_height="44dp" android:text="復制鏈接" android:layout_weight="1"/>
+            <View android:layout_width="23dp" android:layout_height="2dp"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvCopyImg" android:background="@drawable/shape_blue_r24" android:layout_width="0dp" android:layout_height="44dp" android:text="保存圖片" android:layout_weight="1"/>
+        </LinearLayout>
+        <TextView android:textSize="14dp" android:textColor="#ff2b2b2b" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_cancel" android:background="@drawable/ll_share_selector" android:visibility="gone" android:layout_width="match_parent" android:layout_height="45dp" android:text="取消分享"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:titlebar="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.wuhenzhizao.titlebar.widget.CommonTitleBar android:id="@+id/titlebar" android:layout_width="match_parent" android:layout_height="wrap_content" titlebar:centerTextColor="@color/public_white" titlebar:centerTextSize="@dimen/public_font_18sp" titlebar:centerType="1" titlebar:leftImageResource="@null" titlebar:leftType="2" titlebar:rightTextColor="@color/public_white" titlebar:rightTextSize="@dimen/public_font_14sp" titlebar:rightType="1" titlebar:statusBarColor="@color/colorPrimary" titlebar:statusBarMode="1" titlebar:titleBarColor="@color/colorPrimary"/>
+    <View android:id="@+id/tv_div" android:background="@color/underline" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1px"/>
+</LinearLayout>

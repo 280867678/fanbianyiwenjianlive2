@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_mode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/play_mode_level_list" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_prev" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:src="@drawable/player_pre_selector" android:layout_toLeftOf="@+id/iv_play" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_play" android:layout_width="40dp" android:layout_height="40dp" android:layout_margin="10dp" android:src="@drawable/player_pause_selector" android:layout_centerInParent="true"/>
+    <ImageView android:id="@+id/iv_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:src="@drawable/player_next_selector" android:layout_toRightOf="@+id/iv_play" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_playlist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/player_show_playlist_selector" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+</RelativeLayout>

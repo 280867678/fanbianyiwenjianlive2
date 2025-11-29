@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.duoduo.ui.widgets.BackgroundAnimationImageView android:id="@+id/iv_play_page_bg" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/now_playing_default_bg" android:scaleType="fitXY"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:background="@color/now_playing_mask" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_back" android:padding="15dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/back_selector" android:scaleType="centerInside"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_weight="1">
+                <TextView android:textSize="@dimen/item_title_fontsize" android:textColor="@color/now_playing_title_color" android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="无音乐" android:lines="1"/>
+                <TextView android:textSize="12sp" android:textColor="@color/now_playing_sub_title_color" android:ellipsize="end" android:id="@+id/tv_artist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1"/>
+            </LinearLayout>
+            <ImageView android:id="@+id/now_playing_more" android:padding="15dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/more_normal" android:scaleType="centerInside"/>
+        </LinearLayout>
+        <android.support.v4.view.ViewPager android:id="@+id/vp_play_page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="never"/>
+        <com.duoduo.ui.widgets.IndicatorLayout android:layout_gravity="center_horizontal" android:id="@+id/il_indicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp"/>
+        <include layout="@layout/sub_layout_play_controller"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="100dp">
+        <RelativeLayout android:id="@+id/gift_info_layout" android:background="@drawable/btn_give_gift_shape" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <com.duoduo.ui.widgets.RoundImageView android:id="@+id/gift_header_iv" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_default_user" android:scaleType="centerCrop" android:layout_alignParentLeft="true"/>
+            <TextView android:textSize="13sp" android:textColor="#ffffff" android:id="@+id/gift_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="150dp" android:minWidth="50dp" android:lines="1" android:singleLine="true" android:layout_toRightOf="@+id/gift_header_iv"/>
+            <TextView android:textSize="13sp" android:textColor="#ffffff" android:id="@+id/gift_action_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="送出了" android:layout_below="@+id/gift_name_tv" android:layout_alignLeft="@+id/gift_name_tv"/>
+            <ImageView android:id="@+id/gift_icon_iv" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="5dp" android:layout_marginRight="10dp" android:scaleType="centerCrop" android:layout_toRightOf="@+id/gift_name_tv" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <TextView android:textSize="25sp" android:textStyle="bold" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center_vertical" android:id="@+id/gift_num_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:text="X5" android:shadowColor="#f55647" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="1"/>
+    </LinearLayout>
+    <ImageView android:layout_gravity="right" android:id="@+id/now_playing_gift" android:padding="5dp" android:layout_width="45dp" android:layout_height="45dp" android:layout_marginTop="98.5dp" android:layout_marginRight="@dimen/activity_horizontal_margin" android:src="@drawable/icon_nowplaying_gift_big" android:layout_weight="1"/>
+</FrameLayout>

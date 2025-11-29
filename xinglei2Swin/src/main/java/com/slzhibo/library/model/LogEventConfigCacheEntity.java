@@ -1,0 +1,39 @@
+package com.slzhibo.library.model;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.Parcelable.Creator;
+import java.util.List;
+
+public class LogEventConfigCacheEntity implements Parcelable {
+    public static final Creator<LogEventConfigCacheEntity> CREATOR = new Creator<LogEventConfigCacheEntity>() {
+        public LogEventConfigCacheEntity createFromParcel(Parcel parcel) {
+            return new LogEventConfigCacheEntity(parcel);
+        }
+
+        public LogEventConfigCacheEntity[] newArray(int i) {
+            return new LogEventConfigCacheEntity[i];
+        }
+    };
+    private List<LogEventConfigEntity> eventList;
+
+    public int describeContents() {
+        return 0;
+    }
+
+    public List<LogEventConfigEntity> getEventList() {
+        return this.eventList;
+    }
+
+    public void setEventList(List<LogEventConfigEntity> list) {
+        this.eventList = list;
+    }
+
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeTypedList(this.eventList);
+    }
+
+    protected LogEventConfigCacheEntity(Parcel parcel) {
+        this.eventList = parcel.createTypedArrayList(LogEventConfigEntity.CREATOR);
+    }
+}

@@ -1,0 +1,56 @@
+package com.amazonaws.services.cognitoidentityprovider.model.transform;
+
+import com.amazonaws.services.cognitoidentityprovider.model.UserType;
+import com.amazonaws.transform.JsonUnmarshallerContext;
+import com.amazonaws.transform.ListUnmarshaller;
+import com.amazonaws.transform.SimpleTypeJsonUnmarshallers.BooleanJsonUnmarshaller;
+import com.amazonaws.transform.SimpleTypeJsonUnmarshallers.DateJsonUnmarshaller;
+import com.amazonaws.transform.SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller;
+import com.amazonaws.transform.Unmarshaller;
+import com.amazonaws.util.json.AwsJsonReader;
+
+class UserTypeJsonUnmarshaller implements Unmarshaller<UserType, JsonUnmarshallerContext> {
+    private static UserTypeJsonUnmarshaller instance;
+
+    UserTypeJsonUnmarshaller() {
+    }
+
+    public UserType unmarshall(JsonUnmarshallerContext jsonUnmarshallerContext) throws Exception {
+        AwsJsonReader reader = jsonUnmarshallerContext.getReader();
+        if (reader.isContainer()) {
+            UserType userType = new UserType();
+            reader.beginObject();
+            while (reader.hasNext()) {
+                String nextName = reader.nextName();
+                if (nextName.equals("Username")) {
+                    userType.setUsername(StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("Attributes")) {
+                    userType.setAttributes(new ListUnmarshaller(AttributeTypeJsonUnmarshaller.getInstance()).unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("UserCreateDate")) {
+                    userType.setUserCreateDate(DateJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("UserLastModifiedDate")) {
+                    userType.setUserLastModifiedDate(DateJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("Enabled")) {
+                    userType.setEnabled(BooleanJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("UserStatus")) {
+                    userType.setUserStatus(StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
+                } else if (nextName.equals("MFAOptions")) {
+                    userType.setMFAOptions(new ListUnmarshaller(MFAOptionTypeJsonUnmarshaller.getInstance()).unmarshall(jsonUnmarshallerContext));
+                } else {
+                    reader.skipValue();
+                }
+            }
+            reader.endObject();
+            return userType;
+        }
+        reader.skipValue();
+        return null;
+    }
+
+    public static UserTypeJsonUnmarshaller getInstance() {
+        if (instance == null) {
+            instance = new UserTypeJsonUnmarshaller();
+        }
+        return instance;
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:popupTheme="@style/jcchat_ToolbarPopupTheme" app:theme="@style/jcchat_ToolbarThemeDefault">
+        <TextView android:enabled="false" android:textSize="17sp" android:textColor="@color/jcchat_button_menbersselect_next_text" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_next" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="15dp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="下一步(2)"/>
+    </android.support.p022v7.widget.Toolbar>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/jccore_layout_empty" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/jccore_default_bg_result"/>
+            <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="没有找到相关内容"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

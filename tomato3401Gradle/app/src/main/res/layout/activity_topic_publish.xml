@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/relate_title" android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height" android:layout_marginTop="@dimen/dimen_30">
+        <ImageView android:id="@+id/iv_finish" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/pblish_back_black" android:scaleType="centerInside" android:layout_centerVertical="true"/>
+        <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_publish" android:background="@drawable/common_shape_solid_corner5_coloraccent" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_32" android:text="@string/post_publish" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/dimen_16" android:layout_alignParentEnd="true"/>
+        <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <android.support.v4.widget.NestedScrollView android:orientation="vertical" android:id="@+id/scrollView" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="105dp" android:layout_below="@+id/relate_title">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_15" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText android:textSize="@dimen/text_subtitle" android:textColor="@color/text_dark" android:gravity="start" android:id="@+id/et_title" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20" android:hint="@string/post_topic_edit_tip" android:maxLength="200" android:lineSpacingMultiplier="1.2"/>
+            <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_999ead" android:layout_gravity="right" android:id="@+id/text_input_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_60"/>
+            <RelativeLayout android:id="@+id/rl_media" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12">
+                <android.support.v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false"/>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_add_media" android:background="@color/app_bg_grey" android:layout_width="74dp" android:layout_height="74dp">
+                    <ImageView android:id="@+id/iv_add_media" android:layout_width="@dimen/dimen_24" android:layout_height="@dimen/dimen_24" android:src="@drawable/publish_add_img"/>
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </android.support.v4.widget.NestedScrollView>
+    <RelativeLayout android:id="@+id/relate_check_agree" android:background="@color/white" android:layout_width="match_parent" android:layout_height="@dimen/dimen_100" android:layout_alignParentBottom="true">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <CheckBox android:id="@+id/check_tip" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:button="@drawable/publish_tip_check" android:layout_centerVertical="true"/>
+            <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:id="@+id/text_agree" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_8" android:text="@string/publish_post_tishi_2" android:layout_toRightOf="@+id/check_tip" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

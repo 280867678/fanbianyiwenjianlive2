@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_item" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="8dp"/>
+    <TextView android:textSize="12sp" android:textColor="#999999" android:id="@+id/tv_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="20dp" android:text="0000-00-00 00:00:00"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="15dp">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="解决方式:"/>
+        <TextView android:textSize="14sp" android:textColor="#333333" android:id="@+id/tv_cstServiceNickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="-"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" 工 单 号 :"/>
+        <TextView android:textSize="14sp" android:textColor="#333333" android:id="@+id/tv_problem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="2312312312323?"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="工单状态:"/>
+        <TextView android:textSize="14sp" android:textColor="#333333" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="待处理"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp" android:layout_centerVertical="true">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="问题标题:"/>
+        <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_problemTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="/" android:singleLine="true"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp" android:layout_marginRight="30dp" android:layout_centerVertical="true">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="服务客服:"/>
+        <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_service" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="/" android:singleLine="true"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="客服评星:"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="4dp">
+            <RatingBar android:id="@+id/ratingBar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="5" android:rating="3" android:isIndicator="true" style="@style/jccustomer_myRatingBar"/>
+            <TextView android:textSize="14sp" android:textColor="#333333" android:id="@+id/tv_ratingBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="/"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="8dp">
+        <TextView android:textSize="14sp" android:textColor="#666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="评价细节:"/>
+        <TextView android:textSize="14sp" android:textColor="#666666" android:id="@+id/tv_pingjia_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="  /" android:lineSpacingExtra="8dp"/>
+    </LinearLayout>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="30dp" android:layout_marginTop="15dp" android:layout_marginRight="30dp"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="15dp">
+        <LinearLayout android:id="@+id/tv_detail" android:background="@drawable/jccustomer_shape_yellow_stroke_normal" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp" android:layout_alignParentRight="true">
+            <TextView android:textSize="14sp" android:textColor="#ffac48" android:gravity="center" android:id="@+id/tv_detail_sub" android:layout_width="145dp" android:layout_height="30dp" android:text="反馈详情"/>
+        </LinearLayout>
+        <RelativeLayout android:id="@+id/layout_enter" android:background="@drawable/jccustomer_shape_green_stroke_normal" android:layout_width="145dp" android:layout_height="30dp" android:layout_marginLeft="12dp">
+            <TextView android:textSize="14sp" android:textColor="#22bb43" android:gravity="center" android:id="@+id/tv_enter" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="进入会话" android:layout_centerInParent="true"/>
+            <TextView android:textSize="10sp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_unread" android:background="@drawable/jccustomer_shape_helpcenter_unread" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:minWidth="15dp" android:text="99" android:layout_toRightOf="@+id/tv_enter" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <View android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="8dp"/>
+</LinearLayout>

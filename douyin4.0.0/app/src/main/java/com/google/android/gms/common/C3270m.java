@@ -1,0 +1,46 @@
+package com.google.android.gms.common;
+
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
+
+/* renamed from: com.google.android.gms.common.m */
+/* loaded from: classes.dex */
+public final class C3270m implements Parcelable.Creator<ConnectionResult> {
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ ConnectionResult[] newArray(int i) {
+        return new ConnectionResult[i];
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ ConnectionResult createFromParcel(Parcel parcel) {
+        int b = SafeParcelReader.m21381b(parcel);
+        PendingIntent pendingIntent = null;
+        int i = 0;
+        String str = null;
+        int i2 = 0;
+        while (parcel.dataPosition() < b) {
+            int a = SafeParcelReader.m21387a(parcel);
+            switch (SafeParcelReader.m21388a(a)) {
+                case 1:
+                    i = SafeParcelReader.m21371h(parcel, a);
+                    break;
+                case 2:
+                    i2 = SafeParcelReader.m21371h(parcel, a);
+                    break;
+                case 3:
+                    pendingIntent = (PendingIntent) SafeParcelReader.m21383a(parcel, a, PendingIntent.CREATOR);
+                    break;
+                case 4:
+                    str = SafeParcelReader.m21361r(parcel, a);
+                    break;
+                default:
+                    SafeParcelReader.m21380b(parcel, a);
+                    break;
+            }
+        }
+        SafeParcelReader.m21389Z(parcel, b);
+        return new ConnectionResult(i, i2, pendingIntent, str);
+    }
+}

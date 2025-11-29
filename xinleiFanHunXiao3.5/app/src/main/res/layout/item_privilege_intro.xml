@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_privilege_intro_container" android:layout_width="match_parent" android:layout_height="108dp" android:layout_marginTop="6dp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="100dp" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_privilege_intro_icon" android:layout_width="52dp" android:layout_height="52dp"/>
+            <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="#333333" android:id="@+id/tv_privilege_intro_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="代理员"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="14sp" android:textColor="@color/text_title" android:id="@+id/tv_privilege_intro_data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:text="五级佣金分红\10永久无限观影\10永久专属蓝光画质\10永久无限缓存" android:lineSpacingExtra="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

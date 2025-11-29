@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="right" android:orientation="vertical" android:id="@+id/layout_announcement" android:paddingLeft="30dp" android:paddingTop="10dp" android:paddingRight="15dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="50dp" android:layout_below="@+id/page_header" android:layout_alignParentRight="true">
+        <TextView android:textSize="@dimen/item_subtitle_fontsize" android:textColor="@color/mine_list_item_mid_title" android:gravity="right" android:id="@+id/tv_announcement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="公告" android:lines="1"/>
+        <View android:background="@color/mine_list_item_mid_title" style="@style/SettingsItemSeparator"/>
+    </LinearLayout>
+    <ListView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tips_textView" android:layout_below="@+id/layout_announcement" style="@style/MineListView"/>
+    <TextView android:textColor="#fff" android:gravity="center_vertical" android:id="@+id/tips_textView" android:background="#80666666" android:paddingLeft="15dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="30dp" android:layout_alignParentBottom="true"/>
+    <View android:background="@drawable/list_view_top_shadow" android:layout_width="match_parent" android:layout_height="8dp" android:layout_alignTop="@+id/data_view"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+</RelativeLayout>

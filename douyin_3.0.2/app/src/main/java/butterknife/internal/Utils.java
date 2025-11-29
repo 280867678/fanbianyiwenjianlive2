@@ -1,0 +1,119 @@
+package butterknife.internal;
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.View;
+import androidx.annotation.AttrRes;
+import androidx.annotation.DimenRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.IdRes;
+import androidx.annotation.UiThread;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
+import java.lang.reflect.Array;
+import java.util.List;
+
+/* renamed from: butterknife.internal.d */
+/* loaded from: classes.dex */
+public final class Utils {
+
+    /* renamed from: a */
+    private static final TypedValue f8560a = new TypedValue();
+
+    @UiThread
+    /* renamed from: a */
+    public static Drawable m30449a(Context context, @DrawableRes int i, @AttrRes int i2) {
+        if (context.getTheme().resolveAttribute(i2, f8560a, true)) {
+            Drawable g = DrawableCompat.m35677g(ContextCompat.m35941a(context, i).mutate());
+            DrawableCompat.m35690a(g, ContextCompat.m35928c(context, f8560a.resourceId));
+            return g;
+        }
+        throw new Resources.NotFoundException("Required tint color attribute with name " + context.getResources().getResourceEntryName(i2) + " and attribute ID " + i2 + " was not found.");
+    }
+
+    @UiThread
+    /* renamed from: a */
+    public static float m30450a(Context context, @DimenRes int i) {
+        TypedValue typedValue = f8560a;
+        context.getResources().getValue(i, typedValue, true);
+        if (typedValue.type == 4) {
+            return typedValue.getFloat();
+        }
+        throw new Resources.NotFoundException("Resource ID #0x" + Integer.toHexString(i) + " type #0x" + Integer.toHexString(typedValue.type) + " is not valid");
+    }
+
+    @SafeVarargs
+    /* renamed from: a */
+    public static <T> T[] m30444a(T... tArr) {
+        int length = tArr.length;
+        int i = 0;
+        for (T t : tArr) {
+            if (t != null) {
+                i++;
+                tArr[i] = t;
+            }
+        }
+        if (i == length) {
+            return tArr;
+        }
+        T[] tArr2 = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), i));
+        System.arraycopy(tArr, 0, tArr2, 0, i);
+        return tArr2;
+    }
+
+    @SafeVarargs
+    /* renamed from: b */
+    public static <T> List<T> m30442b(T... tArr) {
+        return new ImmutableList(m30444a(tArr));
+    }
+
+    /* renamed from: a */
+    public static <T> T m30446a(View view, @IdRes int i, String str, Class<T> cls) {
+        return (T) m30441c(view.findViewById(i), i, str, cls);
+    }
+
+    /* renamed from: a */
+    public static View m30447a(View view, @IdRes int i, String str) {
+        View findViewById = view.findViewById(i);
+        if (findViewById != null) {
+            return findViewById;
+        }
+        String a = m30448a(view, i);
+        throw new IllegalStateException("Required view '" + a + "' with ID " + i + " for " + str + " was not found. If this view is optional add '@Nullable' (fields) or '@Optional' (methods) annotation.");
+    }
+
+    /* renamed from: b */
+    public static <T> T m30443b(View view, @IdRes int i, String str, Class<T> cls) {
+        return (T) m30441c(m30447a(view, i, str), i, str, cls);
+    }
+
+    /* renamed from: c */
+    public static <T> T m30441c(View view, @IdRes int i, String str, Class<T> cls) {
+        try {
+            return cls.cast(view);
+        } catch (ClassCastException e) {
+            String a = m30448a(view, i);
+            throw new IllegalStateException("View '" + a + "' with ID " + i + " for " + str + " was of the wrong type. See cause for more info.", e);
+        }
+    }
+
+    /* renamed from: a */
+    public static <T> T m30445a(Object obj, String str, int i, String str2, int i2, Class<T> cls) {
+        try {
+            return cls.cast(obj);
+        } catch (ClassCastException e) {
+            throw new IllegalStateException("Parameter #" + (i + 1) + " of method '" + str + "' was of the wrong type for parameter #" + (i2 + 1) + " of method '" + str2 + "'. See cause for more info.", e);
+        }
+    }
+
+    /* renamed from: a */
+    private static String m30448a(View view, @IdRes int i) {
+        return view.isInEditMode() ? "<unavailable while editing>" : view.getContext().getResources().getResourceEntryName(i);
+    }
+
+    private Utils() {
+        throw new AssertionError("No instances.");
+    }
+}

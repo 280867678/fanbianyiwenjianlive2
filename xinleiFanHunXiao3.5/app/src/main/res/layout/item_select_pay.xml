@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_layout" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="1dp">
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp"/>
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/text_title" android:layout_gravity="center" android:id="@+id/tv_pay_name" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textSize="10sp" android:textColor="@color/public_color_644601" android:layout_gravity="center" android:id="@+id/tv_send_vip" android:background="@drawable/tv_send_vip_bg" android:paddingLeft="10dp" android:paddingTop="1dp" android:paddingRight="10dp" android:paddingBottom="1dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp"/>
+            </LinearLayout>
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_9f" android:id="@+id/tv_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前金额暂不支持此支付方式"/>
+        </LinearLayout>
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:src="@mipmap/common_tick_sel"/>
+    </LinearLayout>
+</LinearLayout>

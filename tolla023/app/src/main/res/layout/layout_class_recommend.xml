@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/colorWindowBlackBgNew" android:paddingTop="8dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_special" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"/>
+                <com.stx.xhb.xbanner.XBanner android:id="@+id/banner_adv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="155dp" android:layout_margin="15dp" app:AutoPlayTime="3000" app:clipChildrenLeftRightMargin="10dp" app:isClipChildrenMode="true" app:isHandLoop="true" app:isShowIndicatorOnlyOne="true" app:isShowNumberIndicator="false" app:pageChangeDuration="800" app:pointContainerLeftRightPadding="10dp" app:pointNormal="@drawable/home_cion_banner_normal" app:pointSelect="@drawable/home_cion_banner_hover" app:pointsContainerBackground="@android:color/transparent" app:pointsPosition="2"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp">
+                    <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/color_33" android:gravity="center" android:id="@+id/tv_hot_title" android:layout_width="wrap_content" android:layout_height="@dimen/dp_21" android:drawablePadding="5dp" android:drawableStart="@drawable/home_tag_title"/>
+                    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="end" android:id="@+id/tv_more_newest" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="@dimen/dp_21" android:text="@string/more" android:drawablePadding="4.5dp" android:drawableEnd="@drawable/main_more"/>
+                </FrameLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_channel_special" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginBottom="10dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp">
+                    <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/colorBlackText" android:gravity="center" android:id="@+id/tv_acress_title" android:layout_width="wrap_content" android:layout_height="21dp" android:drawablePadding="5dp" android:drawableStart="@drawable/home_tag_title"/>
+                    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="right" android:id="@+id/tv_actress_newest" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="21dp" android:text="@string/more" android:drawablePadding="4.5dp" android:drawableEnd="@drawable/main_more"/>
+                </FrameLayout>
+                <RelativeLayout android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="15dp" android:layout_marginEnd="15dp">
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_actress" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

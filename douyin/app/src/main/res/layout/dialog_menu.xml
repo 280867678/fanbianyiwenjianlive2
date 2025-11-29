@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_gravity="center" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:textSize="8sp" android:textColor="@color/color_text_white" android:gravity="center" android:id="@+id/btnRest" android:background="@drawable/shape_black_alpha60_circle" android:layout_width="30dp" android:layout_height="30dp" android:text="刷新"/>
+        <TextView android:textSize="8sp" android:textColor="@color/color_text_white" android:gravity="center" android:id="@+id/btnRecharge" android:background="@drawable/shape_black_alpha60_circle" android:layout_width="30dp" android:layout_height="30dp" android:text="充值" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+        <TextView android:textSize="8sp" android:textColor="@color/color_text_white" android:gravity="center" android:id="@+id/btnExit" android:background="@drawable/shape_black_alpha60_circle" android:layout_width="30dp" android:layout_height="30dp" android:text="退出"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px"/>
+    <com.flyco.tablayout.SlidingTabLayout android:id="@+id/tagResultTabs" android:layout_width="match_parent" android:layout_height="40dp" android:paddingStart="10dp" android:paddingEnd="10dp" app:layout_scrollFlags="0x4" app:tl_tab_space_equal="true" style="@style/tab_home"/>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/tagViewPager" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

@@ -1,0 +1,30 @@
+package com.slzhibo.library.p115ui.interfaces.impl;
+
+import com.slzhibo.library.model.BannerEntity;
+import com.slzhibo.library.model.HJProductEntity;
+import com.slzhibo.library.model.YYLinkApplyEntity;
+import com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback;
+
+/* renamed from: com.slzhibo.library.ui.interfaces.impl.SimpleLiveFloatingWindowCallback */
+/* loaded from: classes6.dex */
+public class SimpleLiveFloatingWindowCallback implements OnLiveFloatingWindowCallback {
+    @Override // com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback
+    public void onAdBannerClickListener(BannerEntity bannerEntity) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback
+    public void onAnchorCardClickCListener() {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback
+    public void onHJProductWindowClickListener(boolean z, HJProductEntity hJProductEntity) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback
+    public void onLYBluetoothWindowClickListener() {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnLiveFloatingWindowCallback
+    public void onYYLinkWindowClickListener(YYLinkApplyEntity yYLinkApplyEntity) {
+    }
+}

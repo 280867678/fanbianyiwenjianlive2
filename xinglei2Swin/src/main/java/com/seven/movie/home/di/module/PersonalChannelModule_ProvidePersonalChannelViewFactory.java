@@ -1,0 +1,29 @@
+package com.seven.movie.home.di.module;
+
+import com.seven.movie.home.mvp.contract.PersonalChannelContract$View;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+
+public final class PersonalChannelModule_ProvidePersonalChannelViewFactory implements Factory<PersonalChannelContract$View> {
+    private final PersonalChannelModule module;
+
+    public PersonalChannelModule_ProvidePersonalChannelViewFactory(PersonalChannelModule personalChannelModule) {
+        this.module = personalChannelModule;
+    }
+
+    public PersonalChannelContract$View get() {
+        return provideInstance(this.module);
+    }
+
+    public static PersonalChannelContract$View provideInstance(PersonalChannelModule personalChannelModule) {
+        return proxyProvidePersonalChannelView(personalChannelModule);
+    }
+
+    public static PersonalChannelModule_ProvidePersonalChannelViewFactory create(PersonalChannelModule personalChannelModule) {
+        return new PersonalChannelModule_ProvidePersonalChannelViewFactory(personalChannelModule);
+    }
+
+    public static PersonalChannelContract$View proxyProvidePersonalChannelView(PersonalChannelModule personalChannelModule) {
+        return (PersonalChannelContract$View) Preconditions.checkNotNull(personalChannelModule.providePersonalChannelView(), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

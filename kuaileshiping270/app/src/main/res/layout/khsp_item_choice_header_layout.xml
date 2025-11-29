@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="76dp">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/zone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="46dp" android:layout_height="46dp" android:src="@mipmap/khsp_ic_zone"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="专区"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/channel" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="46dp" android:layout_height="46dp" android:src="@mipmap/khsp_ic_channel"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="频道"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/figure" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="46dp" android:layout_height="46dp" android:src="@mipmap/khsp_ic_figure"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="人物"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/boutique" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <ImageView android:layout_width="46dp" android:layout_height="46dp" android:src="@mipmap/khsp_ic_boutique"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="精品"/>
+    </LinearLayout>
+</LinearLayout>

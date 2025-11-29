@@ -1,0 +1,15 @@
+package com.slzhibo.library.ui.fragment.ml;
+
+import androidx.lifecycle.Observer;
+
+/* compiled from: lambda */
+public final /* synthetic */ class -$$Lambda$MLEvaluateFragment$3UeDFthwzUM8-pbZPlyyj_83aTs implements Observer {
+    public static final /* synthetic */ -$$Lambda$MLEvaluateFragment$3UeDFthwzUM8-pbZPlyyj_83aTs INSTANCE = new -$$Lambda$MLEvaluateFragment$3UeDFthwzUM8-pbZPlyyj_83aTs();
+
+    private /* synthetic */ -$$Lambda$MLEvaluateFragment$3UeDFthwzUM8-pbZPlyyj_83aTs() {
+    }
+
+    public final void onChanged(Object obj) {
+        MLEvaluateFragment.lambda$observeActivityEvent$2((String) obj);
+    }
+}

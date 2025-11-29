@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="52dp">
+    <include layout="@layout/include_line_nopadding"/>
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="52dp" android:paddingHorizontal="12dp">
+        <TextView android:textAppearance="@style/text_btn_12_regular" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_cancel" android:background="@drawable/tv_upload_btn_bg" android:layout_width="64dp" android:layout_height="28dp" android:text="取消上传"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp">
+            <TextView android:textAppearance="@style/text_main_12_regular" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:singleLine="true"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ProgressBar android:layout_gravity="center" android:id="@+id/pb_user" android:layout_width="0dp" android:layout_height="2dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/bar_color_blue" android:layout_weight="1" style="@android:style/Widget.ProgressBar.Horizontal"/>
+                <TextView android:textSize="10sp" android:textColor="@color/color_system1" android:layout_gravity="center" android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp"/>
+                <TextView android:textAppearance="@style/text_white_9_regular" android:gravity="center" android:id="@+id/tv_retry" android:background="@drawable/tv_upload_retry_bg" android:paddingLeft="4dp" android:paddingRight="4dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="14dp" android:layout_marginLeft="3dp" android:text="重试" android:drawableLeft="@mipmap/iv_upload_progress_refresh" android:drawablePadding="1dp" android:paddingHorizontal="4dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

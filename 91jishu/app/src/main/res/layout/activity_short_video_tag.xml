@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="50dp" android:src="@drawable/dialog_close" android:layout_marginStart="20dp"/>
+    <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/color_33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="好久不见，欢迎您的到来" android:layout_marginStart="20dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="请选择5个最喜欢的视频标签" android:layout_marginStart="20dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="20dp" android:layout_weight="1" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+    <include android:id="@+id/layoutEmptyView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" layout="@layout/empty_activity_two"/>
+    <Button android:enabled="false" android:textSize="@dimen/btn_size" android:textColor="@color/white" android:id="@+id/btnView" android:background="@drawable/two_state_btn_selector" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginTop="32dp" android:layout_marginBottom="20dp" android:text="立即观看（0/5)" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+</LinearLayout>

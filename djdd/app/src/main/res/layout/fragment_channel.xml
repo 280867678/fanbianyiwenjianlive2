@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:background="@color/skin_bg" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/header" android:layout_alignParentBottom="true">
+        <com.duoduo.ui.widgets.GridViewWithHeaderAndFooter android:id="@+id/data_view" android:paddingLeft="15dp" android:paddingTop="15dp" android:paddingRight="15dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:listSelector="@color/transparent" android:horizontalSpacing="15dp" android:verticalSpacing="15dp" android:numColumns="2"/>
+        <View android:background="@drawable/list_view_top_shadow" android:layout_width="match_parent" android:layout_height="8dp" android:layout_alignTop="@+id/data_view"/>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center" android:id="@+id/tv_upload_music" android:background="@color/add_song_bg" android:padding="15dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/text_upload_btn" android:layout_alignParentBottom="true"/>
+        <include android:id="@+id/state_loading" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+        <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    </RelativeLayout>
+</RelativeLayout>

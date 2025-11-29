@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="never" app:srlEnablePureScrollMode="true">
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <RelativeLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="57.5dp" android:layout_marginTop="17dp">
+                    <ImageView android:id="@+id/iv_user_avatar" android:layout_width="57.5dp" android:layout_height="57.5dp" android:src="@mipmap/ic_launcher_round" android:layout_centerVertical="true" android:layout_marginStart="15.5dp"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="12.5dp" android:layout_toEndOf="@+id/iv_user_avatar">
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <TextView android:textSize="18sp" android:textColor="#ff222222" android:id="@+id/tv_user_name" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="唐伯虎" android:includeFontPadding="false" android:layout_marginEnd="8dp"/>
+                            <TextView android:textSize="12sp" android:textColor="#ffffffff" android:gravity="center" android:background="@drawable/round_red_circle" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未开通" android:includeFontPadding="false" android:paddingStart="11dp" android:paddingEnd="11dp"/>
+                        </LinearLayout>
+                        <TextView android:textSize="13sp" android:textColor="#ffa9a9a9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="开通会员享VIP特权" android:includeFontPadding="false"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <com.niming.weipa.p274ui.vip.widget.PrePayRecommendView android:id="@+id/pre_pay_recommend_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:showDay="true"/>
+                <View android:background="#ff121325" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="17dp" android:layout_marginEnd="17dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/llCenterOfChange" android:layout_width="match_parent" android:layout_height="50dp" android:paddingStart="17dp" android:paddingEnd="17dp">
+                    <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兌換中心"/>
+                    <TextView android:textColor="@color/color_text_warm_grey" android:gravity="end" android:layout_width="0dp" android:layout_height="wrap_content" android:text="使用兌換碼兌換" android:layout_weight="1" android:layout_marginEnd="8dp"/>
+                    <ImageView android:layout_width="7dp" android:layout_height="12dp" android:src="@drawable/icon_right_arrow"/>
+                </LinearLayout>
+                <View android:background="#ff121325" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="17dp" android:layout_marginEnd="17dp"/>
+                <com.niming.weipa.p274ui.vip.widget.PayTypeView android:id="@+id/pay_type_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.niming.framework.widget.XRefreshLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@+id/ll_pay_control" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="@color/title_view_bottom_line_color" android:layout_width="match_parent" android:layout_height="1dp"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="53.5dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="40dp">
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="应付" android:includeFontPadding="false"/>
+                <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="#ffd73a2d" android:id="@+id/tv_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="20" android:includeFontPadding="false" android:layout_marginStart="0dp"/>
+                <TextView android:textSize="13sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="元" android:includeFontPadding="false"/>
+            </LinearLayout>
+            <TextView android:textSize="18sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_submit" android:background="@color/clearBlue" android:layout_width="145dp" android:layout_height="match_parent" android:text="立即付款" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

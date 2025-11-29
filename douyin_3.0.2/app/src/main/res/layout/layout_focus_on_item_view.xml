@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/llFocusContainer" android:layout_width="match_parent" android:layout_height="72dp" android:paddingStart="20dp" android:paddingEnd="20dp">
+    <ImageView android:id="@+id/ivAvatar" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_avatar"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <TextView android:textSize="15sp" android:textColor="@color/color_text_white" android:gravity="center_vertical" android:id="@+id/tvNickname" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="小叽叽啊小叽叽" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+        <TextView android:textSize="12sp" android:textColor="@color/color_text_warm_grey" android:id="@+id/tv_time" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="刚刚" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+    </LinearLayout>
+    <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvRelationship" android:background="@drawable/shape_origin_blue_radiu_3" android:visibility="gone" android:layout_width="64dp" android:layout_height="28dp" android:text="关注"/>
+</LinearLayout>

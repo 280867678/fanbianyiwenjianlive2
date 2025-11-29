@@ -1,0 +1,78 @@
+package rxc.internal.operators;
+
+import rxc.Observable;
+import rxc.Producer;
+import rxc.Subscriber;
+import rxc.exceptions.Exceptions;
+import rxc.functions.Func1;
+
+/* loaded from: classes6.dex */
+public final class OperatorTakeUntilPredicate<T> implements Observable.Operator<T, T> {
+    final Func1<? super T, Boolean> stopPredicate;
+
+    @Override // rxc.functions.Func1
+    public /* bridge */ /* synthetic */ Object call(Object obj) {
+        return call((Subscriber) ((Subscriber) obj));
+    }
+
+    public OperatorTakeUntilPredicate(Func1<? super T, Boolean> func1) {
+        this.stopPredicate = func1;
+    }
+
+    public Subscriber<? super T> call(Subscriber<? super T> subscriber) {
+        final ParentSubscriber parentSubscriber = new ParentSubscriber(subscriber);
+        subscriber.add(parentSubscriber);
+        subscriber.setProducer(new Producer() { // from class: rxc.internal.operators.OperatorTakeUntilPredicate.1
+            @Override // rxc.Producer
+            public void request(long j) {
+                parentSubscriber.downstreamRequest(j);
+            }
+        });
+        return parentSubscriber;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* loaded from: classes6.dex */
+    public final class ParentSubscriber extends Subscriber<T> {
+        private final Subscriber<? super T> child;
+        private boolean done;
+
+        ParentSubscriber(Subscriber<? super T> subscriber) {
+            this.child = subscriber;
+        }
+
+        @Override // rxc.Observer
+        public void onNext(T t) {
+            this.child.onNext(t);
+            try {
+                if (OperatorTakeUntilPredicate.this.stopPredicate.call(t).booleanValue()) {
+                    this.done = true;
+                    this.child.onCompleted();
+                    unsubscribe();
+                }
+            } catch (Throwable th) {
+                this.done = true;
+                Exceptions.throwOrReport(th, this.child, t);
+                unsubscribe();
+            }
+        }
+
+        @Override // rxc.Observer
+        public void onCompleted() {
+            if (!this.done) {
+                this.child.onCompleted();
+            }
+        }
+
+        @Override // rxc.Observer
+        public void onError(Throwable th) {
+            if (!this.done) {
+                this.child.onError(th);
+            }
+        }
+
+        void downstreamRequest(long j) {
+            request(j);
+        }
+    }
+}

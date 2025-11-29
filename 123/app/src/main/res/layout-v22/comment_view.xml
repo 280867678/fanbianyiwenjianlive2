@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="220dp">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_comment" android:background="@drawable/dl_pattern_login_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignBottom="@+id/v_line">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="36dp">
+            <TextView android:textSize="13dp" android:textStyle="bold" android:textColor="@color/text_title" android:id="@+id/tv_comment_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="9999条评论" android:layout_centerInParent="true"/>
+            <ImageView android:id="@+id/iv_close" android:padding="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:src="@mipmap/common_bottom_pop_close" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <com.seven.movie.commonres.recyclerview.PullToRefreshRecyclerView android:id="@+id/ptr_recycler_view" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/empty_data"/>
+            <TextView android:textSize="15sp" android:textColor="#8d8d8d" android:gravity="center" android:id="@+id/tv_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="暂无评论"/>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:id="@+id/v_line" android:background="@color/underline" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_above="@+id/ll_input"/>
+    <LinearLayout android:id="@+id/ll_input" android:background="@color/white" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="8dp" android:layout_marginRight="12dp" android:layout_marginBottom="8dp" android:layout_marginHorizontal="12dp" android:layout_marginVertical="8dp">
+            <TextView android:textSize="12dp" android:textColor="@color/text_title" android:textColorHint="@color/text_66" android:gravity="center_vertical" android:id="@+id/tv_input" android:background="@drawable/comment_edit_bg" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="28dp" android:hint="@string/comment_guide_tip" android:singleLine="true" android:layout_weight="1" android:paddingHorizontal="12dp"/>
+            <TextView android:textSize="12dp" android:textColor="@color/text_title" android:gravity="center" android:id="@+id/tv_send" android:background="@drawable/btn_radius_them_select" android:layout_width="56dp" android:layout_height="28dp" android:layout_marginLeft="10dp" android:text="发送"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

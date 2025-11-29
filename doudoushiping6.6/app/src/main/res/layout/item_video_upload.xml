@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_100">
+    <CheckBox android:layout_gravity="center" android:id="@+id/cb_check" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dimen_10"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/iv_cover" android:layout_width="@dimen/dp_148" android:layout_height="match_parent" android:scaleType="centerCrop" android:layout_marginStart="@dimen/dimen_10"/>
+        <TextView android:gravity="center" android:id="@+id/tv_pic_count" android:background="#33000000" android:visibility="invisible" android:layout_width="@dimen/dp_148" android:layout_height="match_parent" android:layout_marginStart="@dimen/dimen_10" style="@style/title2"/>
+        <TextView android:textColor="@color/pic_text" android:id="@+id/tv_gif" android:layout_alignParentBottom="true" style="@style/ItemGifFlag"/>
+        <ImageView android:id="@+id/iv_edit" android:background="@color/black" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_24" android:src="@drawable/mine_upload_icon_edit" android:alpha="0.7" android:layout_alignEnd="@+id/iv_cover"/>
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:layout_marginRight="@dimen/dimen_10" android:layout_marginBottom="@dimen/dimen_5" android:layout_alignParentBottom="true" android:layout_toEndOf="@+id/iv_cover" style="?android:attr/progressBarStyleHorizontal"/>
+        <TextView android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@+id/progressBar" android:layout_marginStart="@dimen/dimen_10" android:layout_toEndOf="@+id/iv_cover" style="@style/desc3"/>
+        <TextView android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@+id/progressBar" android:layout_marginEnd="@dimen/dimen_10" android:layout_alignParentEnd="true" style="@style/desc3"/>
+        <TextView android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_8" android:layout_alignParentBottom="true" android:layout_marginEnd="@dimen/dimen_7" android:layout_alignEnd="@+id/iv_cover" style="@style/pic_desc"/>
+        <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:maxLines="2" android:layout_marginStart="@dimen/dimen_10" android:layout_toEndOf="@+id/iv_cover" style="@style/subtitle2"/>
+    </RelativeLayout>
+</LinearLayout>

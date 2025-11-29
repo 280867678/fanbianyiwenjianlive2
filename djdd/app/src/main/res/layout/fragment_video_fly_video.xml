@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:background="@color/skin_bg" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <fr.castorflex.android.verticalviewpager.VerticalViewPager android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_video_title"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/comment_layout" android:background="@color/comment_layout_bg" android:padding="10dp" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <TextView android:id="@+id/tv_send_comment" android:paddingLeft="18dp" android:paddingTop="9dp" android:paddingRight="18dp" android:paddingBottom="9dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:text="@string/str_btn_comment" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/DefaultButton"/>
+        <ImageView android:id="@+id/song_btn_gift" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:src="@drawable/ic_gift_m" android:layout_alignParentLeft="true"/>
+        <EditText android:textColorHint="@color/comment_et_hit_color" android:ellipsize="end" android:id="@+id/et_comment" android:background="@drawable/text_input_selector" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="false" android:layout_toLeftOf="@+id/tv_send_comment" android:layout_toRightOf="@+id/song_btn_gift" android:layout_centerVertical="true" style="@style/MineListItemTitle"/>
+    </RelativeLayout>
+    <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_place_holder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

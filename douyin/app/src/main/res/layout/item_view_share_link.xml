@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/llShareTextContainer" android:background="@color/color303148" android:padding="2dp" android:layout_width="167dp" android:layout_height="200dp" android:layout_marginEnd="10dp">
+    <TextView android:textSize="13sp" android:textColor="@color/color_text_white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="分享链接"/>
+    <TextView android:textSize="13sp" android:textColor="@color/color_text_white" android:gravity="center" android:id="@+id/tvTextShare" android:layout_width="match_parent" android:layout_height="0dp" android:text="抖阴短视频，各种小姐姐视频超好看，你也来一起看吧…" android:layout_weight="1" android:layout_marginStart="17dp" android:layout_marginEnd="17dp"/>
+</LinearLayout>

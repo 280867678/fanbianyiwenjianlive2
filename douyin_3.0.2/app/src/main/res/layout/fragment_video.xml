@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.viewpager.widget.ViewPager android:id="@+id/viewpager_video" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginTop="35dp">
+        <ImageView android:id="@+id/ivGoSignIn" android:padding="5dp" android:layout_width="27dp" android:layout_height="27dp" android:src="@drawable/icon_sign_in" android:layout_marginStart="16dp"/>
+        <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/color_purple" android:id="@+id/tvDiamondNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="5dp"/>
+        <ImageView android:id="@+id/ivDiamond" android:paddingTop="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_diamond_sign_ok" android:paddingEnd="15dp"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="30dp" android:layout_marginTop="35dp">
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="#fae0e0e0" android:gravity="center_vertical" android:id="@+id/tvFree" android:padding="5dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="免費"/>
+        <TextView android:textColor="@color/color_text_gray" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="|" android:layout_marginStart="13dp" android:layout_marginEnd="13dp"/>
+        <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_text_gray" android:gravity="center_vertical" android:id="@+id/tvRecommended" android:padding="5dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="推薦"/>
+    </LinearLayout>
+</FrameLayout>

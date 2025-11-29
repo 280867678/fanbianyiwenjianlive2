@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/dialog_buy_bg" android:layout_width="wrap_content" android:layout_height="140dp">
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <com.seven.movie.commonres.loading.LoadingView android:layout_gravity="center" android:id="@+id/lv_loading" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginTop="20dp"/>
+        <TextView android:textSize="@dimen/public_font_14sp" android:textColor="@color/public_white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_info" android:paddingLeft="28dp" android:paddingRight="28dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+    </LinearLayout>
+    <ImageView android:layout_gravity="right" android:id="@+id/iv_cancel" android:paddingLeft="10dp" android:paddingTop="4dp" android:paddingRight="4dp" android:paddingBottom="10dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/common_toast_close_white"/>
+</FrameLayout>

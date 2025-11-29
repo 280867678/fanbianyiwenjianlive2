@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/jcchat_tab_news" android:id="@+id/navigation_news" android:title="消息"/>
+    <item android:icon="@drawable/jcchat_tab_haoyou" android:id="@+id/navigation_haoyou" android:title="好友"/>
+    <item android:icon="@drawable/jcchat_tab_wode" android:id="@+id/navigation_wode" android:title="我的"/>
+</menu>

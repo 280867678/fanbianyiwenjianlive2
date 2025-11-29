@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/header" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/header">
+        <RelativeLayout android:background="@color/black_color" android:paddingLeft="10dp" android:paddingTop="10dp" android:paddingRight="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/lyric_song_cover" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginRight="10dp" android:src="@drawable/default_user" android:layout_alignParentLeft="true"/>
+            <ImageView android:id="@+id/lyric_play_pause" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginLeft="10dp" android:src="@drawable/player_start_selector" android:layout_alignParentRight="true"/>
+            <TextView android:textColor="@color/white_text_color" android:gravity="center_vertical" android:id="@+id/lyric_song_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/song_name" android:layout_toLeftOf="@+id/lyric_play_pause" android:layout_toRightOf="@+id/lyric_song_cover" style="@style/MineListItemTitle"/>
+            <TextView android:textColor="@color/white_text_color" android:id="@+id/lyric_tv_start_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/song_duration" android:layout_below="@+id/lyric_song_cover" android:layout_alignParentLeft="true"/>
+            <TextView android:textColor="@color/white_text_color" android:id="@+id/lyric_tv_end_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/song_duration" android:layout_below="@+id/lyric_play_pause" android:layout_alignParentRight="true"/>
+            <ProgressBar android:id="@+id/lyric_play_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="30" android:layout_below="@+id/lyric_tv_start_time" style="@android:style/Widget.Holo.ProgressBar.Horizontal"/>
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/play_control_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/btn_rw_3" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_rw_3" android:layout_weight="1"/>
+            <Button android:id="@+id/btn_rw_2" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_rw_2" android:layout_weight="1"/>
+            <Button android:id="@+id/btn_rw_1" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_rw_1" android:layout_weight="1"/>
+            <Button android:id="@+id/btn_ff_1" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_ff_1" android:layout_weight="1"/>
+            <Button android:id="@+id/btn_ff_2" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_ff_2" android:layout_weight="1"/>
+            <Button android:id="@+id/btn_ff_3" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/lyric_btn_ff_3" android:layout_weight="1"/>
+        </LinearLayout>
+        <ListView android:textSize="14sp" android:textColor="@color/white_color" android:id="@+id/lyric_show" android:background="@drawable/text_input_selector" android:padding="10dp" android:layout_width="match_parent" android:layout_height="0dp" android:divider="@null" android:layout_weight="1" android:imeOptions="actionNext"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/btn_back_to_edit" android:padding="15dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="10dp" android:text="@string/lyric_btn_back_edit" android:layout_weight="1" style="@style/DefaultButton"/>
+            <com.duoduo.ui.widgets.RoundImageView android:gravity="center" android:id="@+id/btn_start" android:padding="15dp" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:src="@drawable/ic_hand_beat" android:text="开始"/>
+            <TextView android:id="@+id/btn_finish_upload" android:padding="15dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="10dp" android:text="@string/lyric_btn_preview" android:layout_weight="1" style="@style/DefaultButton"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/state_loading" android:background="@color/upload_loading_bg_color" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+        <ProgressBar android:id="@+id/pb_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="true" style="?android:attr/progressBarStyleHorizontal"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_color" android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_tv_loading"/>
+    </LinearLayout>
+</RelativeLayout>

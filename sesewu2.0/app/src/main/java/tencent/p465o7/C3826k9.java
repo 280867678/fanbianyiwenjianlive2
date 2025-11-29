@@ -1,0 +1,24 @@
+package tencent.p465o7;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/* compiled from: com.google.android.gms:play-services-measurement-base@@20.1.2 */
+/* renamed from: tencent.o7.k9 */
+/* loaded from: classes.dex */
+public final class C3826k9 implements Iterator {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+}

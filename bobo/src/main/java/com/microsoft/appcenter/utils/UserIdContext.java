@@ -1,0 +1,75 @@
+package com.microsoft.appcenter.utils;
+
+import android.support.annotation.VisibleForTesting;
+import com.microsoft.appcenter.Constants;
+
+public class UserIdContext {
+    private static final String CUSTOM_PREFIX = "c";
+    @VisibleForTesting
+    public static final int USER_ID_APP_CENTER_MAX_LENGTH = 256;
+    private static UserIdContext sInstance;
+    private String mUserId;
+
+    public static synchronized UserIdContext getInstance() {
+        UserIdContext userIdContext;
+        synchronized (UserIdContext.class) {
+            if (sInstance == null) {
+                sInstance = new UserIdContext();
+            }
+            userIdContext = sInstance;
+        }
+        return userIdContext;
+    }
+
+    @VisibleForTesting
+    public static synchronized void unsetInstance() {
+        synchronized (UserIdContext.class) {
+            sInstance = null;
+        }
+    }
+
+    public static boolean checkUserIdValidForOneCollector(String str) {
+        if (str == null) {
+            return true;
+        }
+        if (str.isEmpty()) {
+            AppCenterLog.error("AppCenter", "userId must not be empty.");
+            return false;
+        }
+        int indexOf = str.indexOf(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
+        if (indexOf >= 0) {
+            String substring = str.substring(0, indexOf);
+            if (!substring.equals(CUSTOM_PREFIX)) {
+                AppCenterLog.error("AppCenter", String.format("userId prefix must be '%s%s', '%s%s' is not supported.", CUSTOM_PREFIX, Constants.COMMON_SCHEMA_PREFIX_SEPARATOR, substring, Constants.COMMON_SCHEMA_PREFIX_SEPARATOR));
+                return false;
+            } else if (indexOf == str.length() - 1) {
+                AppCenterLog.error("AppCenter", "userId must not be empty.");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean checkUserIdValidForAppCenter(String str) {
+        if (str == null || str.length() <= 256) {
+            return true;
+        }
+        AppCenterLog.error("AppCenter", "userId is limited to 256 characters.");
+        return false;
+    }
+
+    public static String getPrefixedUserId(String str) {
+        if (str == null || str.contains(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR)) {
+            return str;
+        }
+        return "c:" + str;
+    }
+
+    public synchronized String getUserId() {
+        return this.mUserId;
+    }
+
+    public synchronized void setUserId(String str) {
+        this.mUserId = str;
+    }
+}

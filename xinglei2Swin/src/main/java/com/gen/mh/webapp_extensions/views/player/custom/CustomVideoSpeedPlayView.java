@@ -1,0 +1,110 @@
+package com.gen.mh.webapp_extensions.views.player.custom;
+
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import com.common.use.util.ToastUtils;
+import com.gen.mh.webapp_extensions.R;
+import com.gen.mh.webapp_extensions.views.player.BasePlayerDialogView;
+import com.gen.mh.webapp_extensions.views.player.PlayerDialogCallback;
+
+public class CustomVideoSpeedPlayView extends BasePlayerDialogView {
+    public static int videoPlaySpeedType = 2;
+    TextView tvVideoSpeedBitFour;
+    TextView tvVideoSpeedBitOne;
+    TextView tvVideoSpeedBitThree;
+    TextView tvVideoSpeedBitTwo;
+
+    public interface VideoSpeedPlayCallback extends PlayerDialogCallback {
+        void speedPlay(float f, float f2, String str, int i);
+    }
+
+    public CustomVideoSpeedPlayView(Context context) {
+        super(context);
+    }
+
+    protected int getViewForRes() {
+        return R.layout.custom_view_video_speed_play;
+    }
+
+    protected void initView() {
+        super.initView();
+        this.tvVideoSpeedBitOne = (TextView) this.contentView.findViewById(R.id.tv_video_speed_bit_one);
+        this.tvVideoSpeedBitTwo = (TextView) this.contentView.findViewById(R.id.tv_video_speed_bit_two);
+        this.tvVideoSpeedBitThree = (TextView) this.contentView.findViewById(R.id.tv_video_speed_bit_three);
+        this.tvVideoSpeedBitFour = (TextView) this.contentView.findViewById(R.id.tv_video_speed_bit_four);
+        this.tvVideoSpeedBitOne.setOnClickListener(this);
+        this.tvVideoSpeedBitTwo.setOnClickListener(this);
+        this.tvVideoSpeedBitThree.setOnClickListener(this);
+        this.tvVideoSpeedBitFour.setOnClickListener(this);
+        setPlaySpeed(videoPlaySpeedType, false);
+    }
+
+    protected void initData() {
+        super.initData();
+        setPlaySpeed(videoPlaySpeedType, false);
+    }
+
+    public void onClick(View view) {
+        view = view.getId();
+        if (view == R.id.tv_video_speed_bit_one) {
+            setPlaySpeed(1, true);
+        } else if (view == R.id.tv_video_speed_bit_two) {
+            setPlaySpeed(2, true);
+        } else if (view == R.id.tv_video_speed_bit_three) {
+            setPlaySpeed(3, true);
+        } else if (view == R.id.tv_video_speed_bit_four) {
+            setPlaySpeed(4, true);
+        }
+    }
+
+    public void setPlaySpeed(int i, boolean z) {
+        resolveNormalUI(this.tvVideoSpeedBitOne);
+        resolveNormalUI(this.tvVideoSpeedBitTwo);
+        resolveNormalUI(this.tvVideoSpeedBitThree);
+        resolveNormalUI(this.tvVideoSpeedBitFour);
+        videoPlaySpeedType = i;
+        CustomVideoSpeedPlayView$VideoSpeedPlay videoSpeedPlay = getVideoSpeedPlay(i);
+        if (i == 1) {
+            checkSpeedUI(this.tvVideoSpeedBitOne);
+        } else if (i == 2) {
+            checkSpeedUI(this.tvVideoSpeedBitTwo);
+        } else if (i == 3) {
+            checkSpeedUI(this.tvVideoSpeedBitThree);
+        } else if (i == 4) {
+            checkSpeedUI(this.tvVideoSpeedBitFour);
+        }
+        if (videoSpeedPlay != null && z) {
+            i = this.playerDialogCallback;
+            if (i != 0 && (i instanceof VideoSpeedPlayCallback)) {
+                ((VideoSpeedPlayCallback) i).speedPlay(videoSpeedPlay.videoSpeed, videoSpeedPlay.danmuSpeed, videoSpeedPlay.speedSign, videoSpeedPlay.checkSpeedType);
+                ToastUtils.showShort(videoSpeedPlay.speedTip);
+            }
+        }
+    }
+
+    private void resolveNormalUI(TextView textView) {
+        textView.setTextColor(this.mContext.getResources().getColor(R.color.white));
+    }
+
+    private void checkSpeedUI(TextView textView) {
+        textView.setTextColor(this.mContext.getResources().getColor(R.color.yellow));
+    }
+
+    public CustomVideoSpeedPlayView$VideoSpeedPlay getVideoSpeedPlay(int i) {
+        int i2 = i;
+        if (i2 == 1) {
+            return new CustomVideoSpeedPlayView$VideoSpeedPlay(this, 0.5f, 1.2f, "0.5x", 1, "正在以0.5x倍速播放");
+        }
+        if (i2 == 2) {
+            return new CustomVideoSpeedPlayView$VideoSpeedPlay(this, 1.0f, 1.0f, "倍速", 2, "正在以1.0x倍数播放");
+        }
+        if (i2 == 3) {
+            return new CustomVideoSpeedPlayView$VideoSpeedPlay(this, 1.5f, 0.8f, "1.5x", 3, "正在以1.5x倍数播放");
+        }
+        if (i2 != 4) {
+            return new CustomVideoSpeedPlayView$VideoSpeedPlay(this, 1.0f, 1.0f, "倍速", 1, "正在以1.0x倍速播放");
+        }
+        return new CustomVideoSpeedPlayView$VideoSpeedPlay(this, 2.0f, 0.6f, "2.0x", 4, "正在以2.0x倍数播放");
+    }
+}

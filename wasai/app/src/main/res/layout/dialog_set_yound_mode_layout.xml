@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_young_mode_back" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" android:layout_marginStart="30dp" android:layout_marginEnd="30dp">
+        <ImageView android:background="@drawable/young_lock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:contentDescription="@null"/>
+        <TextView android:textSize="15sp" android:textColor="@color/gray_868686" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/young_notice" android:lineSpacingExtra="3dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+        <TextView android:textSize="15sp" android:textColor="@color/main" android:id="@+id/set_mode_tv" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="@string/set_young_mode"/>
+        <View android:layout_marginTop="20dp" style="@style/HorizontalDivideLine"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_333333" android:gravity="center" android:id="@+id/i_know_tv" android:layout_width="match_parent" android:layout_height="45dp" android:text="@string/i_know"/>
+    </LinearLayout>
+</RelativeLayout>

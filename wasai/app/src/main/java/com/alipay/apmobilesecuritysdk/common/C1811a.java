@@ -1,0 +1,71 @@
+package com.alipay.apmobilesecuritysdk.common;
+
+import android.content.Context;
+import com.alipay.apmobilesecuritysdk.p186e.C1824h;
+import com.huawei.hms.framework.common.ContainerUtils;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+/* renamed from: com.alipay.apmobilesecuritysdk.common.a */
+/* loaded from: classes.dex */
+public final class C1811a {
+    /* renamed from: a */
+    public static boolean m16716a(Context context) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(C1824h.m16656e(context));
+        return m16715a(arrayList) || m16715a(new ArrayList<String>() { // from class: com.alipay.apmobilesecuritysdk.common.RushTimeUtil$1
+            /* JADX INFO: Access modifiers changed from: package-private */
+            {
+                add("2018-06-17&2018-06-18");
+                add("2018-09-08&2018-09-09");
+                add("2018-11-10&2018-11-11");
+                add("2018-12-11&2018-12-12");
+                add("2019-06-17&2019-06-18");
+                add("2019-09-08&2019-09-09");
+                add("2019-11-10&2019-11-11");
+                add("2019-12-11&2019-12-12");
+                add("2020-06-17&2020-06-18");
+                add("2020-09-08&2020-09-09");
+                add("2020-11-10&2020-11-11");
+                add("2020-12-11&2020-12-12");
+                add("2021-06-17&2021-06-18");
+                add("2021-09-08&2021-09-09");
+                add("2021-11-10&2021-11-11");
+                add("2021-12-11&2021-12-12");
+                add("2022-06-17&2022-06-18");
+                add("2022-09-08&2022-09-09");
+                add("2022-11-10&2022-11-11");
+                add("2022-12-11&2022-12-12");
+            }
+        });
+    }
+
+    /* renamed from: a */
+    private static boolean m16715a(List<String> list) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        simpleDateFormat.setLenient(false);
+        int random = ((int) (Math.random() * 24.0d * 60.0d * 60.0d)) * 1;
+        try {
+            for (String str : list) {
+                String[] split = str.split(ContainerUtils.FIELD_DELIMITER);
+                if (split != null && split.length == 2) {
+                    Date date = new Date();
+                    Date parse = simpleDateFormat.parse(split[0] + " 00:00:00");
+                    Date parse2 = simpleDateFormat.parse(split[1] + " 23:59:59");
+                    Calendar instance = Calendar.getInstance();
+                    instance.setTime(parse2);
+                    instance.add(13, random);
+                    Date time = instance.getTime();
+                    if (date.after(parse) && date.before(time)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception unused) {
+        }
+        return false;
+    }
+}

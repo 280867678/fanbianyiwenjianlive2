@@ -1,0 +1,50 @@
+package com.slzhibo.library.p115ui.interfaces.impl;
+
+import android.view.View;
+import com.slzhibo.library.model.AnchorEntity;
+import com.slzhibo.library.model.UserEntity;
+import com.slzhibo.library.p115ui.interfaces.OnUserCardCallback;
+
+/* renamed from: com.slzhibo.library.ui.interfaces.impl.SimpleUserCardCallback */
+/* loaded from: classes6.dex */
+public class SimpleUserCardCallback implements OnUserCardCallback {
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onAnchorItemClickListener(AnchorEntity anchorEntity) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onAttentionAnchorListener(View view, AnchorEntity anchorEntity) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onClickAttentionListener(View view) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onClickGuardListener() {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onClickHomepageListener(View view) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onClickManageListener(View view) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onClickNobilityListener(View view) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onGiftWallClickListener(AnchorEntity anchorEntity) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onUserAchieveListener(UserEntity userEntity, String str) {
+    }
+
+    @Override // com.slzhibo.library.p115ui.interfaces.OnUserCardCallback
+    public void onUserItemClickListener(UserEntity userEntity) {
+    }
+}

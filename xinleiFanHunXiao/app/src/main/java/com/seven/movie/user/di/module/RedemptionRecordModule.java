@@ -1,0 +1,13 @@
+package com.seven.movie.user.di.module;
+
+import com.seven.movie.user.mvp.contract.RedemptionRecordContract;
+import com.seven.movie.user.mvp.model.RedemptionRecordModel;
+import dagger.Binds;
+import dagger.Module;
+
+@Module
+/* loaded from: classes5.dex */
+public abstract class RedemptionRecordModule {
+    @Binds
+    abstract RedemptionRecordContract.Model bindRedemptionRecordModel(RedemptionRecordModel redemptionRecordModel);
+}

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android" android:textColor="@color/btn_feed_back_color_selector" android:gravity="center" android:id="@+id/cb_user_feed_back" android:background="@drawable/btn_feed_back_selector" android:layout_width="104dp" android:layout_height="36dp" android:layout_marginBottom="10dp" android:button="@null"/>

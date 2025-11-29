@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/shape_dialog" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/dimen_20">
+    <TextView android:textSize="@dimen/text_subtitle" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/tv_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="修改昵称"/>
+    <LinearLayout android:orientation="horizontal" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20">
+        <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/tv_cancel" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/cancel" android:layout_weight="1"/>
+        <View android:background="@color/text_light" android:layout_width="1dp" android:layout_height="match_parent"/>
+        <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/tv_confirm" android:layout_width="0dp" android:layout_height="wrap_content" android:text="确定" android:layout_weight="1"/>
+    </LinearLayout>
+</LinearLayout>

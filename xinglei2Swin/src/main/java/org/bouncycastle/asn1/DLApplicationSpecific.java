@@ -1,0 +1,66 @@
+package org.bouncycastle.asn1;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+public class DLApplicationSpecific extends ASN1ApplicationSpecific {
+    public DLApplicationSpecific(int i, ASN1Encodable aSN1Encodable) throws IOException {
+        this(true, i, aSN1Encodable);
+    }
+
+    public DLApplicationSpecific(int i, ASN1EncodableVector aSN1EncodableVector) {
+        super(true, i, getEncodedVector(aSN1EncodableVector));
+    }
+
+    public DLApplicationSpecific(int i, byte[] bArr) {
+        this(false, i, bArr);
+    }
+
+    public DLApplicationSpecific(boolean z, int i, ASN1Encodable aSN1Encodable) throws IOException {
+        boolean z2;
+        if (!z) {
+            if (!aSN1Encodable.toASN1Primitive().isConstructed()) {
+                z2 = false;
+                super(z2, i, getEncoding(z, aSN1Encodable));
+            }
+        }
+        z2 = true;
+        super(z2, i, getEncoding(z, aSN1Encodable));
+    }
+
+    DLApplicationSpecific(boolean z, int i, byte[] bArr) {
+        super(z, i, bArr);
+    }
+
+    private static byte[] getEncodedVector(ASN1EncodableVector aSN1EncodableVector) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = 0;
+        while (i != aSN1EncodableVector.size()) {
+            try {
+                byteArrayOutputStream.write(((ASN1Object) aSN1EncodableVector.get(i)).getEncoded(ASN1Encoding.DL));
+                i++;
+            } catch (Throwable e) {
+                StringBuilder stringBuilder = new StringBuilder();
+                stringBuilder.append("malformed object: ");
+                stringBuilder.append(e);
+                throw new ASN1ParsingException(stringBuilder.toString(), e);
+            }
+        }
+        return byteArrayOutputStream.toByteArray();
+    }
+
+    private static byte[] getEncoding(boolean z, ASN1Encodable aSN1Encodable) throws IOException {
+        Object encoded = aSN1Encodable.toASN1Primitive().getEncoded(ASN1Encoding.DL);
+        if (z) {
+            return encoded;
+        }
+        int lengthOfHeader = ASN1ApplicationSpecific.getLengthOfHeader(encoded);
+        Object obj = new byte[(encoded.length - lengthOfHeader)];
+        System.arraycopy(encoded, lengthOfHeader, obj, 0, obj.length);
+        return obj;
+    }
+
+    void encode(ASN1OutputStream aSN1OutputStream, boolean z) throws IOException {
+        aSN1OutputStream.writeEncoded(z, this.isConstructed ? 96 : 64, this.tag, this.octets);
+    }
+}

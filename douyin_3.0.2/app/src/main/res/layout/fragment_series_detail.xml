@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.google.android.material.appbar.AppBarLayout android:orientation="vertical" android:id="@+id/app_bar" android:background="#00ffffff" android:layout_width="match_parent" android:layout_height="wrap_content" android:elevation="0dp" app:elevation="0dp">
+        <com.google.android.material.appbar.CollapsingToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:expandedTitleMarginEnd="48dp" app:expandedTitleMarginStart="48dp" app:layout_scrollFlags="0x3">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_collapseMode="1" app:layout_collapseParallaxMultiplier="0.7">
+                <com.niming.framework.widget.ArcLayout android:layout_width="match_parent" android:layout_height="331dp" app:arc_cropDirection="1" app:arc_height="21dp" app:layout_scrollFlags="0x1">
+                    <ImageView android:id="@+id/iv_cover" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                </com.niming.framework.widget.ArcLayout>
+                <TextView android:textSize="16sp" android:textColor="#ffffffff" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="21.5dp" android:layout_marginBottom="19dp" android:includeFontPadding="false" android:layout_marginStart="16sp"/>
+            </LinearLayout>
+            <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="#001b1e21" android:padding="0dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentInsetEnd="0dp" app:contentInsetStart="0dp" app:layout_collapseMode="1">
+                <RelativeLayout android:id="@+id/rl_title" android:visibility="visible" android:layout_width="match_parent" android:layout_height="50dp" app:layout_collapseMode="1">
+                    <ImageView android:id="@+id/iv_return" android:padding="10dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/icon_series_return" android:layout_marginStart="15dp"/>
+                    <TextView android:textSize="16sp" android:textColor="#ffffffff" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+                </RelativeLayout>
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+        <TextView android:textSize="14sp" android:textColor="#ff767783" android:id="@+id/tv_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginBottom="19dp" android:text="av影片看的索然无味?来看看国产自拍视频怎么样!!!" android:includeFontPadding="false" android:layout_marginStart="16sp" android:layout_marginEnd="90dp"/>
+    </com.google.android.material.appbar.AppBarLayout>
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.niming.framework.widget.XRefreshLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

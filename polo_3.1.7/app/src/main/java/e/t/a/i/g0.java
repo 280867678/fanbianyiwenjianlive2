@@ -1,0 +1,154 @@
+package e.t.a.i;
+
+import android.content.ContentUris;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.os.storage.StorageManager;
+import android.provider.DocumentsContract;
+import android.provider.MediaStore;
+import android.support.annotation.NonNull;
+import android.text.TextUtils;
+import android.util.Log;
+import com.blankj.utilcode.util.Utils;
+import com.luck.picture.lib.config.PictureConfig;
+import com.slzhibo.library.utils.litepal.parser.LitePalParser;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Method;
+
+/* compiled from: UriUtils.java */
+/* loaded from: classes2.dex */
+public final class g0 {
+    public static File a(@NonNull Uri uri) {
+        Uri uri2;
+        boolean z;
+        String str;
+        Log.d("UriUtils", uri.toString());
+        String authority = uri.getAuthority();
+        String scheme = uri.getScheme();
+        String path = uri.getPath();
+        if (Build.VERSION.SDK_INT >= 24 && path != null && path.startsWith("/external/")) {
+            File file = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + path.replace("/external", ""));
+            if (file.exists()) {
+                Log.d("UriUtils", uri.toString() + " -> /external");
+                return file;
+            }
+        }
+        if ("file".equals(scheme)) {
+            if (path != null) {
+                return new File(path);
+            }
+            Log.d("UriUtils", uri.toString() + " parse failed. -> 0");
+            return null;
+        } else if (Build.VERSION.SDK_INT < 19 || !DocumentsContract.isDocumentUri(Utils.c(), uri)) {
+            if ("content".equals(scheme)) {
+                return a(uri, "2");
+            }
+            Log.d("UriUtils", uri.toString() + " parse failed. -> 3");
+            return null;
+        } else if ("com.android.externalstorage.documents".equals(authority)) {
+            String[] split = DocumentsContract.getDocumentId(uri).split(":");
+            String str2 = split[0];
+            if ("primary".equalsIgnoreCase(str2)) {
+                return new File(Environment.getExternalStorageDirectory() + "/" + split[1]);
+            }
+            StorageManager storageManager = (StorageManager) Utils.c().getSystemService(LitePalParser.NODE_STORAGE);
+            try {
+                Class<?> cls = Class.forName("android.os.storage.StorageVolume");
+                Method method = storageManager.getClass().getMethod("getVolumeList", new Class[0]);
+                Method method2 = cls.getMethod("getUuid", new Class[0]);
+                Method method3 = cls.getMethod("getState", new Class[0]);
+                Method method4 = cls.getMethod("getPath", new Class[0]);
+                Method method5 = cls.getMethod("isPrimary", new Class[0]);
+                Method method6 = cls.getMethod("isEmulated", new Class[0]);
+                Object invoke = method.invoke(storageManager, new Object[0]);
+                int length = Array.getLength(invoke);
+                int i2 = 0;
+                while (i2 < length) {
+                    Object obj = Array.get(invoke, i2);
+                    if (!"mounted".equals(method3.invoke(obj, new Object[0])) && !"mounted_ro".equals(method3.invoke(obj, new Object[0]))) {
+                        z = false;
+                        if (z && ((!((Boolean) method5.invoke(obj, new Object[0])).booleanValue() || !((Boolean) method6.invoke(obj, new Object[0])).booleanValue()) && (str = (String) method2.invoke(obj, new Object[0])) != null && str.equals(str2))) {
+                            return new File(method4.invoke(obj, new Object[0]) + "/" + split[1]);
+                        }
+                        i2++;
+                        invoke = invoke;
+                    }
+                    z = true;
+                    if (z) {
+                        return new File(method4.invoke(obj, new Object[0]) + "/" + split[1]);
+                    }
+                    i2++;
+                    invoke = invoke;
+                }
+            } catch (Exception e2) {
+                Log.d("UriUtils", uri.toString() + " parse failed. " + e2.toString() + " -> 1_0");
+            }
+            Log.d("UriUtils", uri.toString() + " parse failed. -> 1_0");
+            return null;
+        } else if ("com.android.providers.downloads.documents".equals(authority)) {
+            String documentId = DocumentsContract.getDocumentId(uri);
+            if (!TextUtils.isEmpty(documentId)) {
+                try {
+                    return a(ContentUris.withAppendedId(Uri.parse("content://downloads/public_downloads"), Long.valueOf(documentId).longValue()), "1_1");
+                } catch (NumberFormatException unused) {
+                    if (documentId.startsWith("raw:")) {
+                        return new File(documentId.substring(4));
+                    }
+                }
+            }
+            Log.d("UriUtils", uri.toString() + " parse failed. -> 1_1");
+            return null;
+        } else if ("com.android.providers.media.documents".equals(authority)) {
+            String[] split2 = DocumentsContract.getDocumentId(uri).split(":");
+            String str3 = split2[0];
+            if (PictureConfig.IMAGE.equals(str3)) {
+                uri2 = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+            } else if ("video".equals(str3)) {
+                uri2 = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+            } else if ("audio".equals(str3)) {
+                uri2 = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+            } else {
+                Log.d("UriUtils", uri.toString() + " parse failed. -> 1_2");
+                return null;
+            }
+            return a(uri2, "_id=?", new String[]{split2[1]}, "1_2");
+        } else if ("content".equals(scheme)) {
+            return a(uri, "1_3");
+        } else {
+            Log.d("UriUtils", uri.toString() + " parse failed. -> 1_4");
+            return null;
+        }
+    }
+
+    public static File a(Uri uri, String str) {
+        return a(uri, null, null, str);
+    }
+
+    public static File a(Uri uri, String str, String[] strArr, String str2) {
+        Cursor query = Utils.c().getContentResolver().query(uri, new String[]{"_data"}, str, strArr, null);
+        try {
+            if (query == null) {
+                Log.d("UriUtils", uri.toString() + " parse failed(cursor is null). -> " + str2);
+                return null;
+            } else if (query.moveToFirst()) {
+                int columnIndex = query.getColumnIndex("_data");
+                if (columnIndex > -1) {
+                    return new File(query.getString(columnIndex));
+                }
+                Log.d("UriUtils", uri.toString() + " parse failed(columnIndex: " + columnIndex + " is wrong). -> " + str2);
+                return null;
+            } else {
+                Log.d("UriUtils", uri.toString() + " parse failed(moveToFirst return false). -> " + str2);
+                return null;
+            }
+        } catch (Exception unused) {
+            Log.d("UriUtils", uri.toString() + " parse failed. -> " + str2);
+            return null;
+        } finally {
+            query.close();
+        }
+    }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_ad" android:layout_width="@dimen/dp_56" android:layout_height="@dimen/dp_56"/>
+    <ImageView android:layout_gravity="end|bottom" android:id="@+id/iv_btn_close" android:layout_width="@dimen/dp_14" android:layout_height="@dimen/dp_14" android:src="@drawable/ic_ad_close"/>
+</FrameLayout>

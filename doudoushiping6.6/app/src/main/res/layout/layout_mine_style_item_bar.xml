@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_root_zone" android:background="@drawable/bg_mine_style_video_promote" android:layout_width="match_parent" android:layout_height="@dimen/dp_60">
+    <ImageView android:id="@+id/iv_logo" android:layout_width="@dimen/dp_26" android:layout_height="@dimen/dp_26" android:src="@drawable/mine_video_promote" android:layout_marginStart="@dimen/dp_14" android:layout_marginEnd="@dimen/dp_10"/>
+    <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dp_10" style="@style/title2"/>
+    <TextView android:gravity="end" android:id="@+id/tv_desc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/subtitle2"/>
+    <ImageView android:id="@+id/iv_arrow" android:layout_width="@dimen/dp_14" android:layout_height="@dimen/dp_14" android:src="@drawable/icon_arrow_right_white" android:layout_marginStart="@dimen/dp_6" android:layout_marginEnd="@dimen/dp_14"/>
+</LinearLayout>

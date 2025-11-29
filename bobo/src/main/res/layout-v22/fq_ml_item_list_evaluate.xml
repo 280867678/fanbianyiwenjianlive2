@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="4dp" android:paddingTop="8dp" android:paddingRight="4dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:paddingVertical="8dp">
+    <ImageView android:id="@+id/iv_avatar" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginEnd="10dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp">
+        <com.slzhibo.library.ui.view.widget.tagview.TagContainerLayout android:id="@+id/tag_impression" android:layout_width="wrap_content" android:layout_height="wrap_content" app:container_background_color="@color/fq_colorWhite" app:container_border_color="@color/fq_colorWhite" app:horizontal_interval="5dp" app:tag_background_color="#fff4f4f4" app:tag_border_color="#fff4f4f4" app:tag_clickable="true" app:tag_corner_radius="8dp" app:tag_horizontal_padding="8dp" app:tag_text_color="#131313" app:tag_text_size="10dp" app:tag_theme="-1" app:tag_vertical_padding="4dp" app:vertical_interval="10dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/fq_ml_text_black_39" android:id="@+id/tv_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9dp"/>
+    </LinearLayout>
+    <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/fq_ml_text_black_39" android:id="@+id/tv_score" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</LinearLayout>

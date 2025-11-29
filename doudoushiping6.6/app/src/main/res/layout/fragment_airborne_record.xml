@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.one.cucumber.main.SlidingTabLayout android:id="@+id/tab_layout" android:layout_width="match_parent" android:layout_height="@dimen/dp_48" app:tl_indicator_color="@color/dd_theme" app:tl_indicator_corner_radius="@dimen/dp_2" app:tl_indicator_height="@dimen/dp_2" app:tl_indicator_style="0" app:tl_indicator_width="@dimen/dp_30" app:tl_tab_padding="0dp" app:tl_tab_space_equal="true" app:tl_textSelectColor="@color/dd_theme" app:tl_textUnselectColor="@color/dd_desc" app:tl_textsize="@dimen/subtitle_size"/>
+    <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<litepal>
+    <dbname value="fq_live" ></dbname>
+
+    <version value="13" ></version>
+
+    <list>
+        <mapping class="com.tomatolive.library.model.db.SearchKeywordEntity"></mapping>
+        <mapping class="com.tomatolive.library.model.db.WatchRecordEntity"></mapping>
+        <mapping class="com.tomatolive.library.model.db.LiveCarAnimEntity"></mapping>
+        <mapping class="com.tomatolive.library.model.db.StickerEntity"></mapping>
+        <mapping class="com.tomatolive.library.model.db.GiftBoxEntity"></mapping>
+        <mapping class="com.tomatolive.library.model.db.GiftDownloadItemDBEntity"></mapping>
+    </list>
+
+</litepal>

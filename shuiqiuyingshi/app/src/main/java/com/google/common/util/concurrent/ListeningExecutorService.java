@@ -1,0 +1,29 @@
+package com.google.common.util.concurrent;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+/* loaded from: classes6.dex */
+public interface ListeningExecutorService extends ExecutorService {
+    @Override // java.util.concurrent.ExecutorService
+    <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection) throws InterruptedException;
+
+    @Override // java.util.concurrent.ExecutorService
+    <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws InterruptedException;
+
+    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    /* renamed from: submit */
+    ListenableFuture<?> mo1288submit(Runnable runnable);
+
+    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    /* renamed from: submit */
+    <T> ListenableFuture<T> mo1289submit(Runnable runnable, T t);
+
+    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    /* renamed from: submit */
+    <T> ListenableFuture<T> mo1290submit(Callable<T> callable);
+}

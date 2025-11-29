@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_gravity="center_horizontal" android:layout_width="@dimen/dp_200" android:layout_height="@dimen/dp_160" android:layout_marginTop="@dimen/dp_100" android:src="@drawable/abnormal_usuallyused"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_34" android:text="@string/txt_reason_des" android:layout_marginStart="@dimen/dp_29" style="@style/title2"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:text="@string/txt_start_error1" android:layout_marginStart="@dimen/dp_29" style="@style/subtitle3"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:text="@string/txt_start_error2" android:layout_marginStart="@dimen/dp_29" style="@style/subtitle3"/>
+    <TextView android:id="@+id/tv_domain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:text="@string/txt_start_error3" android:paddingEnd="@dimen/dp_29" android:layout_marginStart="@dimen/dp_29" style="@style/subtitle3"/>
+    <TextView android:id="@+id/tv_potato" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_6" android:text="@string/txt_start_error4" android:layout_marginStart="@dimen/dp_29" style="@style/subtitle3"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_30">
+        <TextView android:id="@+id/tv_try" android:background="@drawable/shape_30_transparent_desc" android:paddingTop="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/net_retry" android:paddingStart="@dimen/dp_41" android:paddingEnd="@dimen/dp_42" style="@style/title3"/>
+        <TextView android:id="@+id/tv_download" android:background="@drawable/shape_30_theme" android:paddingTop="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_download" android:paddingStart="@dimen/dp_26" android:paddingEnd="@dimen/dimen_25" android:layout_marginStart="@dimen/dimen_12" style="@style/title2"/>
+    </LinearLayout>
+</LinearLayout>

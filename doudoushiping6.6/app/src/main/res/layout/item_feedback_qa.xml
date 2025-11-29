@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/dd_form_bg" android:paddingTop="@dimen/dp_16" android:paddingBottom="@dimen/dp_16" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_10" android:paddingStart="@dimen/dp_12" android:paddingEnd="@dimen/dp_12">
+    <TextView android:id="@+id/tvQ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q：" style="@style/title1"/>
+    <TextView android:ellipsize="end" android:id="@+id/tv_q" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_20" android:text="视频卡顿怎么办？" android:layout_toRightOf="@+id/tvQ" style="@style/title1"/>
+    <TextView android:id="@+id/tvA" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:text="A：" android:layout_below="@+id/tv_q" style="@style/subtitle3"/>
+    <TextView android:ellipsize="end" android:id="@+id/tv_a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:text="请检查你的网络是否正常，请检查你的网络是…A:请检查你的网络是否正常，请检查你的网络是…" android:layout_below="@+id/tv_q" android:lineSpacingMultiplier="1.2" android:layout_toEndOf="@+id/tvA" style="@style/subtitle3"/>
+</RelativeLayout>

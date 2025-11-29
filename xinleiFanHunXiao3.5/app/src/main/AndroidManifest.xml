@@ -1,0 +1,1327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.lhspdzb.szxl316"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    android:versionCode="114"
+    android:versionName="3.3.2">
+
+    <uses-sdk
+        android:minSdkVersion="19"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:resizeable="true"
+        android:smallScreens="true" />
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature android:name="android.hardware.camera.autofocus" />
+
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-feature android:name="android.hardware.Camera" />
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="MediaStore.Images.Media.INTERNAL_CONTENT_URI" />
+    <uses-permission android:name="MediaStore.Images.Media.EXTERNAL_CONTENT_URI" />
+
+    <permission
+        android:name="com.lhspdzb.szxl316.andpermission.bridge"
+        android:permissionGroup="com.movie.hlww.andpermission"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.lhspdzb.szxl316.andpermission.bridge" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <application
+        android:name="com.jess.arms.base.BaseApplication"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/app_icon"
+        android:label="星蕾tv"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/public_network_security_config"
+        android:persistent="true"
+        android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/public_AppTheme">
+        <activity
+            android:name="com.seven.movie.mvp.p094ui.activity.ComponentActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.mvp.p094ui.activity.Main2Activity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+        <activity
+            android:name="com.seven.movie.mvp.p094ui.activity.MainActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="design_width_in_dp"
+            android:value="360" />
+        <meta-data
+            android:name="design_height_in_dp"
+            android:value="640" />
+        <meta-data
+            android:name="com.seven.movie.commonsdk.core.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <service android:name="com.seven.movie.common.component.service.LogService" />
+
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.MySearchPromotionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.FeedBackHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.FeedBackOrder2Activity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.FeedBackOrderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.FeedBackDetail2Activity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.SignatureActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.PromotionVipNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ScanIdentifyCardActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.CreationCenterNewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.EditingSkillActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.EditingToolsActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.CreatorMostListActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.SystemActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.MessageActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.LoginConfirmActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ScanLoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.QuestionDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.MakeMoneyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.FeedBackDetailNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.AvatarActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.AccountManagerActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.SetIconActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ModifyNickNameActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.PatternLockSetttingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ShareAccessPrivilegeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.LoginRegisterActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.InvitationCodeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.MessageNewActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.user.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.PromotionShareActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.seven.movie.user.mvp.p113ui.activity.TestActivity" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.SearchStateNumActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ClearCacheActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.AccountManagerListActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ForgetPasswordActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.MypromotionActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.ShareQRActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.RedemptionCodeActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.AgreeMentActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.user.mvp.p113ui.activity.AccountManagerListNewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.actress.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <activity
+            android:name="com.seven.movie.actress.mvp.p059ui.activity.ActressDetailActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.home.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.svideo.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.svideo.mvp.p109ui.activity.SVideoClassifyListActivity"
+            android:screenOrientation="portrait" />
+        <meta-data
+            android:name="com.seven.movie.cachemovie.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <service
+            android:name="com.seven.movie.cachemovie.m3u8download.DownloadService"
+            android:enabled="true"
+            android:exported="true" />
+        <service
+            android:name="com.seven.movie.cachemovie.cache.CacheForegroundService"
+            android:enabled="true"
+            android:exported="true" />
+
+        <receiver android:name="com.seven.movie.cachemovie.cache.NotificationBroadcastReceiver">
+            <intent-filter>
+                <action android:name="notification_cancelled" />
+                <action android:name="notification_clicked" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name="com.seven.movie.cachemovie.mvp.p065ui.activity.MyCacheActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.ReviewLongVideoActivity"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.LVideoSingleVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.ReviewLVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.LevelCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.UploadExplanationActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.VideoCutActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.SelectPicActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.ReportActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.LVHotTopActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.UploadLVideoActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.UploadLAreaActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.UpInfoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.LVideoInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.TitleLVideoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.lvideo.mvp.p093ui.activity.WorksListNewActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.lvideo.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.CommunityApplyMovieDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.MyApplyMovieMainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.FushMovieActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.MyInvestActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.InvestRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.OneDollarDatingActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.CommunityHomeActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.SendPostProtocolActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.StoryMenuActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.CommunityTagDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.CommunityPreviewActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.CommunityDetailActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.community.mvp.p073ui.activity.PostCommunityActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.community.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.player.mvp.p099ui.activity.LongVideoDetailPlayerActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.seven.movie.player.mvp.p099ui.activity.DetailPlayerActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.player.mvp.p099ui.activity.LocalPlayerActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="landscape" />
+
+        <meta-data
+            android:name="com.seven.movie.p060ad.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.p060ad.mvp.p061ui.activity.WebViewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.WalletWithdrawTipsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.WalletTutorialsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.UploadRechargeRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.PromotionIncomeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.PromotionMakeMoneyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.VipBuyNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.VipRightsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.LoufengPayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.WithdrawCheckActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.CashInOderNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.WalletNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.PrivilegeIntroActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.ChargeRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.NotExistActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.ModifyPasswordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.ModifyPayPasswordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.CashInOderActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.SelectPayActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.pay.mvp.p097ui.activity.RechargeHelpActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.pay.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.alipay.sdk.app.H5PayActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name="com.alipay.sdk.app.H5AuthActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name="com.alipay.sdk.app.PayResultActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.alipay.sdk.app.AlipayResultActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name="com.alipay.sdk.app.H5OpenAuthActivity"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden"
+            android:exported="false"
+            android:screenOrientation="behind"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <meta-data
+            android:name="com.seven.movie.live.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.live.mvp.p091ui.activity.ChargePayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.live.mvp.p091ui.activity.ChargeSuccessOrderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.live.mvp.p091ui.activity.MyLiveInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.smallweb.mvp.p105ui.activity.SmallWebActivity"
+            android:configChanges="screenSize|orientation"
+            android:screenOrientation="locked" />
+
+        <meta-data
+            android:name="com.seven.movie.smallweb.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.GameActivityDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.PromotionsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.AgentIncomeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.GameCenterNewMainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.UniversalPromotionMainNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.AgentMakeMoneyIntroActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.AgentWalletActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.PromoteFriendNewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.PaymentDetailActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.RecyclingDialogNewActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/transparent_activity" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.GameCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.agent.mvp.p063ui.activity.QuotaConversionActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.agent.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.operation.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.huawei.hms.client.appid"
+            android:value="appid=101284161" />
+        <meta-data
+            android:name="com.pm.liquidlink.APP_KEY"
+            android:value="aaaaaa" />
+        <meta-data
+            android:name="com.seven.movie.dialog.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.net.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.search.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.search.mvp.p101ui.activity.ApplyMovieSearchActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.search.mvp.p101ui.activity.SearchCommitQActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.search.mvp.p101ui.activity.SearchMcnResultActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.share.mvp.p103ui.activity.ShareWebViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.share.mvp.p103ui.activity.NormalWebViewActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.share.mvp.p103ui.activity.PayHelperActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.share.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.msg.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.sysstting.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.content.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.update.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.game.mvp.p078ui.activity.SearchGameActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.game.mvp.p078ui.activity.GameCenterHorizontalActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.game.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.uploadfilm.mvp.p111ui.activity.UploadTipsPcActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.uploadfilm.mvp.p111ui.activity.UploadTipsActivity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
+        <service android:name="com.seven.movie.uploadfilm.app.service.UploadVideoService" />
+
+        <meta-data
+            android:name="com.seven.movie.uploadfilm.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.permission.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.imgsearch.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity
+            android:name="com.seven.movie.p084im.mvp.p087ui.activity.ChatMainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.p084im.mvp.p087ui.activity.WorkOrderChatActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.p084im.mvp.p087ui.activity.OrderChatActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.seven.movie.p084im.mvp.p087ui.activity.ChatActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.p084im.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.commonpage.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <activity android:name="com.seven.movie.commonpage.mvp.p068ui.activity.SuggestBackActivity" />
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.SplashActivity2"
+            android:configChanges="screenSize|orientation"
+            android:enabled="true"
+            android:icon="@mipmap/app_icon"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.Splash1Activity"
+            android:configChanges="screenSize|orientation"
+            android:enabled="false"
+            android:icon="@mipmap/my_set_desk_ic_1"
+            android:label="沪鲁财经"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.Splash2Activity"
+            android:configChanges="screenSize|orientation"
+            android:enabled="false"
+            android:icon="@mipmap/my_set_desk_ic_2"
+            android:label="智连生活"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.Splash3Activity"
+            android:configChanges="screenSize|orientation"
+            android:enabled="false"
+            android:icon="@mipmap/my_set_desk_ic_3"
+            android:label="Never mail"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.Splash4Activity"
+            android:configChanges="screenSize|orientation"
+            android:enabled="false"
+            android:icon="@mipmap/my_set_desk_ic_4"
+            android:label="Video Player"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.Splash5Activity"
+            android:configChanges="screenSize|orientation"
+            android:enabled="false"
+            android:icon="@mipmap/my_set_desk_ic_5"
+            android:label="工具备份"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="icon_change"
+                    android:path="/main"
+                    android:scheme="aaaaaa" />
+            </intent-filter>
+        </activity>
+
+        <meta-data
+            android:name="com.seven.movie.splash.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <activity
+            android:name="com.seven.movie.splash.mvp.p107ui.activity.GuideActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.seven.movie.comment.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.seven.movie.hotfix.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <meta-data
+            android:name="com.dependent.library"
+            android:value="1.5.0" />
+        <meta-data
+            android:name="com.seven.movie.common.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+
+        <provider
+            android:name="com.seven.movie.common.provider.MHLWProvider"
+            android:authorities="com.lhspdzb.szxl316.MhlwFileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <meta-data
+            android:name="com.seven.movie.commondata.app.GlobalConfiguration"
+            android:value="ConfigModule" />
+        <provider
+            android:name="com.gen.p031mh.webapp_extensions.utils.WebSdkFileProvider"
+            android:authorities="com.lhspdzb.szxl316.websdk.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_webapp_paths" />
+        </provider>
+
+        <activity
+            android:name="com.gen.p031mh.webapp_extensions.activities.WebAppActivity"
+            android:configChanges="screenSize|orientation"
+            android:screenOrientation="locked"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustUnspecified" />
+        <activity
+            android:name="com.gen.p031mh.webapp_extensions.activities.OpenWebActivity"
+            android:configChanges="screenSize|orientation"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.gen.p031mh.webapp_extensions.matisse.p033ui.WebSdkMatisseActivity"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity android:name="com.gen.p031mh.webapp_extensions.matisse.internal.p032ui.AlbumPreviewActivity" />
+        <activity android:name="com.gen.p031mh.webapp_extensions.matisse.internal.p032ui.SelectedPreviewActivity" />
+        <activity
+            android:name="com.gen.p031mh.webapp_extensions.activities.TakePhotoActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="cn.bertsir.zbar.QRActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.soundcloud.android.crop.CropImageActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.p048mh.webappStart.test.audio.TestZZBMediaPlayerActivity" />
+        <activity
+            android:name="com.p048mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayingDetailActivity"
+            android:configChanges="screenSize|orientation"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.p048mh.webappStart.test.audio.BackgroundPlayActivity"
+            android:configChanges="screenSize|orientation"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.p048mh.webappStart.test.audio.ManyAudioPlayActivity"
+            android:configChanges="screenSize|orientation"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.p048mh.webappStart.test.audio.SingleAudioPlayActivity"
+            android:configChanges="screenSize|orientation"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.p048mh.webappStart.test.CZTestActivity"
+            android:configChanges="screenSize|orientation"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <service android:name="com.p048mh.webappStart.android_plugin_impl.plugins.plugin_impl.media.audio.background.PlayService" />
+        <provider
+            android:name="com.iceteck.silicompressorr.provider.GenericFileProvider"
+            android:authorities="com.lhspdzb.szxl316.iceteck.silicompressor.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_sili_paths" />
+        </provider>
+        <meta-data
+            android:name="android.notch_support"
+            android:value="true" />
+        <activity
+            android:name="com.lxj.xpopup.util.XPermission.PermissionActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <provider
+            android:name="com.slzhibo.library.utils.PictureFileProvider"
+            android:authorities="com.lhspdzb.szxl316.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <provider
+            android:name="com.slzhibo.library.analytics.data.SensorsDataContentProvider"
+            android:authorities="com.lhspdzb.szxl316.SensorsDataContentProvider"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service android:name="com.slzhibo.library.service.KickDialogService" />
+        <service android:name="com.slzhibo.library.service.TokenDialogService" />
+
+        <activity
+            android:name="com.slzhibo.library.p115ui.view.widget.matisse.p121ui.MatisseActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.view.widget.matisse.internal.p120ui.AlbumPreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.view.widget.matisse.internal.p120ui.SelectedPreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.live.SLLiveActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.SearchActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.utils.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.AnchorAuthActivity"
+            android:label="@string/fq_anchor_identy"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustNothing" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.AnchorAuthResultActivity"
+            android:label="@string/fq_anchor_identy"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.WebViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyLiveActivity"
+            android:label="@string/fq_my_live"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MLMyLiveActivity"
+            android:label="@string/fq_my_live"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyIncomeActivity"
+            android:label="@string/fq_my_live_my_income"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.IncomeRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.DedicateTopActivity"
+            android:label="@string/fq_my_live_dedicate"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.HouseSettingActivity"
+            android:label="@string/fq_my_live_house_setting"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.BannedSettingActivity"
+            android:label="@string/fq_my_live_banned_setting"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.WatchRecordActivity"
+            android:label="@string/fq_my_live_watch_record"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.RankingActivity"
+            android:label="@string/fq_home_top"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.LivePreNoticeActivity"
+            android:label="@string/fq_my_live_pre_notice"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.UserGradeActivity"
+            android:label="@string/fq_my_live_user_grade"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.AnchorGradeActivity"
+            android:label="@string/fq_my_live_anchor_grade"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.CarMallActivity"
+            android:label="@string/fq_my_live_car_mall"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyCarActivity"
+            android:label="@string/fq_my_live_my_garage"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.CarMallDetailActivity"
+            android:label="@string/fq_my_live_car_mall_detail"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.IncomeDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.live.ReportLiveActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobilityPrivilegeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobilityOpenActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobilityOpenOrderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyAccountActivity"
+            android:label="@string/fq_my_account"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobleHiddenInRankListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobleRecommendActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobilityOpenRecordActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.noble.NobilityRecommendHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyTicketActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.AwardHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.AwardDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.SubmitAppealActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.AppealHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.AppealDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.RankingNewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.TargetFragmentActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.TransparentDialogActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/MyTranslucentTheme" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.live.AnchorImpressionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.WearCenterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.UserIncomeDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.MyClanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.mylive.BusinessIncomeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.FastAuthLoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJProductBuyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJProductBuyDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJProductDynamicActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJApplyOpenActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJProductConfigActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.ProductContentActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.ProductContentUploadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.HJProductAddActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.shelf.VodPreviewPlayerActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.home.VodPlayerActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:launchMode="singleTask" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLSetupActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLBlacklistActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLTypeTagActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLRankingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLReportActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLVideoMainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLImagePreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.slzhibo.library.p115ui.activity.p116ml.MLGrabOrderActivity"
+            android:screenOrientation="portrait" />
+
+        <provider
+            android:name="com.luck.picture.lib.PictureFileProvider"
+            android:authorities="com.lhspdzb.szxl316.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name="com.luck.picture.lib.PictureSelectorActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.luck.picture.lib.PictureSelectorWeChatStyleActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.luck.picture.lib.PictureSelectorCameraEmptyActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:theme="@style/Picture.Theme.Translucent" />
+        <activity
+            android:name="com.luck.picture.lib.PictureCustomCameraActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.luck.picture.lib.PicturePreviewActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.luck.picture.lib.PictureSelectorPreviewWeChatStyleActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.luck.picture.lib.PictureVideoPlayActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:screenOrientation="sensor" />
+        <activity
+            android:name="com.luck.picture.lib.PictureExternalPreviewActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.luck.picture.lib.PicturePlayAudioActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden" />
+        <activity
+            android:name="com.yalantis1.ucrop1.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Base.Theme.NoActionBar" />
+        <activity
+            android:name="com.yalantis1.ucrop1.PictureMultiCuttingActivity"
+            android:theme="@style/Base.Theme.NoActionBar" />
+
+        <provider
+            android:name="com.squareup.picasso.PicassoProvider"
+            android:authorities="com.lhspdzb.szxl316.com.squareup.picasso"
+            android:exported="false" />
+        <meta-data
+            android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+            android:value="GlideModule" />
+
+        <activity android:name="com.cgfay.scan.activity.MediaScanActivity" />
+        <activity android:name="com.cgfay.scan.activity.MediaPreviewActivity" />
+
+        <service android:name="com.vector.update_app.service.DownloadService" />
+        <provider
+            android:name="com.vector.update_app.UpdateFileProvider"
+            android:authorities="com.lhspdzb.szxl316.fileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/new_app_file_paths" />
+        </provider>
+        <service
+            android:name="com.yanzhenjie.permission.bridge.BridgeService"
+            android:exported="false"
+            android:permission="com.lhspdzb.szxl316.andpermission.bridge"
+            android:process=":permission">
+            <intent-filter>
+                <action android:name="com.lhspdzb.szxl316.andpermission.bridge" />
+            </intent-filter>
+        </service>
+        <activity
+            android:name="com.yanzhenjie.permission.bridge.BridgeActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:permission="com.lhspdzb.szxl316.andpermission.bridge"
+            android:process=":permission"
+            android:theme="@style/Permission.Theme.Activity.Transparent" />
+        <provider
+            android:name="com.yanzhenjie.permission.FileProvider"
+            android:authorities="com.lhspdzb.szxl316.file.path.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/permission_file_paths" />
+        </provider>
+
+        <service
+            android:name="com.dlna.upnp.service.ClingUpnpService"
+            android:exported="false" />
+        <service
+            android:name="com.dlna.upnp.service.SystemService"
+            android:exported="false" />
+
+        <provider
+            android:name="com.liulishuo.okdownload.OkDownloadProvider"
+            android:authorities="com.lhspdzb.szxl316.com.liulishuo.okdownload"
+            android:exported="false" />
+        <activity
+            android:name="com.blankj.utilcode.util.PermissionUtils.PermissionActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:multiprocess="true"
+            android:theme="@style/ActivityTranslucent"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <provider
+            android:name="com.blankj.utilcode.util.Utils.FileProvider4UtilCode"
+            android:authorities="com.lhspdzb.szxl316.utilcode.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/util_code_provider_paths" />
+        </provider>
+        <service android:name="com.blankj.utilcode.util.MessengerUtils.ServerService">
+            <intent-filter>
+                <action android:name="com.movie.hlww.messenger" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.bumptech.glide.integration.webp.WebpGlideModule"
+            android:value="GlideModule" />
+        <provider
+            android:name="me.jessyan.autosize.InitProvider"
+            android:authorities="com.lhspdzb.szxl316.autosize-init-provider"
+            android:exported="false"
+            android:multiprocess="true" />
+    </application>
+</manifest>

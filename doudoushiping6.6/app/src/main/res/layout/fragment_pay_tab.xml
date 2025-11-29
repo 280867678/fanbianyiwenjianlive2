@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_search" android:paddingLeft="@dimen/dp_12" android:paddingTop="@dimen/dp_8" android:paddingRight="@dimen/dp_12" android:paddingBottom="@dimen/dp_8" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include android:id="@+id/layout_search" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/layout_search_item"/>
+        <RelativeLayout android:id="@+id/rl_sort" android:background="@drawable/check_channel_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16">
+            <TextView android:id="@+id/tv_sort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_new" android:drawablePadding="@dimen/dp_4" android:layout_centerVertical="true" style="@style/desc3"/>
+            <ImageView android:id="@+id/iv_sort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_classify_down" android:layout_toRightOf="@+id/tv_sort"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlEnableFooterFollowWhenLoadFinished="true" app:srlEnableOverScrollBounce="false">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <android.support.p019v4.widget.NestedScrollView android:id="@+id/scrollView" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <android.support.p022v7.widget.CardView android:id="@+id/cardView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginTop="10dp" android:layout_marginRight="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_20" android:foreground="?android:attr/selectableItemBackground" app:cardCornerRadius="@dimen/dp_5" app:cardElevation="0dp">
+                    <com.zhouwei.mzbanner.MZBannerView android:id="@+id/banner" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_274" app:canLoop="true" app:indicatorAlign="2" app:indicatorPaddingBottom="@dimen/dp_25" app:indicatorPaddingRight="@dimen/dp_5" app:middle_page_cover="false" app:open_mz_mode="false"/>
+                </android.support.p022v7.widget.CardView>
+                <LinearLayout android:orientation="vertical" android:id="@+id/ll_content" android:padding="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </LinearLayout>
+        </android.support.p019v4.widget.NestedScrollView>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#f3f3f3" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/llContent" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:orientation="vertical" android:id="@+id/swipe_chat" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_chat_list" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        <View android:background="@color/color_black_55" android:layout_width="match_parent" android:layout_height="1dp"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#f3f3f3" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="50dp" android:paddingEnd="@dimen/dp_10">
+            <ImageView android:id="@+id/ivEmo" android:padding="@dimen/dp_8" android:layout_width="@dimen/dp_60" android:layout_height="@dimen/dp_50" android:src="@mipmap/ic_emoji"/>
+            <RelativeLayout android:paddingLeft="8dp" android:paddingTop="6dp" android:paddingRight="8dp" android:paddingBottom="6dp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <EditText android:textSize="11sp" android:id="@+id/et_content" android:background="@drawable/message_shape_chat_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:minHeight="36dp" android:hint="聊聊吧" android:maxLines="3" android:maxLength="100" android:paddingStart="13dp"/>
+            </RelativeLayout>
+            <Button android:id="@+id/ivSend" android:background="@mipmap/icon_msg_send" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="@dimen/dp_10" android:layout_marginRight="@dimen/dp_14"/>
+        </LinearLayout>
+        <View android:background="#d9d9d9" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/bottom_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include android:id="@+id/rlEmotion" android:visibility="gone" layout="@layout/include_emoji_layout"/>
+    </RelativeLayout>
+</LinearLayout>

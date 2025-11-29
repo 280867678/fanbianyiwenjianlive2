@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/rl_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_setting" android:background="@drawable/tv_set_guide_bg" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="420dp">
+        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:src="@mipmap/my_other_set"/>
+        <TextView android:textAppearance="@style/text_main_13_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="设置" android:layout_weight="1"/>
+        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16dp" android:src="@mipmap/common_arrow_12_gray_99"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_guide" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="300dp">
+        <TextView android:textAppearance="@style/text_white_15_regular" android:gravity="center" android:background="@drawable/tv_guide_blue_bg" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginLeft="36dp" android:layout_marginRight="36dp" android:text="设置中新增色站开关，开启/隐藏成人内容" android:layout_centerHorizontal="true"/>
+        <View android:layout_gravity="right" android:background="@drawable/tv_guide_btn_bg_4" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="60dp"/>
+        <View android:layout_gravity="right" android:background="@drawable/tv_guide_blue_bg" android:layout_width="1dp" android:layout_height="92dp" android:layout_marginTop="-12dp" android:layout_marginRight="69.5dp"/>
+        <ImageView android:layout_gravity="right" android:background="@drawable/tv_guide_btn_bg_2" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginTop="-14dp" android:layout_marginRight="56dp"/>
+    </LinearLayout>
+</RelativeLayout>

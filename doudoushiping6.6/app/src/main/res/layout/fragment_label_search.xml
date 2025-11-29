@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:zhy="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#fff9f9f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:background="@drawable/back_shadow" android:layout_width="match_parent" android:layout_height="15dp"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="400dp">
+        <LinearLayout android:orientation="vertical" android:id="@+id/label_left" android:layout_width="@dimen/dp_80" android:layout_height="match_parent" android:layout_marginLeft="15dp" android:layout_marginRight="5dp">
+            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.zhy.view.flowlayout.TagFlowLayout android:id="@+id/label_left_text" android:layout_width="wrap_content" android:layout_height="wrap_content" zhy:max_select="1"/>
+            </ScrollView>
+        </LinearLayout>
+        <View android:background="#55323232" android:layout_width="@dimen/dp_0_5" android:layout_height="match_parent"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/label_right" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.zhy.view.flowlayout.TagFlowLayout android:id="@+id/label_right_text" android:layout_width="wrap_content" android:layout_height="wrap_content" zhy:max_select="-1"/>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:background="@drawable/back_shadow" android:layout_width="match_parent" android:layout_height="15dp"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/label_bottom" android:background="@color/color_f8f9fa" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="5dp">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.zhy.view.flowlayout.TagFlowLayout android:id="@+id/label_bottom_text" android:layout_width="wrap_content" android:layout_height="wrap_content" zhy:max_select="-1"/>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

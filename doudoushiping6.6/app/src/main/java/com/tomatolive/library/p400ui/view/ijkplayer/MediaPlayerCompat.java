@@ -1,0 +1,68 @@
+package com.tomatolive.library.p400ui.view.ijkplayer;
+
+import com.amazonaws.services.p092s3.internal.Constants;
+import com.tomato.ijk.media.player.IMediaPlayer;
+import com.tomato.ijk.media.player.IjkMediaPlayer;
+import com.tomato.ijk.media.player.MediaPlayerProxy;
+import com.tomato.ijk.media.player.TextureMediaPlayer;
+
+/* renamed from: com.tomatolive.library.ui.view.ijkplayer.MediaPlayerCompat */
+/* loaded from: classes5.dex */
+public class MediaPlayerCompat {
+    public static String getName(IMediaPlayer iMediaPlayer) {
+        if (iMediaPlayer == null) {
+            return Constants.f8361n;
+        }
+        if (!(iMediaPlayer instanceof TextureMediaPlayer)) {
+            return iMediaPlayer.getClass().getSimpleName();
+        }
+        StringBuilder sb = new StringBuilder("TextureMediaPlayer <");
+        IMediaPlayer internalMediaPlayer = ((TextureMediaPlayer) iMediaPlayer).getInternalMediaPlayer();
+        if (internalMediaPlayer == null) {
+            sb.append("null>");
+        } else {
+            sb.append(internalMediaPlayer.getClass().getSimpleName());
+            sb.append(">");
+        }
+        return sb.toString();
+    }
+
+    public static IjkMediaPlayer getIjkMediaPlayer(IMediaPlayer iMediaPlayer) {
+        if (iMediaPlayer == null) {
+            return null;
+        }
+        if (iMediaPlayer instanceof IjkMediaPlayer) {
+            return (IjkMediaPlayer) iMediaPlayer;
+        }
+        if (!(iMediaPlayer instanceof MediaPlayerProxy)) {
+            return null;
+        }
+        MediaPlayerProxy mediaPlayerProxy = (MediaPlayerProxy) iMediaPlayer;
+        if (mediaPlayerProxy.getInternalMediaPlayer() instanceof IjkMediaPlayer) {
+            return (IjkMediaPlayer) mediaPlayerProxy.getInternalMediaPlayer();
+        }
+        return null;
+    }
+
+    public static void selectTrack(IMediaPlayer iMediaPlayer, int i) {
+        IjkMediaPlayer ijkMediaPlayer = getIjkMediaPlayer(iMediaPlayer);
+        if (ijkMediaPlayer != null) {
+            ijkMediaPlayer.selectTrack(i);
+        }
+    }
+
+    public static void deselectTrack(IMediaPlayer iMediaPlayer, int i) {
+        IjkMediaPlayer ijkMediaPlayer = getIjkMediaPlayer(iMediaPlayer);
+        if (ijkMediaPlayer != null) {
+            ijkMediaPlayer.deselectTrack(i);
+        }
+    }
+
+    public static int getSelectedTrack(IMediaPlayer iMediaPlayer, int i) {
+        IjkMediaPlayer ijkMediaPlayer = getIjkMediaPlayer(iMediaPlayer);
+        if (ijkMediaPlayer == null) {
+            return -1;
+        }
+        return ijkMediaPlayer.getSelectedTrack(i);
+    }
+}

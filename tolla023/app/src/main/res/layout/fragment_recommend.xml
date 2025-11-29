@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/mRefresh" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+    <com.limit.cache.p348ui.widget.ObservableScrollView android:id="@+id/scrollView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="100dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.stx.xhb.xbanner.XBanner android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="0dp" app:AutoPlayTime="3000" app:clipChildrenLeftRightMargin="16dp" app:isClipChildrenMode="true" app:isClipChildrenModeLessThree="true" app:isHandLoop="true" app:isShowIndicatorOnlyOne="true" app:isShowNumberIndicator="false" app:layout_constraintDimensionRatio="351:128" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:pageChangeDuration="800" app:pointContainerLeftRightPadding="10dp" app:pointNormal="@drawable/dot_normal" app:pointSelect="@drawable/dot_hover" app:pointsContainerBackground="@android:color/transparent" app:pointsPosition="1"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout android:id="@+id/llGame" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_games" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+            </LinearLayout>
+            <include android:id="@+id/startLayout" layout="@layout/layout_home_type_newest"/>
+            <include android:id="@+id/newestLayout" layout="@layout/layout_home_type_newest"/>
+            <include android:id="@+id/tagLayout" layout="@layout/layout_home_type_newest"/>
+            <include android:id="@+id/hotLayout" layout="@layout/layout_home_type_newest"/>
+            <include android:id="@+id/ogLayout" layout="@layout/layout_home_type_newest"/>
+            <include android:id="@+id/recommendLayout" layout="@layout/layout_home_type_newest"/>
+        </LinearLayout>
+    </com.limit.cache.p348ui.widget.ObservableScrollView>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

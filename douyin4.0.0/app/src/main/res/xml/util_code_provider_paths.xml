@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <root-path id="root_path" title=""/>
+    <files-path id="files_path" title="."/>
+    <cache-path id="cache_path" title="."/>
+    <external-path id="external_path" title="."/>
+    <external-files-path id="external_files_path" title="."/>
+    <external-cache-path id="external_cache_path" title="."/>
+    <external-media-path id="external_media_path" title="."/>
+</paths>

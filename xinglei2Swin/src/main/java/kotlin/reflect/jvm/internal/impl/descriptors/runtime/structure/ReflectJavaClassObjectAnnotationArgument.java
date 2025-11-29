@@ -1,0 +1,23 @@
+package kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure;
+
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaClassObjectAnnotationArgument;
+import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaType;
+import kotlin.reflect.jvm.internal.impl.name.Name;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+public final class ReflectJavaClassObjectAnnotationArgument extends ReflectJavaAnnotationArgument implements JavaClassObjectAnnotationArgument {
+    private final Class<?> klass;
+
+    public ReflectJavaClassObjectAnnotationArgument(@Nullable Name name, @NotNull Class<?> cls) {
+        Intrinsics.checkNotNullParameter(cls, "klass");
+        super(name);
+        this.klass = cls;
+    }
+
+    @NotNull
+    public JavaType getReferencedType() {
+        return ReflectJavaType.Factory.create(this.klass);
+    }
+}

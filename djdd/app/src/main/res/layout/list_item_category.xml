@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="horizontal" android:background="@drawable/item_bg_selector" android:padding="10dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:gravity="center" android:id="@+id/tv_name" android:layout_width="match_parent" android:layout_height="35dp" style="@style/MineListItemTitle"/>
+</LinearLayout>

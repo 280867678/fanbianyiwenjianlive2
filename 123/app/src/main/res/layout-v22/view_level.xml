@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@mipmap/grade_bg_info" android:layout_width="match_parent" android:layout_height="154dp">
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="30dp" android:paddingTop="20dp" android:paddingRight="30dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="30dp">
+        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/cv_head" android:layout_width="44dp" android:layout_height="44dp" android:src="@color/underline" app:civ_border_color="@color/public_white"/>
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:paddingLeft="10dp" android:paddingRight="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" android:paddingHorizontal="10dp">
+            <TextView android:textSize="15sp" android:textColor="@color/level_title_text" android:ellipsize="end" android:id="@+id/tv_title" android:paddingRight="20dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"/>
+            <TextView android:textSize="@dimen/public_font_11sp" android:textColor="@color/white_transparent_80" android:id="@+id/tv_vip_name" android:background="@drawable/tv_level_vip_bg" android:paddingLeft="8dp" android:paddingTop="2dp" android:paddingRight="8dp" android:paddingBottom="2dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:paddingHorizontal="8dp" android:paddingVertical="2dp"/>
+        </LinearLayout>
+        <TextView android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_level_text" android:background="@drawable/tv_level_creator_bg" android:visibility="visible" android:layout_width="88dp" android:layout_height="32dp" android:text="申请创作者"/>
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp">
+        <TextView android:textSize="12sp" android:textColor="@color/level_title_text_60" android:id="@+id/tv_works_num" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:textSize="12sp" android:textColor="@color/level_title_text_60" android:id="@+id/tv_works_good_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="40dp"/>
+    </LinearLayout>
+</LinearLayout>

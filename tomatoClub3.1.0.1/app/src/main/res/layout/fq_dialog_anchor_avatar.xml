@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:background="@drawable/fq_shape_dialog_white_corner_bg" android:paddingLeft="12dp" android:paddingTop="10dp" android:paddingRight="12dp" android:paddingBottom="15dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="34dp">
+        <TextView android:textSize="12sp" android:textColor="#ff292929" android:id="@+id/tv_report" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_report" android:drawableLeft="@drawable/fq_ic_anchor_inform" android:drawablePadding="3dp"/>
+        <ImageView android:id="@+id/iv_close" android:visibility="invisible" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/fq_ic_title_close" android:layout_alignParentRight="true"/>
+        <RelativeLayout android:id="@+id/rl_user_nickname_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="34dp" android:layout_centerHorizontal="true">
+            <com.tomatolive.library.ui.view.custom.UserNickNameGradeView android:id="@+id/user_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true"/>
+            <ImageView android:id="@+id/iv_idCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_4" android:src="@drawable/fq_ic_live_msg_anchor_big_2" android:layout_toRightOf="@+id/user_nickname" android:layout_centerVertical="true"/>
+        </RelativeLayout>
+        <TextView android:textSize="12sp" android:textColor="@color/fq_text_gray" android:id="@+id/tv_id" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_below="@+id/rl_user_nickname_bg" android:layout_centerHorizontal="true"/>
+        <View android:id="@+id/v_line" android:background="@color/fq_view_divider_color" android:layout_width="match_parent" android:layout_height="@dimen/fq_divider_height" android:layout_marginLeft="20dp" android:layout_marginTop="10dp" android:layout_marginRight="20dp" android:layout_marginBottom="10dp" android:layout_below="@+id/tv_id"/>
+        <TextView android:textSize="12sp" android:textColor="@color/fq_colorBlack" android:gravity="center" android:id="@+id/tv_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/fq_avatar_dialog_sign_tips" android:layout_below="@+id/v_line" android:layout_centerHorizontal="true"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_attention_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/tv_tips">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <TextView android:textSize="16sp" android:textColor="@color/fq_text_black" android:id="@+id/tv_attention_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dp"/>
+                <TextView android:textSize="14sp" android:textColor="#7c7e86" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_home_attention"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <TextView android:textSize="16sp" android:textColor="@color/fq_text_black" android:id="@+id/tv_fans_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dp"/>
+                <TextView android:textSize="14sp" android:textColor="#7c7e86" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_fans"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="16sp" android:textColor="@color/fq_btn_attention_color_selector" android:gravity="center" android:id="@+id/tv_manage" android:background="@drawable/fq_btn_attention_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minWidth="180dp" android:minHeight="40dp" android:layout_below="@+id/ll_attention_bg" android:layout_centerHorizontal="true"/>
+    </RelativeLayout>
+    <ImageView android:id="@+id/iv_avatar" android:layout_width="68dp" android:layout_height="68dp" android:src="@drawable/fq_ic_placeholder_avatar" android:layout_centerHorizontal="true"/>
+</RelativeLayout>

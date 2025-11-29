@@ -1,0 +1,119 @@
+package com.seven.movie.community.mvp.p073ui.widget;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import com.seven.movie.commonservice.community.bean.rep.ApplyMoviePage;
+import com.seven.movie.commonservice.community.bean.rep.PageResponse;
+import com.seven.movie.community.C4333R;
+import com.seven.movie.community.mvp.p073ui.widget.listener.CommunityItemApplyClickListener;
+import java.util.HashMap;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(m233bv = {1, 0, 3}, m232d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\r\u001a\u00020\u000eH\u0016J\u000e\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\u0010\u001a\u00020\u0011J\u0016\u0010\u0012\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016J\u000e\u0010\u0017\u001a\u00020\u000e2\u0006\u0010\u0018\u001a\u00020\u0019R\u001c\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\f¨\u0006\u001a"}, m231d2 = {"Lcom/seven/movie/community/mvp/ui/widget/ApplyMovieEditView;", "Lcom/seven/movie/community/mvp/ui/widget/CommunityItemView;", "context", "Landroid/content/Context;", "attr", "Landroid/util/AttributeSet;", "(Landroid/content/Context;Landroid/util/AttributeSet;)V", "applyMovieItemView", "Lcom/seven/movie/community/mvp/ui/widget/ApplyMovieMoneyView;", "getApplyMovieItemView", "()Lcom/seven/movie/community/mvp/ui/widget/ApplyMovieMoneyView;", "setApplyMovieItemView", "(Lcom/seven/movie/community/mvp/ui/widget/ApplyMovieMoneyView;)V", "initView", "", "setApplyMovieListener", "communityItemApplyClickListener", "Lcom/seven/movie/community/mvp/ui/widget/listener/CommunityItemApplyClickListener;", "setData", "applyMoviePage", "Lcom/seven/movie/commonservice/community/bean/rep/ApplyMoviePage;", "showAllBtn", "", "setLikeNum", "num", "", "module_community_hlwRelease"}, m230k = 1, m229mv = {1, 4, 0})
+/* renamed from: com.seven.movie.community.mvp.ui.widget.ApplyMovieEditView */
+/* loaded from: classes11.dex */
+public final class ApplyMovieEditView extends CommunityItemView {
+    private HashMap _$_findViewCache;
+    @Nullable
+    private ApplyMovieMoneyView applyMovieItemView;
+
+    @Override // com.seven.movie.community.mvp.p073ui.widget.CommunityItemView
+    public void _$_clearFindViewByIdCache() {
+        HashMap hashMap = this._$_findViewCache;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+    }
+
+    @Override // com.seven.movie.community.mvp.p073ui.widget.CommunityItemView
+    public View _$_findCachedViewById(int i) {
+        if (this._$_findViewCache == null) {
+            this._$_findViewCache = new HashMap();
+        }
+        View view = (View) this._$_findViewCache.get(Integer.valueOf(i));
+        if (view != null) {
+            return view;
+        }
+        View findViewById = findViewById(i);
+        this._$_findViewCache.put(Integer.valueOf(i), findViewById);
+        return findViewById;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ApplyMovieEditView(@NotNull Context context, @Nullable AttributeSet attributeSet) {
+        super(context, attributeSet);
+        Intrinsics.checkNotNullParameter(context, "context");
+    }
+
+    public /* synthetic */ ApplyMovieEditView(Context context, AttributeSet attributeSet, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(context, (i & 2) != 0 ? null : attributeSet);
+    }
+
+    @Nullable
+    public final ApplyMovieMoneyView getApplyMovieItemView() {
+        return this.applyMovieItemView;
+    }
+
+    public final void setApplyMovieItemView(@Nullable ApplyMovieMoneyView applyMovieMoneyView) {
+        this.applyMovieItemView = applyMovieMoneyView;
+    }
+
+    @Override // com.seven.movie.community.mvp.p073ui.widget.CommunityItemView
+    public void initView() {
+        super.initView();
+        LinearLayout ll_community = (LinearLayout) _$_findCachedViewById(C4333R.C4338id.ll_community);
+        Intrinsics.checkNotNullExpressionValue(ll_community, "ll_community");
+        setVisible(8, ll_community);
+        setEdit(true);
+        Context context = getContext();
+        Intrinsics.checkNotNullExpressionValue(context, "context");
+        this.applyMovieItemView = new ApplyMovieMoneyView(context, null, 2, null);
+        ApplyMovieMoneyView applyMovieMoneyView = this.applyMovieItemView;
+        if (applyMovieMoneyView != null) {
+            applyMovieMoneyView.showBottomView(false);
+        }
+        ((LinearLayout) _$_findCachedViewById(C4333R.C4338id.ll_community_item)).addView(this.applyMovieItemView, new FrameLayout.LayoutParams(-1, -2));
+    }
+
+    public final void setData(@NotNull ApplyMoviePage applyMoviePage, boolean z) {
+        Intrinsics.checkNotNullParameter(applyMoviePage, "applyMoviePage");
+        PageResponse convertPageResponse = applyMoviePage.convertPageResponse();
+        Integer askStatus = applyMoviePage.getAskStatus();
+        int i = 0;
+        bindData(convertPageResponse, false, askStatus != null && askStatus.intValue() == 3 && z, true, applyMoviePage.getCommentNum());
+        ApplyMovieMoneyView applyMovieMoneyView = this.applyMovieItemView;
+        if (applyMovieMoneyView != null) {
+            Integer allBounty = applyMoviePage.getAllBounty();
+            if (allBounty != null) {
+                i = allBounty.intValue();
+            }
+            applyMovieMoneyView.setMoney(i);
+        }
+        ApplyMovieMoneyView applyMovieMoneyView2 = this.applyMovieItemView;
+        if (applyMovieMoneyView2 != null) {
+            applyMovieMoneyView2.setAskStatus(applyMoviePage);
+        }
+    }
+
+    public final void setApplyMovieListener(@NotNull CommunityItemApplyClickListener communityItemApplyClickListener) {
+        Intrinsics.checkNotNullParameter(communityItemApplyClickListener, "communityItemApplyClickListener");
+        ApplyMovieMoneyView applyMovieMoneyView = this.applyMovieItemView;
+        if (applyMovieMoneyView != null) {
+            applyMovieMoneyView.setApplyMovieListener(communityItemApplyClickListener);
+        }
+    }
+
+    public final void setLikeNum(int i) {
+        ApplyMovieMoneyView applyMovieMoneyView = this.applyMovieItemView;
+        if (applyMovieMoneyView != null) {
+            applyMovieMoneyView.setLikeNum(i);
+        }
+    }
+}

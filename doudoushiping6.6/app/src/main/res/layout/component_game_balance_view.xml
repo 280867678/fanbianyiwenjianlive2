@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/shape_game_balance_view" android:layout_width="wrap_content" android:layout_height="@dimen/dp_64" android:minWidth="@dimen/dp_118">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/game_wali" android:lines="1" style="@style/title2"/>
+    <TextView android:id="@+id/tv_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="@string/f_game_balance" android:lines="1" style="@style/subtitle2"/>
+</LinearLayout>

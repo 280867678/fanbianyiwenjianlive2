@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14dp" android:textStyle="bold" android:textColor="@color/fontcolor2" android:layout_width="80dp" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="充值金额"/>
+            <TextView android:textSize="12sp" android:textColor="@color/colorPrimary" android:id="@+id/discount" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text=""/>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:gravity="center" android:id="@+id/id_recyclerview_Recharge" android:background="@drawable/shape_search" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="7.5dp" android:layout_marginRight="7.5dp"/>
+        <TextView android:textSize="14dp" android:textStyle="bold" android:textColor="@color/fontcolor2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp" android:text="支付方式"/>
+        <androidx.recyclerview.widget.RecyclerView android:gravity="center" android:id="@+id/id_recyclerview_pay" android:background="@drawable/shape_search" android:visibility="gone" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="7.5dp" android:layout_marginRight="7.5dp" android:layout_centerVertical="true"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/shape_search" android:paddingLeft="8dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="7.5dp" android:layout_marginTop="5dp" android:layout_marginRight="7.5dp">
+            <LinearLayout android:layout_gravity="left" android:id="@+id/mine_zhifubao" android:paddingBottom="8dp" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp">
+                <CheckBox android:textSize="14sp" android:layout_gravity="center_vertical" android:id="@+id/checkBox_zhifubao" android:background="@null" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:drawableLeft="@drawable/checkbox_bg"/>
+                <ImageView android:layout_gravity="center_vertical" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="4dp" android:src="@drawable/icon_alipay"/>
+                <TextView android:textSize="14sp" android:textColor="@color/fontcolor2" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="支付宝支付"/>
+            </LinearLayout>
+            <LinearLayout android:layout_gravity="left" android:id="@+id/mine_weixin" android:paddingBottom="8dp" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp">
+                <CheckBox android:textSize="14sp" android:layout_gravity="center_vertical" android:id="@+id/checkBox_weixin" android:background="@null" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:drawableLeft="@drawable/checkbox_bg"/>
+                <ImageView android:layout_gravity="center_vertical" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="4dp" android:src="@drawable/icon_wechatpay"/>
+                <TextView android:textSize="14sp" android:textColor="@color/fontcolor2" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="微信支付"/>
+            </LinearLayout>
+            <LinearLayout android:layout_gravity="left" android:id="@+id/mine_jihuoma" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp">
+                <CheckBox android:textSize="14sp" android:layout_gravity="center_vertical" android:id="@+id/checkBox_jihouma" android:background="@null" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@null" android:drawableLeft="@drawable/checkbox_bg"/>
+                <ImageView android:layout_gravity="center_vertical" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="4dp" android:src="@drawable/timg"/>
+                <TextView android:textSize="14sp" android:textColor="@color/fontcolor2" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="激活码支付"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="60dp">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/btnRecharge" android:background="@drawable/dui_huan_submit_btn" android:layout_width="310dp" android:layout_height="40dp">
+                <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/white" android:id="@+id/txtRecharge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值¥0.00"/>
+            </LinearLayout>
+        </LinearLayout>
+        <com.jude.rollviewpager.RollPagerView android:id="@+id/auto_viewPager" android:layout_width="match_parent" android:layout_height="90dp" android:layout_marginLeft="3dp" android:layout_marginTop="3dp" android:layout_marginRight="3dp" android:layout_alignParentTop="true" android:layout_alignParentStart="true" app:rollviewpager_hint_gravity="1" app:rollviewpager_hint_paddingBottom="3dp" app:rollviewpager_play_delay="5000"/>
+    </LinearLayout>
+</ScrollView>

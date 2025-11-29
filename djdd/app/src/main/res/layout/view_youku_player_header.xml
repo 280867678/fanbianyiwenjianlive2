@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.duoduo.ui.widgets.RoundImageView android:id="@+id/author_iv" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/default_user"/>
+        <TextView android:textSize="14sp" android:textColor="#999999" android:ellipsize="end" android:id="@+id/author_name_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:lines="1" android:layout_weight="1"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/share_btn" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/share" android:scaleType="centerInside"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="@string/str_tv_share"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:textSize="18sp" android:textColor="@color/mine_list_item_title" android:id="@+id/title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="视频"/>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginTop="10dp" android:layout_marginBottom="12dp"/>
+    <TextView android:textSize="16sp" android:textColor="@color/mine_list_item_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="精彩推荐"/>
+</LinearLayout>

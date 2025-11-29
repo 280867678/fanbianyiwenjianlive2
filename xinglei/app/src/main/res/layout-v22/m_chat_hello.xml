@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.flyco.roundview.RoundLinearLayout android:orientation="vertical" android:layout_width="280dp" android:layout_height="wrap_content" app:rv_backgroundColor="@color/white" app:rv_cornerRadius="12dp">
+        <TextView android:textAppearance="@style/text_66_14_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="20dp" android:text="跟社区活跃的妹子们打个招呼吧！"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginTop="24dp" android:layout_marginRight="20dp">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_chat_hello_actor_one_container" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/civ_chat_hello_actor_one_avatar" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/air_img_avatar"/>
+                <TextView android:textAppearance="@style/text_main_14_regular" android:ellipsize="end" android:id="@+id/tv_chat_hello_actor_one_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="女生女生女生" android:maxLines="1" android:maxEms="5"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_chat_hello_actor_two_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+                <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/civ_chat_hello_actor_two_avatar" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/air_img_avatar"/>
+                <TextView android:textAppearance="@style/text_main_14_regular" android:ellipsize="end" android:id="@+id/tv_chat_hello_actor_two_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="认" android:maxLines="1" android:maxEms="5"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_chat_hello_actor_three_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true">
+                <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/civ_chat_hello_actor_three_avatar" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/air_img_avatar"/>
+                <TextView android:textAppearance="@style/text_main_14_regular" android:ellipsize="end" android:id="@+id/tv_chat_hello_actor_three_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="认证女神" android:maxLines="1" android:maxEms="5"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_btn_14_regular" android:layout_gravity="center_horizontal" android:id="@+id/rtv_chat_hello_say" android:paddingLeft="32dp" android:paddingTop="8dp" android:paddingRight="32dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="发送打招呼消息" android:paddingHorizontal="32dp" android:paddingVertical="8dp" app:rv_backgroundColor="@color/color_theme2" app:rv_cornerRadius="22dp"/>
+        <View android:layout_width="match_parent" android:layout_height="20dp"/>
+    </com.flyco.roundview.RoundLinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="@dimen/sp_14" android:textColor="@color/black" android:background="@color/color_f1f1f1" android:paddingTop="@dimen/dp_20" android:paddingBottom="@dimen/dp_8" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="近90天交易" android:paddingStart="@dimen/dp_20"/>
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_808080" android:id="@+id/tv_fragment_recharge_history_title" android:background="@color/color_f1f1f1" android:padding="@dimen/dp_10" android:paddingTop="@dimen/dp_8" android:paddingBottom="@dimen/dp_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_20"/>
+    <include layout="@layout/recyclerview_layout"/>
+</LinearLayout>

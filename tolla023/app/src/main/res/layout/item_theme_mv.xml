@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/color_33" android:gravity="center" android:id="@+id/tv_theme_title" android:layout_width="wrap_content" android:layout_height="@dimen/dp_23" android:drawablePadding="5dp" android:layout_weight="1" android:drawableStart="@drawable/home_tag_title" android:layout_marginStart="15dp"/>
+        <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="end" android:id="@+id/tv_more_theme" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="@dimen/dp_23" android:text="@string/more" android:drawablePadding="4.5dp" android:drawableEnd="@drawable/main_more" android:layout_marginEnd="7dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerViewtheme" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_28" android:layout_marginStart="@dimen/dp_12_5" android:layout_marginEnd="@dimen/dp_12_5"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ly_adv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8">
+            <ImageView android:id="@+id/iv_advertisment" android:layout_width="match_parent" android:layout_height="120dp" android:scaleType="fitXY" android:layout_marginStart="@dimen/dp_15" android:layout_marginEnd="@dimen/dp_15"/>
+            <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_403215" android:gravity="center_vertical" android:id="@+id/tx_adv" android:layout_width="match_parent" android:layout_height="16.5dp" android:layout_marginTop="@dimen/dp_7_5" android:layout_marginStart="@dimen/dp_15"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

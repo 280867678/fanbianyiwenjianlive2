@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="81dp">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_gravity="center" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginLeft="12dp">
+            <ImageView android:id="@+id/iv_user_promotion" android:layout_width="46dp" android:layout_height="46dp" android:layout_centerInParent="true"/>
+        </RelativeLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/public_mar_left_12dp">
+            <TextView android:textColor="@color/text_title" android:id="@+id/tv_user_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/promotion_text_style"/>
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_66" android:id="@+id/tv_user_promotion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginRight="40dp" android:layout_marginBottom="16dp" android:text="@string/user_code_text" android:lineHeight="16dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:id="@+id/view_line" android:background="@color/underline" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginLeft="12dp" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

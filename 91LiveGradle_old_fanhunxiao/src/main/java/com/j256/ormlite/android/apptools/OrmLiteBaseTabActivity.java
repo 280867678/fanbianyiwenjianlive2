@@ -1,0 +1,53 @@
+package com.j256.ormlite.android.apptools;
+
+import android.app.TabActivity;
+import android.content.Context;
+import android.os.Bundle;
+import com.j256.ormlite.android.apptools.OrmLiteSqliteOpenHelper;
+import com.j256.ormlite.support.ConnectionSource;
+
+public abstract class OrmLiteBaseTabActivity<H extends OrmLiteSqliteOpenHelper> extends TabActivity {
+    public volatile boolean created = false;
+    public volatile boolean destroyed = false;
+    public volatile H helper;
+
+    public ConnectionSource getConnectionSource() {
+        return getHelper().getConnectionSource();
+    }
+
+    public H getHelper() {
+        if (this.helper != null) {
+            return this.helper;
+        }
+        if (!this.created) {
+            throw new IllegalStateException("A call has not been made to onCreate() yet so the helper is null");
+        } else if (this.destroyed) {
+            throw new IllegalStateException("A call to onDestroy has already been made and the helper cannot be used after that point");
+        } else {
+            throw new IllegalStateException("Helper is null for some unknown reason");
+        }
+    }
+
+    public H getHelperInternal(Context context) {
+        return (H) OpenHelperManager.getHelper(context);
+    }
+
+    public void onCreate(Bundle bundle) {
+        if (this.helper == null) {
+            this.helper = getHelperInternal(this);
+            this.created = true;
+        }
+        super.onCreate(bundle);
+    }
+
+    public void onDestroy() {
+        super.onDestroy();
+        releaseHelper(this.helper);
+        this.destroyed = true;
+    }
+
+    public void releaseHelper(H h) {
+        OpenHelperManager.releaseHelper();
+        this.helper = null;
+    }
+}

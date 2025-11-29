@@ -1,0 +1,187 @@
+package com.gen.mh.webapps.views;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.support.v4.content.FileProvider;
+import android.webkit.ConsoleMessage;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import com.gen.mh.webapps.listener.PhotoSwitchListener;
+import java.io.File;
+import java.util.UUID;
+
+/* loaded from: classes.dex */
+public abstract class PaxWebChromeClient extends WebChromeClient implements PhotoSwitchListener {
+    public static final int CAMERA_REQUEST_CODE = 36866;
+    public static final int CHOOSE_REQUEST_CODE = 36865;
+    private ProgressBar bar;
+    private Context mContext;
+    private TextView mTitle;
+    PhotoSwitchListener photoSwitchListener = this;
+    private ValueCallback<Uri> uploadFile;
+    private ValueCallback<Uri[]> uploadFiles;
+    Uri uri;
+
+    public PaxWebChromeClient(Context context) {
+        this.mContext = context;
+    }
+
+    private void openFileChooseProcess() {
+        Intent intent = new Intent("android.intent.action.GET_CONTENT");
+        intent.addCategory("android.intent.category.OPENABLE");
+        intent.setType("image/*");
+        startActivity(intent, CHOOSE_REQUEST_CODE, this);
+    }
+
+    private void takePhoto() {
+        String str = UUID.randomUUID() + ".jpg";
+        File file = new File(Environment.getExternalStorageDirectory() + "/web_app");
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        File file2 = new File(file, str);
+        this.uri = Uri.fromFile(file2);
+        Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
+        if (Build.VERSION.SDK_INT >= 24) {
+            String packageName = this.mContext.getPackageName();
+            this.uri = FileProvider.getUriForFile(this.mContext, packageName + ".fileprovider", file2);
+            intent.addFlags(1);
+        }
+        intent.putExtra("output", this.uri);
+        intent.putExtra("outputFormat", Bitmap.CompressFormat.JPEG.toString());
+        startActivity(intent, CAMERA_REQUEST_CODE, this);
+    }
+
+    @Override // com.gen.mh.webapps.listener.PhotoSwitchListener
+    public void cancel() {
+        ValueCallback<Uri> valueCallback = this.uploadFile;
+        if (valueCallback != null) {
+            valueCallback.onReceiveValue(null);
+            this.uploadFile = null;
+        }
+        ValueCallback<Uri[]> valueCallback2 = this.uploadFiles;
+        if (valueCallback2 != null) {
+            valueCallback2.onReceiveValue(null);
+            this.uploadFiles = null;
+        }
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+        if (i2 == -1) {
+            switch (i) {
+                case CHOOSE_REQUEST_CODE /* 36865 */:
+                    if (this.uploadFile != null) {
+                        this.uploadFile.onReceiveValue((intent == null || i2 != -1) ? null : intent.getData());
+                        this.uploadFile = null;
+                    }
+                    if (this.uploadFiles != null) {
+                        this.uploadFiles.onReceiveValue(new Uri[]{(intent == null || i2 != -1) ? null : intent.getData()});
+                        break;
+                    } else {
+                        return;
+                    }
+                case CAMERA_REQUEST_CODE /* 36866 */:
+                    ValueCallback<Uri> valueCallback = this.uploadFile;
+                    if (valueCallback != null) {
+                        valueCallback.onReceiveValue(this.uri);
+                    }
+                    ValueCallback<Uri[]> valueCallback2 = this.uploadFiles;
+                    if (valueCallback2 != null) {
+                        valueCallback2.onReceiveValue(new Uri[]{this.uri});
+                        return;
+                    }
+                    return;
+                default:
+                    return;
+            }
+        } else if (i2 == 0) {
+            ValueCallback<Uri> valueCallback3 = this.uploadFile;
+            if (valueCallback3 != null) {
+                valueCallback3.onReceiveValue(null);
+                this.uploadFile = null;
+            }
+            ValueCallback<Uri[]> valueCallback4 = this.uploadFiles;
+            if (valueCallback4 != null) {
+                valueCallback4.onReceiveValue(null);
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+        this.uploadFiles = null;
+    }
+
+    @Override // com.gen.mh.webapps.listener.PhotoSwitchListener
+    public void onAlbum() {
+        openFileChooseProcess();
+    }
+
+    @Override // com.gen.mh.webapps.listener.PhotoSwitchListener
+    public void onCamera() {
+        takePhoto();
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
+        return super.onConsoleMessage(consoleMessage);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public void onProgressChanged(WebView webView, int i) {
+        super.onProgressChanged(webView, i);
+        ProgressBar progressBar = this.bar;
+        if (progressBar != null) {
+            if (i == 100) {
+                progressBar.setVisibility(4);
+                return;
+            }
+            if (4 == progressBar.getVisibility()) {
+                this.bar.setVisibility(0);
+            }
+            this.bar.setProgress(i);
+        }
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public void onReceivedTitle(WebView webView, String str) {
+        super.onReceivedTitle(webView, str);
+        TextView textView = this.mTitle;
+        if (textView != null) {
+            textView.setText(str);
+        }
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public boolean onShowFileChooser(WebView webView, ValueCallback<Uri[]> valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
+        this.uploadFiles = valueCallback;
+        switchPhotoOrAlbum(this.photoSwitchListener);
+        return true;
+    }
+
+    public void openFileChooser(ValueCallback<Uri> valueCallback) {
+        this.uploadFile = this.uploadFile;
+        switchPhotoOrAlbum(this.photoSwitchListener);
+    }
+
+    public void openFileChooser(ValueCallback<Uri> valueCallback, String str) {
+        this.uploadFile = this.uploadFile;
+        switchPhotoOrAlbum(this.photoSwitchListener);
+    }
+
+    public void openFileChooser(ValueCallback<Uri> valueCallback, String str, String str2) {
+        this.uploadFile = this.uploadFile;
+        switchPhotoOrAlbum(this.photoSwitchListener);
+    }
+
+    public abstract void startActivity(Intent intent, int i, PhotoSwitchListener photoSwitchListener);
+
+    public abstract void switchPhotoOrAlbum(PhotoSwitchListener photoSwitchListener);
+}

@@ -1,0 +1,84 @@
+package com.gen.mh.webapps;
+
+/* loaded from: classes.dex */
+public final class R$string {
+    public static final int abc_action_bar_home_description = 2131755009;
+    public static final int abc_action_bar_up_description = 2131755010;
+    public static final int abc_action_menu_overflow_description = 2131755011;
+    public static final int abc_action_mode_done = 2131755012;
+    public static final int abc_activity_chooser_view_see_all = 2131755013;
+    public static final int abc_activitychooserview_choose_application = 2131755014;
+    public static final int abc_capital_off = 2131755015;
+    public static final int abc_capital_on = 2131755016;
+    public static final int abc_font_family_body_1_material = 2131755017;
+    public static final int abc_font_family_body_2_material = 2131755018;
+    public static final int abc_font_family_button_material = 2131755019;
+    public static final int abc_font_family_caption_material = 2131755020;
+    public static final int abc_font_family_display_1_material = 2131755021;
+    public static final int abc_font_family_display_2_material = 2131755022;
+    public static final int abc_font_family_display_3_material = 2131755023;
+    public static final int abc_font_family_display_4_material = 2131755024;
+    public static final int abc_font_family_headline_material = 2131755025;
+    public static final int abc_font_family_menu_material = 2131755026;
+    public static final int abc_font_family_subhead_material = 2131755027;
+    public static final int abc_font_family_title_material = 2131755028;
+    public static final int abc_menu_alt_shortcut_label = 2131755029;
+    public static final int abc_menu_ctrl_shortcut_label = 2131755030;
+    public static final int abc_menu_delete_shortcut_label = 2131755031;
+    public static final int abc_menu_enter_shortcut_label = 2131755032;
+    public static final int abc_menu_function_shortcut_label = 2131755033;
+    public static final int abc_menu_meta_shortcut_label = 2131755034;
+    public static final int abc_menu_shift_shortcut_label = 2131755035;
+    public static final int abc_menu_space_shortcut_label = 2131755036;
+    public static final int abc_menu_sym_shortcut_label = 2131755037;
+    public static final int abc_prepend_shortcut_label = 2131755038;
+    public static final int abc_search_hint = 2131755039;
+    public static final int abc_searchview_description_clear = 2131755040;
+    public static final int abc_searchview_description_query = 2131755041;
+    public static final int abc_searchview_description_search = 2131755042;
+    public static final int abc_searchview_description_submit = 2131755043;
+    public static final int abc_searchview_description_voice = 2131755044;
+    public static final int abc_shareactionprovider_share_with = 2131755045;
+    public static final int abc_shareactionprovider_share_with_application = 2131755046;
+    public static final int abc_toolbar_collapse_description = 2131755047;
+    public static final int app_name = 2131755106;
+    public static final int exo_controls_fastforward_description = 2131755284;
+    public static final int exo_controls_fullscreen_description = 2131755285;
+    public static final int exo_controls_next_description = 2131755286;
+    public static final int exo_controls_pause_description = 2131755287;
+    public static final int exo_controls_play_description = 2131755288;
+    public static final int exo_controls_previous_description = 2131755289;
+    public static final int exo_controls_repeat_all_description = 2131755290;
+    public static final int exo_controls_repeat_off_description = 2131755291;
+    public static final int exo_controls_repeat_one_description = 2131755292;
+    public static final int exo_controls_rewind_description = 2131755293;
+    public static final int exo_controls_shuffle_description = 2131755294;
+    public static final int exo_controls_stop_description = 2131755295;
+    public static final int exo_download_completed = 2131755296;
+    public static final int exo_download_description = 2131755297;
+    public static final int exo_download_downloading = 2131755298;
+    public static final int exo_download_failed = 2131755299;
+    public static final int exo_download_notification_channel_name = 2131755300;
+    public static final int exo_download_removing = 2131755301;
+    public static final int exo_item_list = 2131755302;
+    public static final int exo_track_bitrate = 2131755303;
+    public static final int exo_track_mono = 2131755304;
+    public static final int exo_track_resolution = 2131755305;
+    public static final int exo_track_selection_auto = 2131755306;
+    public static final int exo_track_selection_none = 2131755307;
+    public static final int exo_track_selection_title_audio = 2131755308;
+    public static final int exo_track_selection_title_text = 2131755309;
+    public static final int exo_track_selection_title_video = 2131755310;
+    public static final int exo_track_stereo = 2131755311;
+    public static final int exo_track_surround = 2131755312;
+    public static final int exo_track_surround_5_point_1 = 2131755313;
+    public static final int exo_track_surround_7_point_1 = 2131755314;
+    public static final int exo_track_unknown = 2131755315;
+    public static final int ijkplayer_dummy = 2131756915;
+    public static final int sdk_name = 2131757439;
+    public static final int search_menu_title = 2131757440;
+    public static final int status_bar_notification_info_overflow = 2131757474;
+
+    private R$string() {
+    }
+}

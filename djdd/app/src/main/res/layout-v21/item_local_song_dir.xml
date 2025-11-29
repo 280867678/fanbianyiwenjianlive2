@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:background="@drawable/playlist_item_bg_selector" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="3dp">
+        <ImageView android:paddingLeft="4dp" android:paddingTop="8dp" android:paddingRight="4dp" android:paddingBottom="8dp" android:layout_width="40dp" android:layout_height="match_parent" android:src="@drawable/icon_dir"/>
+        <TextView android:gravity="center" android:id="@+id/dir_tv" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" style="@style/MineListItemTitle"/>
+        <CheckBox android:id="@+id/dir_state_cb" android:layout_width="40dp" android:layout_height="match_parent" android:buttonTint="#ffffff"/>
+    </LinearLayout>
+</LinearLayout>

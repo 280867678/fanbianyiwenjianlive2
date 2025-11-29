@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/swipe_refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" app:srlFooterTranslationViewId="@+id/viewPager">
+    <com.scwang.smart.refresh.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlAccentColor="@android:color/white" app:srlClassicsSpinnerStyle="1" app:srlPrimaryColor="@color/xj_toolbar"/>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/root_container" android:background="@color/xj_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:theme="@style/AppTheme_AppBarOverlay" android:id="@+id/app_bar" android:background="@color/xj_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@+id/toolbar_layout" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x3" app:toolbarId="@+id/toolbar">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:layout_marginHorizontal="8dp">
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/first_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/second_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/third_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/fourth_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/fifth_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:layout_marginVertical="4dp">
+                        <RadioGroup android:orientation="horizontal" android:id="@+id/sixth_categoty" android:layout_width="wrap_content" android:layout_height="30dp"/>
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_content" android:focusable="true" android:focusableInTouchMode="true" android:scrollbars="none" android:descendantFocusability="beforeDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="6dp" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

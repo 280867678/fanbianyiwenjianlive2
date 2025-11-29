@@ -1,0 +1,30 @@
+package com.seven.movie.player.p098di.component;
+
+import com.jess.arms.p047di.component.AppComponent;
+import com.jess.arms.p047di.scope.ActivityScope;
+import com.seven.movie.player.mvp.contract.LocalPlayerContract;
+import com.seven.movie.player.mvp.p099ui.activity.LocalPlayerActivity;
+import com.seven.movie.player.p098di.module.LocalPlayerModule;
+import dagger.BindsInstance;
+import dagger.Component;
+
+@Component(dependencies = {AppComponent.class}, modules = {LocalPlayerModule.class})
+@ActivityScope
+/* renamed from: com.seven.movie.player.di.component.LocalPlayerComponent */
+/* loaded from: classes3.dex */
+public interface LocalPlayerComponent {
+
+    @Component.Builder
+    /* renamed from: com.seven.movie.player.di.component.LocalPlayerComponent$Builder */
+    /* loaded from: classes3.dex */
+    public interface Builder {
+        Builder appComponent(AppComponent appComponent);
+
+        LocalPlayerComponent build();
+
+        @BindsInstance
+        Builder view(LocalPlayerContract.View view);
+    }
+
+    void inject(LocalPlayerActivity localPlayerActivity);
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/colorWindowBlackBgNew" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:background="@color/color_eeeeee" android:layout_width="match_parent" android:layout_height="1dp"/>
+    <TextView android:textSize="@dimen/sp_12" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_video_count" android:background="@drawable/shape_corner_background" android:paddingLeft="20dp" android:paddingTop="5.5dp" android:paddingRight="11dp" android:paddingBottom="3dp" android:layout_width="wrap_content" android:layout_height="25dp" android:layout_alignParentRight="true"/>
+    <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_head" android:layout_width="59dp" android:layout_height="59dp" android:layout_marginTop="13dp" android:src="@drawable/girl_default"/>
+    <TextView android:textSize="@dimen/sp_16" android:textColor="@color/color_33" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="@dimen/dp_21" android:layout_marginLeft="4.5dp" android:layout_marginTop="15dp" android:layout_toRightOf="@+id/iv_head"/>
+    <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_666666" android:ellipsize="end" android:id="@+id/tv_des" android:layout_width="wrap_content" android:layout_height="37dp" android:layout_marginLeft="4.5dp" android:layout_marginTop="2dp" android:layout_marginRight="1dp" android:maxLines="2" android:layout_toRightOf="@+id/iv_head" android:layout_below="@+id/tv_name"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_movie" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_8" android:layout_below="@+id/tv_des"/>
+</RelativeLayout>

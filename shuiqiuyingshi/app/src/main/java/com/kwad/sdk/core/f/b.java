@@ -1,0 +1,8 @@
+package com.kwad.sdk.core.f;
+
+/* loaded from: classes6.dex */
+public interface b {
+    void a(double d);
+
+    void d();
+}

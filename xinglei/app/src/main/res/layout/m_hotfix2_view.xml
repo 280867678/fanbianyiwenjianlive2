@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="280dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/white" app:cardCornerRadius="12dp">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="match_parent" android:layout_height="96dp" android:src="@mipmap/pop_fix_bg" android:scaleType="fitXY"/>
+        <TextView android:textAppearance="@style/text_main_17_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="系统检测自动修复"/>
+        <androidx.core.widget.NestedScrollView android:id="@+id/nsvHotfixContentContainer" android:layout_width="match_parent" android:layout_height="120dp" android:layout_marginLeft="20dp" android:layout_marginTop="20dp" android:layout_marginRight="20dp">
+            <TextView android:textAppearance="@style/text_99_12_regular" android:id="@+id/tvHotfixContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.我是修复说明，修复内容文案不是设计给\102.你们猜这个修复要更新什么？\103.原谅我生性倔强，还有感情洁癖。我这辈子最恨的就是欺骗和背叛，如果你看到我心软所以肆无忌惮那么。\103.原谅我生性倔强，还有感情洁癖。我这辈子最恨的就是欺骗和背叛，如果你看到我心软所以肆无忌惮那么。\104.原谅我生性倔强，还有感情洁癖。我这辈子最恨的就是欺骗和背叛，如果你看到我心软所以肆无忌惮那么。\104.原谅我生性倔强，还有感情洁癖。我这辈子最恨的就是欺骗和背叛，如果你看到我心软所以肆无忌惮那么。"/>
+        </androidx.core.widget.NestedScrollView>
+        <com.flyco.roundview.RoundTextView android:textAppearance="@style/text_btn_16_bold" android:gravity="center" android:id="@+id/rtvHotfixCtl" android:paddingLeft="23dp" android:paddingTop="7dp" android:paddingRight="23dp" android:paddingBottom="7dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="立即重启" app:rv_backgroundColor="@color/color_theme1" app:rv_cornerRadius="18dp"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/llHotfixCheck" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <ImageView android:id="@+id/ivHotfixCheck" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/check_uncheck"/>
+            <TextView android:textAppearance="@style/text_red_11_regular" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:text="已阅读修复说明，点击按钮即会关闭App"/>
+        </LinearLayout>
+        <View android:layout_width="wrap_content" android:layout_height="14dp"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

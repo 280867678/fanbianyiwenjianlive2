@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.comod.baselib.view.banner.XBanner android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_12dp" android:scaleType="centerCrop" app:riv_corner_radius="@dimen/dimen_5dp"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_history_tags_title" android:paddingRight="0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dimen_12dp">
+        <TextView android:textSize="@dimen/title_text_size" android:textStyle="bold" android:textColor="@color/primary_text_color" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/str_search_history" android:includeFontPadding="false" android:layout_weight="1"/>
+        <ImageView android:id="@+id/img_del" android:background="?attr/selectableItemBackground" android:padding="@dimen/dimen_15dp" android:layout_width="@dimen/dimen_45dp" android:layout_height="@dimen/dimen_45dp" android:src="@mipmap/ic_del" android:scaleType="fitCenter"/>
+    </LinearLayout>
+    <com.comod.baselib.view.flow.AutoFlowLayout android:id="@+id/layout_history_tags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_15dp" android:layout_marginStart="@dimen/dimen_10dp"/>
+    <android.support.p004v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+</LinearLayout>

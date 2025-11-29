@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/title_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true"/>
+    <com.niming.framework.widget.XRefreshLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/rl_bottom" android:layout_below="@+id/title_view" android:overScrollMode="never" app:srlEnablePureScrollMode="true">
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextView android:textSize="13sp" android:textColor="#ff9e9e9e" android:id="@+id/tv_fee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.5dp" android:text="" android:includeFontPadding="false" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="63.5dp" android:layout_marginTop="6.5dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp">
+                    <TextView android:textSize="16sp" android:textColor="#ff333333" android:id="@+id/tv_money_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="¥" android:includeFontPadding="false" android:layout_alignBaseline="@+id/et_money" android:layout_alignParentStart="true"/>
+                    <EditText android:textSize="34sp" android:textColor="#ff222222" android:gravity="start" android:id="@+id/et_money" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="0" android:layout_centerVertical="true" android:inputType="number" android:textCursorDrawable="@null" android:layout_toEndOf="@+id/tv_money_title"/>
+                    <View android:background="#ffe0e0e0" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+                </RelativeLayout>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="45dp">
+                    <TextView android:textSize="14sp" android:textColor="#ff9e9e9e" android:id="@+id/tv_service_fee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="服务费:0.00" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+                    <TextView android:textSize="14sp" android:textColor="#fffe5151" android:id="@+id/tv_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="全部提现" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_alignParentEnd="true"/>
+                </RelativeLayout>
+                <View android:background="#fff4f4f4" android:layout_width="match_parent" android:layout_height="5dp"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="55dp">
+                    <com.ogaclejapan.smarttablayout.SmartTabLayout android:id="@+id/tl_type" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="8.5dp" android:layout_marginEnd="8.5dp" app:stl_customTabTextLayoutId="@layout/custom_three_tab" app:stl_customTabTextViewId="@+id/custom_text" app:stl_distributeEvenly="true" app:stl_dividerThickness="0dp" app:stl_indicatorColor="#fffe5151" app:stl_indicatorThickness="2dp" app:stl_indicatorWidth="68dp" app:stl_indicatorWithoutPadding="true" style="@style/common_profile_tab"/>
+                    <View android:background="#fff4f4f4" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+                </RelativeLayout>
+                <com.niming.weipa.widget.WrapContentHeightViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.niming.framework.widget.XRefreshLayout>
+    <RelativeLayout android:id="@+id/rl_bottom" android:layout_width="match_parent" android:layout_height="67dp" android:layout_alignParentBottom="true">
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_sure" android:background="@drawable/bg_btn_login" android:layout_width="match_parent" android:layout_height="42dp" android:text="确认提现" android:layout_centerInParent="true" android:layout_marginStart="18dp" android:layout_marginEnd="18dp"/>
+    </RelativeLayout>
+</RelativeLayout>

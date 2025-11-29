@@ -1,0 +1,60 @@
+package p114io.reactivex.internal.subscriptions;
+
+import org.reactivestreams.Subscriber;
+import p114io.reactivex.internal.fuseable.QueueSubscription;
+
+/* renamed from: io.reactivex.internal.subscriptions.EmptySubscription */
+public enum EmptySubscription implements QueueSubscription<Object> {
+    INSTANCE;
+
+    @Override // org.reactivestreams.Subscription
+    public void cancel() {
+    }
+
+    @Override // p114io.reactivex.internal.fuseable.SimpleQueue
+    public void clear() {
+    }
+
+    @Override // p114io.reactivex.internal.fuseable.SimpleQueue
+    public boolean isEmpty() {
+        return true;
+    }
+
+    @Override // p114io.reactivex.internal.fuseable.SimpleQueue
+    public Object poll() {
+        return null;
+    }
+
+    @Override // p114io.reactivex.internal.fuseable.QueueFuseable
+    public int requestFusion(int i) {
+        return i & 2;
+    }
+
+    public String toString() {
+        return "EmptySubscription";
+    }
+
+    @Override // org.reactivestreams.Subscription
+    public void request(long j) {
+        SubscriptionHelper.validate(j);
+    }
+
+    public static void error(Throwable th, Subscriber<?> subscriber) {
+        subscriber.onSubscribe(INSTANCE);
+        subscriber.onError(th);
+    }
+
+    public static void complete(Subscriber<?> subscriber) {
+        subscriber.onSubscribe(INSTANCE);
+        subscriber.onComplete();
+    }
+
+    @Override // p114io.reactivex.internal.fuseable.SimpleQueue
+    public boolean offer(Object obj) {
+        throw new UnsupportedOperationException("Should not be called!");
+    }
+
+    public boolean offer(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Should not be called!");
+    }
+}

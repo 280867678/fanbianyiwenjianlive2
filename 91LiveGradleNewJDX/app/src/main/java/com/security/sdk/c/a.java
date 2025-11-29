@@ -1,0 +1,62 @@
+package com.security.sdk.c;
+
+import android.os.Build;
+import java.io.File;
+import java.io.FileInputStream;
+import java.math.BigInteger;
+import java.security.MessageDigest;
+
+/* loaded from: classes3.dex */
+public class a {
+    public static String a() {
+        Exception e;
+        int i;
+        String[] strArr;
+        StringBuilder sb = null;
+        try {
+            strArr = Build.VERSION.SDK_INT >= 21 ? Build.SUPPORTED_ABIS : new String[]{Build.CPU_ABI, Build.CPU_ABI2};
+            sb = new StringBuilder();
+        } catch (Exception e2) {
+            e = e2;
+        }
+        try {
+            for (String str : strArr) {
+                sb.append(str);
+                sb.append(',');
+            }
+        } catch (Exception e3) {
+            e = e3;
+            e.printStackTrace();
+            return sb.toString();
+        }
+        return sb.toString();
+    }
+
+    public static String a(File file) {
+        try {
+            if (!file.isFile()) {
+                return null;
+            }
+            byte[] bArr = new byte[1024];
+            try {
+                MessageDigest instance = MessageDigest.getInstance("MD5");
+                FileInputStream fileInputStream = new FileInputStream(file);
+                while (true) {
+                    int read = fileInputStream.read(bArr, 0, 1024);
+                    if (read != -1) {
+                        instance.update(bArr, 0, read);
+                    } else {
+                        fileInputStream.close();
+                        return new BigInteger(1, instance.digest()).toString(16);
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                return null;
+            }
+        } catch (Exception e2) {
+            e2.printStackTrace();
+            return null;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/start_live_fl" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/close_iv" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:src="@drawable/close_white" android:contentDescription="@null" android:layout_marginStart="5dp"/>
+        <ImageView android:id="@+id/cover_iv" android:layout_width="100dp" android:layout_height="100dp" android:layout_marginTop="30dp" android:contentDescription="@null" android:layout_marginStart="22dp"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="60dp" android:text="@string/call_bother" android:layout_marginStart="22dp"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_marginStart="22dp">
+            <ImageView android:id="@+id/qq_iv" android:background="@drawable/big_qq" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+            <ImageView android:id="@+id/we_chat_iv" android:background="@drawable/big_we_chat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:layout_marginStart="20dp"/>
+            <ImageView android:id="@+id/we_circle_iv" android:background="@drawable/big_circle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:layout_marginStart="20dp"/>
+            <ImageView android:id="@+id/qzone_iv" android:background="@drawable/big_qzone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:layout_marginStart="20dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@+id/start_bottom_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="11sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@+id/beauty_tv" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/beauty" android:drawableTop="@drawable/beauty_white" android:drawablePadding="8dp"/>
+            <TextView android:textSize="17sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@+id/start_live_tv" android:background="@drawable/shape_start_live_text_back" android:layout_width="185dp" android:layout_height="50dp" android:text="@string/start_live" android:layout_marginStart="30dp"/>
+            <TextView android:textSize="11sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@+id/camera_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/camera" android:drawableTop="@drawable/camera_white" android:drawablePadding="8dp" android:layout_marginStart="30dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="30dp">
+            <TextView android:textSize="11sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_des_one"/>
+            <TextView android:textSize="11sp" android:textColor="@color/red_fe2947" android:id="@+id/deal_one_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/deal_one"/>
+            <View android:background="@color/white" android:layout_width="0.5dp" android:layout_height="11dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+            <TextView android:textSize="11sp" android:textColor="@color/red_fe2947" android:id="@+id/connect_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/connect"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

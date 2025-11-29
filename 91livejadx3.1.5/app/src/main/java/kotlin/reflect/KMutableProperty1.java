@@ -1,0 +1,17 @@
+package kotlin.reflect;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function2;
+import kotlin.reflect.KMutableProperty;
+
+/* compiled from: KProperty.kt */
+/* loaded from: classes.dex */
+public interface KMutableProperty1<T, R> extends KProperty1<T, R>, KMutableProperty<R> {
+
+    /* compiled from: KProperty.kt */
+    /* loaded from: classes.dex */
+    public interface Setter<T, R> extends KMutableProperty.Setter<R>, Function2<T, R, Unit> {
+    }
+
+    Setter<T, R> getSetter();
+}

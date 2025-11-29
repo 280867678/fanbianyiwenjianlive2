@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@drawable/shape_8_8_0_0_dialog" android:paddingTop="@dimen/dimen_24" android:paddingBottom="@dimen/dimen_24" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_video" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_width="@dimen/dimen_48" android:layout_height="@dimen/dimen_48" android:src="@drawable/icon_upload_video"/>
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="视频" style="@style/title2"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_gif" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_width="@dimen/dimen_48" android:layout_height="@dimen/dimen_48" android:src="@drawable/icon_upload_gif"/>
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="@string/gif" style="@style/title2"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_article" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_width="@dimen/dimen_48" android:layout_height="@dimen/dimen_48" android:src="@drawable/write_text"/>
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="短文" style="@style/title2"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_pic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_width="@dimen/dimen_48" android:layout_height="@dimen/dimen_48" android:src="@drawable/icon_upload_graphic"/>
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="图文" style="@style/title2"/>
+    </LinearLayout>
+</LinearLayout>

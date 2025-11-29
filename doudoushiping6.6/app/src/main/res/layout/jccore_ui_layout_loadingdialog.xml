@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/jccore_shape_progressbar_bg" android:layout_width="130dp" android:layout_height="130dp">
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ProgressBar android:id="@+id/progressBar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateDrawable="@drawable/jccore_rotate_loading_360_upload" android:indeterminateDuration="1200"/>
+        <ImageView android:id="@+id/iv_logo" android:background="@drawable/jccore_ui_loading" android:layout_width="70dp" android:layout_height="70dp"/>
+    </RelativeLayout>
+    <TextView android:textSize="14sp" android:textColor="#ffffffff" android:id="@+id/tv_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="清除中…"/>
+</LinearLayout>

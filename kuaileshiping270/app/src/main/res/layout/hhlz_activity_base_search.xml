@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.noober.background.view.BLLinearLayout android:gravity="center" android:background="@null" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" app:bl_corners_radius="8dp" app:bl_solid_color="#edefee">
+        <EditText android:textSize="14sp" android:textColor="#333" android:gravity="center_vertical" android:id="@+id/keyword" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="请输入关键字搜索" android:paddingStart="12dp" android:paddingEnd="12dp"/>
+    </com.noober.background.view.BLLinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="14sp" android:textColor="#000" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="热门搜索"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/hot" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:textSize="14sp" android:textColor="#000" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="热搜榜"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rank_rv" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/search_rv" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </FrameLayout>
+</LinearLayout>

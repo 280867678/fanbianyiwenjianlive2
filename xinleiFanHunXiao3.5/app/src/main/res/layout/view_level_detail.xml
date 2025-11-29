@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48dp">
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/level_title_text" android:gravity="center" android:background="@drawable/tv_level_left_bg" android:layout_width="0dp" android:layout_height="match_parent" android:text="等级" android:layout_weight="8"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/level_title_text" android:gravity="center" android:background="@color/theme2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:text="作品收益" android:layout_weight="9"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/level_title_text" android:gravity="center" android:background="@color/theme2" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:text="VIP等级" android:layout_weight="8"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/level_title_text" android:gravity="center" android:background="@color/theme2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:text="分成比例" android:layout_weight="8"/>
+        <TextView android:textSize="@dimen/public_font_13sp" android:textColor="@color/level_title_text" android:gravity="center" android:background="@drawable/tv_level_right_bg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="1dp" android:text="每日限制上传\10(长/短)" android:layout_weight="9"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rw_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:overScrollMode="never"/>
+</LinearLayout>

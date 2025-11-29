@@ -1,0 +1,10 @@
+package org.greenrobot.eventbus.util;
+
+import android.os.Bundle;
+
+/* loaded from: classes.dex */
+public abstract class ErrorDialogFragmentFactory<T> {
+    protected final ErrorDialogConfig config;
+
+    public abstract T prepareErrorFragment(ThrowableFailureEvent throwableFailureEvent, boolean z, Bundle bundle);
+}

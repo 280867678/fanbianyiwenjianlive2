@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/relativeLayout" android:background="@color/color_FEFEFE" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_back" android:padding="@dimen/dp_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_10" android:src="@drawable/common_icon_back_black" android:layout_marginStart="@dimen/dp_10" android:layout_alignParentStart="true"/>
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="反馈详情" android:layout_centerInParent="true" style="@style/tab_title"/>
+    </RelativeLayout>
+    <RelativeLayout android:background="@color/color_FFFADB" android:layout_width="match_parent" android:layout_height="@dimen/dimen_40" android:layout_marginTop="@dimen/dimen_1">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <ImageView android:id="@+id/iv_icon" android:layout_width="@dimen/dimen_20" android:layout_height="@dimen/dimen_20" android:src="@drawable/common_icon_selected_circle_small_yellow"/>
+            <TextView android:id="@+id/tv_status" android:layout_width="match_parent" android:layout_height="match_parent" android:text="已解决" style="@style/subtitle3"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <android.support.p019v4.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/small_circle_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dimen_10">
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20" android:layout_marginStart="@dimen/dimen_10">
+                    <ImageView android:id="@+id/iv_head" android:layout_width="@dimen/dimen_40" android:layout_height="@dimen/dimen_40" android:layout_marginEnd="@dimen/dimen_10"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="播放卡顿" android:singleLine="true" style="@style/subtitle1"/>
+                        <TextView android:id="@+id/tv_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2018-08-12 12:32:23" android:singleLine="true" style="@style/subtitle3"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_content" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10" android:layout_marginBottom="@dimen/dimen_20" android:text="实在太卡了，动一秒卡三秒。是在WI-FI的网络情况下发生，跪求程序员小哥哥快点修复" android:maxLines="2" style="@style/subtitle3"/>
+            </LinearLayout>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerView" android:focusable="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        </LinearLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+    <TextView android:gravity="center" android:id="@+id/tv_talk" android:background="@color/color_FED900" android:layout_width="match_parent" android:layout_height="@dimen/dimen_50" android:text="继续沟通" style="@style/title2"/>
+</LinearLayout>

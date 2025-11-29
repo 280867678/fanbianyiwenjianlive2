@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_marginTop="20dp" android:layout_marginBottom="20dp">
+    <RelativeLayout android:id="@+id/rl_bg" android:background="@drawable/tv_sesame_coin_selected_bg" android:layout_width="124dp" android:layout_height="165dp">
+        <LinearLayout android:layout_gravity="top|center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_vip_icon" android:layout_width="36dp" android:layout_height="50dp" android:layout_marginTop="10dp"/>
+            <TextView android:textSize="@dimen/public_font_14sp" android:textStyle="bold" android:textColor="@color/text_title" android:layout_gravity="center" android:id="@+id/tv_vip_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="代理员"/>
+            <TextView android:textSize="@dimen/public_font_16sp" android:textStyle="bold" android:textColor="@color/text_title" android:layout_gravity="center" android:id="@+id/tv_code_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+            <TextView android:textSize="@dimen/public_font_14sp" android:textStyle="bold" android:textColor="@color/public_color_e3ad4c" android:layout_gravity="center" android:id="@+id/tv_special_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+            <com.seven.movie.commonres.widget.MiddleLineTextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/text_9f" android:layout_gravity="center" android:id="@+id/tv_old_price" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_decrease_price" android:background="@mipmap/rchg_tag_earn" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_marginTop="6dp">
+            <TextView android:textSize="@dimen/public_font_12sp" android:textColor="@color/public_white" android:layout_gravity="center" android:id="@+id/tv_decrease_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_first_charge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_marginTop="6dp" android:src="@mipmap/rchg_tag_first"/>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:gravity="center" android:background="@color/gray_ebebeb" android:layout_width="168dp" android:layout_height="33dp" android:text="@string/right_example"/>
+                <ImageView android:background="@drawable/right_example" android:layout_width="168dp" android:layout_height="170dp" android:contentDescription="@null"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp">
+                <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:gravity="center" android:background="@color/gray_ebebeb" android:layout_width="168dp" android:layout_height="33dp" android:text="@string/click_shoot"/>
+                <ImageView android:id="@+id/click_shoot_iv" android:background="@drawable/click_shoot" android:layout_width="168dp" android:layout_height="170dp" android:contentDescription="@null"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:layout_gravity="center_horizontal" android:layout_width="345dp" android:layout_height="wrap_content" android:layout_marginTop="38dp" android:text="@string/shoot_one"/>
+        <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:layout_gravity="center_horizontal" android:layout_width="345dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/shoot_two"/>
+        <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="345dp" android:layout_height="wrap_content" android:layout_marginTop="-1dp">
+            <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/shoot_three"/>
+            <TextView android:textSize="15sp" android:textColor="@color/red_fe2947" android:layout_gravity="center_horizontal" android:id="@+id/we_chat_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp"/>
+            <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/shoot_four"/>
+        </LinearLayout>
+        <TextView android:textSize="17sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/submit_now_tv" android:background="@drawable/corner_gradient_blue_pink" android:layout_width="300dp" android:layout_height="45dp" android:layout_marginTop="80dp" android:text="@string/submit_verify_des"/>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="35dp">
+            <TextView android:textSize="12sp" android:textColor="@color/black_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/law_des"/>
+            <TextView android:textSize="12sp" android:textColor="@color/main" android:id="@+id/agree_tv" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/law_des_one"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,23 @@
+package p006b.p028g.p038l.p039f0;
+
+import android.os.Build;
+import android.view.accessibility.AccessibilityEvent;
+
+/* renamed from: b.g.l.f0.b */
+/* loaded from: classes.dex */
+public final class C1097b {
+    /* renamed from: a */
+    public static int m6087a(AccessibilityEvent accessibilityEvent) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return accessibilityEvent.getContentChangeTypes();
+        }
+        return 0;
+    }
+
+    /* renamed from: b */
+    public static void m6088b(AccessibilityEvent accessibilityEvent, int i) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            accessibilityEvent.setContentChangeTypes(i);
+        }
+    }
+}

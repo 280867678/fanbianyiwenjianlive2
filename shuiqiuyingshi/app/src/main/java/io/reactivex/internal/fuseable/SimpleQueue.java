@@ -1,0 +1,15 @@
+package io.reactivex.internal.fuseable;
+
+/* loaded from: classes5.dex */
+public interface SimpleQueue<T> {
+    void clear();
+
+    boolean isEmpty();
+
+    boolean offer(T t);
+
+    boolean offer(T t, T t2);
+
+    /* renamed from: poll */
+    T mo2393poll() throws Exception;
+}

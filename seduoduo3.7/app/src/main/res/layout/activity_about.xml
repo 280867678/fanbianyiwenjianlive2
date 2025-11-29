@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.fanchen.imovie.view.StatusBarLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <ScrollView android:background="@color/comm_background_color" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="?attr/actionBarSize">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:id="@+id/icon_view" android:background="@drawable/ic_launcher" android:layout_width="80dp" android:layout_height="80dp" android:layout_marginTop="30dp" android:layout_centerHorizontal="true" android:contentDescription="@string/app_name"/>
+            <TextView android:textSize="17sp" android:textColor="@color/comm_text_h1_color" android:gravity="center_horizontal" android:id="@+id/app_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/app_name" android:layout_below="@+id/icon_view"/>
+            <TextView android:textSize="13sp" android:textColor="@color/comm_text_h2_color" android:gravity="center" android:id="@+id/tv_version" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:layout_below="@+id/app_description" android:layout_centerHorizontal="true"/>
+            <TextView android:textSize="13sp" android:textColor="#ff666666" android:id="@+id/content_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="30dp" android:layout_marginRight="15dp" android:layout_marginBottom="30dp" android:text="@string/menu_subapp_about_detailed" android:layout_below="@+id/tv_version" android:lineSpacingExtra="3dp"/>
+            <LinearLayout android:orientation="vertical" android:id="@+id/message_all" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/content_text">
+                <RelativeLayout android:id="@+id/rl_btn_web" android:layout_width="match_parent" android:layout_height="@dimen/dialog_content_list_height">
+                    <TextView android:visibility="gone" android:text="@string/menu_web" style="@style/push_setting_textview"/>
+                    <TextView android:textSize="13sp" android:textColor="#ff3aa8fe" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="15dp" android:text="如果问题请用留言模块给客服留言" android:layout_alignParentRight="true"/>
+                </RelativeLayout>
+                <TextView style="@style/divider_style"/>
+                <RelativeLayout android:id="@+id/rl_btn_qqnum" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dialog_content_list_height">
+                    <TextView android:text="@string/menu_qqnumber" style="@style/push_setting_textview"/>
+                    <TextView android:textSize="11sp" android:textColor="#ff3aa8fe" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="15dp" android:text="@string/menu_about_qq" android:layout_alignParentRight="true"/>
+                </RelativeLayout>
+                <TextView style="@style/divider_style"/>
+                <RelativeLayout android:id="@+id/rl_btn_phonenum" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dialog_content_list_height">
+                    <TextView android:text="@string/menu_phonenumber" style="@style/push_setting_textview"/>
+                    <TextView android:textSize="11sp" android:textColor="#ff3aa8fe" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="15dp" android:text="@string/menu_about_phonenumber" android:layout_alignParentRight="true"/>
+                </RelativeLayout>
+                <TextView style="@style/divider_style"/>
+                <RelativeLayout android:id="@+id/rl_btn_emailadress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dialog_content_list_height">
+                    <TextView android:text="@string/menu_emailadress" style="@style/push_setting_textview"/>
+                    <TextView android:textSize="11sp" android:textColor="#ff3aa8fe" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="15dp" android:text="@string/menu_about_emailadress" android:layout_alignParentRight="true"/>
+                </RelativeLayout>
+            </LinearLayout>
+            <TextView android:textSize="11sp" android:textColor="#ff999999" android:id="@+id/about_layout_worktime" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="10dp" android:text="@string/menu_about_workingtime" android:layout_below="@+id/message_all"/>
+            <View android:layout_width="match_parent" android:layout_height="20dp" android:layout_below="@+id/about_layout_worktime"/>
+        </RelativeLayout>
+    </ScrollView>
+</com.fanchen.imovie.view.StatusBarLayout>

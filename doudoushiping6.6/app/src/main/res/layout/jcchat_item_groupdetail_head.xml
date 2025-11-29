@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_root" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/layout_logo" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="群头像" android:layout_centerVertical="true"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+            <ImageView android:id="@+id/iv_logo" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="4dp" android:src="@drawable/jcchat_icon_qunliao" android:scaleType="fitXY"/>
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/jcchat_list_icon_forward"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+    <FrameLayout android:gravity="center_vertical" android:id="@+id/layout_groupName" android:background="@drawable/jcchat_button_item" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp">
+        <TextView android:textSize="17dp" android:textColor="#ff333333" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:text="群名称"/>
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="16sp" android:textColor="#ff999999" android:gravity="right" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="请输入群名称" android:hint="请输入群名称"/>
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dp" android:src="@drawable/jcchat_list_icon_forward"/>
+        </LinearLayout>
+    </FrameLayout>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+    <FrameLayout android:background="#ffffff" android:layout_width="match_parent" android:layout_height="48dp">
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:text="群ID" android:layout_centerVertical="true"/>
+        <TextView android:textSize="16sp" android:textColor="#ff999999" android:layout_gravity="center" android:id="@+id/tv_groupid" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="25dp" android:text="123123124"/>
+    </FrameLayout>
+    <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_role" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@+id/tv_addmenbers" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="15dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp" android:text="添加群成员" android:drawableRight="@drawable/jcchat_list_icon_forward"/>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="16dp"/>
+        <TextView android:textSize="17sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@+id/tv_mgrset" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="15dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp" android:text="群权限管理" android:drawableRight="@drawable/jcchat_list_icon_forward"/>
+    </LinearLayout>
+    <TextView android:textSize="15sp" android:textColor="#999999" android:gravity="center_vertical" android:id="@+id/tv_count" android:background="@color/white" android:paddingLeft="15dp" android:layout_width="match_parent" android:layout_height="37dp" android:layout_marginTop="10dp" android:text="群成员0人"/>
+</LinearLayout>

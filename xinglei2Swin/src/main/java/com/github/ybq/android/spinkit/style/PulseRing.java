@@ -1,0 +1,22 @@
+package com.github.ybq.android.spinkit.style;
+
+import android.animation.ValueAnimator;
+import com.github.ybq.android.spinkit.animation.SpriteAnimatorBuilder;
+import com.github.ybq.android.spinkit.animation.interpolator.KeyFrameInterpolator;
+import com.github.ybq.android.spinkit.sprite.RingSprite;
+
+public class PulseRing extends RingSprite {
+    public PulseRing() {
+        setScale(0.0f);
+    }
+
+    public ValueAnimator onCreateAnimation() {
+        float[] fArr = new float[]{0.0f, 0.7f, 1.0f};
+        SpriteAnimatorBuilder spriteAnimatorBuilder = new SpriteAnimatorBuilder(this);
+        r3 = new Float[3];
+        Float valueOf = Float.valueOf(1.0f);
+        r3[1] = valueOf;
+        r3[2] = valueOf;
+        return spriteAnimatorBuilder.scale(fArr, r3).alpha(fArr, new Integer[]{Integer.valueOf(255), Integer.valueOf(178), Integer.valueOf(0)}).duration(1000).interpolator(KeyFrameInterpolator.pathInterpolator(0.21f, 0.53f, 0.56f, 0.8f, fArr)).build();
+    }
+}

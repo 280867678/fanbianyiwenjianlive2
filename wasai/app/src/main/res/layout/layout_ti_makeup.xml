@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/tiMakeupRoot" android:background="@color/ti_bg_panel_content" android:layout_width="match_parent" android:layout_height="225dp">
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="40dp">
+        <TextView android:textSize="13sp" android:textColor="@color/ti_unselected" android:id="@+id/tiMakeupTV" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="30dp"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <LinearLayout android:orientation="vertical" android:background="@null" android:layout_width="78dp" android:layout_height="match_parent">
+                <cn.tillusory.tiui.custom.DrawableTextView android:textSize="10sp" android:textColor="@color/color_ti_selector_not_full" android:gravity="center_horizontal" android:id="@+id/tiBtnNone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33dp" android:minHeight="55dp" android:text="@string/none" android:includeFontPadding="false" android:drawablePadding="22dp" android:layout_marginStart="30dp" app:dt_top_drawable="@drawable/ic_ti_none_makeup" app:dt_top_height="24dp" app:dt_top_width="24dp"/>
+            </LinearLayout>
+            <android.support.p036v7.widget.RecyclerView android:id="@+id/tiMakeupRV" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/tiMakeupBackIV" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginBottom="40dp" android:src="@drawable/ic_ti_mode_back_black" android:contentDescription="@null" android:layout_marginStart="25dp"/>
+    </LinearLayout>
+</LinearLayout>

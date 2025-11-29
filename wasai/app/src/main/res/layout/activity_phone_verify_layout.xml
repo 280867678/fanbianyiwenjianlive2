@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="15dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <EditText android:textSize="13sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_right_text" android:id="@+id/mobile_et" android:background="@color/transparent" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mobile_num" android:inputType="number" android:paddingStart="5dp" android:paddingEnd="5dp"/>
+    <View style="@style/HorizontalDivideLine"/>
+    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/pink_main" android:id="@+id/get_tv" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/get_code" android:layout_centerVertical="true" android:paddingStart="7dp" android:paddingEnd="7dp" android:layout_marginStart="10dp" android:layout_alignParentEnd="true"/>
+        <EditText android:textSize="13sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_right_text" android:id="@+id/code_et" android:background="@color/transparent" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/code" android:inputType="number" android:paddingStart="5dp" android:paddingEnd="5dp" android:layout_toStartOf="@+id/get_tv"/>
+    </RelativeLayout>
+    <View style="@style/HorizontalDivideLine"/>
+    <TextView android:textSize="18sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/finish_tv" android:background="@drawable/shape_share_button_background" android:layout_width="250dp" android:layout_height="50dp" android:layout_marginTop="40dp" android:text="@string/finish_verify"/>
+</LinearLayout>

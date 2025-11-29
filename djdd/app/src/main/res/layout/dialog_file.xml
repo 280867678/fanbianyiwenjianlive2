@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="10dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textColor="@color/dialog_title_color" android:gravity="center" android:id="@+id/tv_dialog_title" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:maxLines="2"/>
+    <View android:background="@color/dialog_divider_color" android:layout_width="match_parent" android:layout_height="1dp"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_dialog_file_header" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageButton android:id="@+id/imagebutton_dialog_file_back" android:background="@color/transparent" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/back_selector" android:scaleType="fitXY" android:layout_weight="0"/>
+        <TextView android:textColor="@color/dialog_path_color" android:gravity="center_vertical" android:id="@+id/edittext_dialog_file_path" android:layout_width="0dp" android:layout_height="40dp" android:layout_margin="5dp" android:text="@string/song_desc" android:maxLines="2" android:layout_weight="1"/>
+        <CheckBox android:id="@+id/checkbox_dialog_file_all" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="0"/>
+    </LinearLayout>
+    <ListView android:id="@+id/listview_dialog_file" android:layout_width="match_parent" android:layout_height="0dp" android:divider="@color/file_dialog_item_divider_color" android:dividerHeight="1px" android:layout_weight="1" android:footerDividersEnabled="false"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_dialog_file_footer" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="10dp">
+        <Button android:id="@+id/button_dialog_file_cancel" android:layout_width="40dp" android:layout_height="40dp" android:text="@string/alert_dialog_cancel" android:layout_weight="1" style="@style/DefaultButton"/>
+        <View android:layout_width="10dp" android:layout_height="match_parent"/>
+        <Button android:id="@+id/button_dialog_file_ok" android:layout_width="40dp" android:layout_height="40dp" android:text="@string/alert_dialog_ok" android:layout_weight="1" style="@style/DefaultButton"/>
+    </LinearLayout>
+</LinearLayout>

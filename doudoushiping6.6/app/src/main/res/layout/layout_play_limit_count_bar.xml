@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:id="@+id/fl_root_zone" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_66">
+    <TextView android:textSize="@dimen/textSize_20" android:textColor="@color/dd_title" android:textColorHint="@color/dd_title" android:layout_gravity="start|top" android:id="@+id/tv_limit_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:hint="@string/zero" android:includeFontPadding="false" android:layout_marginStart="@dimen/dp_10"/>
+    <TextView android:textSize="@dimen/textSize_12" android:textColor="@color/dd_desc" android:textColorHint="@color/dd_desc" android:layout_gravity="start|bottom" android:id="@+id/tv_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_10" android:text="@string/long_video" android:layout_marginStart="@dimen/dp_10"/>
+    <ImageView android:layout_gravity="end|bottom" android:id="@+id/iv_logo" android:layout_width="@dimen/dp_34" android:layout_height="@dimen/dp_34" android:layout_margin="@dimen/dp_8" android:src="@drawable/long_video"/>
+</FrameLayout>

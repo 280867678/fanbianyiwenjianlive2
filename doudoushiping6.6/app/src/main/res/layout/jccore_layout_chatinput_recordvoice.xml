@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/aurora_rl_recordvoice_top_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_centerHorizontal="true">
+        <Chronometer android:textSize="@dimen/jccore_aurora_textsize_chronometer" android:textColor="@color/jccore_aurora_chronometer_text_color" android:id="@+id/aurora_chronometer_recordvoice" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+        <TextView android:id="@+id/aurora_tv_recordvoice_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/jccore_record_voice_hint" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/aurora_ll_recordvoice_preview_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="30dp" android:layout_below="@+id/aurora_rl_recordvoice_top_container">
+        <p477jc.chatinput.record.ProgressButton android:layout_gravity="center" android:id="@+id/aurora_pb_recordvoice_play_audio" android:layout_width="80dp" android:layout_height="80dp" app:roundColor="#e1e1e3" app:roundProgressColor="#29b5ea"/>
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+            <Button android:textSize="16sp" android:textColor="#29b5ea" android:gravity="center" android:id="@+id/aurora_btn_recordvoice_cancel" android:background="@drawable/jccore_aurora_recordvoice_left_btn_bg" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/jccore_cancel" android:layout_weight="1"/>
+            <Button android:textSize="16sp" android:textColor="#29b5ea" android:gravity="center" android:id="@+id/aurora_btn_recordvoice_send" android:background="@drawable/jccore_aurora_recordvoice_right_btn_bg" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/jccore_send" android:layout_weight="1"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/aurora_ll_recordvoice_content_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <p477jc.chatinput.record.RecordControllerView android:id="@+id/aurora_rcv_recordvoice_controller" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <p477jc.chatinput.record.RecordVoiceButton android:layout_gravity="center" android:id="@+id/aurora_rvb_recordvoice_record" android:background="@drawable/jccore_aurora_recordvoice_record_mic_pres" android:layout_width="@dimen/jccore_aurora_size_record_button" android:layout_height="@dimen/jccore_aurora_size_record_button"/>
+        </FrameLayout>
+    </LinearLayout>
+</RelativeLayout>

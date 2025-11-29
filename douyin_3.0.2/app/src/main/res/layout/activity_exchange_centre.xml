@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/title_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <EditText android:textSize="15sp" android:textColor="@color/color_text_white" android:textColorHint="@color/color_text_warm_grey" android:id="@+id/exchange_code" android:background="@drawable/shape_gray3_r5" android:paddingLeft="23.5dp" android:paddingRight="23.5dp" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginLeft="18dp" android:layout_marginTop="20dp" android:layout_marginRight="18dp" android:layout_marginBottom="28dp" android:hint="請輸入兌換碼" android:singleLine="true" android:textCursorDrawable="@null"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_exchange_info" android:background="@drawable/exchange_info_bg" android:padding="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginRight="18dp" android:layout_marginBottom="20dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兑换码:"/>
+            <TextView android:textSize="15sp" android:textColor="@color/color_text_warm_grey" android:id="@+id/tv_exchange_code" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="78DF547"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兑换奖励:"/>
+            <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:id="@+id/tv_exchange_value" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兑换状态:"/>
+            <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:id="@+id/tv_exchange_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未兑换"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginTop="25dp" android:layout_marginRight="18dp" android:text="兌換規則："/>
+        <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginTop="5dp" android:layout_marginRight="18dp" android:text="1、每張兌換碼僅限使用壹次"/>
+        <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginTop="5dp" android:layout_marginRight="18dp" android:text="2、兌換成功後請前往會員中心查看兌換明細"/>
+        <TextView android:textSize="13sp" android:textColor="@color/color_text_warm_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:layout_marginTop="5dp" android:layout_marginRight="18dp" android:text="3、切勿頻繁嘗試兌換，如頻繁驗證系統將限制兌換"/>
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:textSize="18sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/tv_exchange" android:background="@drawable/bg_btn_login" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginLeft="18dp" android:layout_marginRight="18dp" android:layout_marginBottom="32dp" android:text="兌換"/>
+    </LinearLayout>
+</LinearLayout>

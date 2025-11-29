@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_12">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:layout_marginStart="@dimen/dp_10">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" style="@style/subtitle1"/>
+        </LinearLayout>
+        <RelativeLayout android:visibility="gone" android:layout_width="@dimen/dp_120" android:layout_height="@dimen/dp_36">
+            <TextView android:gravity="center" android:id="@+id/tv_status" android:background="@color/color_FFFADB" android:layout_width="@dimen/dp_105" android:layout_height="match_parent" android:layout_marginTop="@dimen/dimen_3" android:layout_marginBottom="@dimen/dimen_3" android:text="沟通中(99+)" android:layout_centerVertical="true" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_icon" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:src="@drawable/common_icon_selected_circle_small_yellow" android:layout_centerVertical="true" app:civ_border_color="@color/color_FFFADB" app:civ_border_width="@dimen/dimen_3" app:civ_fill_color="@color/color_FFFADB"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/tv_content" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_12" android:layout_marginBottom="@dimen/dp_12" android:lineSpacingMultiplier="1.2" style="@style/subtitle2"/>
+    <TextView android:id="@+id/tv_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:singleLine="true" android:layout_marginStart="@dimen/dp_10" style="@style/subtitle3"/>
+</LinearLayout>

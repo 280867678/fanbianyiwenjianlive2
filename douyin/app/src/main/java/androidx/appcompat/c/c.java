@@ -1,0 +1,10 @@
+package androidx.appcompat.c;
+
+/* compiled from: CollapsibleActionView.java */
+@Deprecated
+/* loaded from: classes.dex */
+public interface c {
+    void c();
+
+    void d();
+}

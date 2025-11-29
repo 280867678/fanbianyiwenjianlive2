@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/image_item_comment_user" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40" android:src="@drawable/icon_pay_head"/>
+            <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_8">
+                <RelativeLayout android:id="@+id/rl_user_layout" android:layout_width="wrap_content" android:layout_height="@dimen/dp_18">
+                    <TextView android:ellipsize="end" android:gravity="center" android:id="@+id/text_item_comment_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLength="10" android:layout_centerVertical="true" style="@style/subtitle2"/>
+                    <com.one.cucumber.widget.UserBadgeView android:id="@+id/view_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_4" android:layout_toEndOf="@+id/text_item_comment_name"/>
+                </RelativeLayout>
+                <TextView android:id="@+id/text_item_comment_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:layout_below="@+id/rl_user_layout" style="@style/desc3"/>
+                <TextView android:gravity="center" android:id="@+id/text_item_comment_redhot" android:background="@drawable/shape_30_transparent_remind" android:visibility="gone" android:layout_width="30dp" android:layout_height="14dp" android:layout_marginLeft="10dp" android:layout_marginTop="2dp" android:text="@string/comment_redhot_title" android:layout_toRightOf="@+id/text_item_comment_time" android:layout_below="@+id/rl_user_layout" android:layout_centerVertical="true" style="@style/remind_des"/>
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/line_comment_click_index_zan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+            <TextView android:layout_gravity="center_vertical" android:id="@+id/text_itemn_comment_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_8" style="@style/desc3"/>
+            <ImageView android:id="@+id/image_item_comment_zan" android:background="@drawable/video_comment_like_icon_normal" android:layout_width="20dp" android:layout_height="20dp"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <TextView android:ellipsize="end" android:gravity="center" android:id="@+id/text_item_comment_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="@dimen/dp_8" android:layout_marginRight="12dp" android:maxLines="5" style="@style/subtitle2"/>
+    <View android:id="@+id/view_comment" android:layout_width="match_parent" android:layout_height="@dimen/dp_8"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_comment_item" android:background="@drawable/shape_4_form_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:layout_marginRight="@dimen/dp_12">
+        <LinearLayout android:orientation="vertical" android:id="@+id/layout_comment_textview" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginTop="12dp" android:layout_marginRight="12dp" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/text_item_comment_nickname_one" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle3"/>
+                <TextView android:id="@+id/text_item_comment_check_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_reply_message" style="@style/subtitle2"/>
+                <TextView android:ellipsize="end" android:id="@+id/text_item_comment_replay_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="孤烟直上：要怎么关照才好？" android:maxLines="1" style="@style/subtitle3"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/line_coment_two" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12">
+                <TextView android:id="@+id/text_item_comment_nickname_two" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle3"/>
+                <TextView android:id="@+id/text_item_comment_check_two" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_reply_message" style="@style/subtitle2"/>
+                <TextView android:ellipsize="end" android:id="@+id/text_item_comment_replay_two" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="南方有主：同问，怎么关照呢，求指点" android:maxLines="1" style="@style/subtitle3"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/linelayout_text_image" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12">
+                <TextView android:id="@+id/text_item_comment_checklooknum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_checklook_title" style="@style/subtitle2"/>
+                <ImageView android:layout_gravity="center_vertical" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:src="@drawable/common_icon_more_right"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:id="@+id/view_re_comment" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/dp_8"/>
+    <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_0_5" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="7dp" android:layout_marginRight="@dimen/dp_12"/>
+</LinearLayout>

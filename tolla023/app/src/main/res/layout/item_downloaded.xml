@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_check" android:background="@drawable/icon_uncheck" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="@dimen/dimen_5" android:layout_marginRight="@dimen/dimen_5"/>
+    <androidx.cardview.widget.CardView android:id="@+id/cardView" android:layout_width="wrap_content" android:layout_height="110dp" android:layout_marginBottom="@dimen/dp_2" android:foreground="?android:attr/selectableItemBackground" app:cardBackgroundColor="@android:color/white" app:cardCornerRadius="@dimen/dp_5" app:cardElevation="@dimen/dp_2" app:cardUseCompatPadding="true">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_img" android:background="@color/color_loading" android:layout_width="125dp" android:layout_height="match_parent"/>
+            <RelativeLayout android:layout_gravity="center" android:orientation="vertical" android:paddingLeft="@dimen/dimen_5" android:paddingRight="@dimen/dimen_5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toEndOf="@+id/iv_img">
+                <TextView android:textColor="#ff323232" android:ellipsize="end" android:id="@+id/tv_title" android:paddingTop="@dimen/dimen_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:lines="2"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/dimen_5" android:paddingBottom="@dimen/dimen_5" android:layout_width="match_parent" android:layout_height="30dp" android:layout_alignParentBottom="true">
+                    <TextView android:textSize="12sp" android:textColor="@color/colorNormalText" android:id="@+id/tvCountry" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <View android:background="@color/colorNormalText" android:layout_width="1dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_5" android:layout_marginTop="2dp" android:layout_marginRight="@dimen/dimen_5" android:layout_marginBottom="2dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/colorNormalText" android:id="@+id/tvProgress" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </RelativeLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

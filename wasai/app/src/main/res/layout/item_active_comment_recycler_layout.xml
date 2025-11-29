@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/head_iv" android:layout_width="40dp" android:layout_height="40dp" android:contentDescription="@null" android:layout_marginStart="15dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="9dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:ellipsize="end" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:maxLength="10"/>
+            <ImageView android:id="@+id/sex_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:layout_marginStart="5dp"/>
+        </LinearLayout>
+        <TextView android:textSize="13sp" android:textColor="@color/black_333333" android:id="@+id/content_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:maxLines="10" android:layout_marginEnd="15dp"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp">
+            <TextView android:textSize="12sp" android:textColor="@color/gray_868686" android:id="@+id/time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:textSize="12sp" android:textColorHint="@color/gray_868686" android:id="@+id/delete_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/delete" android:paddingStart="5dp" android:paddingEnd="5dp" android:layout_marginEnd="10dp" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</LinearLayout>

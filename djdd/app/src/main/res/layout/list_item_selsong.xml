@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:clickable="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:background="@drawable/playlist_item_bg_selector" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp">
+        <ImageView android:id="@+id/list_is_playing" android:visibility="gone" android:layout_width="20dp" android:layout_height="23dp" android:layout_marginLeft="10dp" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:contentDescription="@string/song_playing"/>
+        <TextView android:gravity="center" android:id="@+id/list_song_index" android:layout_width="40dp" android:layout_height="wrap_content" android:text="@string/song_index" android:layout_alignParentLeft="true" android:layout_centerVertical="true" style="@style/MineListItemSubTitle"/>
+        <RadioButton android:id="@+id/list_song_select" android:padding="10dp" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@drawable/btn_song_sel_selector" android:text="" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:contentDescription="@string/song_option"/>
+        <RelativeLayout android:id="@+id/frame_middle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:layout_toLeftOf="@+id/list_song_select" android:layout_toRightOf="@+id/list_song_index">
+            <TextView android:id="@+id/list_song_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="3dp" android:layout_marginBottom="@dimen/item_separator_height" android:text="@string/song_name" android:layout_alignParentLeft="true" style="@style/MineListItemTitle"/>
+            <TextView android:id="@+id/list_song_info" android:layout_width="140dp" android:layout_height="wrap_content" android:text="@string/song_artist" android:layout_below="@+id/list_song_name" android:layout_alignLeft="@+id/list_song_name" style="@style/MineListItemSubTitle"/>
+            <TextView android:id="@+id/list_song_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/song_duration" android:layout_toRightOf="@+id/list_song_info" android:layout_below="@+id/list_song_name" style="@style/MineListItemSubTitle"/>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/page_bg_color" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_usb_info" android:visibility="gone" android:layout_width="match_parent" android:layout_height="30dp">
+        <TextView android:gravity="center_vertical" android:id="@+id/tv_usb_info" android:paddingLeft="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1" style="@style/MineListItemTitle"/>
+        <TextView android:id="@+id/tv_close_usb" android:paddingLeft="5dp" android:paddingRight="5dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="2dp" android:layout_marginRight="10dp" android:layout_marginBottom="2dp" android:text="结束拷贝" style="@style/DefaultButton"/>
+    </LinearLayout>
+    <ListView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/layout_usb_info" style="@style/MineListView"/>
+    <View android:background="@drawable/list_view_top_shadow" android:layout_width="match_parent" android:layout_height="8dp" android:layout_alignTop="@+id/data_view"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/state_loading" android:background="@color/copy_usb_progress_bg_color" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+        <ProgressBar android:id="@+id/pb_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="true" style="?android:attr/progressBarStyle"/>
+        <TextView android:textSize="16sp" android:textColor="#ffffffff" android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="正在拷贝"/>
+    </LinearLayout>
+</RelativeLayout>

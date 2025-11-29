@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="@color/color_f9f9f9" android:layout_width="match_parent" android:layout_height="@dimen/dp_16"/>
+        <TextView android:textSize="@dimen/sub_title" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myquestion"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_5"/>
+        <TextView android:textSize="@dimen/sub_title" android:paddingLeft="@dimen/dp_16" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="详情描述(必填)"/>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/dialog_custom_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_16">
+            <EditText android:textSize="@dimen/et_size" android:textColorHint="@color/colorTextHint" android:gravity="top" android:id="@+id/et_feedback" android:background="@android:color/transparent" android:padding="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_10" android:hint="请详尽描述遇到的问题,以使我们及时为您解决！(10-100字)" android:maxLength="100"/>
+            <FrameLayout android:id="@+id/flPicker" android:background="@drawable/common_shape_solid_gray_corner" android:padding="1dp" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginBottom="4dp" android:layout_marginStart="4dp">
+                <LinearLayout android:orientation="vertical" android:id="@+id/ll_picker" android:layout_width="60dp" android:layout_height="60dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:src="@drawable/camera" android:scaleType="centerInside"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/color_a7a8a8" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/add_img"/>
+                </LinearLayout>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_img" android:layout_width="60dp" android:layout_height="60dp" android:scaleType="fitXY"/>
+            </FrameLayout>
+        </LinearLayout>
+        <Button android:textSize="@dimen/btn_size" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/bt_submit" android:background="@drawable/two_state_btn_selector" android:layout_width="match_parent" android:layout_height="@dimen/dimen_44" android:layout_marginTop="@dimen/dp_10" android:text="提交" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:stateListAnimator="@null"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

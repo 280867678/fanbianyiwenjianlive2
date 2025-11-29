@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="12sp" android:textColor="@android:color/white" android:gravity="end" android:layout_gravity="bottom" android:id="@+id/tiNumberTV" android:layout_width="55dp" android:layout_height="wrap_content" android:layout_marginBottom="3dp" android:singleLine="true" android:includeFontPadding="false"/>
+    <FrameLayout android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1">
+        <TextView android:textSize="10sp" android:textColor="@color/ti_bubble_gray" android:gravity="center_horizontal" android:id="@+id/tiBubbleTV" android:background="@drawable/ic_ti_bubble_white" android:paddingTop="16dp" android:visibility="gone" android:layout_width="34dp" android:layout_height="42dp" android:singleLine="true" android:includeFontPadding="false"/>
+        <SeekBar android:layout_gravity="bottom" android:id="@+id/tiSeekBar" android:background="@null" android:paddingLeft="17dp" android:paddingRight="17dp" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginBottom="2dp" android:maxHeight="3dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/bg_ti_seek_bar" android:minHeight="3dp" android:thumb="@drawable/ic_ti_seek_bar_thumb"/>
+        <View android:layout_gravity="bottom" android:id="@+id/tiProgressV" android:background="@drawable/bg_ti_bar_process" android:layout_width="0dp" android:layout_height="3dp" android:layout_marginLeft="16dp" android:layout_marginBottom="10.25dp" android:layout_marginStart="16dp"/>
+        <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/tiMiddleV" android:background="@drawable/bg_circle_round" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginBottom="9dp"/>
+    </FrameLayout>
+    <ImageView android:layout_gravity="bottom" android:id="@+id/tiRenderEnableIV" android:paddingTop="6dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_ti_render_white" android:contentDescription="@null" android:paddingStart="3dp" android:paddingEnd="3dp" android:layout_marginEnd="25dp"/>
+</LinearLayout>

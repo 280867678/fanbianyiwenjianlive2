@@ -1,0 +1,13 @@
+package com.seven.movie.lvideo.di.module;
+
+import com.seven.movie.lvideo.mvp.contract.LongVideoContract;
+import com.seven.movie.lvideo.mvp.model.LongVideoModel;
+import dagger.Binds;
+import dagger.Module;
+
+@Module
+/* loaded from: classes13.dex */
+public abstract class LongVideoModule {
+    @Binds
+    abstract LongVideoContract.Model bindLongVideoModel(LongVideoModel longVideoModel);
+}

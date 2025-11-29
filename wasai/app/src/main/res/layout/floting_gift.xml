@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/float_gift_fl" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="100dp">
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@+id/gift_bg_view" android:background="@drawable/floating_gift_bg" android:layout_width="wrap_content" android:layout_height="35dp" android:paddingStart="3dp" android:paddingEnd="3dp">
+            <ImageView android:id="@+id/gift_head_iv" android:background="@drawable/icon_navigation_home_selected" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginRight="10dp" android:layout_centerVertical="true" android:contentDescription="@null"/>
+            <TextView android:textSize="14sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:id="@+id/user_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginRight="10dp" android:maxLines="1" android:layout_toLeftOf="@+id/center_tv" android:layout_toRightOf="@+id/gift_head_iv" android:layout_centerVertical="true"/>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/yellow_f9fb44" android:id="@+id/center_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:text="@string/floating_send" android:layout_centerInParent="true"/>
+            <TextView android:textSize="15sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:id="@+id/receiver_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:maxLines="1" android:layout_toLeftOf="@+id/right_iv" android:layout_toRightOf="@+id/center_tv" android:layout_centerVertical="true"/>
+            <ImageView android:id="@+id/right_iv" android:layout_width="30dp" android:layout_height="30dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/gift_iv" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginLeft="-25dp"/>
+    </LinearLayout>
+</FrameLayout>

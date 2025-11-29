@@ -1,0 +1,30 @@
+package b.b.a;
+
+import b.b.a.a.a;
+import b.b.a.a.f;
+
+/* loaded from: classes2.dex */
+public class J implements f {
+
+    /* renamed from: a */
+    public final /* synthetic */ r f62a;
+
+    /* renamed from: b */
+    public final /* synthetic */ n f63b;
+    public final /* synthetic */ a c;
+
+    public J(r rVar, n nVar, a aVar) {
+        this.f62a = rVar;
+        this.f63b = nVar;
+        this.c = aVar;
+    }
+
+    @Override // b.b.a.a.f
+    public void a() {
+        this.f62a.a(this.f63b);
+        if (this.f63b.m() == 0 && this.c != null) {
+            this.f62a.a((f) null);
+            this.c.a(null);
+        }
+    }
+}

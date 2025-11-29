@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:id="@+id/content" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:background="@color/bg_color" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="180dp">
+                <TextView android:textSize="14dp" android:textColor="@color/text_66" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="账户余额："/>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="48dp" android:textColor="@color/text_title" android:id="@+id/text_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0"/>
+                    <TextView android:textSize="12dp" android:textColor="@color/text_title" android:id="@+id/text_money" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:text="虚拟币"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                    <TextView android:textSize="14dp" android:textColor="@color/text_66" android:id="@+id/text_account" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="账号：" android:layout_weight="1"/>
+                    <RelativeLayout android:gravity="center_vertical" android:layout_width="71dp" android:layout_height="34dp">
+                        <TextView android:textSize="12dp" android:textColor="@color/theme" android:gravity="center" android:id="@+id/btn_record" android:background="@drawable/type_label_bg" android:layout_width="71dp" android:layout_height="28dp" android:text="充值订单"/>
+                        <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_red_point" android:visibility="gone" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="-3dp" android:src="@drawable/message_red_bg" android:layout_alignParentRight="true"/>
+                    </RelativeLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="14sp" android:textColor="@color/text_66" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="20dp" android:layout_marginBottom="12dp" android:text="充值数量："/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_frame" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp"/>
+            <TextView android:textSize="16sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/text_charge" android:background="@drawable/btn_jump_pressed" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginLeft="16dp" android:layout_marginTop="20dp" android:layout_marginRight="16dp" android:text="立即充值"/>
+            <TextView android:textSize="14sp" android:textColor="@color/text_66" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="20dp" android:layout_marginRight="15dp" android:layout_marginBottom="12dp" android:text="温馨提示："/>
+            <TextView android:textSize="13sp" android:textColor="@color/text_66" android:gravity="left" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="40dp" android:text="1.每次支付都在本页面开始，请勿直接向收款账号转账，以免充值失败；\102.支付成功后将会在5分钟内到账，如未到账请联系客服。" android:lineSpacingMultiplier="1.4"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

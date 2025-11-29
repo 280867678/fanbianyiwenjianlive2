@@ -1,0 +1,41 @@
+package kotlin.collections;
+
+import androidx.exifinterface.media.ExifInterface;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Lambda;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000f\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u000e\b\u0001\u0010\u0003*\b\u0012\u0004\u0012\u0002H\u00030\u00042\u0006\u0010\u0005\u001a\u0002H\u0002H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "K", "", "it", "invoke", "(Ljava/lang/Object;)I"}, k = 3, mv = {1, 4, 0})
+/* loaded from: classes2.dex */
+public final class CollectionsKt__CollectionsKt$binarySearchBy$1 extends Lambda implements Function1<T, Integer> {
+    final /* synthetic */ Comparable $key;
+    final /* synthetic */ Function1 $selector;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public CollectionsKt__CollectionsKt$binarySearchBy$1(Function1 function1, Comparable comparable) {
+        super(1);
+        this.$selector = function1;
+        this.$key = comparable;
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    /* JADX WARN: Type inference failed for: r2v3, types: [int, java.lang.Integer] */
+    /* JADX WARN: Unknown variable types count: 1 */
+    @Override // kotlin.jvm.functions.Function1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.Integer invoke(T r2) {
+        /*
+            r1 = this;
+            kotlin.jvm.functions.Function1 r0 = r1.$selector
+            java.lang.Object r2 = r0.invoke(r2)
+            java.lang.Comparable r2 = (java.lang.Comparable) r2
+            java.lang.Comparable r0 = r1.$key
+            int r2 = kotlin.comparisons.ComparisonsKt.compareValues(r2, r0)
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.collections.CollectionsKt__CollectionsKt$binarySearchBy$1.invoke(java.lang.Object):int");
+    }
+}

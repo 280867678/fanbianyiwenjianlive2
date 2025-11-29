@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_short" android:layout_width="match_parent" android:layout_height="@dimen/dp_162">
+    <ImageView android:id="@+id/iv_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    <TextView android:layout_gravity="bottom" android:background="@drawable/shape_fade" android:padding="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" style="@style/pic_subtitle"/>
+    <com.one.cucumber.widget.component.VideoTagView android:id="@+id/video_tag_view" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:textColor="@color/pic_text" android:id="@+id/tv_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_6" android:text="        " android:drawablePadding="@dimen/dp_4" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dimen_5" style="@style/desc3"/>
+    <CheckBox android:id="@+id/cb_check" android:paddingTop="@dimen/dp_28" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="@dimen/dimen_14" android:layout_alignParentEnd="true" style="@style/checkBoxStyle"/>
+</RelativeLayout>

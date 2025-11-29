@@ -1,0 +1,40 @@
+package com.jess.arms.di.module;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.di.module.ClientModule.RxCacheConfiguration;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import io.rx_cache2.internal.RxCache;
+import java.io.File;
+import javax.inject.Provider;
+
+public final class ClientModule_ProvideRxCacheFactory implements Factory<RxCache> {
+    private final Provider<Application> applicationProvider;
+    private final Provider<File> cacheDirectoryProvider;
+    private final Provider<RxCacheConfiguration> configurationProvider;
+    private final Provider<Gson> gsonProvider;
+
+    public ClientModule_ProvideRxCacheFactory(Provider<Application> provider, Provider<RxCacheConfiguration> provider2, Provider<File> provider3, Provider<Gson> provider4) {
+        this.applicationProvider = provider;
+        this.configurationProvider = provider2;
+        this.cacheDirectoryProvider = provider3;
+        this.gsonProvider = provider4;
+    }
+
+    public RxCache get() {
+        return provideInstance(this.applicationProvider, this.configurationProvider, this.cacheDirectoryProvider, this.gsonProvider);
+    }
+
+    public static RxCache provideInstance(Provider<Application> provider, Provider<RxCacheConfiguration> provider2, Provider<File> provider3, Provider<Gson> provider4) {
+        return proxyProvideRxCache((Application) provider.get(), (RxCacheConfiguration) provider2.get(), (File) provider3.get(), (Gson) provider4.get());
+    }
+
+    public static ClientModule_ProvideRxCacheFactory create(Provider<Application> provider, Provider<RxCacheConfiguration> provider2, Provider<File> provider3, Provider<Gson> provider4) {
+        return new ClientModule_ProvideRxCacheFactory(provider, provider2, provider3, provider4);
+    }
+
+    public static RxCache proxyProvideRxCache(Application application, RxCacheConfiguration rxCacheConfiguration, File file, Gson gson) {
+        return (RxCache) Preconditions.checkNotNull(ClientModule.provideRxCache(application, rxCacheConfiguration, file, gson), "Cannot return null from a non-@Nullable @Provides method");
+    }
+}

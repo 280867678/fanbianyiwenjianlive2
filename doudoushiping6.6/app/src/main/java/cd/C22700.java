@@ -1,0 +1,55 @@
+package cd;
+
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+
+/* renamed from: cd.̗̖̖̙̙̖  reason: contains not printable characters */
+/* loaded from: classes6.dex */
+public class C22700 extends C22840 {
+    private boolean mEnabled = true;
+
+    public C22700(Drawable drawable) {
+        super(drawable);
+    }
+
+    public void setEnabled(boolean z) {
+        this.mEnabled = z;
+    }
+
+    @Override // cd.C22840, android.graphics.drawable.Drawable
+    public boolean setState(int[] iArr) {
+        if (this.mEnabled) {
+            return super.setState(iArr);
+        }
+        return false;
+    }
+
+    @Override // cd.C22840, android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        if (this.mEnabled) {
+            super.draw(canvas);
+        }
+    }
+
+    @Override // cd.C22840, android.graphics.drawable.Drawable
+    public void setHotspot(float f, float f2) {
+        if (this.mEnabled) {
+            super.setHotspot(f, f2);
+        }
+    }
+
+    @Override // cd.C22840, android.graphics.drawable.Drawable
+    public void setHotspotBounds(int i, int i2, int i3, int i4) {
+        if (this.mEnabled) {
+            super.setHotspotBounds(i, i2, i3, i4);
+        }
+    }
+
+    @Override // cd.C22840, android.graphics.drawable.Drawable
+    public boolean setVisible(boolean z, boolean z2) {
+        if (this.mEnabled) {
+            return super.setVisible(z, z2);
+        }
+        return false;
+    }
+}

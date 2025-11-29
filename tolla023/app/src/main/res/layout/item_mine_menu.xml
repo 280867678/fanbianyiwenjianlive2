@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/lly_item_mine_menu" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_person" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp">
+        <ImageView android:id="@+id/ivIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/icon_sys_personal"/>
+        <TextView android:textSize="12sp" android:textColor="@color/color_33" android:id="@+id/tvName" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/my_person_info" android:layout_weight="1" android:layout_marginStart="5dp"/>
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray"/>
+    </LinearLayout>
+    <View android:id="@+id/vw_line_item_mine_menu" android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+</LinearLayout>

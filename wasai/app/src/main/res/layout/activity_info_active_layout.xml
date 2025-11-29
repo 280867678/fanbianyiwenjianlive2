@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="45dp">
+        <FrameLayout android:id="@+id/back_fl" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_centerVertical="true" android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_alignParentStart="true">
+            <ImageView android:layout_gravity="center_vertical" android:focusable="false" android:clickable="false" android:layout_width="12dp" android:layout_height="22dp" android:src="@drawable/icon_arrow_black" android:scaleType="center" android:contentDescription="@null"/>
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <RelativeLayout android:id="@+id/all_ll" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <TextView android:textSize="17sp" android:textColor="@drawable/selector_home_text_color" android:id="@+id/all_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all" android:layout_centerInParent="true"/>
+                <View android:id="@+id/all_v" android:background="@color/red_fe2947" android:visibility="invisible" android:layout_width="20dp" android:layout_height="2dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/focus_ll" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="60dp">
+                <TextView android:textSize="17sp" android:textColor="@drawable/selector_home_text_color" android:id="@+id/focus_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/focus" android:layout_centerInParent="true"/>
+                <View android:id="@+id/focus_v" android:background="@color/red_fe2947" android:visibility="invisible" android:layout_width="20dp" android:layout_height="2dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+        <ImageView android:id="@+id/camera_iv" android:padding="8dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/active_camera" android:layout_centerVertical="true" android:contentDescription="@null" android:layout_marginEnd="7dp" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <View android:background="@color/gray_e1e1e1" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="40dp"/>
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.scwang.smartrefresh.layout.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="40dp"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

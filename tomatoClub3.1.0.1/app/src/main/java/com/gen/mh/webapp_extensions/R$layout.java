@@ -1,0 +1,86 @@
+package com.gen.mh.webapp_extensions;
+
+/* loaded from: classes.dex */
+public final class R$layout {
+    public static final int abc_action_bar_title_item = 2131492864;
+    public static final int abc_action_bar_up_container = 2131492865;
+    public static final int abc_action_menu_item_layout = 2131492866;
+    public static final int abc_action_menu_layout = 2131492867;
+    public static final int abc_action_mode_bar = 2131492868;
+    public static final int abc_action_mode_close_item_material = 2131492869;
+    public static final int abc_activity_chooser_view = 2131492870;
+    public static final int abc_activity_chooser_view_list_item = 2131492871;
+    public static final int abc_alert_dialog_button_bar_material = 2131492872;
+    public static final int abc_alert_dialog_material = 2131492873;
+    public static final int abc_alert_dialog_title_material = 2131492874;
+    public static final int abc_cascading_menu_item_layout = 2131492875;
+    public static final int abc_dialog_title_material = 2131492876;
+    public static final int abc_expanded_menu_layout = 2131492877;
+    public static final int abc_list_menu_item_checkbox = 2131492878;
+    public static final int abc_list_menu_item_icon = 2131492879;
+    public static final int abc_list_menu_item_layout = 2131492880;
+    public static final int abc_list_menu_item_radio = 2131492881;
+    public static final int abc_popup_menu_header_item_layout = 2131492882;
+    public static final int abc_popup_menu_item_layout = 2131492883;
+    public static final int abc_screen_content_include = 2131492884;
+    public static final int abc_screen_simple = 2131492885;
+    public static final int abc_screen_simple_overlay_action_mode = 2131492886;
+    public static final int abc_screen_toolbar = 2131492887;
+    public static final int abc_search_dropdown_item_icons_2line = 2131492888;
+    public static final int abc_search_view = 2131492889;
+    public static final int abc_select_dialog_material = 2131492890;
+    public static final int abc_tooltip = 2131492891;
+    public static final int activity_web_sdk_matisse = 2131492988;
+    public static final int activity_web_sdk_media_preview = 2131492989;
+    public static final int activity_web_sdk_take_photo = 2131492990;
+    public static final int dialog_web_sdk_resolution = 2131493040;
+    public static final int dialog_web_sdk_round_corner_progress = 2131493041;
+    public static final int dialog_web_sdk_sheet = 2131493042;
+    public static final int dialog_web_sdk_switch_photo = 2131493043;
+    public static final int exo_list_divider = 2131493047;
+    public static final int exo_playback_control_view = 2131493048;
+    public static final int exo_player_control_view = 2131493049;
+    public static final int exo_player_view = 2131493050;
+    public static final int exo_simple_player_view = 2131493051;
+    public static final int exo_track_selection_dialog = 2131493052;
+    public static final int fragment_web_sdk_media_selection = 2131493252;
+    public static final int fragment_web_sdk_preview_item = 2131493253;
+    public static final int item_web_sdk_resolution = 2131493325;
+    public static final int item_web_sdk_setting = 2131493326;
+    public static final int item_web_sdk_sheet = 2131493327;
+    public static final int notification_action = 2131493365;
+    public static final int notification_action_tombstone = 2131493366;
+    public static final int notification_media_action = 2131493367;
+    public static final int notification_media_cancel_action = 2131493368;
+    public static final int notification_template_big_media = 2131493369;
+    public static final int notification_template_big_media_custom = 2131493370;
+    public static final int notification_template_big_media_narrow = 2131493371;
+    public static final int notification_template_big_media_narrow_custom = 2131493372;
+    public static final int notification_template_custom_big = 2131493373;
+    public static final int notification_template_icon_group = 2131493374;
+    public static final int notification_template_lines_media = 2131493375;
+    public static final int notification_template_media = 2131493376;
+    public static final int notification_template_media_custom = 2131493377;
+    public static final int notification_template_part_chronometer = 2131493378;
+    public static final int notification_template_part_time = 2131493379;
+    public static final int select_dialog_item_material = 2131493407;
+    public static final int select_dialog_multichoice_material = 2131493408;
+    public static final int select_dialog_singlechoice_material = 2131493409;
+    public static final int support_simple_spinner_dropdown_item = 2131493410;
+    public static final int web_sdk_album_list_item = 2131493430;
+    public static final int web_sdk_app_activity = 2131493431;
+    public static final int web_sdk_media_grid_content = 2131493432;
+    public static final int web_sdk_media_grid_item = 2131493433;
+    public static final int web_sdk_photo_capture_item = 2131493434;
+    public static final int web_sdk_player_view = 2131493435;
+    public static final int web_sdk_surface_view = 2131493436;
+    public static final int web_sdk_texture_view = 2131493437;
+    public static final int web_sdk_video_setting = 2131493438;
+    public static final int web_sdk_video_speed_play = 2131493439;
+    public static final int web_sdk_view_player_dialog_container = 2131493440;
+    public static final int web_sdk_wx_modal = 2131493441;
+    public static final int web_sdk_wx_native_preview_image = 2131493442;
+
+    private R$layout() {
+    }
+}

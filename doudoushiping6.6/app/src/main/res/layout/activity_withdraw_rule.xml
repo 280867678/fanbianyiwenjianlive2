@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include app:layout_constraintTop_toTopOf="0" layout="@layout/pay_layout_top_item"/>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/nestedScrollView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/dp_18">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="平台为了保障正常用户的利益，将对用户的出入款进行审核。" style="@style/title1"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="1、入款额度：指的是单次游戏账户充值到账金额、平台赠送金额、游戏赠送余额 \10\102、稽核额度：需要在平台游戏里进行有效消费的额度\10\103、有效消费：用户在平台内进入游戏下注的金额\10\104、出款额度：每次出款额度独立计算，与消费额度进行对比" style="@style/desc2"/>
+            <com.one.cucumber.widget.TableView android:id="@+id/table" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="每次入款后，消费金额大于等于入款金额即完成稽核" style="@style/desc2"/>
+        </LinearLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+</LinearLayout>

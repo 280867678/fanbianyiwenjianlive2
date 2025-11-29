@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="10dp">
+    <include layout="@layout/layout_toolbar"/>
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/rltSearch" android:background="@drawable/edit_search_bg_gray" android:layout_width="match_parent" android:layout_height="@dimen/dp_30" android:layout_marginTop="4.5dp" android:layout_marginBottom="4.5dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp">
+        <ImageView android:layout_gravity="center" android:id="@+id/search_image" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginTop="@dimen/dp_7_5" android:layout_marginBottom="@dimen/dp_8" android:src="@drawable/search_new" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_10" android:layout_alignParentStart="true" app:tint="@color/color_999999"/>
+        <TextView android:textSize="14sp" android:textColor="@color/black" android:textColorHint="@color/color_999999" android:gravity="start|center_vertical" android:id="@+id/mian_search_text" android:background="@null" android:layout_width="match_parent" android:layout_height="30dp" android:hint="@string/search_hint" android:singleLine="true" android:imeOptions="actionSearch" android:textCursorDrawable="@null" android:layout_marginStart="13.5dp" android:layout_marginEnd="27dp" android:layout_toEndOf="@+id/search_image" android:layout_alignParentEnd="true"/>
+        <ImageView android:layout_gravity="center" android:id="@+id/back_button" android:visibility="gone" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:src="@drawable/search_back_new" android:scaleType="fitXY" android:layout_centerVertical="true" android:foregroundGravity="center_vertical" android:layout_marginEnd="@dimen/dp_10" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.stx.xhb.xbanner.XBanner android:id="@+id/banner1" android:background="@drawable/default_image_oval" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp" android:scaleType="centerCrop" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" app:AutoPlayTime="3000" app:layout_constraintDimensionRatio="351:94" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <include layout="@layout/view_search_hot_history"/>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="分类入口" android:drawablePadding="5dp" android:layout_marginStart="10dp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltChannelSettings" android:background="?attr/selectableItemBackground" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="频道设置" android:drawablePadding="5dp" android:layout_weight="1" app:drawableStartCompat="@drawable/ic_channel"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="自定义你的导航频道"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltStars" android:background="?attr/selectableItemBackground" android:padding="10dp" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="明星大全" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="快来找你的男神女神"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltTags" android:background="?attr/selectableItemBackground" android:padding="10dp" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="标签分类" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="总有你喜欢的类型"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltProducer" android:background="?attr/selectableItemBackground" android:padding="10dp" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="出品机构" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="谁是你最爱的出品方"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+            </LinearLayout>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="我的足迹" android:drawablePadding="5dp" android:layout_marginStart="10dp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltMyCollections" android:background="?attr/selectableItemBackground" android:padding="10dp" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="我的收藏" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltMyDownloads" android:background="?attr/selectableItemBackground" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="我的下载" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/lltMyVisits" android:background="?attr/selectableItemBackground" android:padding="10dp" android:layout_width="match_parent" android:layout_height="50dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="我的浏览" android:drawablePadding="5dp" android:layout_weight="1"/>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/arrow_right"/>
+                </LinearLayout>
+                <View android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.stx.xhb.xbanner.XBanner android:id="@+id/banner2" android:background="@drawable/default_image_oval" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp" android:scaleType="centerCrop" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" app:AutoPlayTime="3000" app:layout_constraintDimensionRatio="351:94" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

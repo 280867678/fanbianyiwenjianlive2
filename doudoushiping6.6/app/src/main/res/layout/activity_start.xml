@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/welcome_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+    <ImageView android:id="@+id/start_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+    <android.support.constraint.ConstraintLayout android:id="@+id/start_load_root" android:visibility="gone" android:layout_width="250dp" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <ImageView android:id="@+id/imageView7" android:background="@drawable/shape_start_progress" android:layout_width="0dp" android:layout_height="0dp" android:alpha="0.3" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <ProgressBar android:id="@+id/progressBar2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" app:layout_constraintBottom_toTopOf="@+id/tv_server_tip" app:layout_constraintEnd_toEndOf="@+id/imageView7" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/icon_start_loads" style="?android:attr/progressBarStyle"/>
+        <TextView android:gravity="center" android:id="@+id/tv_server_tip" android:padding="@dimen/dp_10" android:clickable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="正在选择加速通道，请稍候..." app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" style="@style/pic_title"/>
+    </android.support.constraint.ConstraintLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_jump" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_alignParentEnd="true">
+        <TextView android:id="@+id/jump" android:background="@drawable/ad_close" android:visibility="gone" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40" style="@style/pic_subtitle"/>
+        <TextView android:gravity="center" android:id="@+id/tv_count_down" android:background="@drawable/count_num" android:paddingBottom="@dimen/dp_8" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40" style="@style/pic_title"/>
+    </LinearLayout>
+</RelativeLayout>

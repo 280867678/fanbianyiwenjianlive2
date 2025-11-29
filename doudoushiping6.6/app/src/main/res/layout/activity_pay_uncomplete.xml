@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+                <ImageView android:id="@+id/back_img" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:layout_marginLeft="@dimen/dp_10" android:src="@drawable/icon_back" android:scaleType="center" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充值反馈" android:layout_centerInParent="true" style="@style/tab_title"/>
+            </RelativeLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_68">
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:text="反馈问题：" style="@style/subtitle3"/>
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未到账" style="@style/subtitle1"/>
+            </LinearLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_68">
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:text="订单编号：" style="@style/subtitle2"/>
+                <TextView android:layout_gravity="center_vertical" android:id="@+id/order_id" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle1"/>
+            </LinearLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_68">
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:text="支付套餐：" style="@style/subtitle2"/>
+                <TextView android:layout_gravity="center_vertical" android:id="@+id/pay_order" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle1"/>
+            </LinearLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_68">
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:text="支付时间：" style="@style/subtitle2"/>
+                <TextView android:layout_gravity="center_vertical" android:id="@+id/pay_date" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle1"/>
+            </LinearLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_choose" android:layout_width="match_parent" android:layout_height="@dimen/dp_68">
+                <TextView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_12" android:text="订单信息：" style="@style/subtitle2"/>
+                <TextView android:layout_gravity="center_vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:text="上述订单信息不对？请选择需要反馈的订单信息" android:layout_weight="1" style="@style/desc2"/>
+                <ImageView android:layout_gravity="center" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_margin="@dimen/dp_12" android:src="@drawable/icon_pay_nav" android:rotation="-90"/>
+            </LinearLayout>
+            <View android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+            <RelativeLayout android:background="@drawable/shape_4_background" android:layout_width="match_parent" android:layout_height="184dp" android:layout_marginLeft="@dimen/dp_12" android:layout_marginTop="20dp" android:layout_marginRight="@dimen/dp_12">
+                <com.one.cucumber.widget.NullMenuEditText android:textColorHint="@color/desc" android:gravity="top|left" android:id="@+id/et_feedback_detail_des" android:background="@color/transparent" android:padding="@dimen/dp_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="@string/pay_txt_agency_feedback_detail_des" android:minLines="2" android:maxLength="100" style="@style/subtitle2"/>
+                <ImageView android:id="@+id/img_order_upload" android:layout_width="50dp" android:layout_height="50dp" android:layout_margin="12dp" android:src="@drawable/mine_feedback_photo_add_btn" android:scaleType="centerCrop" android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+            <TextView android:textColor="@color/button_text" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_upload_button" android:background="@drawable/shape_30_theme" android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginLeft="12dp" android:layout_marginTop="20dp" android:layout_marginRight="12dp" android:layout_marginBottom="40dp" android:text="立即反馈" style="@style/title2"/>
+        </LinearLayout>
+    </ScrollView>
+    <include android:id="@+id/dialog_success" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/dialog_success_layout"/>
+</RelativeLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="120dp">
+        <ImageView android:id="@+id/iv_default_cover" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <cn.bingoogolapple.bgabanner.BGABanner android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="match_parent" app:banner_indicatorGravity="0x55" app:banner_pageChangeDuration="1500" app:banner_placeholderDrawable="@drawable/fq_shape_default_banner_cover_bg" app:banner_pointAutoPlayAble="true" app:banner_pointAutoPlayInterval="5000" app:banner_pointContainerBackground="@android:color/transparent" app:banner_pointDrawable="@drawable/fq_shape_banner_indicator_selector" app:banner_transitionEffect="1"/>
+    </FrameLayout>
+    <RelativeLayout android:id="@+id/rl_top_bg" android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/view_margin_10">
+        <ImageView android:id="@+id/iv_trophy" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginRight="5dp" android:src="@drawable/fq_ic_trophy" android:layout_centerVertical="true"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_tips_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@+id/ll_top_tag_bg" android:layout_toRightOf="@+id/iv_trophy" android:layout_centerVertical="true">
+            <TextView android:textSize="14sp" android:textColor="#ff521d00" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_home_top_goddess" android:maxLines="1"/>
+            <TextView android:textSize="12sp" android:textColor="#ffffa26f" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_home_top_goddess_tips" android:maxLines="1"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_top_tag_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+            <FrameLayout android:id="@+id/fl_gold_bg" android:layout_width="42dp" android:layout_height="42dp">
+                <ImageView android:layout_gravity="bottom|right" android:id="@+id/iv_avatar_gold" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/fq_ic_placeholder_avatar"/>
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/fq_ic_top_crown"/>
+            </FrameLayout>
+            <FrameLayout android:id="@+id/fl_silver_bg" android:background="@drawable/fq_shape_top_tag_silver_circle" android:layout_width="@dimen/fq_home_m_top_icon_bg_width" android:layout_height="@dimen/fq_home_m_top_icon_bg_height" android:layout_marginLeft="5dp" android:layout_marginTop="6dp" android:layout_marginRight="5dp">
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_avatar_silver" android:layout_width="@dimen/fq_home_m_top_icon_width" android:layout_height="@dimen/fq_home_m_top_icon_height" android:src="@drawable/fq_ic_placeholder_avatar"/>
+            </FrameLayout>
+            <FrameLayout android:id="@+id/fl_copper_bg" android:background="@drawable/fq_shape_top_tag_copper_circle" android:layout_width="@dimen/fq_home_m_top_icon_bg_width" android:layout_height="@dimen/fq_home_m_top_icon_bg_height" android:layout_marginTop="6dp">
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_avatar_copper" android:layout_width="@dimen/fq_home_m_top_icon_width" android:layout_height="@dimen/fq_home_m_top_icon_height" android:src="@drawable/fq_ic_placeholder_avatar"/>
+            </FrameLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

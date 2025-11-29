@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_view_common_title"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/smartRefreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.p004v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+            <com.blmvl.blvl.view.indexbar.widget.IndexBar android:layout_gravity="end" android:id="@+id/indexBar" android:layout_width="@dimen/dimen_25dp" android:layout_height="match_parent" app:indexBarPressBackground="#11000000" app:indexBarTextColor="@color/primary_text_color" app:indexBarTextSize="@dimen/second_text_size"/>
+            <TextView android:textSize="45sp" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center" android:id="@+id/tvSideBarHint" android:background="@drawable/shape_side_bar_bg" android:visibility="gone" android:layout_width="80dp" android:layout_height="80dp"/>
+        </FrameLayout>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

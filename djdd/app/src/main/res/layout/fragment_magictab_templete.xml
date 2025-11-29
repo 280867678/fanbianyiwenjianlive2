@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/page_header" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/sub_fragment_header_with_search"/>
+    </LinearLayout>
+    <com.duoduo.ui.widgets.SkinCompatMagicIndicator android:gravity="center" android:id="@+id/magic_indicator" android:background="@color/header_subtitle_bg" android:paddingRight="39dp" android:layout_width="match_parent" android:layout_height="40dp" android:layout_below="@+id/page_header"/>
+    <ImageView android:id="@+id/iv_edit_item" android:paddingLeft="10dp" android:paddingTop="5dp" android:paddingRight="10dp" android:paddingBottom="5dp" android:layout_width="39dp" android:layout_height="40dp" android:src="@drawable/icon_edit" android:layout_alignTop="@+id/magic_indicator" android:layout_alignRight="@+id/magic_indicator"/>
+    <View android:id="@+id/split_line" android:background="@color/header_split_line" android:layout_below="@+id/magic_indicator" style="@style/HorizontalLine"/>
+    <android.support.v4.view.ViewPager android:layout_gravity="center" android:id="@+id/viewPager" android:persistentDrawingCache="animation" android:layout_width="wrap_content" android:layout_height="0dp" android:flipInterval="30" android:layout_below="@+id/split_line" android:layout_alignParentBottom="true"/>
+    <FrameLayout android:id="@+id/layout_ad" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <RelativeLayout android:id="@+id/ad_content" android:layout_width="match_parent" android:layout_height="60dp"/>
+        <RelativeLayout android:layout_gravity="bottom|right" android:id="@+id/layout_feed_on_banner" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_ad_feed_on_banner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="centerCrop"/>
+            <ImageView android:id="@+id/iv_ad_src" android:layout_width="wrap_content" android:layout_height="12dp" android:src="@drawable/ic_gdt_src" android:scaleType="centerCrop" android:adjustViewBounds="true" android:layout_alignRight="@+id/iv_ad_feed_on_banner" android:layout_alignBottom="@+id/iv_ad_feed_on_banner"/>
+        </RelativeLayout>
+        <com.qq.e.ads.nativ.widget.NativeAdContainer android:layout_gravity="bottom|right" android:id="@+id/layout_gdt_feed_on_banner" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_gdt_feed_on_banner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="centerCrop"/>
+        </com.qq.e.ads.nativ.widget.NativeAdContainer>
+        <ImageView android:layout_gravity="top|right" android:id="@+id/btn_close_ad" android:padding="3dp" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginTop="10dp" android:src="@drawable/ic_ad_banner_close"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/video_ad_layout" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="100dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true">
+        <ImageView android:id="@+id/iv_ad_video" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_video_ad"/>
+        <TextView android:textSize="10sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/tv_ad_video" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10dp"/>
+    </FrameLayout>
+</RelativeLayout>

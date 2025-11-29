@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingLeft="@dimen/activity_horizontal_margin" android:paddingRight="@dimen/activity_horizontal_margin" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.duoduo.ui.widgets.AlbumCoverView android:id="@+id/album_cover_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginLeft="10dp" android:layout_marginRight="10dp">
+        <ImageView android:id="@+id/now_playing_favorite" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_nowplaying_fav_selector" android:layout_weight="1"/>
+        <ImageView android:id="@+id/now_playing_download" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_nowplaying_dl" android:layout_weight="1"/>
+        <FrameLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:layout_gravity="center" android:id="@+id/now_playing_comment" android:layout_width="20dp" android:layout_height="20dp"/>
+            <TextView android:textSize="9sp" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center" android:id="@+id/now_playing_comment_num" android:visibility="gone" android:layout_width="15dp" android:layout_height="10dp" android:layout_marginLeft="8.5dp" android:layout_marginBottom="9.5dp"/>
+        </FrameLayout>
+        <ImageView android:id="@+id/now_playing_share" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_nowplaying_share" android:layout_weight="1"/>
+        <LinearLayout android:gravity="center_horizontal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/now_playing_equalizer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/nowplaying_equalizer"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/now_playing_vehicle_mounted" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_nowplaying_driving" android:layout_weight="1"/>
+        <ImageView android:id="@+id/now_playing_ai_chang" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_ai_chang" android:layout_weight="1"/>
+    </LinearLayout>
+</LinearLayout>

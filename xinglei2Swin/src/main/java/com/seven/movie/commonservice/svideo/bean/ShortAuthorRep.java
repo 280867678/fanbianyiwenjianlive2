@@ -1,0 +1,141 @@
+package com.seven.movie.commonservice.svideo.bean;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.Parcelable.Creator;
+import com.common.use.util.StringUtils;
+import com.seven.movie.commonservice.cache.session.SessionManager;
+
+public class ShortAuthorRep implements Parcelable {
+    public static final Creator<ShortAuthorRep> CREATOR = new Creator<ShortAuthorRep>() {
+        public ShortAuthorRep createFromParcel(Parcel parcel) {
+            return new ShortAuthorRep(parcel);
+        }
+
+        public ShortAuthorRep[] newArray(int i) {
+            return new ShortAuthorRep[i];
+        }
+    };
+    private boolean createFlag;
+    private String invitationCode;
+    private int relation;
+    private String upAvatar;
+    private int upId;
+    private String upName;
+    private int upUid;
+    private int updated;
+    private Integer vipType;
+
+    public int describeContents() {
+        return 0;
+    }
+
+    public String getInvitationCode() {
+        return this.invitationCode;
+    }
+
+    public void setInvitationCode(String str) {
+        this.invitationCode = str;
+    }
+
+    public int getUserType() {
+        return SessionManager.getDefault().getVipType(this.vipType);
+    }
+
+    public ShortAuthorRep(String str, int i, String str2) {
+        this.upAvatar = str;
+        this.upId = i;
+        this.upUid = i;
+        this.upName = str2;
+        this.relation = null;
+    }
+
+    public int getRelation() {
+        return this.relation;
+    }
+
+    public void setRelation(int i) {
+        this.relation = i;
+    }
+
+    public String getUpAvatar() {
+        return this.upAvatar;
+    }
+
+    public void setUpAvatar(String str) {
+        this.upAvatar = str;
+    }
+
+    public int getUpId() {
+        return this.upId;
+    }
+
+    public void setUpId(int i) {
+        this.upId = i;
+    }
+
+    public int getUpUid() {
+        return this.upUid;
+    }
+
+    public void setUpUid(int i) {
+        this.upUid = i;
+    }
+
+    public String getUpName() {
+        return StringUtils.emptyString(this.upName);
+    }
+
+    public void setUpName(String str) {
+        this.upName = str;
+    }
+
+    public int getUpdated() {
+        return this.updated;
+    }
+
+    public void setUpdated(int i) {
+        this.updated = i;
+    }
+
+    public boolean isNotice() {
+        if (getRelation() == 1 || getRelation() == 3) {
+            return true;
+        }
+        return getRelation() == -1;
+    }
+
+    public boolean isCreateFlag() {
+        return this.createFlag;
+    }
+
+    public void setCreateFlag(boolean z) {
+        this.createFlag = z;
+    }
+
+    public boolean isAuthor() {
+        return this.upUid == SessionManager.getDefault().getUserId();
+    }
+
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.relation);
+        parcel.writeString(this.upAvatar);
+        parcel.writeInt(this.upId);
+        parcel.writeString(this.upName);
+        parcel.writeInt(this.updated);
+        parcel.writeInt(this.upUid);
+        parcel.writeByte(this.createFlag);
+        parcel.writeValue(this.vipType);
+    }
+
+    protected ShortAuthorRep(Parcel parcel) {
+        this.relation = parcel.readInt();
+        this.upAvatar = parcel.readString();
+        this.upId = parcel.readInt();
+        this.upName = parcel.readString();
+        this.updated = parcel.readInt();
+        this.upUid = parcel.readInt();
+        this.createFlag = parcel.readByte() != (byte) 0;
+        this.vipType = (Integer) parcel.readValue(Integer.class.getClassLoader());
+    }
+}

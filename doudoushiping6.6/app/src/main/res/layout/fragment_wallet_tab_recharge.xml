@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.p019v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.constraint.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_recharge_channel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0"/>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_recharge_package" android:paddingTop="@dimen/dp_4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_6" android:paddingEnd="@dimen/dp_6" app:layout_constraintTop_toBottomOf="@+id/recycler_recharge_channel"/>
+        <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/dd_desc" android:gravity="center" android:id="@+id/tv_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/dp_50" app:layout_constraintTop_toBottomOf="@+id/recycler_recharge_package"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/btn_account_order" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:layout_marginTop="@dimen/dp_12" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/tv_message">
+            <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/query_account_recharge_order_title"/>
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/color_FF5252" android:gravity="end" android:id="@+id/tv_account_order_tips" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/you_have_incomplete_order" android:layout_weight="1"/>
+            <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <View android:id="@+id/line1" android:layout_width="match_parent" app:layout_constraintTop_toBottomOf="@+id/btn_account_order" style="@style/DivideLine"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/btn_game_order" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/line1">
+            <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/query_game_recharge_order_title" android:layout_weight="1"/>
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/color_FF5252" android:gravity="end" android:id="@+id/tv_game_order_tips" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/you_have_incomplete_order" android:layout_weight="1"/>
+            <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <View android:id="@+id/line2" android:layout_width="match_parent" app:layout_constraintTop_toBottomOf="@+id/btn_game_order" style="@style/DivideLine"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/btn_account_recharge_feedback" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/line2">
+            <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/account_recharge_order_feedback" android:layout_weight="1"/>
+            <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <View android:id="@+id/line3" android:layout_width="match_parent" app:layout_constraintTop_toBottomOf="@+id/btn_account_recharge_feedback" style="@style/DivideLine"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/btn_game_recharge_feedback" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/line3">
+            <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/game_recharge_order_feedback" android:layout_weight="1"/>
+            <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <View android:id="@+id/line4" android:layout_width="match_parent" app:layout_constraintTop_toBottomOf="@+id/btn_game_recharge_feedback" style="@style/DivideLine"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/btn_recharge_help" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" app:layout_constraintTop_toBottomOf="@+id/line4">
+            <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/dd_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/recharge_help" android:layout_weight="1"/>
+            <ImageView android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_more_right" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <View android:id="@+id/line5" android:layout_width="match_parent" app:layout_constraintTop_toBottomOf="@+id/btn_recharge_help" style="@style/DivideLine"/>
+        <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@+id/lottie_loading" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/loading"/>
+    </android.support.constraint.ConstraintLayout>
+</android.support.p019v4.widget.NestedScrollView>

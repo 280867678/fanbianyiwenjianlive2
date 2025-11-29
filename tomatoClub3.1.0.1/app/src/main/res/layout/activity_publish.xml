@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/common_tab_height">
+        <ImageView android:id="@+id/iv_finish" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/login_cancel" android:scaleType="centerInside" android:layout_centerVertical="true"/>
+        <TextView android:textSize="@dimen/text_subtitle" android:textStyle="bold" android:textColor="@color/text_light" android:gravity="center" android:id="@+id/tv_publish" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/post_publish" android:layout_alignParentRight="true"/>
+        <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_circle" android:layout_width="match_parent" android:layout_height="@dimen/common_item_height">
+        <TextView android:textSize="@dimen/text_content" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_circle_head" android:background="@drawable/shape_post_circle_bg" android:layout_width="@dimen/dimen_24" android:layout_height="@dimen/dimen_24" android:layout_marginLeft="@dimen/dimen_15" android:text="#" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:textSize="@dimen/text_content" android:textStyle="bold" android:textColor="@color/text_dark" android:gravity="center" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_24" android:text="@string/post_publish_circle" android:layout_toRightOf="@+id/tv_circle_head" android:layout_centerVertical="true"/>
+        <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/tv_circle" android:paddingLeft="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_24" android:hint="@string/post_publish_circle_hint" android:layout_toLeftOf="@+id/iv_arrow_right" android:layout_centerVertical="true"/>
+        <ImageView android:id="@+id/iv_arrow_right" android:layout_width="@dimen/dimen_15" android:layout_height="@dimen/dimen_15" android:layout_marginRight="@dimen/dimen_15" android:src="@drawable/icon_arrow_right_grey" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <android.support.v4.widget.NestedScrollView android:orientation="vertical" android:id="@+id/scrollView" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_15" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText android:textSize="@dimen/text_subtitle" android:textColor="@color/text_dark" android:gravity="start" android:id="@+id/et_title" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20" android:hint="@string/post_publish_title_hint" android:maxLength="50" android:lineSpacingMultiplier="1.2"/>
+            <EditText android:textSize="@dimen/text_subtitle" android:textColor="@color/text_middle" android:gravity="start" android:id="@+id/et_content" android:background="@null" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_15" android:minHeight="150dp" android:hint="@string/post_publish_content_hint" android:maxLength="2000" android:lineSpacingMultiplier="1.2"/>
+            <RelativeLayout android:id="@+id/rl_media" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_60">
+                <android.support.v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false"/>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_add_media" android:background="@color/app_bg_grey" android:layout_width="100dp" android:layout_height="100dp">
+                    <ImageView android:id="@+id/iv_add_media" android:layout_width="@dimen/dimen_40" android:layout_height="@dimen/dimen_40" android:src="@drawable/publish_video_s"/>
+                    <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_middle" android:id="@+id/tv_add_media" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/post_publish_add_video"/>
+                </LinearLayout>
+                <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_light" android:id="@+id/tv_papa_tip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12" android:text="@string/papa_publish_video_support" android:layout_below="@+id/ll_add_media"/>
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@+id/rl_tag" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_40" android:layout_marginTop="@dimen/dimen_8">
+                <com.zhy.view.flowlayout.TagFlowLayout android:id="@+id/flowlayout_tag" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1" android:layout_toLeftOf="@+id/iv_show_tag"/>
+                <ImageView android:id="@+id/iv_show_tag" android:layout_width="@dimen/dimen_15" android:layout_height="@dimen/dimen_15" android:layout_marginTop="@dimen/dimen_4" android:src="@drawable/icon_arrow_right_grey" android:scaleType="centerInside" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </android.support.v4.widget.NestedScrollView>
+    <RelativeLayout android:background="@color/white" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_15" android:layout_width="match_parent" android:layout_height="@dimen/dimen_50">
+        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_light" android:gravity="center" android:id="@+id/tv_tag_num" android:background="@drawable/common_shape_solid_corner30_grey" android:paddingLeft="@dimen/dimen_10" android:paddingTop="@dimen/dimen_5" android:paddingRight="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/post_publish_add_tag_hint" android:drawableLeft="@drawable/tag_icon_grey" android:drawablePadding="@dimen/dimen_4" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_light" android:id="@+id/tv_input_num" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_publish_tab" android:layout_width="match_parent" android:layout_height="@dimen/common_item_height">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_publish_video" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:id="@+id/iv_publish_video" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/select_publish_video"/>
+            <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:id="@+id/tv_publish_video" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:text="@string/post_tab_video"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_publish_image" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:id="@+id/iv_publish_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/select_publish_image"/>
+            <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:id="@+id/tv_publish_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:text="@string/post_tab_image"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_publish_read" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:id="@+id/iv_publish_read" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/select_publish_read"/>
+            <TextView android:textSize="@dimen/text_content" android:textColor="@color/text_dark" android:id="@+id/tv_publish_read" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_10" android:text="@string/post_tab_read"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

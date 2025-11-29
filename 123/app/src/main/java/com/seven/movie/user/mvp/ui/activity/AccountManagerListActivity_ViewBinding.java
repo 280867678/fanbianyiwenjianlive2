@@ -1,0 +1,129 @@
+package com.seven.movie.user.mvp.ui.activity;
+
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.CallSuper;
+import androidx.annotation.UiThread;
+import butterknife.Unbinder;
+import butterknife.internal.DebouncingOnClickListener;
+import butterknife.internal.Utils;
+import com.seven.movie.user.R;
+
+/* loaded from: classes6.dex */
+public class AccountManagerListActivity_ViewBinding implements Unbinder {
+    private AccountManagerListActivity target;
+    private View view7f0b0276;
+    private View view7f0b029e;
+    private View view7f0b02bd;
+    private View view7f0b02d4;
+    private View view7f0b02d9;
+    private View view7f0b02da;
+    private View view7f0b05a2;
+
+    @UiThread
+    public AccountManagerListActivity_ViewBinding(AccountManagerListActivity accountManagerListActivity) {
+        this(accountManagerListActivity, accountManagerListActivity.getWindow().getDecorView());
+    }
+
+    @UiThread
+    public AccountManagerListActivity_ViewBinding(final AccountManagerListActivity accountManagerListActivity, View view) {
+        this.target = accountManagerListActivity;
+        accountManagerListActivity.vRedPoint = Utils.findRequiredView(view, R.id.v_red_point, "field 'vRedPoint'");
+        View findRequiredView = Utils.findRequiredView(view, R.id.ll_pay_password, "field 'mLlPayPassword' and method 'onClick'");
+        accountManagerListActivity.mLlPayPassword = (LinearLayout) Utils.castView(findRequiredView, R.id.ll_pay_password, "field 'mLlPayPassword'", LinearLayout.class);
+        this.view7f0b029e = findRequiredView;
+        findRequiredView.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.1
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        accountManagerListActivity.mLlLauncherPassword = (LinearLayout) Utils.findRequiredViewAsType(view, R.id.ll_launcher_password, "field 'mLlLauncherPassword'", LinearLayout.class);
+        View findRequiredView2 = Utils.findRequiredView(view, R.id.tv_submit, "field 'tvSubmit' and method 'onClick'");
+        accountManagerListActivity.tvSubmit = (TextView) Utils.castView(findRequiredView2, R.id.tv_submit, "field 'tvSubmit'", TextView.class);
+        this.view7f0b05a2 = findRequiredView2;
+        findRequiredView2.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.2
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        accountManagerListActivity.vGenderRedPoint = Utils.findRequiredView(view, R.id.v_gender_red_point, "field 'vGenderRedPoint'");
+        accountManagerListActivity.mTvGenderName = (TextView) Utils.findRequiredViewAsType(view, R.id.tv_gender_name, "field 'mTvGenderName'", TextView.class);
+        accountManagerListActivity.ivGenderBack = (ImageView) Utils.findRequiredViewAsType(view, R.id.iv_gender_back, "field 'ivGenderBack'", ImageView.class);
+        View findRequiredView3 = Utils.findRequiredView(view, R.id.ll_user_modify_password, "method 'onClick'");
+        this.view7f0b02d9 = findRequiredView3;
+        findRequiredView3.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.3
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        View findRequiredView4 = Utils.findRequiredView(view, R.id.ll_user_nick_name, "method 'onClick'");
+        this.view7f0b02da = findRequiredView4;
+        findRequiredView4.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.4
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        View findRequiredView5 = Utils.findRequiredView(view, R.id.ll_gender, "method 'onClick'");
+        this.view7f0b0276 = findRequiredView5;
+        findRequiredView5.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.5
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        View findRequiredView6 = Utils.findRequiredView(view, R.id.ll_user_head, "method 'onClick'");
+        this.view7f0b02d4 = findRequiredView6;
+        findRequiredView6.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.6
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+        View findRequiredView7 = Utils.findRequiredView(view, R.id.ll_signature, "method 'onClick'");
+        this.view7f0b02bd = findRequiredView7;
+        findRequiredView7.setOnClickListener(new DebouncingOnClickListener() { // from class: com.seven.movie.user.mvp.ui.activity.AccountManagerListActivity_ViewBinding.7
+            @Override // butterknife.internal.DebouncingOnClickListener
+            public void doClick(View view2) {
+                accountManagerListActivity.onClick(view2);
+            }
+        });
+    }
+
+    @Override // butterknife.Unbinder
+    @CallSuper
+    public void unbind() {
+        AccountManagerListActivity accountManagerListActivity = this.target;
+        if (accountManagerListActivity != null) {
+            this.target = null;
+            accountManagerListActivity.vRedPoint = null;
+            accountManagerListActivity.mLlPayPassword = null;
+            accountManagerListActivity.mLlLauncherPassword = null;
+            accountManagerListActivity.tvSubmit = null;
+            accountManagerListActivity.vGenderRedPoint = null;
+            accountManagerListActivity.mTvGenderName = null;
+            accountManagerListActivity.ivGenderBack = null;
+            this.view7f0b029e.setOnClickListener(null);
+            this.view7f0b029e = null;
+            this.view7f0b05a2.setOnClickListener(null);
+            this.view7f0b05a2 = null;
+            this.view7f0b02d9.setOnClickListener(null);
+            this.view7f0b02d9 = null;
+            this.view7f0b02da.setOnClickListener(null);
+            this.view7f0b02da = null;
+            this.view7f0b0276.setOnClickListener(null);
+            this.view7f0b0276 = null;
+            this.view7f0b02d4.setOnClickListener(null);
+            this.view7f0b02d4 = null;
+            this.view7f0b02bd.setOnClickListener(null);
+            this.view7f0b02bd = null;
+            return;
+        }
+        throw new IllegalStateException("Bindings already cleared.");
+    }
+}

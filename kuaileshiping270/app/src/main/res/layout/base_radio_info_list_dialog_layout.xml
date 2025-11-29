@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.noober.background.view.BLLinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="350dp" app:bl_corners_topLeftRadius="12dp" app:bl_corners_topRightRadius="12dp" app:bl_solid_color="#fff">
+        <TextView android:textSize="14sp" android:textColor="#000" android:gravity="center" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/app_desc"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/radio_rv" android:padding="10dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </com.noober.background.view.BLLinearLayout>
+</FrameLayout>

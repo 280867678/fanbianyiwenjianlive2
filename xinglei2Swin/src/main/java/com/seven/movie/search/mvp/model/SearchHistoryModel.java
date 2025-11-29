@@ -1,0 +1,30 @@
+package com.seven.movie.search.mvp.model;
+
+import com.jess.arms.di.scope.FragmentScope;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.common.model.HBaseModel;
+import com.seven.movie.commonservice.api.BaseRep;
+import com.seven.movie.commonservice.search.bean.RankInfo;
+import com.seven.movie.search.mvp.contract.SearchHistoryContract.Model;
+import com.seven.movie.search.mvp.model.api.Api;
+import io.reactivex.Observable;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.inject.Inject;
+
+@FragmentScope
+public class SearchHistoryModel extends HBaseModel implements Model {
+    @Inject
+    public SearchHistoryModel(IRepositoryManager iRepositoryManager) {
+        super(iRepositoryManager);
+    }
+
+    public Observable<BaseRep<Map<Integer, List<RankInfo>>>> getRankInfo() {
+        return ((Api) this.mRepositoryManager.obtainRetrofitService(Api.class)).getRankInfo(convertBaseReq(Integer.valueOf(0)));
+    }
+
+    public Observable<BaseRep<LinkedList<String>>> querySearchBy7Days() {
+        return ((Api) this.mRepositoryManager.obtainRetrofitService(Api.class)).querySearchBy7Days(convertBaseReq());
+    }
+}

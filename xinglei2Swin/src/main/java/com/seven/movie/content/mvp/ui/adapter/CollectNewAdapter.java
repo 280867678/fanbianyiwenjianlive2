@@ -1,0 +1,96 @@
+package com.seven.movie.content.mvp.ui.adapter;
+
+import android.view.View;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView.LayoutParams;
+import com.common.use.delayclick.HOnClickListener;
+import com.common.use.util.StringUtils;
+import com.jess.arms.utils.DeviceUtils;
+import com.seven.movie.common.helper.HEditHelper;
+import com.seven.movie.common.mvp.model.entity.HEditBean;
+import com.seven.movie.commonres.recyclerview.HLWBaseAdapter;
+import com.seven.movie.commonres.recyclerview.HLWBaseViewHolder;
+import com.seven.movie.commonsdk.core.EventBusHub.PLAY_SCREEN;
+import com.seven.movie.commonservice.content.bean.PVideoPage;
+import com.seven.movie.content.R;
+import org.simple.eventbus.EventBus;
+
+public class CollectNewAdapter extends HLWBaseAdapter<HEditBean<PVideoPage>, HLWBaseViewHolder> {
+    private static final int NUM = 2;
+    float divideMiddle = 2.5f;
+    float divideWidth = 6.0f;
+    private HEditHelper hEditHelper;
+
+    public void sethEditHelper(HEditHelper hEditHelper) {
+        this.hEditHelper = hEditHelper;
+    }
+
+    public CollectNewAdapter() {
+        super(R.layout.item_av_edit);
+    }
+
+    public void onBindViewHolder(HLWBaseViewHolder hLWBaseViewHolder, int i) {
+        super.onBindViewHolder(hLWBaseViewHolder, i);
+        i -= getHeaderLayoutCount();
+        if (getRecyclerView().getLayoutManager() instanceof GridLayoutManager) {
+            LayoutParams layoutParams = (LayoutParams) hLWBaseViewHolder.itemView.getLayoutParams();
+            if (i >= 0) {
+                i %= 2;
+                if (i == 0) {
+                    layoutParams.setMarginStart((int) DeviceUtils.dpToPixel(this.mContext, this.divideWidth * 2.0f));
+                    layoutParams.setMarginEnd((int) DeviceUtils.dpToPixel(this.mContext, this.divideMiddle));
+                } else if (i == 1) {
+                    layoutParams.setMarginStart((int) DeviceUtils.dpToPixel(this.mContext, this.divideMiddle));
+                    layoutParams.setMarginEnd((int) DeviceUtils.dpToPixel(this.mContext, this.divideWidth * 2.0f));
+                } else {
+                    layoutParams.setMarginStart((int) DeviceUtils.dpToPixel(this.mContext, this.divideMiddle));
+                    layoutParams.setMarginEnd((int) DeviceUtils.dpToPixel(this.mContext, this.divideMiddle));
+                }
+            }
+        }
+    }
+
+    protected void convert(HLWBaseViewHolder hLWBaseViewHolder, HEditBean<PVideoPage> hEditBean) {
+        hLWBaseViewHolder.setImageUrl((ImageView) hLWBaseViewHolder.getView(R.id.iv_card_image), ((PVideoPage) hEditBean.getData()).getVodImgRs().getHorizontalLarge());
+        hLWBaseViewHolder.setText(R.id.tv_card_title, StringUtils.emptyString(((PVideoPage) hEditBean.getData()).getName()));
+        hLWBaseViewHolder.setGone(R.id.rl_av_mask, this.hEditHelper.isEdit());
+        hLWBaseViewHolder.itemView.setOnClickListener(new -$$Lambda$CollectNewAdapter$5p5xffr7GPBthYSxwF9LIAKtl58(this, hEditBean));
+        bindEditHelper(hLWBaseViewHolder, hEditBean);
+    }
+
+    public /* synthetic */ void lambda$convert$0$CollectNewAdapter(HEditBean hEditBean, View view) {
+        if (this.hEditHelper.isEdit() == null) {
+            EventBus.getDefault().post(Integer.valueOf(((PVideoPage) hEditBean.getData()).getId()), PLAY_SCREEN.ENTRY_PLAY);
+        }
+    }
+
+    public void bindEditHelper(HLWBaseViewHolder hLWBaseViewHolder, final HEditBean<PVideoPage> hEditBean) {
+        if (this.hEditHelper != null) {
+            final ImageView imageView = (ImageView) hLWBaseViewHolder.getView(R.id.img_edit);
+            this.hEditHelper.bindItemView(imageView, hEditBean);
+            hLWBaseViewHolder.getView(R.id.rl_av_mask).setOnClickListener(new HOnClickListener() {
+                public void onMultiClick(View view) {
+                    CollectNewAdapter.this.hEditHelper.onEditOnClick(imageView, hEditBean);
+                }
+            });
+        }
+    }
+
+    private void changeEditState(View view, boolean z) {
+        if (z) {
+            view.setVisibility(false);
+        } else {
+            view.setVisibility(true);
+        }
+    }
+
+    private void changeSelectState(View view, boolean z) {
+        ImageView imageView = (ImageView) view;
+        if (z) {
+            imageView.setImageResource(R.mipmap.common_tick_sel);
+        } else {
+            imageView.setImageResource(R.mipmap.common_tick_nor_white);
+        }
+    }
+}

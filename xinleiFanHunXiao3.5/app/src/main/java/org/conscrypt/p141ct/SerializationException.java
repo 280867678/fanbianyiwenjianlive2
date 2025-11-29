@@ -1,0 +1,20 @@
+package org.conscrypt.p141ct;
+
+/* renamed from: org.conscrypt.ct.SerializationException */
+/* loaded from: classes12.dex */
+public class SerializationException extends Exception {
+    public SerializationException() {
+    }
+
+    public SerializationException(String str) {
+        super(str);
+    }
+
+    public SerializationException(String str, Throwable th) {
+        super(str, th);
+    }
+
+    public SerializationException(Throwable th) {
+        super(th);
+    }
+}

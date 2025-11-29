@@ -1,0 +1,37 @@
+package com.one.tomato.mvp.ui.post.view;
+
+import android.graphics.Bitmap;
+import android.widget.ImageView;
+import com.one.tomato.R$id;
+import com.one.tomato.entity.PostList;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Lambda;
+
+/* JADX INFO: Access modifiers changed from: package-private */
+/* compiled from: NewCommentHeadView.kt */
+/* loaded from: classes3.dex */
+public final class NewCommentHeadView$refreshData$$inlined$let$lambda$2 extends Lambda implements Function1<Bitmap, Unit> {
+    final /* synthetic */ PostList $postList$inlined;
+    final /* synthetic */ NewCommentHeadView this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public NewCommentHeadView$refreshData$$inlined$let$lambda$2(NewCommentHeadView newCommentHeadView, PostList postList) {
+        super(1);
+        this.this$0 = newCommentHeadView;
+        this.$postList$inlined = postList;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ Unit invoke(Bitmap bitmap) {
+        invoke2(bitmap);
+        return Unit.INSTANCE;
+    }
+
+    /* renamed from: invoke */
+    public final void invoke2(Bitmap bitmap) {
+        if (bitmap != null) {
+            ((ImageView) this.this$0._$_findCachedViewById(R$id.iv_single_image)).setImageBitmap(bitmap);
+        }
+    }
+}

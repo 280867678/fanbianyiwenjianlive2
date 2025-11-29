@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rl_root" android:background="@color/fq_color_transparent" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <RelativeLayout android:background="@color/fq_color_transparent" android:layout_width="150dp" android:layout_height="200dp" android:layout_marginTop="12dp">
+        <com.ksyun.media.player.KSYTextureView android:id="@+id/ksy_textureview" android:background="#77000000" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true"/>
+        <ImageView android:id="@+id/warn_mask_cover" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:layout_centerInParent="true"/>
+        <TextView android:textColor="@color/fq_colorWhite" android:gravity="center" android:id="@+id/tv_cover" android:background="@android:color/transparent" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:text="" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <ImageView android:id="@+id/iv_close" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="137dp" android:src="@drawable/fq_ic_anchor_bottom_close"/>
+</RelativeLayout>

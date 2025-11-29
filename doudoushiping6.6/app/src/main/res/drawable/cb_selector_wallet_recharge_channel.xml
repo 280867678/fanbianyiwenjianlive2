@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:drawable="@drawable/common_icon_selected_circle_yellow"/>
+    <item android:state_checked="false" android:drawable="@drawable/pay_icon_pay_options_uncheck"/>
+</selector>

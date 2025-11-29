@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tl="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@+id/viewTop" android:background="@color/main_tab_bg_color" android:layout_width="match_parent" android:layout_height="10dp"/>
+        <com.flyco.tablayout.CommonTabLayout android:id="@+id/tab" android:background="@color/main_tab_bg_color" android:layout_width="match_parent" android:layout_height="30dp" tl:tl_iconHeight="22dp" tl:tl_iconVisible="false" tl:tl_iconWidth="22dp" tl:tl_indicator_height="0dp" tl:tl_indicator_width="10dp" tl:tl_textBold="1" tl:tl_textSelectColor="#ffffffff" tl:tl_textUnselectColor="#ffa4a3a7" tl:tl_textsize="16sp" tl:tl_underline_gravity="48" tl:tl_underline_height="0dp"/>
+        <View android:id="@+id/viewBottom" android:background="@color/main_tab_bg_color" android:layout_width="match_parent" android:layout_height="10dp"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/container" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="48dp"/>
+</FrameLayout>

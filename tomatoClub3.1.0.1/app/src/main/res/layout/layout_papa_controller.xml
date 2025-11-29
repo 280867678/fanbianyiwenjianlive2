@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/rl_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_thumb" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/video_cover_default" android:layout_centerInParent="true"/>
+    <ImageView android:id="@+id/start_play" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/video_play" android:layout_centerInParent="true"/>
+    <com.one.tomato.widget.VideoLoadView android:id="@+id/loading" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="@dimen/dimen_1" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

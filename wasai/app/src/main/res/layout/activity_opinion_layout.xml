@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <EditText android:textSize="14sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_b1b1b1" android:gravity="top" android:id="@+id/input_et" android:background="@color/white" android:padding="15dp" android:layout_width="match_parent" android:layout_height="120dp" android:hint="@string/input_your_opinion" android:maxLength="150"/>
+    <View android:background="@color/gray_divine_color" android:layout_width="match_parent" android:layout_height="5dp"/>
+    <LinearLayout android:orientation="horizontal" android:padding="15dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="14sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/connect_way"/>
+        <EditText android:textSize="14sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_right_text" android:id="@+id/mobile_et" android:background="@color/transparent" android:paddingTop="6dp" android:paddingBottom="6dp" android:layout_width="200dp" android:layout_height="wrap_content" android:hint="@string/please_input_phone" android:maxLength="11" android:inputType="number" android:paddingStart="8dp" android:paddingEnd="8dp" android:layout_marginStart="10dp"/>
+    </LinearLayout>
+    <View android:background="@color/gray_divine_color" android:layout_width="match_parent" android:layout_height="5dp"/>
+    <LinearLayout android:orientation="horizontal" android:background="@color/white" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/evidence_ll" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp"/>
+        <ImageView android:id="@+id/upload_iv" android:background="@drawable/upload_big" android:layout_width="50dp" android:layout_height="50dp" android:contentDescription="@null" android:layout_marginStart="10dp"/>
+    </LinearLayout>
+    <View android:background="@color/gray_divine_color" android:layout_width="match_parent" android:layout_height="5dp"/>
+    <TextView android:textSize="15sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/submit_tv" android:background="@drawable/shape_report_text_button_background" android:paddingTop="11dp" android:paddingBottom="11dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:text="@string/submit_opinion" android:layout_marginStart="15dp" android:layout_marginEnd="15dp"/>
+</LinearLayout>

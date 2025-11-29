@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/title_status_bar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="0dp"/>
+    <com.one.tomato.widget.MarqueeTextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/tv_notice" android:paddingLeft="@dimen/dimen_14" android:paddingRight="@dimen/dimen_14" android:focusable="true" android:focusableInTouchMode="true" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/dimen_36" android:layout_marginTop="@dimen/dimen_8" android:text="@string/game_no_notice" android:singleLine="true" android:drawablePadding="@dimen/dimen_4" android:layout_alignParentTop="true" android:drawableStart="@drawable/game_home_notice"/>
+    <RelativeLayout android:id="@+id/ll_content" android:background="@color/white" android:paddingBottom="@dimen/dimen_60" android:visibility="gone" android:descendantFocusability="blocksDescendants" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <android.support.v7.widget.RecyclerView android:id="@+id/all_recycler" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/relate_game_refresh" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/refresh_lottie_main" android:layout_width="170dp" android:layout_height="100dp" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_gravity="center" android:id="@+id/relate_no_data" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/image_no_data" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/no_data_common" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</LinearLayout>

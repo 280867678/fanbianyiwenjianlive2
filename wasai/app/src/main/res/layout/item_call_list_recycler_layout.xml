@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/gray_f5f5f5" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_item_send_all" android:layout_width="match_parent" android:layout_height="72dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp">
+        <ImageView android:id="@+id/head_iv" android:layout_width="50dp" android:layout_height="50dp" android:contentDescription="@null" android:layout_marginStart="12dp"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="10dp">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="15sp" android:textColor="@color/black_333333" android:ellipsize="end" android:id="@+id/name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:maxLength="12"/>
+                <TextView android:textSize="10sp" android:textColor="@color/gray_999999" android:id="@+id/time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <ImageView android:id="@+id/des_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"/>
+                <TextView android:textSize="14sp" android:textColor="@color/gray_868686" android:id="@+id/des_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="12dp"/>
+</LinearLayout>

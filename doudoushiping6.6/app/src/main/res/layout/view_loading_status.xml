@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/iv_image" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20">
+        <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@+id/animation_view" android:visibility="visible" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/loading"/>
+        <TextView android:gravity="center_horizontal" android:id="@+id/tv_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" style="@style/title3"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tv_retry" android:visibility="gone" android:layout_width="@dimen/dp_160" android:layout_marginTop="@dimen/dp_20" android:text="重新刷新" android:layout_weight="0" style="@style/BtnTheme"/>
+</merge>

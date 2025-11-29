@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_comment" android:paddingTop="@dimen/dp_7" android:paddingBottom="@dimen/dp_7" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0">
+    <TextView android:gravity="center_vertical" android:id="@+id/btn_comment" android:background="@drawable/shape_30_background" android:layout_width="0dp" android:layout_height="@dimen/dp_30" android:text="@string/submit_comment_hint" android:layout_weight="1" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" android:layout_marginStart="@dimen/dp_12" android:layout_marginEnd="@dimen/dp_4" style="@style/desc3"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/layout_favorite" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_favorite" android:layout_width="wrap_content" android:layout_height="@dimen/dp_24" android:src="@drawable/common_icon_collect_normal" android:scaleType="fitCenter" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+        <TextView android:textSize="@dimen/textSize_10" android:textColor="@color/dd_title" android:id="@+id/tv_favorite_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/layout_download" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_download" android:layout_width="wrap_content" android:layout_height="@dimen/dp_24" android:src="@drawable/icon_save_normal" android:scaleType="fitCenter" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10"/>
+        <TextView android:textSize="@dimen/textSize_10" android:textColor="@color/dd_title" android:id="@+id/tv_download_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+    </LinearLayout>
+</LinearLayout>

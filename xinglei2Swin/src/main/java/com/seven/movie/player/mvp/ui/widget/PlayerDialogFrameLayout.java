@@ -1,0 +1,293 @@
+package com.seven.movie.player.mvp.ui.widget;
+
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.Animation.AnimationListener;
+import android.view.animation.TranslateAnimation;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.LinearLayout.LayoutParams;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.jess.arms.utils.ArmsUtils;
+import com.jess.arms.utils.DeviceUtils;
+import com.seven.movie.commonres.utils.AnimationUtil;
+import com.seven.movie.player.R;
+
+public class PlayerDialogFrameLayout extends FrameLayout {
+    public static final int COLLECTION_DIALOG = 1;
+    public static final int DIALOG_TYPE_NONE = 0;
+    public static final int PLAYER_DIALOG_TYPE_DANMU_AND_COMMENT = 100;
+    public static final int VIDEO_DIALOG_TYPE_NETWORK_CATON = 20;
+    public static final int VIDEO_DIALOG_TYPE_SPEED_BIT = 30;
+    private int animDuration = 500;
+    private Callback callback;
+    private BasePlayerDialogView contentView;
+    private int dialogType = null;
+    boolean isFull;
+    boolean isShowHalf;
+    private boolean isShowing;
+    private LinearLayout llHalfContainer;
+    private View rootView;
+    public boolean screenOrientation;
+    private TextView tvTitle;
+    private View viewHalfLeft;
+    private LinearLayout viewHalfRight;
+    private View viewTitleLine;
+
+    public interface Callback {
+        void showControlWidget();
+    }
+
+    public PlayerDialogFrameLayout(@NonNull Context context, @Nullable AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.rootView = LayoutInflater.from(context).inflate(R.layout.view_base_player_dialog_container, null);
+        addView(this.rootView);
+        initRootView();
+    }
+
+    private void initRootView() {
+        this.tvTitle = (TextView) this.rootView.findViewById(R.id.tv_player_dialog_title);
+        this.viewTitleLine = this.rootView.findViewById(R.id.view_player_dialog_title_line);
+        this.llHalfContainer = (LinearLayout) this.rootView.findViewById(R.id.ll_player_dialog_half_container);
+        this.viewHalfLeft = this.rootView.findViewById(R.id.view_player_dialog_half_left);
+        this.viewHalfRight = (LinearLayout) this.rootView.findViewById(R.id.view_player_dialog_half_right);
+    }
+
+    private void calHalfView() {
+        LayoutParams layoutParams = (LayoutParams) this.viewHalfRight.getLayoutParams();
+        if (this.isShowHalf) {
+            layoutParams.width = (int) DeviceUtils.dpToPixel(getContext(), 340.0f);
+        } else {
+            layoutParams.width = (int) DeviceUtils.dpToPixel(getContext(), this.isFull ? 214.0f : 120.0f);
+        }
+        this.viewHalfRight.setLayoutParams(layoutParams);
+    }
+
+    private void calFullView() {
+        this.viewHalfLeft.setVisibility(8);
+        this.viewHalfRight.setBackgroundColor(ArmsUtils.getColor(getContext(), R.color.black_transparent_50));
+        LayoutParams layoutParams = (LayoutParams) this.viewHalfRight.getLayoutParams();
+        layoutParams.width = -1;
+        this.viewHalfRight.setLayoutParams(layoutParams);
+    }
+
+    public PlayerDialogFrameLayout addContentHalfView(BasePlayerDialogView basePlayerDialogView) {
+        this.isShowHalf = true;
+        addChildView(basePlayerDialogView);
+        return this;
+    }
+
+    public PlayerDialogFrameLayout addContentView(BasePlayerDialogView basePlayerDialogView) {
+        if (basePlayerDialogView == null) {
+            return this;
+        }
+        if (this.isShowing) {
+            this.contentView.destroyView();
+            this.llHalfContainer.removeAllViewsInLayout();
+        }
+        addChildView(basePlayerDialogView);
+        this.dialogType = null;
+        return this;
+    }
+
+    public PlayerDialogFrameLayout addContentView(BasePlayerDialogView basePlayerDialogView, int i) {
+        if (basePlayerDialogView == null) {
+            return this;
+        }
+        addChildView(basePlayerDialogView);
+        this.dialogType = i;
+        return this;
+    }
+
+    private PlayerDialogFrameLayout addChildView(BasePlayerDialogView basePlayerDialogView) {
+        if (basePlayerDialogView == null) {
+            return this;
+        }
+        this.contentView = basePlayerDialogView;
+        gravityCenter();
+        setScreenOrientation(false);
+        showHalf();
+        this.llHalfContainer.addView(this.contentView.provideView());
+        this.isShowing = false;
+        return this;
+    }
+
+    public PlayerDialogFrameLayout addChildFullView(BasePlayerDialogView basePlayerDialogView) {
+        if (basePlayerDialogView == null) {
+            return this;
+        }
+        this.contentView = basePlayerDialogView;
+        gravityCenter();
+        setScreenOrientation(false);
+        showFull();
+        this.llHalfContainer.addView(this.contentView.provideView());
+        this.isShowing = false;
+        return this;
+    }
+
+    public PlayerDialogFrameLayout setTitle(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return this;
+        }
+        this.tvTitle.setVisibility(0);
+        this.viewTitleLine.setVisibility(0);
+        this.tvTitle.setText(str);
+        return this;
+    }
+
+    public BasePlayerDialogView getContentView() {
+        return this.contentView;
+    }
+
+    public PlayerDialogFrameLayout hasNoTitle() {
+        this.tvTitle.setVisibility(8);
+        this.viewTitleLine.setVisibility(8);
+        return this;
+    }
+
+    public PlayerDialogFrameLayout gravityTop() {
+        this.llHalfContainer.setGravity(0);
+        return this;
+    }
+
+    public PlayerDialogFrameLayout gravityCenter() {
+        this.llHalfContainer.setGravity(17);
+        return this;
+    }
+
+    public PlayerDialogFrameLayout showFull() {
+        this.viewHalfLeft.setVisibility(8);
+        this.animDuration = 0;
+        hasNoTitle();
+        calFullView();
+        return this;
+    }
+
+    public PlayerDialogFrameLayout showHalf() {
+        this.viewHalfLeft.setVisibility(0);
+        calHalfView();
+        return this;
+    }
+
+    public void show() {
+        this.isShowing = true;
+        setVisibility(0);
+        showAnim();
+    }
+
+    public void showAnim() {
+        setAnimation(AnimationUtil.moveLeft2Self(this.animDuration));
+    }
+
+    public TranslateAnimation hiddenAnim() {
+        return AnimationUtil.moveSelf2Left(this.animDuration);
+    }
+
+    public void dismissView(boolean z) {
+        this.isShowing = false;
+        if (this.contentView != null) {
+            setVisibility(8);
+            if (z) {
+                z = hiddenAnim();
+                z.setAnimationListener(new AnimationListener() {
+                    public void onAnimationRepeat(Animation animation) {
+                    }
+
+                    public void onAnimationStart(Animation animation) {
+                    }
+
+                    public void onAnimationEnd(Animation animation) {
+                        PlayerDialogFrameLayout.this.contentView.destroyView();
+                        PlayerDialogFrameLayout.this.llHalfContainer.removeAllViewsInLayout();
+                    }
+                });
+                setAnimation(z);
+            } else {
+                this.contentView.destroyView();
+                this.llHalfContainer.removeAllViewsInLayout();
+            }
+            this.dialogType = 0;
+            this.isShowHalf = false;
+        }
+    }
+
+    public void dismissView() {
+        dismissView(true);
+    }
+
+    public boolean isShowing() {
+        return this.isShowing;
+    }
+
+    public void goInHorizontal() {
+        if (this.contentView != null && isShowing()) {
+            removeView(this.contentView.provideView());
+            this.contentView.goInHorizontal();
+            addView(this.contentView.provideView());
+        }
+    }
+
+    public void exitHorizontal() {
+        if (this.contentView != null && isShowing()) {
+            removeView(this.contentView.provideView());
+            this.contentView.exitHorizontal();
+            addView(this.contentView.provideView());
+        }
+    }
+
+    public PlayerDialogFrameLayout setCanceledOnTouchOutside(boolean z) {
+        if (!z) {
+            return this;
+        }
+        setOnTouchListener(new -$$Lambda$PlayerDialogFrameLayout$PQswK4MTjvdKrrazy8fdDPzXkM0());
+        return this;
+    }
+
+    public /* synthetic */ boolean lambda$setCanceledOnTouchOutside$0$PlayerDialogFrameLayout(View view, MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 1) {
+            dismissView();
+            view = this.callback;
+            if (view != null) {
+                view.showControlWidget();
+            }
+        }
+        return true;
+    }
+
+    public void displayInScreenOrientation(boolean z) {
+        this.isFull = z;
+        if (this.screenOrientation) {
+            BasePlayerDialogView basePlayerDialogView = this.contentView;
+            if (basePlayerDialogView != null) {
+                basePlayerDialogView.setHorizontal(z);
+            } else {
+                return;
+            }
+        }
+        dismissView(false);
+    }
+
+    public boolean isScreenOrientation() {
+        return this.screenOrientation;
+    }
+
+    public PlayerDialogFrameLayout setScreenOrientation(boolean z) {
+        this.screenOrientation = z;
+        return this;
+    }
+
+    public int getDialogType() {
+        return this.dialogType;
+    }
+
+    public void setCallback(Callback callback) {
+        this.callback = callback;
+    }
+}

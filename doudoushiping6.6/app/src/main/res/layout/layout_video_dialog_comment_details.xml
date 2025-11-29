@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rl_view_high" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_50">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_details_title" android:layout_centerHorizontal="true" android:layout_centerVertical="true" style="@style/title1"/>
+        <ImageButton android:id="@+id/image_dialog_detail_close" android:background="@drawable/common_icon_close_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_12" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="50dp" app:srlEnableFooterFollowWhenLoadFinished="true">
+            <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview_comment_detail" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+            <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+        <ImageView android:id="@+id/imageView4" android:background="@drawable/view_yinying" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_above="@+id/rl_comment_layout"/>
+        <RelativeLayout android:id="@+id/rl_bottom_comment_layout" android:background="@color/layer_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginRight="10dp" android:layout_alignParentBottom="true">
+            <TextView android:gravity="center" android:id="@+id/tv_comment_input_hint" android:background="@drawable/shape_30_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="38dp" android:layout_marginLeft="12dp" android:text="@string/video_comment_input_hint" android:layout_toLeftOf="@+id/ll_fun" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/img_user_header" android:background="@drawable/icon_pay_head" android:visibility="visible" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginLeft="15dp" android:layout_centerVertical="true"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_fun" android:visibility="visible" android:layout_width="210dp" android:layout_height="@dimen/dp_40" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+                <View android:id="@+id/view_like_left" android:visibility="gone" android:layout_width="50dp" android:layout_height="match_parent"/>
+                <ImageView android:id="@+id/img_favorite" android:layout_width="0dp" android:layout_height="50dp" android:src="@drawable/common_icon_collect_normal" android:scaleType="centerInside" android:layout_weight="1"/>
+                <ImageView android:id="@+id/img_download" android:layout_width="0dp" android:layout_height="50dp" android:src="@drawable/common_shortvideo_icon_download_normal" android:scaleType="centerInside" android:layout_weight="1"/>
+                <ImageView android:id="@+id/img_share" android:layout_width="0dp" android:layout_height="50dp" android:src="@drawable/video_share_icon" android:scaleType="centerInside" android:layout_weight="1"/>
+                <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_nav" android:background="@drawable/common_icon_more_open" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <View android:id="@+id/view_like_right" android:visibility="gone" android:layout_width="50dp" android:layout_height="match_parent"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_input" android:background="@color/dd_label" android:paddingTop="@dimen/dp_6" android:paddingBottom="@dimen/dp_6" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10">
+            <TextView android:textColorHint="@color/dd_desc" android:id="@+id/tv_input" android:background="@drawable/shape_30_background" android:padding="@dimen/dp_10" android:layout_width="0dp" android:layout_height="wrap_content" android:hint="@string/txt_input" android:layout_weight="1" style="@style/subtitle2"/>
+            <TextView android:textColorHint="@color/dd_desc" android:id="@+id/tv_commit" android:background="@drawable/shape_30_background" android:paddingTop="@dimen/dp_10" android:paddingBottom="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comment_details_dialog_btntext" android:paddingStart="@dimen/dp_20" android:paddingEnd="@dimen/dp_20" android:layout_marginStart="@dimen/dp_10" style="@style/subtitle2"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

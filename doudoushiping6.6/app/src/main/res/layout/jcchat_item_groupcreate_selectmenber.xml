@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="15sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@+id/tv_index" android:paddingLeft="15dp" android:visibility="visible" android:layout_width="match_parent" android:layout_height="37dp" android:text="用户"/>
+    <RelativeLayout android:id="@+id/layout_tem" android:background="@drawable/jcchat_button_common" android:layout_width="match_parent" android:layout_height="80dp">
+        <FrameLayout android:id="@+id/layout_logo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
+            <ImageView android:id="@+id/iv_logo" android:clickable="true" android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/jcchat_photo_right_circle" android:scaleType="fitXY"/>
+            <ImageView android:layout_gravity="bottom|right" android:id="@+id/iv_online" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="2dp" android:layout_marginBottom="2dp" android:src="@drawable/jcchat_shape_icon_online"/>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toRightOf="@+id/layout_logo">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_toLeftOf="@+id/layout_right" android:layout_centerVertical="true">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp">
+                        <TextView android:textSize="16sp" android:textColor="#333333" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/" android:singleLine="true"/>
+                        <TextView android:textSize="14sp" android:textColor="#999999" android:gravity="center" android:id="@+id/tv_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="在线"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <RelativeLayout android:id="@+id/layout_right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+                    <CheckBox android:enabled="false" android:id="@+id/checkBox" android:background="@drawable/jcchat_button_checkbox" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="30dp" android:checked="false" android:button="@null"/>
+                    <TextView android:enabled="false" android:textSize="12sp" android:textColor="@color/jcchat_button_apply_text" android:gravity="center" android:id="@+id/tv_chat" android:background="@drawable/jcchat_button_yellow" android:visibility="gone" android:clickable="true" android:layout_width="80dp" android:layout_height="36dp" android:layout_marginRight="15dp" android:text="不允许"/>
+                </RelativeLayout>
+            </RelativeLayout>
+        </LinearLayout>
+        <View android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="85dp" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</LinearLayout>

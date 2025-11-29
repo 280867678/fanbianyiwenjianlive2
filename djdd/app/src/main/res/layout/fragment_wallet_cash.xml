@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/layout_inside" style="@style/SettingsContainerItem">
+                <TextView android:textSize="14sp" android:id="@+id/tv_cash_info" android:text="@string/wallet_cash_info" style="@style/AppSettingTextView"/>
+                <TextView android:id="@+id/tv_cash_amount" android:layout_marginTop="14dp" android:text="@string/wallet_cash_amount" android:layout_below="@+id/tv_cash_info" style="@style/AppSettingTextView"/>
+                <EditText android:id="@+id/et_cash_amount" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/wallet_cash_amount_hint" android:lines="1" android:layout_below="@+id/tv_cash_amount" android:inputType="numberDecimal" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout android:id="@+id/layout_outside" style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_wallet_account" android:text="@string/wallet_cash_account" style="@style/AppSettingTextView"/>
+                <EditText android:id="@+id/et_wallet_account" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/wallet_cash_account_hint" android:lines="1" android:layout_below="@+id/tv_wallet_account" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_wallet_accountName" android:text="@string/wallet_cash_account_name" style="@style/AppSettingTextView"/>
+                <EditText android:id="@+id/et_wallet_accountName" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/wallet_cash_account_name_hint" android:lines="1" android:layout_below="@+id/tv_wallet_accountName" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <RelativeLayout style="@style/SettingsContainerItem">
+                <TextView android:id="@+id/tv_wallet_password" android:text="@string/wallet_cash_password" style="@style/AppSettingTextView"/>
+                <EditText android:id="@+id/et_wallet_password" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/wallet_cash_account_pwd_hint" android:lines="1" android:maxLength="6" android:layout_below="@+id/tv_wallet_password" android:inputType="textPassword" android:imeOptions="actionNext" style="@style/CommonEditText"/>
+            </RelativeLayout>
+            <View style="@style/SettingsItemSeparator"/>
+            <TextView android:layout_gravity="center" android:id="@+id/tv_btn_submit" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="20dp" android:text="@string/wallet_withdraw_cash" style="@style/DefaultButton"/>
+            <View android:visibility="gone" style="@style/SettingsItemSeparator"/>
+            <TextView android:textColor="@color/mine_list_item_title" android:layout_gravity="center" android:id="@+id/tv_cash_notice" android:padding="10dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20dp" android:layout_marginRight="20dp" android:text="@string/wallet_cash_notice"/>
+            <View android:visibility="gone" android:layout_width="match_parent" android:layout_height="250dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

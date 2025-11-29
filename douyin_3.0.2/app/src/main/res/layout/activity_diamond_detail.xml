@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.niming.framework.widget.TitleView android:id="@+id/titleView" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/ivDiamondBg" android:layout_width="match_parent" android:layout_height="0dp" android:src="@drawable/diamond_top_bg" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:layout_constraintDimensionRatio="h,345:131" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <TextView android:textSize="31sp" android:textColor="@color/white" android:id="@+id/tvDiamondNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="36dp" app:layout_constraintBottom_toTopOf="@+id/tvMyDiamond" app:layout_constraintLeft_toLeftOf="@+id/ivDiamondBg" app:layout_constraintTop_toTopOf="@+id/ivDiamondBg" app:layout_constraintVertical_chainStyle="2"/>
+        <TextView android:textSize="15sp" android:textColor="@color/white" android:id="@+id/tvMyDiamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginBottom="12dp" android:text="我的鑽石餘額：" app:layout_constraintBottom_toTopOf="@+id/tvDiamondDetail" app:layout_constraintLeft_toLeftOf="@+id/tvDiamondNum" app:layout_constraintTop_toBottomOf="@+id/tvDiamondNum"/>
+        <TextView android:textSize="13sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tvDiamondDetail" android:background="@drawable/shape_black_alpha20_r13" android:layout_width="53dp" android:layout_height="25dp" android:text="明細" app:layout_constraintBottom_toBottomOf="@+id/ivDiamondBg" app:layout_constraintLeft_toLeftOf="@+id/tvDiamondNum" app:layout_constraintTop_toBottomOf="@+id/tvMyDiamond"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/llCenterOfChange" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="5dp" android:paddingStart="19dp" android:paddingEnd="19dp">
+        <TextView android:textColor="@color/color_text_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="兌換中心"/>
+        <TextView android:textColor="@color/color_text_gray" android:gravity="end" android:layout_width="0dp" android:layout_height="wrap_content" android:text="使用兌換碼兌換" android:layout_weight="1" android:layout_marginEnd="8dp"/>
+        <ImageView android:layout_width="7dp" android:layout_height="12dp" android:src="@drawable/icon_right_arrow"/>
+    </LinearLayout>
+    <com.niming.framework.widget.XRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="never" app:srlEnablePureScrollMode="true">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.niming.framework.widget.XRefreshLayout>
+</LinearLayout>

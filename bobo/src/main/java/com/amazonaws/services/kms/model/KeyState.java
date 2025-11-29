@@ -1,0 +1,42 @@
+package com.amazonaws.services.kms.model;
+
+import com.amazonaws.services.s3.model.BucketLifecycleConfiguration;
+import java.util.HashMap;
+import java.util.Map;
+
+public enum KeyState {
+    Enabled("Enabled"),
+    Disabled(BucketLifecycleConfiguration.DISABLED),
+    PendingDeletion("PendingDeletion"),
+    PendingImport("PendingImport"),
+    Unavailable("Unavailable");
+    
+    private static final Map<String, KeyState> enumMap = new HashMap();
+    private String value;
+
+    static {
+        enumMap.put("Enabled", Enabled);
+        enumMap.put(BucketLifecycleConfiguration.DISABLED, Disabled);
+        enumMap.put("PendingDeletion", PendingDeletion);
+        enumMap.put("PendingImport", PendingImport);
+        enumMap.put("Unavailable", Unavailable);
+    }
+
+    private KeyState(String str) {
+        this.value = str;
+    }
+
+    public String toString() {
+        return this.value;
+    }
+
+    public static KeyState fromValue(String str) {
+        if (str == null || str.isEmpty()) {
+            throw new IllegalArgumentException("Value cannot be null or empty!");
+        } else if (enumMap.containsKey(str)) {
+            return enumMap.get(str);
+        } else {
+            throw new IllegalArgumentException("Cannot create enum from " + str + " value!");
+        }
+    }
+}

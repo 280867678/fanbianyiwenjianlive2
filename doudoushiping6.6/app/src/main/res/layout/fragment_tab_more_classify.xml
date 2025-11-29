@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" app:srlEnableFooterFollowWhenLoadFinished="true">
+        <com.one.cucumber.recyclerview.PullToRefreshHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_more" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_10" android:overScrollMode="never"/>
+        </LinearLayout>
+        <com.one.cucumber.recyclerview.AppPullToRefreshFooter android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+    <TextView android:textColor="@color/dd_title" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_title" android:background="@color/dd_form_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_46" android:singleLine="true" style="@style/subtitle3"/>
+    <android.support.design.widget.AppBarLayout android:id="@+id/apl" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_classify" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x5">
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_type" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_8"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_channel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_8"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_local" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_8"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_duration" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_8"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_8"/>
+        </LinearLayout>
+    </android.support.design.widget.AppBarLayout>
+</android.support.design.widget.CoordinatorLayout>

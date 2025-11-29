@@ -1,0 +1,64 @@
+package com.seven.movie.commonres.widget.floatView.slide;
+
+import android.view.View;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001e\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\b\u001a\u0014\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0001H\u0002\u001a\n\u0010\b\u001a\u00020\t*\u00020\u0006\u001a\n\u0010\n\u001a\u00020\t*\u00020\u0006\u001a\n\u0010\u000b\u001a\u00020\t*\u00020\u0006\u001a\n\u0010\f\u001a\u00020\u0006*\u00020\u0006\u001a\n\u0010\r\u001a\u00020\u0005*\u00020\u0006\u001a\n\u0010\u000e\u001a\u00020\u0005*\u00020\u0006\u001a\n\u0010\u000f\u001a\u00020\u0005*\u00020\u0006\u001a\u0014\u0010\u0010\u001a\u00020\t*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0001H\u0002\"\u000e\u0010\u0000\u001a\u00020\u0001XT¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001XT¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001XT¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"BAR", "", "HEADER", "SLIDER", "checkType", "", "Landroid/view/View;", "type", "configSlideChildTypeBar", "", "configSlideChildTypeHeader", "configSlideChildTypeSlider", "findChildTypeHeader", "isSlideChildTypeBar", "isSlideChildTypeHeader", "isSlideChildTypeSlider", "setTypeTag", "CommonRes_hlwRelease"}, k = 2, mv = {1, 4, 0})
+public final class SlideChildTypeKt {
+    @NotNull
+    public static final String BAR = "BAR";
+    @NotNull
+    public static final String HEADER = "HEADER";
+    @NotNull
+    public static final String SLIDER = "SLIDER";
+
+    private static final void setTypeTag(View view, String str) {
+        if (view.getTag() == null) {
+            view.setTag(str);
+        }
+    }
+
+    public static final void configSlideChildTypeHeader(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$configSlideChildTypeHeader");
+        setTypeTag(view, HEADER);
+    }
+
+    public static final void configSlideChildTypeBar(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$configSlideChildTypeBar");
+        setTypeTag(view, BAR);
+    }
+
+    public static final void configSlideChildTypeSlider(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$configSlideChildTypeSlider");
+        setTypeTag(view, SLIDER);
+    }
+
+    private static final boolean checkType(View view, String str) {
+        return Intrinsics.areEqual(view.getTag(), str);
+    }
+
+    public static final boolean isSlideChildTypeHeader(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$isSlideChildTypeHeader");
+        return checkType(view, HEADER);
+    }
+
+    public static final boolean isSlideChildTypeBar(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$isSlideChildTypeBar");
+        return checkType(view, BAR);
+    }
+
+    public static final boolean isSlideChildTypeSlider(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$isSlideChildTypeSlider");
+        return checkType(view, SLIDER);
+    }
+
+    @NotNull
+    public static final View findChildTypeHeader(@NotNull View view) {
+        Intrinsics.checkNotNullParameter(view, "$this$findChildTypeHeader");
+        view = view.findViewWithTag(HEADER);
+        Intrinsics.checkNotNullExpressionValue(view, "findViewWithTag<View>(HEADER)");
+        return view;
+    }
+}

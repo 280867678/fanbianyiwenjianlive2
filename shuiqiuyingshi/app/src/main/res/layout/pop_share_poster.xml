@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="vertical" android:id="@+id/ll_share_poster" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_gravity="right" android:id="@+id/iv_share_close" android:background="@mipmap/icon_share_close" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginEnd="15dp"/>
+    <RelativeLayout android:gravity="bottom" android:id="@+id/rl_background" android:background="@mipmap/icon_share_postcard_default" android:layout_width="match_parent" android:layout_height="450dp" android:layout_marginTop="20dp" android:layout_marginStart="47dp" android:layout_marginEnd="47dp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@mipmap/icon_share_bottom" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_app_icon" android:background="@mipmap/app_shipinvod_logo" android:layout_width="33dp" android:layout_height="33dp"/>
+            <TextView android:textSize="9sp" android:textColor="@color/black_333333" android:id="@+id/tv_app_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="龙虾视频"/>
+            <ImageView android:id="@+id/iv_qr_code" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
+            <TextView android:textSize="9sp" android:textColor="@color/play_source_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="长按识别二维码即可下载"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/tv_save_local" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/save_local" android:drawablePadding="10dp" app:drawableTopCompat="@mipmap/icon_share_save"/>
+</LinearLayout>

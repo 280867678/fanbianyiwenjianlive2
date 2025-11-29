@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/activity_bg" android:focusable="true" android:focusableInTouchMode="true" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:visibility="gone" layout="@layout/item_title"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@color/white" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_back" android:background="@mipmap/icon_back_black" android:padding="10dp" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginStart="18dp"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/search_background_search_shape" android:paddingLeft="14dp" android:paddingTop="6dp" android:paddingRight="14dp" android:paddingBottom="6dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="13dp">
+            <ImageView android:background="@mipmap/icon_search" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:textSize="14sp" android:textColor="@color/tv_home_search" android:id="@+id/et_search" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/search_tip" android:singleLine="true" android:imeOptions="actionSearch" android:layout_marginStart="10dp"/>
+        </LinearLayout>
+        <TextView android:textSize="16sp" android:textColor="@color/screen_color" android:id="@+id/tv_search" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/search" android:layout_marginStart="10dp" android:layout_marginEnd="15dp"/>
+    </LinearLayout>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipeRefreshLayout" android:background="@color/white" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="2dp" android:overScrollMode="never" android:paddingStart="15dp" android:paddingEnd="35dp">
+        <androidx.core.widget.NestedScrollView android:id="@+id/nested_scroll_view" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <include android:id="@+id/empty_view" android:visibility="gone" layout="@layout/empty_view"/>
+</LinearLayout>

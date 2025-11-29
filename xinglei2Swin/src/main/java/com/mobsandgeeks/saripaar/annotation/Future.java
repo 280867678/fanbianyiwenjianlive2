@@ -1,0 +1,25 @@
+package com.mobsandgeeks.saripaar.annotation;
+
+import androidx.annotation.StringRes;
+import com.mobsandgeeks.saripaar.rule.FutureRule;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target({ElementType.FIELD})
+@ValidateUsing(FutureRule.class)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Future {
+    String dateFormat() default "dd-MM-yyyy";
+
+    @StringRes
+    int dateFormatResId() default -1;
+
+    String message() default "Date should be in the future";
+
+    @StringRes
+    int messageResId() default -1;
+
+    int sequence() default -1;
+}

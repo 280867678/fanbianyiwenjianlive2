@@ -1,0 +1,32 @@
+package com.slzhibo.library.p095ui.view.widget.svga;
+
+import com.slzhibo.library.p095ui.view.widget.svga.SVGAParser;
+import com.slzhibo.library.p095ui.view.widget.svga.utils.log.LogUtils;
+import kotlin.Unit;
+import kotlin.jvm.functions.Functions;
+import kotlin.jvm.internal.Lambda;
+
+/* access modifiers changed from: package-private */
+/* renamed from: com.slzhibo.library.ui.view.widget.svga.SVGAParser$_decodeFromCacheKey$$inlined$use$lambda$1 */
+/* compiled from: SVGAParser.kt */
+public final class SVGAParser$_decodeFromCacheKey$$inlined$use$lambda$1 extends Lambda implements Functions<Unit> {
+    final /* synthetic */ String $cacheKey$inlined;
+    final /* synthetic */ SVGAParser.ParseCompletion $callback$inlined;
+    final /* synthetic */ SVGAVideoEntity $videoItem;
+    final /* synthetic */ SVGAParser this$0;
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    SVGAParser$_decodeFromCacheKey$$inlined$use$lambda$1(SVGAVideoEntity sVGAVideoEntity, SVGAParser sVGAParser, String str, SVGAParser.ParseCompletion parseCompletion) {
+        super(0);
+        this.$videoItem = sVGAVideoEntity;
+        this.this$0 = sVGAParser;
+        this.$cacheKey$inlined = str;
+        this.$callback$inlined = parseCompletion;
+    }
+
+    @Override // kotlin.jvm.functions.Functions
+    public final void invoke() {
+        LogUtils.INSTANCE.info("SVGAParser", "cache.prepare success");
+        this.this$0.invokeCompleteCallback(this.$videoItem, this.$callback$inlined);
+    }
+}

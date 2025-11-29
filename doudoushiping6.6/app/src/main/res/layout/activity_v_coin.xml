@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/activity_title"/>
+    <RelativeLayout android:id="@+id/rl_content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll1" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/sp_18" android:gravity="center" android:id="@+id/tv_text1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/my_v_coin" android:drawableStart="@drawable/v_coin" android:layout_marginStart="@dimen/dimen_12" style="@style/desc3"/>
+            <TextView android:textSize="@dimen/sp_18" android:id="@+id/tv_v_coin_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1000" android:layout_marginStart="@dimen/dp_4" style="@style/desc2"/>
+        </LinearLayout>
+        <android.support.p022v7.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_12" android:layout_marginTop="@dimen/dimen_17" android:layout_marginRight="@dimen/dimen_12" android:layout_below="@+id/ll1"/>
+        <TextView android:gravity="center" android:id="@+id/tv_change" android:background="@drawable/shape_30_theme" android:paddingTop="@dimen/dimen_10" android:paddingBottom="@dimen/dimen_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_12" android:layout_marginRight="@dimen/dimen_12" android:layout_marginBottom="@dimen/dimen_10" android:text="@string/immediate_exchange" android:layout_alignParentBottom="true" style="@style/title2"/>
+    </RelativeLayout>
+</LinearLayout>

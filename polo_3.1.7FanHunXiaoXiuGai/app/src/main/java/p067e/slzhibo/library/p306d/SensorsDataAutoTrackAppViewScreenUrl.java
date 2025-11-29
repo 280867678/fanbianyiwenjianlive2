@@ -1,0 +1,16 @@
+package p067e.slzhibo.library.p306d;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Inherited
+@Target({ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+/* renamed from: e.t.a.d.m */
+/* loaded from: classes.dex */
+public @interface SensorsDataAutoTrackAppViewScreenUrl {
+    String url() default "";
+}

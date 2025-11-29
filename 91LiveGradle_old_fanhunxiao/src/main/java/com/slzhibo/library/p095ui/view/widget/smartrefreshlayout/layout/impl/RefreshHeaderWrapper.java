@@ -1,0 +1,14 @@
+package com.slzhibo.library.p095ui.view.widget.smartrefreshlayout.layout.impl;
+
+import android.annotation.SuppressLint;
+import android.view.View;
+import com.slzhibo.library.p095ui.view.widget.smartrefreshlayout.layout.api.RefreshHeader;
+import com.slzhibo.library.p095ui.view.widget.smartrefreshlayout.layout.internal.InternalAbstract;
+
+@SuppressLint({"ViewConstructor"})
+/* renamed from: com.slzhibo.library.ui.view.widget.smartrefreshlayout.layout.impl.RefreshHeaderWrapper */
+public class RefreshHeaderWrapper extends InternalAbstract implements RefreshHeader {
+    public RefreshHeaderWrapper(View view) {
+        super(view);
+    }
+}

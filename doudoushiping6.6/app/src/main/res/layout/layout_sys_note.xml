@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root_sys_v" android:background="@color/black_55" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.constraint.ConstraintLayout android:layout_gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_35">
+        <ImageView android:id="@+id/top_photo" android:background="@drawable/interaction_page_announcement_bg" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintDimensionRatio="918:615" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_content_zone" android:background="@drawable/bg_sys_note_content" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/top_photo">
+            <TextView android:textColor="@color/dd_theme" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@+id/sys_note_title_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30dp" android:layout_marginTop="@dimen/dp_16" android:layout_marginRight="30dp" android:singleLine="true" app:layout_constraintTop_toBottomOf="@+id/top_photo" style="@style/dialog_title"/>
+            <ScrollView android:id="@+id/sys_note_content_l" android:layout_width="match_parent" android:layout_height="@dimen/dp_100" android:layout_margin="@dimen/dp_20" android:fadeScrollbars="true" app:layout_constraintTop_toBottomOf="@+id/sys_note_title_t">
+                <com.one.cucumber.widget.CustomWebView android:textSize="13sp" android:id="@+id/sys_note_content_t" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            </ScrollView>
+            <TextView android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@+id/sys_note_info_t" android:visibility="gone" android:layout_width="match_parent" android:layout_marginLeft="20dp" android:layout_marginRight="20dp" android:layout_marginBottom="@dimen/dp_20" android:text="@string/sure" android:maxLines="1" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10" style="@style/DialogBtnPositive"/>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/sys_note_btns" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" android:layout_marginBottom="@dimen/dp_24" android:layout_marginStart="@dimen/dp_20" android:layout_marginEnd="@dimen/dp_20">
+                <TextView android:id="@+id/sys_note_info_1" android:text="@string/sure" android:paddingStart="@dimen/dp_5" android:paddingEnd="@dimen/dp_5" style="@style/DialogBtnNegative"/>
+                <TextView android:id="@+id/sys_note_info_2" android:text="@string/sure" android:paddingStart="@dimen/dp_5" android:paddingEnd="@dimen/dp_5" android:layout_marginStart="@dimen/dp_10" style="@style/DialogBtnPositive"/>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_close" android:layout_width="@dimen/dp_30" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_20" android:src="@drawable/ic_mask_dialog_close" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/ll_content_zone"/>
+    </android.support.constraint.ConstraintLayout>
+</LinearLayout>

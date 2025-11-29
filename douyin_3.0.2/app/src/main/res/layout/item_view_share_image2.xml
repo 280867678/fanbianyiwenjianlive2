@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/color303148" android:layout_width="167dp" android:layout_height="200dp">
+    <ImageView android:id="@+id/ivShareBg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@color/color_18_19_37"/>
+    <TextView android:textSize="13sp" android:textColor="@color/white" android:gravity="center" android:background="@drawable/shape_black_alpha20_r10" android:layout_width="match_parent" android:layout_height="34dp" android:text="点击分享" app:layout_constraintLeft_toLeftOf="@+id/ivShareBg" app:layout_constraintRight_toRightOf="@+id/ivShareBg" app:layout_constraintTop_toTopOf="@+id/ivShareBg"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

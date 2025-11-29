@@ -1,0 +1,446 @@
+package com.limit.cache.bean;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.p481cw.p482x173d658.R;
+import p421f.p435x.p437c.C7256g;
+import p421f.p435x.p437c.C7261l;
+import tv.danmaku.ijk.media.player.IjkMediaPlayer;
+
+/* loaded from: classes.dex */
+public final class HomeItemDataEntity implements Parcelable {
+    public static final Parcelable.Creator<HomeItemDataEntity> CREATOR = new Creator();
+    private final String avatar;
+    private final String code;
+    private final int comment_num;
+    private final String cover;
+    private final String cover_vertical;
+    private final String duration;
+    private final String gif;
+
+    /* renamed from: id */
+    private String f22835id;
+    private final String img_index;
+    private final String img_logo;
+    private final String img_logo_pick;
+    private int img_res;
+    private int img_res_pick;
+    private final int is_buy;
+    private final int is_cache;
+    private final int is_folder;
+    private final boolean is_gif;
+    private final int is_like;
+    private final String msg;
+    private final String name;
+    private final String percent;
+    private final String pic;
+    private final String price;
+    private final float score;
+    private final String title;
+    private final int type;
+    private final String uname;
+    private final int up_num;
+    private final String url;
+
+    /* loaded from: classes.dex */
+    public static final class Creator implements Parcelable.Creator<HomeItemDataEntity> {
+        @Override // android.os.Parcelable.Creator
+        /* renamed from: createFromParcel */
+        public final HomeItemDataEntity mo26647createFromParcel(Parcel parcel) {
+            C7261l.m1863e(parcel, "parcel");
+            return new HomeItemDataEntity(parcel.readString(), parcel.readString(), parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readFloat(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readInt(), parcel.readInt(), parcel.readInt(), parcel.readInt(), parcel.readInt(), parcel.readInt(), parcel.readInt() != 0, parcel.readString(), parcel.readString());
+        }
+
+        @Override // android.os.Parcelable.Creator
+        /* renamed from: newArray */
+        public final HomeItemDataEntity[] mo26648newArray(int i) {
+            return new HomeItemDataEntity[i];
+        }
+    }
+
+    public HomeItemDataEntity(String str, String str2, int i, int i2, String str3, String str4, int i3, String str5, String str6, String str7, String str8, String str9, float f, String str10, String str11, String str12, String str13, String str14, String str15, String str16, int i4, int i5, int i6, int i7, int i8, int i9, boolean z, String str17, String str18) {
+        C7261l.m1863e(str, "name");
+        C7261l.m1863e(str2, "img_index");
+        C7261l.m1863e(str3, "img_logo");
+        C7261l.m1863e(str4, "img_logo_pick");
+        C7261l.m1863e(str5, "code");
+        C7261l.m1863e(str6, "msg");
+        C7261l.m1863e(str7, "id");
+        C7261l.m1863e(str8, "title");
+        C7261l.m1863e(str9, "pic");
+        C7261l.m1863e(str10, "cover");
+        C7261l.m1863e(str11, "duration");
+        C7261l.m1863e(str12, "cover_vertical");
+        C7261l.m1863e(str13, IjkMediaPlayer.OnNativeInvokeListener.ARG_URL);
+        C7261l.m1863e(str14, "percent");
+        C7261l.m1863e(str15, "gif");
+        C7261l.m1863e(str16, "price");
+        C7261l.m1863e(str17, "uname");
+        C7261l.m1863e(str18, "avatar");
+        this.name = str;
+        this.img_index = str2;
+        this.img_res = i;
+        this.img_res_pick = i2;
+        this.img_logo = str3;
+        this.img_logo_pick = str4;
+        this.type = i3;
+        this.code = str5;
+        this.msg = str6;
+        this.f22835id = str7;
+        this.title = str8;
+        this.pic = str9;
+        this.score = f;
+        this.cover = str10;
+        this.duration = str11;
+        this.cover_vertical = str12;
+        this.url = str13;
+        this.percent = str14;
+        this.gif = str15;
+        this.price = str16;
+        this.is_buy = i4;
+        this.up_num = i5;
+        this.is_like = i6;
+        this.is_folder = i7;
+        this.is_cache = i8;
+        this.comment_num = i9;
+        this.is_gif = z;
+        this.uname = str17;
+        this.avatar = str18;
+    }
+
+    public /* synthetic */ HomeItemDataEntity(String str, String str2, int i, int i2, String str3, String str4, int i3, String str5, String str6, String str7, String str8, String str9, float f, String str10, String str11, String str12, String str13, String str14, String str15, String str16, int i4, int i5, int i6, int i7, int i8, int i9, boolean z, String str17, String str18, int i10, C7256g c7256g) {
+        this(str, str2, (i10 & 4) != 0 ? R.drawable.icon_sport : i, (i10 & 8) != 0 ? R.drawable.icon_sport_select : i2, str3, str4, i3, str5, str6, str7, str8, str9, (i10 & 4096) != 0 ? 0.0f : f, str10, str11, str12, str13, str14, str15, str16, (1048576 & i10) != 0 ? 0 : i4, (2097152 & i10) != 0 ? 0 : i5, (4194304 & i10) != 0 ? 0 : i6, (8388608 & i10) != 0 ? 0 : i7, (16777216 & i10) != 0 ? 0 : i8, (i10 & 33554432) != 0 ? 0 : i9, z, str17, str18);
+    }
+
+    public final String component1() {
+        return this.name;
+    }
+
+    public final String component10() {
+        return this.f22835id;
+    }
+
+    public final String component11() {
+        return this.title;
+    }
+
+    public final String component12() {
+        return this.pic;
+    }
+
+    public final float component13() {
+        return this.score;
+    }
+
+    public final String component14() {
+        return this.cover;
+    }
+
+    public final String component15() {
+        return this.duration;
+    }
+
+    public final String component16() {
+        return this.cover_vertical;
+    }
+
+    public final String component17() {
+        return this.url;
+    }
+
+    public final String component18() {
+        return this.percent;
+    }
+
+    public final String component19() {
+        return this.gif;
+    }
+
+    public final String component2() {
+        return this.img_index;
+    }
+
+    public final String component20() {
+        return this.price;
+    }
+
+    public final int component21() {
+        return this.is_buy;
+    }
+
+    public final int component22() {
+        return this.up_num;
+    }
+
+    public final int component23() {
+        return this.is_like;
+    }
+
+    public final int component24() {
+        return this.is_folder;
+    }
+
+    public final int component25() {
+        return this.is_cache;
+    }
+
+    public final int component26() {
+        return this.comment_num;
+    }
+
+    public final boolean component27() {
+        return this.is_gif;
+    }
+
+    public final String component28() {
+        return this.uname;
+    }
+
+    public final String component29() {
+        return this.avatar;
+    }
+
+    public final int component3() {
+        return this.img_res;
+    }
+
+    public final int component4() {
+        return this.img_res_pick;
+    }
+
+    public final String component5() {
+        return this.img_logo;
+    }
+
+    public final String component6() {
+        return this.img_logo_pick;
+    }
+
+    public final int component7() {
+        return this.type;
+    }
+
+    public final String component8() {
+        return this.code;
+    }
+
+    public final String component9() {
+        return this.msg;
+    }
+
+    public final HomeItemDataEntity copy(String str, String str2, int i, int i2, String str3, String str4, int i3, String str5, String str6, String str7, String str8, String str9, float f, String str10, String str11, String str12, String str13, String str14, String str15, String str16, int i4, int i5, int i6, int i7, int i8, int i9, boolean z, String str17, String str18) {
+        C7261l.m1863e(str, "name");
+        C7261l.m1863e(str2, "img_index");
+        C7261l.m1863e(str3, "img_logo");
+        C7261l.m1863e(str4, "img_logo_pick");
+        C7261l.m1863e(str5, "code");
+        C7261l.m1863e(str6, "msg");
+        C7261l.m1863e(str7, "id");
+        C7261l.m1863e(str8, "title");
+        C7261l.m1863e(str9, "pic");
+        C7261l.m1863e(str10, "cover");
+        C7261l.m1863e(str11, "duration");
+        C7261l.m1863e(str12, "cover_vertical");
+        C7261l.m1863e(str13, IjkMediaPlayer.OnNativeInvokeListener.ARG_URL);
+        C7261l.m1863e(str14, "percent");
+        C7261l.m1863e(str15, "gif");
+        C7261l.m1863e(str16, "price");
+        C7261l.m1863e(str17, "uname");
+        C7261l.m1863e(str18, "avatar");
+        return new HomeItemDataEntity(str, str2, i, i2, str3, str4, i3, str5, str6, str7, str8, str9, f, str10, str11, str12, str13, str14, str15, str16, i4, i5, i6, i7, i8, i9, z, str17, str18);
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof HomeItemDataEntity)) {
+            return false;
+        }
+        HomeItemDataEntity homeItemDataEntity = (HomeItemDataEntity) obj;
+        return C7261l.m1867a(this.name, homeItemDataEntity.name) && C7261l.m1867a(this.img_index, homeItemDataEntity.img_index) && this.img_res == homeItemDataEntity.img_res && this.img_res_pick == homeItemDataEntity.img_res_pick && C7261l.m1867a(this.img_logo, homeItemDataEntity.img_logo) && C7261l.m1867a(this.img_logo_pick, homeItemDataEntity.img_logo_pick) && this.type == homeItemDataEntity.type && C7261l.m1867a(this.code, homeItemDataEntity.code) && C7261l.m1867a(this.msg, homeItemDataEntity.msg) && C7261l.m1867a(this.f22835id, homeItemDataEntity.f22835id) && C7261l.m1867a(this.title, homeItemDataEntity.title) && C7261l.m1867a(this.pic, homeItemDataEntity.pic) && C7261l.m1867a(Float.valueOf(this.score), Float.valueOf(homeItemDataEntity.score)) && C7261l.m1867a(this.cover, homeItemDataEntity.cover) && C7261l.m1867a(this.duration, homeItemDataEntity.duration) && C7261l.m1867a(this.cover_vertical, homeItemDataEntity.cover_vertical) && C7261l.m1867a(this.url, homeItemDataEntity.url) && C7261l.m1867a(this.percent, homeItemDataEntity.percent) && C7261l.m1867a(this.gif, homeItemDataEntity.gif) && C7261l.m1867a(this.price, homeItemDataEntity.price) && this.is_buy == homeItemDataEntity.is_buy && this.up_num == homeItemDataEntity.up_num && this.is_like == homeItemDataEntity.is_like && this.is_folder == homeItemDataEntity.is_folder && this.is_cache == homeItemDataEntity.is_cache && this.comment_num == homeItemDataEntity.comment_num && this.is_gif == homeItemDataEntity.is_gif && C7261l.m1867a(this.uname, homeItemDataEntity.uname) && C7261l.m1867a(this.avatar, homeItemDataEntity.avatar);
+    }
+
+    public final String getAvatar() {
+        return this.avatar;
+    }
+
+    public final String getCode() {
+        return this.code;
+    }
+
+    public final int getComment_num() {
+        return this.comment_num;
+    }
+
+    public final String getCover() {
+        return this.cover;
+    }
+
+    public final String getCover_vertical() {
+        return this.cover_vertical;
+    }
+
+    public final String getDuration() {
+        return this.duration;
+    }
+
+    public final String getGif() {
+        return this.gif;
+    }
+
+    public final String getId() {
+        return this.f22835id;
+    }
+
+    public final String getImg_index() {
+        return this.img_index;
+    }
+
+    public final String getImg_logo() {
+        return this.img_logo;
+    }
+
+    public final String getImg_logo_pick() {
+        return this.img_logo_pick;
+    }
+
+    public final int getImg_res() {
+        return this.img_res;
+    }
+
+    public final int getImg_res_pick() {
+        return this.img_res_pick;
+    }
+
+    public final String getMsg() {
+        return this.msg;
+    }
+
+    public final String getName() {
+        return this.name;
+    }
+
+    public final String getPercent() {
+        return this.percent;
+    }
+
+    public final String getPic() {
+        return this.pic;
+    }
+
+    public final String getPrice() {
+        return this.price;
+    }
+
+    public final float getScore() {
+        return this.score;
+    }
+
+    public final String getTitle() {
+        return this.title;
+    }
+
+    public final int getType() {
+        return this.type;
+    }
+
+    public final String getUname() {
+        return this.uname;
+    }
+
+    public final int getUp_num() {
+        return this.up_num;
+    }
+
+    public final String getUrl() {
+        return this.url;
+    }
+
+    public int hashCode() {
+        int hashCode = ((((((((((((((((((((((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.img_index.hashCode()) * 31) + this.img_res) * 31) + this.img_res_pick) * 31) + this.img_logo.hashCode()) * 31) + this.img_logo_pick.hashCode()) * 31) + this.type) * 31) + this.code.hashCode()) * 31) + this.msg.hashCode()) * 31) + this.f22835id.hashCode()) * 31) + this.title.hashCode()) * 31) + this.pic.hashCode()) * 31) + Float.floatToIntBits(this.score)) * 31) + this.cover.hashCode()) * 31) + this.duration.hashCode()) * 31) + this.cover_vertical.hashCode()) * 31) + this.url.hashCode()) * 31) + this.percent.hashCode()) * 31) + this.gif.hashCode()) * 31) + this.price.hashCode()) * 31) + this.is_buy) * 31) + this.up_num) * 31) + this.is_like) * 31) + this.is_folder) * 31) + this.is_cache) * 31) + this.comment_num) * 31;
+        boolean z = this.is_gif;
+        if (z) {
+            z = true;
+        }
+        int i = z ? 1 : 0;
+        int i2 = z ? 1 : 0;
+        return ((((hashCode + i) * 31) + this.uname.hashCode()) * 31) + this.avatar.hashCode();
+    }
+
+    public final int is_buy() {
+        return this.is_buy;
+    }
+
+    public final int is_cache() {
+        return this.is_cache;
+    }
+
+    public final int is_folder() {
+        return this.is_folder;
+    }
+
+    public final boolean is_gif() {
+        return this.is_gif;
+    }
+
+    public final int is_like() {
+        return this.is_like;
+    }
+
+    public final void setId(String str) {
+        C7261l.m1863e(str, "<set-?>");
+        this.f22835id = str;
+    }
+
+    public final void setImg_res(int i) {
+        this.img_res = i;
+    }
+
+    public final void setImg_res_pick(int i) {
+        this.img_res_pick = i;
+    }
+
+    public String toString() {
+        return "HomeItemDataEntity(name=" + this.name + ", img_index=" + this.img_index + ", img_res=" + this.img_res + ", img_res_pick=" + this.img_res_pick + ", img_logo=" + this.img_logo + ", img_logo_pick=" + this.img_logo_pick + ", type=" + this.type + ", code=" + this.code + ", msg=" + this.msg + ", id=" + this.f22835id + ", title=" + this.title + ", pic=" + this.pic + ", score=" + this.score + ", cover=" + this.cover + ", duration=" + this.duration + ", cover_vertical=" + this.cover_vertical + ", url=" + this.url + ", percent=" + this.percent + ", gif=" + this.gif + ", price=" + this.price + ", is_buy=" + this.is_buy + ", up_num=" + this.up_num + ", is_like=" + this.is_like + ", is_folder=" + this.is_folder + ", is_cache=" + this.is_cache + ", comment_num=" + this.comment_num + ", is_gif=" + this.is_gif + ", uname=" + this.uname + ", avatar=" + this.avatar + ')';
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i) {
+        C7261l.m1863e(parcel, "out");
+        parcel.writeString(this.name);
+        parcel.writeString(this.img_index);
+        parcel.writeInt(this.img_res);
+        parcel.writeInt(this.img_res_pick);
+        parcel.writeString(this.img_logo);
+        parcel.writeString(this.img_logo_pick);
+        parcel.writeInt(this.type);
+        parcel.writeString(this.code);
+        parcel.writeString(this.msg);
+        parcel.writeString(this.f22835id);
+        parcel.writeString(this.title);
+        parcel.writeString(this.pic);
+        parcel.writeFloat(this.score);
+        parcel.writeString(this.cover);
+        parcel.writeString(this.duration);
+        parcel.writeString(this.cover_vertical);
+        parcel.writeString(this.url);
+        parcel.writeString(this.percent);
+        parcel.writeString(this.gif);
+        parcel.writeString(this.price);
+        parcel.writeInt(this.is_buy);
+        parcel.writeInt(this.up_num);
+        parcel.writeInt(this.is_like);
+        parcel.writeInt(this.is_folder);
+        parcel.writeInt(this.is_cache);
+        parcel.writeInt(this.comment_num);
+        parcel.writeInt(this.is_gif ? 1 : 0);
+        parcel.writeString(this.uname);
+        parcel.writeString(this.avatar);
+    }
+}

@@ -1,0 +1,79 @@
+package com.amazonaws.services.cognitoidentity.model;
+
+import com.alipay.sdk.util.C2794j;
+import com.xiaomi.mipush.sdk.C16737c;
+import java.io.Serializable;
+
+/* loaded from: classes2.dex */
+public class IdentityPoolShortDescription implements Serializable {
+    private String identityPoolId;
+    private String identityPoolName;
+
+    public String getIdentityPoolId() {
+        return this.identityPoolId;
+    }
+
+    public void setIdentityPoolId(String str) {
+        this.identityPoolId = str;
+    }
+
+    public IdentityPoolShortDescription withIdentityPoolId(String str) {
+        this.identityPoolId = str;
+        return this;
+    }
+
+    public String getIdentityPoolName() {
+        return this.identityPoolName;
+    }
+
+    public void setIdentityPoolName(String str) {
+        this.identityPoolName = str;
+    }
+
+    public IdentityPoolShortDescription withIdentityPoolName(String str) {
+        this.identityPoolName = str;
+        return this;
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{");
+        if (getIdentityPoolId() != null) {
+            sb.append("IdentityPoolId: " + getIdentityPoolId() + C16737c.f52602r);
+        }
+        if (getIdentityPoolName() != null) {
+            sb.append("IdentityPoolName: " + getIdentityPoolName());
+        }
+        sb.append(C2794j.f5766d);
+        return sb.toString();
+    }
+
+    public int hashCode() {
+        int i = 0;
+        int hashCode = ((getIdentityPoolId() == null ? 0 : getIdentityPoolId().hashCode()) + 31) * 31;
+        if (getIdentityPoolName() != null) {
+            i = getIdentityPoolName().hashCode();
+        }
+        return hashCode + i;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof IdentityPoolShortDescription)) {
+            return false;
+        }
+        IdentityPoolShortDescription identityPoolShortDescription = (IdentityPoolShortDescription) obj;
+        if ((identityPoolShortDescription.getIdentityPoolId() == null) ^ (getIdentityPoolId() == null)) {
+            return false;
+        }
+        if (identityPoolShortDescription.getIdentityPoolId() != null && !identityPoolShortDescription.getIdentityPoolId().equals(getIdentityPoolId())) {
+            return false;
+        }
+        if ((identityPoolShortDescription.getIdentityPoolName() == null) ^ (getIdentityPoolName() == null)) {
+            return false;
+        }
+        return identityPoolShortDescription.getIdentityPoolName() == null || identityPoolShortDescription.getIdentityPoolName().equals(getIdentityPoolName());
+    }
+}

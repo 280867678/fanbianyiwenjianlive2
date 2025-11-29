@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <cn.tillusory.tiui.view.TiBarView android:id="@+id/tiBarView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="19dp"/>
+    <LinearLayout android:id="@+id/indicator_container" android:background="@color/ti_bg_panel_tab" android:layout_width="match_parent" android:layout_height="40dp">
+        <com.shizhefei.view.indicator.RecyclerIndicatorView android:id="@+id/tiIndicatorView" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginStart="12dp"/>
+        <LinearLayout android:gravity="center_vertical" android:id="@+id/btn_back_cute_group" android:visibility="gone" android:layout_width="56dp" android:layout_height="match_parent">
+            <View android:background="#99eeeeee" android:layout_width="0.5dp" android:layout_height="18dp"/>
+            <ImageView android:id="@+id/btn_back_cute" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_ti_mode_back_white" android:contentDescription="@null" android:layout_marginStart="13dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/tiBeautyLL" android:background="@color/ti_bg_panel_content" android:layout_width="match_parent" android:layout_height="185dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <LinearLayout android:orientation="vertical" android:id="@+id/tiEnableLL" android:background="@null" android:layout_width="96dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tiEnableIV" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginTop="32dp" android:src="@drawable/ic_ti_selector_enable" android:contentDescription="@null" android:layout_marginStart="40dp"/>
+                <TextView android:textSize="11sp" android:textColor="@color/color_ti_selector_not_full" android:id="@+id/tiEnableTV" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="36dp"/>
+            </LinearLayout>
+            <View android:id="@+id/tiDividerV" android:background="@color/ti_divider" android:layout_width="0.5dp" android:layout_height="55dp" android:layout_marginTop="31dp"/>
+            <com.shizhefei.view.viewpager.SViewPager android:id="@+id/tiViewPager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/btn_bottom_container" android:layout_width="match_parent" android:layout_height="70dp">
+            <ImageView android:id="@+id/btn_back" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_ti_mode_back_black" android:contentDescription="@null" android:layout_marginStart="25dp"/>
+            <cn.tillusory.tiui.custom.DrawableTextView android:enabled="false" android:textSize="10sp" android:textColor="@color/color_ti_selector_reset" android:gravity="center_vertical" android:layout_gravity="end" android:id="@+id/btn_reset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:minWidth="44dp" android:minHeight="20dp" android:text="@string/reset" android:includeFontPadding="false" android:drawablePadding="8dp" android:layout_marginEnd="30dp" app:dt_left_drawable="@drawable/ic_ti_reset" app:dt_left_height="20dp" app:dt_left_width="20dp"/>
+        </FrameLayout>
+    </LinearLayout>
+    <cn.tillusory.tiui.view.TiMakeupView android:id="@+id/tiMakeupView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <cn.tillusory.tiui.view.TiGreenScreenView android:id="@+id/tiGreenScreenView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

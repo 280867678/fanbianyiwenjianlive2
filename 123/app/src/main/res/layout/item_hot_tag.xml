@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="12sp" android:textColor="@color/select_text_4c_title" android:gravity="center" android:background="@drawable/select_label_bg" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="24dp" android:layout_marginRight="12dp" android:layout_marginBottom="12dp" android:text="# q122344"/>

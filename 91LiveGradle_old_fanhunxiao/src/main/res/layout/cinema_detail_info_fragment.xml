@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.p002v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/dimen_16" android:paddingStart="@dimen/dimen_12" android:paddingEnd="@dimen/dimen_12">
+        <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:id="@+id/text_detail_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_16"/>
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/color_999999" android:id="@+id/text_detail_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_8"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_12">
+            <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:id="@+id/text_detail_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true"/>
+            <View android:id="@+id/view_line" android:background="@color/text_dark" android:layout_width="1dp" android:layout_height="@dimen/dimen_6" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dimen_8" android:layout_toEndOf="@+id/text_detail_time"/>
+            <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:id="@+id/text_detail_video_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dimen_8" android:layout_toEndOf="@+id/view_line"/>
+            <ImageView android:id="@+id/image_desc_open_close" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_cinema_introduction_putaway" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/liner_game" android:layout_width="match_parent" android:layout_height="@dimen/dimen_48" android:layout_marginTop="@dimen/dimen_12">
+            <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:gravity="left|center_vertical|center_horizontal|center|start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="推荐游戏" android:drawablePadding="@dimen/dimen_6" android:layout_centerVertical="true" android:drawableStart="@drawable/cinema_title_bg"/> /&gt; 
+        </RelativeLayout>
+        <android.support.p005v7.widget.RecyclerView android:id="@+id/game_recycler" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <RelativeLayout android:id="@+id/relate_hot_video" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_48" android:layout_marginTop="@dimen/dimen_12">
+            <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:gravity="left|center_vertical|center_horizontal|center|start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="热门影片" android:drawablePadding="@dimen/dimen_6" android:layout_centerVertical="true" android:drawableStart="@drawable/cinema_title_bg"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.p005v7.widget.RecyclerView android:id="@+id/recycler_hot_video" android:layout_width="wrap_content" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
+        </RelativeLayout>
+    </LinearLayout>
+</android.support.p002v4.widget.NestedScrollView>

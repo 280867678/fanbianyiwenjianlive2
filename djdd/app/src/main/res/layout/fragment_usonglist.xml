@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ListView android:id="@+id/data_view" android:scrollbars="none" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:listSelector="@color/transparent" style="@style/MineListView"/>
+    <View android:background="@drawable/list_view_top_shadow" android:layout_width="match_parent" android:layout_height="8dp" android:layout_alignTop="@+id/data_view"/>
+    <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+</RelativeLayout>

@@ -1,0 +1,17 @@
+package com.slzhibo.library.p115ui.interfaces;
+
+import android.view.View;
+
+/* renamed from: com.slzhibo.library.ui.interfaces.OnPkViewListener */
+/* loaded from: classes6.dex */
+public interface OnPkViewListener {
+    void onAttentionAnchor(String str, View view);
+
+    void onEnterLiveRoom(String str);
+
+    void onPkCountDownComplete();
+
+    void onReadyPK(View view);
+
+    void onShowPKRanking();
+}

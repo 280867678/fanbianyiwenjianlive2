@@ -1,0 +1,120 @@
+package com.alibaba.fastjson;
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson.annotation.JSONType;
+import com.alibaba.fastjson.parser.Feature;
+import com.alibaba.fastjson.parser.JSONLexerBase;
+import com.slzhibo.library.utils.litepal.parser.LitePalParser;
+
+/* loaded from: classes.dex */
+public class JSONPatch {
+
+    /* renamed from: com.alibaba.fastjson.JSONPatch$1 */
+    /* loaded from: classes.dex */
+    public static /* synthetic */ class C05551 {
+        public static final /* synthetic */ int[] $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType = new int[OperationType.values().length];
+
+        static {
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.add.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.replace.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.remove.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.copy.ordinal()] = 4;
+            } catch (NoSuchFieldError unused4) {
+            }
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.move.ordinal()] = 5;
+            } catch (NoSuchFieldError unused5) {
+            }
+            try {
+                $SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[OperationType.test.ordinal()] = 6;
+            } catch (NoSuchFieldError unused6) {
+            }
+        }
+    }
+
+    @JSONType(orders = {"op", "from", "path", LitePalParser.ATTR_VALUE})
+    /* loaded from: classes.dex */
+    public static class Operation {
+        public String from;
+        public String path;
+        @JSONField(name = "op")
+        public OperationType type;
+        public Object value;
+    }
+
+    /* loaded from: classes.dex */
+    public enum OperationType {
+        add,
+        remove,
+        replace,
+        move,
+        copy,
+        test
+    }
+
+    public static String apply(String str, String str2) {
+        return JSON.toJSONString(apply(JSON.parse(str, Feature.OrderedField), str2));
+    }
+
+    public static boolean isObject(String str) {
+        if (str == null) {
+            return false;
+        }
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (!JSONLexerBase.isWhitespace(charAt)) {
+                return charAt == '{';
+            }
+        }
+        return false;
+    }
+
+    public static Object apply(Object obj, String str) {
+        Operation[] operationArr;
+        boolean z = false;
+        for (Operation operation : isObject(str) ? new Operation[]{(Operation) JSON.parseObject(str, Operation.class)} : (Operation[]) JSON.parseObject(str, Operation[].class)) {
+            JSONPath compile = JSONPath.compile(operation.path);
+            switch (C05551.$SwitchMap$com$alibaba$fastjson$JSONPatch$OperationType[operation.type.ordinal()]) {
+                case 1:
+                    compile.patchAdd(obj, operation.value, false);
+                    break;
+                case 2:
+                    compile.patchAdd(obj, operation.value, true);
+                    break;
+                case 3:
+                    compile.remove(obj);
+                    break;
+                case 4:
+                case 5:
+                    JSONPath compile2 = JSONPath.compile(operation.from);
+                    Object eval = compile2.eval(obj);
+                    if (operation.type != OperationType.move || compile2.remove(obj)) {
+                        compile.set(obj, eval);
+                        break;
+                    } else {
+                        throw new JSONException("json patch move error : " + operation.from + " -> " + operation.path);
+                    }
+                case 6:
+                    Object eval2 = compile.eval(obj);
+                    if (eval2 != null) {
+                        return Boolean.valueOf(eval2.equals(operation.value));
+                    }
+                    if (operation.value == null) {
+                        z = true;
+                    }
+                    return Boolean.valueOf(z);
+            }
+        }
+        return obj;
+    }
+}

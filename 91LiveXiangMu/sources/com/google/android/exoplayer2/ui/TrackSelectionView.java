@@ -1,0 +1,204 @@
+package com.google.android.exoplayer2.ui;
+
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.support.annotation.AttrRes;
+import android.support.annotation.Nullable;
+import android.util.AttributeSet;
+import android.util.Pair;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.CheckedTextView;
+import android.widget.LinearLayout;
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector;
+import com.google.android.exoplayer2.util.Assertions;
+import java.util.Arrays;
+
+/* loaded from: classes3.dex */
+public class TrackSelectionView extends LinearLayout {
+    private boolean allowAdaptiveSelections;
+    private final ComponentListener componentListener;
+    private final CheckedTextView defaultView;
+    private final CheckedTextView disableView;
+    private final LayoutInflater inflater;
+    private boolean isDisabled;
+    @Nullable
+    private DefaultTrackSelector.SelectionOverride override;
+    private final int selectableItemBackgroundResourceId;
+    private TrackNameProvider trackNameProvider;
+    private DefaultTrackSelector trackSelector;
+    private CheckedTextView[][] trackViews;
+
+    /* renamed from: com.google.android.exoplayer2.ui.TrackSelectionView$1  reason: invalid class name */
+    /* loaded from: classes3.dex */
+    final class AnonymousClass1 implements DialogInterface.OnClickListener {
+    }
+
+    public TrackSelectionView(Context context) {
+        this(context, null);
+    }
+
+    public TrackSelectionView(Context context, @Nullable AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    public TrackSelectionView(Context context, @Nullable AttributeSet attributeSet, @AttrRes int i) {
+        super(context, attributeSet, i);
+        TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(new int[]{16843534});
+        this.selectableItemBackgroundResourceId = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.recycle();
+        this.inflater = LayoutInflater.from(context);
+        this.componentListener = new ComponentListener(this, null);
+        this.trackNameProvider = new DefaultTrackNameProvider(getResources());
+        this.disableView = (CheckedTextView) this.inflater.inflate(17367055, (ViewGroup) this, false);
+        this.disableView.setBackgroundResource(this.selectableItemBackgroundResourceId);
+        this.disableView.setText(R$string.exo_track_selection_none);
+        this.disableView.setEnabled(false);
+        this.disableView.setFocusable(true);
+        this.disableView.setOnClickListener(this.componentListener);
+        this.disableView.setVisibility(8);
+        addView(this.disableView);
+        addView(this.inflater.inflate(R$layout.exo_list_divider, (ViewGroup) this, false));
+        this.defaultView = (CheckedTextView) this.inflater.inflate(17367055, (ViewGroup) this, false);
+        this.defaultView.setBackgroundResource(this.selectableItemBackgroundResourceId);
+        this.defaultView.setText(R$string.exo_track_selection_auto);
+        this.defaultView.setEnabled(false);
+        this.defaultView.setFocusable(true);
+        this.defaultView.setOnClickListener(this.componentListener);
+        addView(this.defaultView);
+    }
+
+    public void setAllowAdaptiveSelections(boolean z) {
+        if (this.allowAdaptiveSelections != z) {
+            this.allowAdaptiveSelections = z;
+            updateViews();
+        }
+    }
+
+    public void setShowDisableOption(boolean z) {
+        this.disableView.setVisibility(z ? 0 : 8);
+    }
+
+    public void setTrackNameProvider(TrackNameProvider trackNameProvider) {
+        Assertions.checkNotNull(trackNameProvider);
+        this.trackNameProvider = trackNameProvider;
+        updateViews();
+    }
+
+    private void updateViews() {
+        int childCount = getChildCount();
+        while (true) {
+            childCount--;
+            if (childCount < 3) {
+                break;
+            }
+            removeViewAt(childCount);
+        }
+        DefaultTrackSelector defaultTrackSelector = this.trackSelector;
+        if (defaultTrackSelector == null) {
+            this.disableView.setEnabled(false);
+            this.defaultView.setEnabled(false);
+            return;
+        }
+        defaultTrackSelector.getCurrentMappedTrackInfo();
+        throw null;
+    }
+
+    private void updateViewStates() {
+        this.disableView.setChecked(this.isDisabled);
+        this.defaultView.setChecked(!this.isDisabled && this.override == null);
+        int i = 0;
+        while (i < this.trackViews.length) {
+            int i2 = 0;
+            while (true) {
+                CheckedTextView[][] checkedTextViewArr = this.trackViews;
+                if (i2 < checkedTextViewArr[i].length) {
+                    CheckedTextView checkedTextView = checkedTextViewArr[i][i2];
+                    DefaultTrackSelector.SelectionOverride selectionOverride = this.override;
+                    checkedTextView.setChecked(selectionOverride != null && selectionOverride.groupIndex == i && selectionOverride.containsTrack(i2));
+                    i2++;
+                }
+            }
+            i++;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void onClick(View view) {
+        if (view == this.disableView) {
+            onDisableViewClicked();
+        } else if (view == this.defaultView) {
+            onDefaultViewClicked();
+        } else {
+            onTrackViewClicked(view);
+        }
+        updateViewStates();
+    }
+
+    private void onDisableViewClicked() {
+        this.isDisabled = true;
+        this.override = null;
+    }
+
+    private void onDefaultViewClicked() {
+        this.isDisabled = false;
+        this.override = null;
+    }
+
+    private void onTrackViewClicked(View view) {
+        this.isDisabled = false;
+        Pair pair = (Pair) view.getTag();
+        int intValue = ((Integer) pair.first).intValue();
+        int intValue2 = ((Integer) pair.second).intValue();
+        DefaultTrackSelector.SelectionOverride selectionOverride = this.override;
+        if (selectionOverride == null || selectionOverride.groupIndex != intValue || !this.allowAdaptiveSelections) {
+            this.override = new DefaultTrackSelector.SelectionOverride(intValue, intValue2);
+            return;
+        }
+        int i = selectionOverride.length;
+        int[] iArr = selectionOverride.tracks;
+        if (!((CheckedTextView) view).isChecked()) {
+            this.override = new DefaultTrackSelector.SelectionOverride(intValue, getTracksAdding(iArr, intValue2));
+        } else if (i == 1) {
+            this.override = null;
+            this.isDisabled = true;
+        } else {
+            this.override = new DefaultTrackSelector.SelectionOverride(intValue, getTracksRemoving(iArr, intValue2));
+        }
+    }
+
+    private static int[] getTracksAdding(int[] iArr, int i) {
+        int[] copyOf = Arrays.copyOf(iArr, iArr.length + 1);
+        copyOf[copyOf.length - 1] = i;
+        return copyOf;
+    }
+
+    private static int[] getTracksRemoving(int[] iArr, int i) {
+        int[] iArr2 = new int[iArr.length - 1];
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 != i) {
+                i2++;
+                iArr2[i2] = i3;
+            }
+        }
+        return iArr2;
+    }
+
+    /* loaded from: classes3.dex */
+    private class ComponentListener implements View.OnClickListener {
+        private ComponentListener() {
+        }
+
+        /* synthetic */ ComponentListener(TrackSelectionView trackSelectionView, AnonymousClass1 r2) {
+            this();
+        }
+
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            TrackSelectionView.this.onClick(view);
+        }
+    }
+}

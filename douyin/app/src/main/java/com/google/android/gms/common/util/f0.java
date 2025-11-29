@@ -1,0 +1,17 @@
+package com.google.android.gms.common.util;
+
+import java.util.regex.Pattern;
+
+/* loaded from: classes.dex */
+public final class f0 {
+
+    /* renamed from: a  reason: collision with root package name */
+    private static Pattern f6096a;
+
+    public static int a(int i) {
+        if (i == -1) {
+            return -1;
+        }
+        return i / 1000;
+    }
+}

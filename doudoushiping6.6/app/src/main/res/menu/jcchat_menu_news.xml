@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/jccore_ic_action_action_search" android:id="@+id/action_search" android:orderInCategory="9998" android:title="搜索" app:showAsAction="always"/>
+    <item android:icon="@drawable/jcchat_earth" android:id="@+id/action_earth" android:orderInCategory="9999" android:title="地球" app:showAsAction="always"/>
+    <item android:icon="@drawable/jcchat_icon_chat_add" android:id="@+id/action_add" android:orderInCategory="10000" android:title="添加" app:showAsAction="always">
+        <menu>
+            <item android:icon="@drawable/jcchat_faqiqunliao" android:id="@+id/action_add_group" android:title="发起群聊"/>
+            <item android:icon="@drawable/jcchat_sousuohaoyou" android:id="@+id/action_add_friend" android:title="搜索好友"/>
+        </menu>
+    </item>
+</menu>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:textSize="17sp" android:textColor="@color/main" android:gravity="end" android:layout_gravity="end" android:id="@+id/register_tv" android:padding="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25dp" android:layout_marginRight="25dp" android:text="@string/register"/>
+        <ImageView android:layout_gravity="center" android:background="@mipmap/ic_launcher" android:layout_width="70dp" android:layout_height="70dp" android:layout_marginTop="18dp" android:layout_marginBottom="35dp" android:contentDescription="@null"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="18dp" android:layout_marginStart="67dp" android:layout_marginEnd="67dp">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/verify_code_ll" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/black_text" android:id="@+id/verify_big_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/verify_login"/>
+                    <TextView android:textSize="18sp" android:textColor="@color/black_text" android:id="@+id/verify_small_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/verify_login"/>
+                </FrameLayout>
+                <View android:id="@+id/verify_v" android:background="@drawable/shape_home_indicator_back2" android:visibility="invisible" android:layout_width="20dp" android:layout_height="3dp" android:layout_marginTop="13dp"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/account_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+                <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="@color/black_text" android:gravity="center" android:id="@+id/account_big_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_password"/>
+                    <TextView android:textSize="17sp" android:textColor="@color/black_text" android:id="@+id/account_small_tv" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_password"/>
+                </FrameLayout>
+                <View android:id="@+id/account_v" android:background="@drawable/shape_home_indicator_back2" android:visibility="invisible" android:layout_width="20dp" android:layout_height="3dp" android:layout_marginTop="13dp"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginStart="38dp" android:layout_marginEnd="38dp">
+            <ImageView android:id="@+id/aa" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="8dp" android:src="@drawable/icon_phone" android:layout_centerVertical="true"/>
+            <EditText android:textSize="17sp" android:textColor="@color/black_333333" android:textColorHint="@color/gray_b1b1b1" android:id="@+id/mobile_et" android:background="@color/transparent" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/please_input_phone_login" android:lines="1" android:maxLength="11" android:digits="0123456789" android:inputType="number" android:layout_marginStart="12dp" android:layout_toEndOf="@+id/aa"/>
+            <View android:background="#e5e5e5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginStart="38dp" android:layout_marginEnd="38dp">
+            <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="@color/main" android:gravity="center" android:id="@+id/send_verify_tv" android:layout_width="wrap_content" android:layout_height="49dp" android:text="@string/get_code_one" android:paddingStart="15dp" android:paddingEnd="15dp" android:layout_marginStart="12dp" android:layout_alignParentEnd="true"/>
+            <RelativeLayout android:id="@+id/rl" android:layout_width="match_parent" android:layout_height="49dp" android:layout_toStartOf="@+id/send_verify_tv">
+                <ImageView android:id="@+id/down_text_tv" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/icon_pwd" android:layout_centerVertical="true"/>
+                <EditText android:textSize="17sp" android:textColor="@color/black_333333" android:textColorHint="@color/gray_b1b1b1" android:id="@+id/code_et" android:background="@color/transparent" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/please_input_password" android:lines="1" android:maxLength="20" android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" android:layout_marginStart="12dp" android:layout_toEndOf="@+id/down_text_tv"/>
+            </RelativeLayout>
+            <View android:background="#e5e5e5" android:layout_width="match_parent" android:layout_height="1dp" android:layout_below="@+id/rl"/>
+        </RelativeLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/main" android:gravity="end" android:layout_gravity="end" android:id="@+id/forget_tv" android:paddingTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/forget_password" android:layout_marginStart="38dp" android:layout_marginEnd="52dp"/>
+        <TextView android:textSize="17sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/login_tv" android:background="@drawable/bg_login_btn" android:layout_width="match_parent" android:layout_height="49dp" android:layout_marginTop="18dp" android:layout_marginBottom="20dp" android:text="@string/login" android:layout_marginStart="38dp" android:layout_marginEnd="38dp"/>
+    </LinearLayout>
+    <EditText android:textSize="12dp" android:id="@+id/host_address" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="30dp"/>
+    <EditText android:textSize="12dp" android:id="@+id/socket_ip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="30dp" android:hint="输入socket ip地址"/>
+    <TextView android:layout_gravity="center" android:id="@+id/we_chat_tv" android:background="@drawable/see_actor_wexin" android:padding="8dp" android:layout_width="60dp" android:layout_height="60dp" android:layout_margin="20dp" android:drawablePadding="8dp"/>
+    <LinearLayout android:layout_gravity="bottom|center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20dp">
+        <TextView android:textSize="14sp" android:textColor="@color/black_text" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/register_notice"/>
+        <TextView android:textSize="14sp" android:textColor="@color/gray_666666" android:id="@+id/agree_tv" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/login_agree"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,145 @@
+package com.umeng.socialize.p421e.p423b;
+
+/* renamed from: com.umeng.socialize.e.b.a */
+/* loaded from: classes5.dex */
+public final class C16315a {
+
+    /* renamed from: a */
+    private static char[] f50932a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".toCharArray();
+
+    /* renamed from: b */
+    private static byte[] f50933b = new byte[256];
+
+    static {
+        for (int i = 0; i < 256; i++) {
+            f50933b[i] = -1;
+        }
+        for (int i2 = 65; i2 <= 90; i2++) {
+            f50933b[i2] = (byte) (i2 - 65);
+        }
+        for (int i3 = 97; i3 <= 122; i3++) {
+            f50933b[i3] = (byte) ((i3 + 26) - 97);
+        }
+        for (int i4 = 48; i4 <= 57; i4++) {
+            f50933b[i4] = (byte) ((i4 + 52) - 48);
+        }
+        byte[] bArr = f50933b;
+        bArr[43] = 62;
+        bArr[47] = 63;
+    }
+
+    /* renamed from: a */
+    public static byte[] m23253a(byte[] bArr) {
+        int length = ((bArr.length + 3) / 4) * 3;
+        if (bArr.length > 0 && bArr[bArr.length - 1] == 61) {
+            length--;
+        }
+        if (bArr.length > 1 && bArr[bArr.length - 2] == 61) {
+            length--;
+        }
+        byte[] bArr2 = new byte[length];
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (byte b : bArr) {
+            byte b2 = f50933b[b & 255];
+            if (b2 >= 0) {
+                i3 += 6;
+                i2 = (i2 << 6) | b2;
+                if (i3 >= 8) {
+                    i3 -= 8;
+                    i++;
+                    bArr2[i] = (byte) ((i2 >> i3) & 255);
+                }
+            }
+        }
+        if (i == bArr2.length) {
+            return bArr2;
+        }
+        throw new RuntimeException("miscalculated data length!");
+    }
+
+    /* renamed from: b */
+    public static char[] m23252b(byte[] bArr) {
+        boolean z;
+        char[] cArr = new char[((bArr.length + 2) / 3) * 4];
+        int i = 0;
+        int i2 = 0;
+        while (i < bArr.length) {
+            int i3 = (bArr[i] & 255) << 8;
+            int i4 = i + 1;
+            boolean z2 = true;
+            if (i4 < bArr.length) {
+                i3 |= bArr[i4] & 255;
+                z = true;
+            } else {
+                z = false;
+            }
+            int i5 = i3 << 8;
+            int i6 = i + 2;
+            if (i6 < bArr.length) {
+                i5 |= bArr[i6] & 255;
+            } else {
+                z2 = false;
+            }
+            int i7 = 64;
+            cArr[i2 + 3] = f50932a[z2 ? i5 & 63 : 64];
+            int i8 = i5 >> 6;
+            int i9 = i2 + 2;
+            char[] cArr2 = f50932a;
+            if (z) {
+                i7 = i8 & 63;
+            }
+            cArr[i9] = cArr2[i7];
+            int i10 = i8 >> 6;
+            char[] cArr3 = f50932a;
+            cArr[i2 + 1] = cArr3[i10 & 63];
+            cArr[i2 + 0] = cArr3[(i10 >> 6) & 63];
+            i += 3;
+            i2 += 4;
+        }
+        return cArr;
+    }
+
+    /* renamed from: c */
+    public static byte[] m23251c(byte[] bArr) {
+        boolean z;
+        byte[] bArr2 = new byte[((bArr.length + 2) / 3) * 4];
+        int i = 0;
+        int i2 = 0;
+        while (i < bArr.length) {
+            int i3 = (bArr[i] & 255) << 8;
+            int i4 = i + 1;
+            boolean z2 = true;
+            if (i4 < bArr.length) {
+                i3 |= bArr[i4] & 255;
+                z = true;
+            } else {
+                z = false;
+            }
+            int i5 = i3 << 8;
+            int i6 = i + 2;
+            if (i6 < bArr.length) {
+                i5 |= bArr[i6] & 255;
+            } else {
+                z2 = false;
+            }
+            int i7 = 64;
+            bArr2[i2 + 3] = (byte) f50932a[z2 ? i5 & 63 : 64];
+            int i8 = i5 >> 6;
+            int i9 = i2 + 2;
+            char[] cArr = f50932a;
+            if (z) {
+                i7 = i8 & 63;
+            }
+            bArr2[i9] = (byte) cArr[i7];
+            int i10 = i8 >> 6;
+            char[] cArr2 = f50932a;
+            bArr2[i2 + 1] = (byte) cArr2[i10 & 63];
+            bArr2[i2 + 0] = (byte) cArr2[(i10 >> 6) & 63];
+            i += 3;
+            i2 += 4;
+        }
+        return bArr2;
+    }
+}

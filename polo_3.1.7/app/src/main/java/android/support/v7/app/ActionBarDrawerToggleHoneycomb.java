@@ -1,0 +1,91 @@
+package android.support.v7.app;
+
+import android.app.ActionBar;
+import android.app.Activity;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.support.v4.app.ActionBarDrawerToggle;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.lang.reflect.Method;
+
+/* loaded from: classes.dex */
+public class ActionBarDrawerToggleHoneycomb {
+    public static final String TAG = "ActionBarDrawerToggleHC";
+    public static final int[] THEME_ATTRS = {16843531};
+
+    /* loaded from: classes.dex */
+    public static class SetIndicatorInfo {
+        public Method setHomeActionContentDescription;
+        public Method setHomeAsUpIndicator;
+        public ImageView upIndicatorView;
+
+        public SetIndicatorInfo(Activity activity) {
+            try {
+                this.setHomeAsUpIndicator = ActionBar.class.getDeclaredMethod("setHomeAsUpIndicator", Drawable.class);
+                this.setHomeActionContentDescription = ActionBar.class.getDeclaredMethod("setHomeActionContentDescription", Integer.TYPE);
+            } catch (NoSuchMethodException unused) {
+                View findViewById = activity.findViewById(ActionBarDrawerToggle.ID_HOME);
+                if (findViewById != null) {
+                    ViewGroup viewGroup = (ViewGroup) findViewById.getParent();
+                    if (viewGroup.getChildCount() == 2) {
+                        View childAt = viewGroup.getChildAt(0);
+                        View childAt2 = childAt.getId() != 16908332 ? childAt : viewGroup.getChildAt(1);
+                        if (childAt2 instanceof ImageView) {
+                            this.upIndicatorView = (ImageView) childAt2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static Drawable getThemeUpIndicator(Activity activity) {
+        TypedArray obtainStyledAttributes = activity.obtainStyledAttributes(THEME_ATTRS);
+        Drawable drawable = obtainStyledAttributes.getDrawable(0);
+        obtainStyledAttributes.recycle();
+        return drawable;
+    }
+
+    public static SetIndicatorInfo setActionBarDescription(SetIndicatorInfo setIndicatorInfo, Activity activity, int i2) {
+        if (setIndicatorInfo == null) {
+            setIndicatorInfo = new SetIndicatorInfo(activity);
+        }
+        if (setIndicatorInfo.setHomeAsUpIndicator != null) {
+            try {
+                ActionBar actionBar = activity.getActionBar();
+                setIndicatorInfo.setHomeActionContentDescription.invoke(actionBar, Integer.valueOf(i2));
+                if (Build.VERSION.SDK_INT <= 19) {
+                    actionBar.setSubtitle(actionBar.getSubtitle());
+                }
+            } catch (Exception e2) {
+                Log.w(TAG, "Couldn't set content description via JB-MR2 API", e2);
+            }
+        }
+        return setIndicatorInfo;
+    }
+
+    public static SetIndicatorInfo setActionBarUpIndicator(SetIndicatorInfo setIndicatorInfo, Activity activity, Drawable drawable, int i2) {
+        SetIndicatorInfo setIndicatorInfo2 = new SetIndicatorInfo(activity);
+        if (setIndicatorInfo2.setHomeAsUpIndicator != null) {
+            try {
+                ActionBar actionBar = activity.getActionBar();
+                setIndicatorInfo2.setHomeAsUpIndicator.invoke(actionBar, drawable);
+                setIndicatorInfo2.setHomeActionContentDescription.invoke(actionBar, Integer.valueOf(i2));
+            } catch (Exception e2) {
+                Log.w(TAG, "Couldn't set home-as-up indicator via JB-MR2 API", e2);
+            }
+        } else {
+            ImageView imageView = setIndicatorInfo2.upIndicatorView;
+            if (imageView != null) {
+                imageView.setImageDrawable(drawable);
+            } else {
+                Log.w(TAG, "Couldn't set home-as-up indicator");
+            }
+        }
+        return setIndicatorInfo2;
+    }
+}

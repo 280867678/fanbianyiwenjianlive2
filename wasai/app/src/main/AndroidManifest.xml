@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="116" android:versionName="1.1.6" android:compileSdkVersion="29" android:compileSdkVersionCodename="10" package="com.wasai.apk" platformBuildVersionCode="29" platformBuildVersionName="10">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT"/>
+    <uses-permission android:name="com.wasai.apk.permission.JPUSH_MESSAGE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.BROADCAST_STICKY"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_LOGS"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-feature android:glEsVersion="0x20000" android:required="true"/>
+    <uses-permission android:name="com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <permission android:name="com.wasai.apk.permission.JPUSH_MESSAGE" android:protectionLevel="signature"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE"/>
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <permission android:name="com.wasai.apk.permission.MIPUSH_RECEIVE" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.wasai.apk.permission.MIPUSH_RECEIVE"/>
+    <uses-permission android:name="com.heytap.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <permission android:name="com.wasai.apk.permission.PROCESS_PUSH_MSG" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.wasai.apk.permission.PUSH_PROVIDER" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.wasai.apk.permission.PUSH_WRITE_PROVIDER" android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.wasai.apk.permission.PROCESS_PUSH_MSG"/>
+    <uses-permission android:name="com.wasai.apk.permission.PUSH_PROVIDER"/>
+    <uses-permission android:name="com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA"/>
+    <application android:theme="@style/AppTheme" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:name="com.wasai.apk.base.AppManager" android:allowBackup="true" android:largeHeap="true" android:supportsRtl="true" android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config" android:appComponentFactory="@string/app_name">
+        <activity android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:name="com.wasai.apk.activity.SplashActivity" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.wasai.apk.activity.MainActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SlidePhotoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ModifyUserInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ApplyVerifyOneActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ChargeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ActorVideoAlbumActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.WithDrawActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.WithDrawDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ActorVideoPlayActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VideoPagerActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ReportActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.WaitActorActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.AudioChatActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.AutoAudioChatActivity" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.CommonWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.MyFollowActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneLoginActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ChooseGenderActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.OpinionActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.RedPackActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SystemMessageActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SetChargeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.UploadActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneVerifyActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhotoActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:theme="@android:style/Theme.Translucent" android:name="com.wasai.apk.activity.GoldNotEnoughActivity" android:launchMode="singleTop"/>
+        <activity android:theme="@style/DialogStyle" android:name="com.wasai.apk.activity.VipAlertActivity" android:launchMode="singleTop"/>
+        <activity android:name="com.wasai.apk.activity.CommentActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.WeChatAccountActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.AlipayAccountActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SearchActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.MyActorActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ApplyCompanyActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ActorEarnDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VipCenterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ReceiveGiftListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ApplyCPSActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.CPSIntroduceActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.RankActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ErWeiCodeActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.InviteEarnActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ViolationActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.AccountBalanceActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.CloseRankActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.GiftPackActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.UserAlbumListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.CallListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VideoChatOneActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.VideoChatOneActivity2" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.VideoChatAutoActivity" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.KeFuWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ActorVerifyingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneNaviActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneVivoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneMeizuActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneHuaweiActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneXiaomiActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PhoneOppoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PostActiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.CameraActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/translucent" android:name="com.wasai.apk.activity.ActiveCommentActivity" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.PhotoViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SelectPositionActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.MyFocusActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.UserSelfActiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.QuickVideoChatActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.UserViewQuickActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.HelpCenterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ActorUserInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.InfoActiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.RegisterActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ScrollLoginActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SetBeautyActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.SetBdBeautyActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.agora.rtcwithfu.activities.TiChatActivity" android:configChanges="orientation"/>
+        <activity android:name="com.wasai.apk.activity.BigHouseActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.wasai.apk.activity.ModifyTwoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ApplyVerifyHandActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.WhoSawTaActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.MyVisitorActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.YoungModeActivity" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_normal" android:name="com.wasai.apk.activity.ShareActivity" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.YoungModePasswordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.BlackListActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PayInnerWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.p435im.ChatActivity" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.PayWebViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VideoRecordActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ApplyUploadVideoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VerifyIdentityActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.VipActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tencent.tauth.AuthActivity" android:launchMode="singleTask" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="tencent101886424"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.tencent.connect.common.AssistActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:label="@string/app_name" android:name="com.wasai.apk.wxapi.WXEntryActivity" android:exported="true" android:taskAffinity="com.wasai.apk" android:launchMode="singleTask"/>
+        <activity android:name="com.wasai.apk.wxapi.WXPayEntryActivity" android:exported="true" android:launchMode="singleTop"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.yalantis.ucrop.UCropActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.alipay.sdk.app.H5PayActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="screenSize|orientation|navigation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.alipay.sdk.app.H5AuthActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="orientation|navigation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.SkinActivity"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.LutFilterActivity"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.FaceFilterActivity"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.MakeupActivity"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.BaseActivity"/>
+        <activity android:name="com.wasai.apk.bdar.ar.basedemo.ui.SampleListActivity"/>
+        <activity android:name="com.wasai.apk.activity.SendAllActivity"/>
+        <activity android:name="com.wasai.apk.activity.SendAllEditedActivity"/>
+        <activity android:name="com.wasai.apk.activity.WXPublicAccountsActivity"/>
+        <activity android:name="com.wasai.apk.activity.InviteEarnListActivity"/>
+        <activity android:name="com.wasai.apk.activity.SystemMsgActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.apk.activity.ServiceMsgActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.openlive.activities.LiveActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.wasai.openlive.activities.SettingsActivity" android:screenOrientation="portrait"/>
+        <meta-data android:name="com.amap.api.v2.apikey" android:value="fc1fb8209c665ad682987ed4770beb74"/>
+        <provider android:name="android.support.p025v4.content.FileProvider" android:exported="false" android:authorities="com.wasai.apk.fileProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths"/>
+        </provider>
+        <receiver android:name="com.wasai.apk.jpush.MyReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.REGISTRATION"/>
+                <action android:name="cn.jpush.android.intent.MESSAGE_RECEIVED"/>
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED"/>
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_OPENED"/>
+                <action android:name="cn.jpush.android.intent.CONNECTION"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.wasai.apk.jpush.MyJPushMessageReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.RECEIVE_MESSAGE"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.wasai.apk.socket.ConnectService"/>
+        <service android:name="com.wasai.apk.socket.WakeupService" android:permission="android.permission.BIND_JOB_SERVICE">
+            <intent-filter>
+                <action android:name="com.baidu.android.pushservice.action.PUSH_SERVICE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.baidu.location.service_v2.4"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.REGISTER"/>
+                <action android:name="cn.jpush.android.intent.REPORT"/>
+                <action android:name="cn.jpush.android.intent.PushService"/>
+                <action android:name="cn.jpush.android.intent.PUSH_TIME"/>
+            </intent-filter>
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.DaemonService"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.alibaba.sdk.android.push.NOTIFY_ACTION"/>
+                <action android:name="com.alibaba.sdk.android.push.CHECK_SERVICE"/>
+                <action android:name="com.taobao.accs.intent.action.SERVICE"/>
+                <action android:name="com.taobao.accs.intent.action.RECEIVE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.getui.gtc.sdk.service.action"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.wasai.apk.jpush.JpushService" android:process=":pushcore">
+            <intent-filter>
+                <action android:name="cn.jiguang.user.service.action"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.amap.api.location.APSService"/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <service android:name="com.heytap.msp.push.service.CompatibleDataMessageCallbackService" android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE">
+            <intent-filter>
+                <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.heytap.msp.push.service.DataMessageCallbackService" android:permission="com.heytap.mcs.permission.SEND_PUSH_MESSAGE">
+            <intent-filter>
+                <action android:name="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE"/>
+                <action android:name="com.heytap.msp.push.RECEIVE_MCS_MESSAGE"/>
+            </intent-filter>
+        </service>
+        <activity android:name="com.tencent.qcloud.tim.uikit.component.video.CameraActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.component.video.VideoViewActivity" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.component.photoview.PhotoViewActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.modules.group.info.GroupInfoActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.component.SelectionActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.modules.group.apply.GroupApplyManagerActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateAlwaysHidden"/>
+        <activity android:name="com.tencent.qcloud.tim.uikit.modules.group.apply.GroupApplyMemberActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan|stateAlwaysHidden"/>
+        <provider android:name="com.tencent.qcloud.tim.uikit.utils.TUIKitFileProvider" android:exported="false" android:authorities="com.wasai.apk.uikit.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths_public"/>
+        </provider>
+        <activity android:name="com.zhihu.matisse.p454ui.MatisseActivity"/>
+        <activity android:name="com.zhihu.matisse.internal.p453ui.AlbumPreviewActivity"/>
+        <activity android:name="com.zhihu.matisse.internal.p453ui.SelectedPreviewActivity"/>
+        <activity android:theme="@style/MyDialogStyle" android:name="cn.jpush.android.p162ui.PopWinActivity" android:exported="true">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="cn.jpush.android.p162ui.PopWinActivity"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.NoTitleBar" android:name="cn.jpush.android.p162ui.PushActivity" android:exported="true" android:configChanges="orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="cn.jpush.android.p162ui.PushActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="cn.jpush.android.service.SchedulerReceiver" android:exported="false"/>
+        <service android:name="cn.jpush.android.service.MessagingIntentService"/>
+        <provider android:name="cn.jpush.android.service.DataProvider" android:exported="false" android:process=":pushcore" android:authorities="com.wasai.apk.DataProvider"/>
+        <provider android:name="cn.jpush.android.service.DownloadProvider" android:exported="true" android:authorities="com.wasai.apk.DownloadProvider"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="cn.jpush.android.service.JNotifyActivity" android:exported="true" android:taskAffinity="jpush.custom">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.JNotifyActivity"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="cn.jpush.android.asus.AsusPushMessageReceiver"/>
+        <service android:name="cn.jpush.android.service.PushService" android:enabled="true" android:exported="false" android:process=":pushcore">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.REGISTER"/>
+                <action android:name="cn.jpush.android.intent.REPORT"/>
+                <action android:name="cn.jpush.android.intent.PushService"/>
+                <action android:name="cn.jpush.android.intent.PUSH_TIME"/>
+            </intent-filter>
+        </service>
+        <service android:name="cn.jpush.android.service.DaemonService" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.DaemonService"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </service>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="cn.jpush.android.service.DActivity" android:enabled="true" android:exported="true" android:taskAffinity="jpush.custom">
+            <intent-filter>
+                <action android:name="cn.jpush.android.intent.DActivity"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="cn.jpush.android.service.PushReceiver" android:enabled="true">
+            <intent-filter android:priority="1000">
+                <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY"/>
+                <category android:name="com.wasai.apk"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.USER_PRESENT"/>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="cn.jpush.android.service.AlarmReceiver" android:exported="false"/>
+        <service android:name="com.xiaomi.push.service.XMJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="true" android:exported="false" android:process=":pushcore"/>
+        <service android:name="com.xiaomi.push.service.XMPushService" android:enabled="true" android:process=":pushcore"/>
+        <service android:name="com.xiaomi.mipush.sdk.PushMessageHandler" android:enabled="true" android:exported="true"/>
+        <service android:name="com.xiaomi.mipush.sdk.MessageHandleService" android:enabled="true"/>
+        <receiver android:name="com.xiaomi.push.service.receivers.NetworkStatusReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.xiaomi.push.service.receivers.PingReceiver" android:exported="false" android:process=":pushcore">
+            <intent-filter>
+                <action android:name="com.xiaomi.push.PING_TIMER"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="cn.jpush.android.service.PluginXiaomiPlatformsReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.RECEIVE_MESSAGE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.MESSAGE_ARRIVED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.ERROR"/>
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="XIAOMI_APPKEY" android:value="MI-5362013113368"/>
+        <meta-data android:name="XIAOMI_APPID" android:value="MI-2882303761520131368"/>
+        <service android:name="cn.jpush.android.service.PluginHuaweiPlatformsService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service android:name="cn.jpush.android.service.PluginOppoPushService" android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE">
+            <intent-filter>
+                <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"/>
+            </intent-filter>
+        </service>
+        <meta-data android:name="OPPO_APPKEY" android:value="OP-157ed1b645084cc987998efccf7bfc95"/>
+        <meta-data android:name="OPPO_APPID" android:value="OP-30740091"/>
+        <meta-data android:name="OPPO_APPSECRET" android:value="OP-bd25151cd235450eba5c74a8ffe243b6"/>
+        <receiver android:name="cn.jpush.android.service.PluginVivoMessageReceiver">
+            <intent-filter>
+                <action android:name="com.vivo.pushclient.action.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.vivo.push.sdk.service.CommandClientService" android:exported="true"/>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.vivo.push.sdk.LinkProxyClientActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <meta-data android:name="com.vivo.push.api_key" android:value="vivoAPPKEY"/>
+        <meta-data android:name="com.vivo.push.app_id" android:value="vivoAPPID"/>
+        <meta-data android:name="JPUSH_CHANNEL" android:value="default_developer"/>
+        <meta-data android:name="JPUSH_APPKEY" android:value="d2ad5b960026b5ccb02aaa89"/>
+        <receiver android:name="com.huawei.hms.support.api.push.PushMsgReceiver" android:permission="com.wasai.apk.permission.PROCESS_PUSH_MSG" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.huawei.intent.action.PUSH_DELAY_NOTIFY"/>
+                <action android:name="com.huawei.intent.action.PUSH"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.huawei.hms.support.api.push.PushReceiver" android:permission="com.wasai.apk.permission.PROCESS_PUSH_MSG" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.huawei.android.push.intent.REGISTRATION"/>
+                <action android:name="com.huawei.android.push.intent.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.huawei.hms.support.api.push.service.HmsMsgService" android:enabled="true" android:exported="true" android:process=":pushservice" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.huawei.push.msg.NOTIFY_MSG"/>
+                <action android:name="com.huawei.push.msg.PASSBY_MSG"/>
+            </intent-filter>
+        </service>
+        <provider android:name="com.huawei.hms.support.api.push.PushProvider" android:permission="com.wasai.apk.permission.PUSH_PROVIDER" android:readPermission="com.wasai.apk.permission.PUSH_PROVIDER" android:writePermission="com.wasai.apk.permission.PUSH_WRITE_PROVIDER" android:exported="true" android:authorities="com.wasai.apk.huawei.push.provider"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:push" android:value="push:5.0.2.300"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:push:push" android:value="1"/>
+        <provider android:name="com.huawei.hms.aaid.InitProvider" android:exported="false" android:authorities="com.wasai.apk.aaidinitprovider"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:opendevice" android:value="opendevice:5.0.2.300"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:opendevice:push" android:value="1"/>
+        <provider android:name="com.liulishuo.okdownload.OkDownloadProvider" android:exported="false" android:authorities="com.wasai.apk.com.liulishuo.okdownload"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:base" android:value="base:5.0.0.301"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:base:hmscore" android:value="1"/>
+        <meta-data android:name="availableLoaded" android:value="yes"/>
+        <provider android:name="com.huawei.hms.update.provider.UpdateProvider" android:exported="false" android:authorities="com.wasai.apk.hms.update.provider" android:grantUriPermissions="true"/>
+        <activity android:theme="@android:style/Theme.Translucent" android:name="com.huawei.hms.activity.BridgeActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="behind" android:configChanges="fontScale|layoutDirection|smallestScreenSize|screenSize|screenLayout|orientation|locale" android:hardwareAccelerated="true">
+            <meta-data android:name="hwc-theme" android:value="androidhwext:style/Theme.Emui.Translucent"/>
+        </activity>
+        <activity android:name="com.huawei.hms.activity.EnableServiceActivity" android:exported="false" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"/>
+        <provider android:name="com.huawei.agconnect.core.provider.AGConnectInitializeProvider" android:exported="false" android:authorities="com.wasai.apk.AGCInitializeProvider"/>
+        <service android:name="com.huawei.agconnect.core.ServiceDiscovery" android:exported="false"/>
+        <activity android:theme="@style/upsdkDlDialog" android:name="com.huawei.updatesdk.service.otaupdate.AppUpdateActivity" android:exported="false" android:configChanges="screenSize|orientation">
+            <meta-data android:name="hwc-theme" android:value="androidhwext:style/Theme.Emui.Translucent.NoTitleBar"/>
+        </activity>
+        <activity android:theme="@style/upsdkDlDialog" android:name="com.huawei.updatesdk.support.p379pm.PackageInstallerActivity" android:exported="false" android:configChanges="screenSize|orientation|keyboardHidden">
+            <meta-data android:name="hwc-theme" android:value="androidhwext:style/Theme.Emui.Translucent"/>
+        </activity>
+        <provider android:name="com.huawei.updatesdk.fileprovider.UpdateSdkFileProvider" android:exported="false" android:authorities="com.wasai.apk.updateSdk.fileProvider" android:grantUriPermissions="true"/>
+        <meta-data android:name="com.huawei.hms.client.appid" android:value="appid=104275353"/>
+    </application>
+</manifest>

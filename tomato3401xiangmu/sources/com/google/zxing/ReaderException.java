@@ -1,0 +1,29 @@
+package com.google.zxing;
+
+/* loaded from: classes5.dex */
+public abstract class ReaderException extends Exception {
+    protected static final StackTraceElement[] NO_TRACE;
+    protected static final boolean isStackTrace;
+
+    static {
+        if (System.getProperty("surefire.test.class.path") == null) {
+            isStackTrace = false;
+            NO_TRACE = new StackTraceElement[0];
+        } else {
+            isStackTrace = true;
+            NO_TRACE = new StackTraceElement[0];
+        }
+    }
+
+    public ReaderException() {
+    }
+
+    public ReaderException(Throwable th) {
+        super(th);
+    }
+
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
+    }
+}

@@ -1,0 +1,28 @@
+package com.seven.movie.commonres.widget;
+
+import android.content.Context;
+import com.jess.arms.integration.AppManager;
+import com.seven.movie.commonres.widget.dialog.LoadingDialog;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/seven/movie/commonres/widget/dialog/LoadingDialog;", "invoke"}, k = 3, mv = {1, 4, 0})
+final class SelectPicOrVideoView$mLoadingDialog$2 extends Lambda implements Function0<LoadingDialog> {
+    public static final SelectPicOrVideoView$mLoadingDialog$2 INSTANCE = new SelectPicOrVideoView$mLoadingDialog$2();
+
+    SelectPicOrVideoView$mLoadingDialog$2() {
+        super(0);
+    }
+
+    @NotNull
+    public final LoadingDialog invoke() {
+        AppManager appManager = AppManager.getAppManager();
+        Intrinsics.checkNotNullExpressionValue(appManager, "AppManager.getAppManager()");
+        Context topActivity = appManager.getTopActivity();
+        Intrinsics.checkNotNull(topActivity);
+        return new LoadingDialog(topActivity);
+    }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_16" android:layout_marginBottom="@dimen/dimen_16">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/text_light" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dimen_16" android:text="@string/post_most_hot_topic" android:drawablePadding="@dimen/dimen_4" android:drawableStart="@drawable/post_top2" android:layout_marginStart="@dimen/dimen_16"/>
+        <TextView android:textColor="@color/color_cecece" android:gravity="center" android:id="@+id/text_topic_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/circle_more" android:drawableEnd="@drawable/post_item_topic_right" android:layout_marginEnd="@dimen/dimen_16" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <com.one.tomato.thirdpart.recyclerview.BetterHorScrollRecyclerView android:id="@+id/topic_better_recycler" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

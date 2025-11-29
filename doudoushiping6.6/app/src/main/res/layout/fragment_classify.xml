@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@color/dd_form_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_46">
+        <TextView android:id="@+id/tv_tablayout_top" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_tablayout_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/subtitle2"/>
+    </LinearLayout>
+    <android.support.design.widget.AppBarLayout android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+        <android.support.design.widget.TabLayout android:layout_gravity="center" android:id="@+id/tabLayout_top" android:layout_width="wrap_content" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_16" app:layout_scrollFlags="0x5" app:tabBackground="@color/layer_background" style="@style/text"/>
+        <android.support.design.widget.TabLayout android:id="@+id/tabLayout_bottom" android:background="@drawable/classify_label" android:layout_width="wrap_content" android:layout_height="@dimen/dp_30" android:layout_marginTop="@dimen/dp_5" android:layout_marginBottom="@dimen/dp_16" android:paddingStart="5dp" android:paddingEnd="5dp" app:layout_scrollFlags="0x5" app:tabBackground="@color/layer_background" style="@style/text"/>
+    </android.support.design.widget.AppBarLayout>
+</android.support.design.widget.CoordinatorLayout>

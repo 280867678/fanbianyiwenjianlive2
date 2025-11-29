@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_community_user_info"/>
+    <ImageView android:id="@+id/img_graphic" android:background="#393939" android:visibility="visible" android:layout_width="match_parent" android:layout_height="240dp" android:layout_below="@+id/rl_community_user_info"/>
+    <TextView android:id="@+id/tv_gif" android:visibility="visible" android:layout_margin="10dp" android:layout_above="@+id/rl_tag_name" android:layout_alignParentRight="true" style="@style/ItemGifFlag"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/img_graphic" layout="@layout/layout_labels_and_topics"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_tag_name" layout="@layout/layout_community_item_bottom"/>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/rl_community_item_bottom" layout="@layout/layout_bottom_recommend_attention_userlist"/>
+</RelativeLayout>

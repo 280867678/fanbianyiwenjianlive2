@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:background="@drawable/shape_trending_item" android:layout_width="match_parent" android:layout_height="@dimen/dimen_60" android:layout_marginTop="@dimen/dp_5" android:layout_marginBottom="@dimen/dp_5" android:layout_marginStart="@dimen/dp_10" android:layout_marginEnd="@dimen/dp_10">
+        <TextView android:gravity="center_vertical" android:id="@+id/tv_num" android:background="@drawable/ranked_no1_label" android:layout_width="@dimen/dp_28" android:layout_height="@dimen/dimen_22" android:text="1" android:paddingStart="@dimen/dimen_8" style="@style/pic_desc"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@+id/tv_num">
+            <TextView android:id="@+id/tv_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="无码" android:singleLine="true" android:layout_weight="1" android:layout_marginStart="12dp" style="@style/title1"/>
+            <TextView android:id="@+id/tv_popularity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_20" android:text="人气值：20W" android:layout_marginEnd="8dp" style="@style/desc3"/>
+            <ImageView android:id="@+id/iv_arrow" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" android:layout_marginRight="@dimen/dp_10" android:src="@drawable/ranked_icon_up"/>
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

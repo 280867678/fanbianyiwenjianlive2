@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.one.tomato.thirdpart.emotion.PostKeyboard android:id="@+id/post_keyboard" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.one.tomato.thirdpart.video.player.PostVideoView android:id="@+id/postVideoView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="210dp"/>
+            <include layout="@layout/merge_title_bar"/>
+            <android.support.design.widget.CoordinatorLayout android:id="@+id/coordinatorLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+                <android.support.design.widget.AppBarLayout android:id="@+id/appbar_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+                    <FrameLayout android:id="@+id/framelayout" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x1"/>
+                    <RelativeLayout android:background="@color/white" android:layout_width="match_parent" android:layout_height="@dimen/common_item_height">
+                        <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="@dimen/common_divider" android:layout_alignParentBottom="true"/>
+                        <TextView android:textSize="@dimen/text_subtitle" android:textColor="@color/text_middle" android:gravity="center" android:layout_gravity="center_vertical" android:id="@+id/tv_sort_type" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/post_comment_last" android:drawableRight="@drawable/post_sort_last"/>
+                        <Switch android:id="@+id/switchBtn" android:padding="@dimen/dimen_10" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dimen_5" android:checked="false" android:layout_alignParentRight="true" android:layout_centerVertical="true" app:theme="@style/MySwitch"/>
+                        <TextView android:textSize="@dimen/text_sma" android:textColor="@color/text_middle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/post_detail_menu_landlord" android:layout_toLeftOf="@+id/switchBtn" android:layout_centerVertical="true"/>
+                    </RelativeLayout>
+                </android.support.design.widget.AppBarLayout>
+                <android.support.v7.widget.RecyclerView android:id="@+id/recyclerView" android:background="@color/white" android:descendantFocusability="beforeDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+            </android.support.design.widget.CoordinatorLayout>
+        </LinearLayout>
+    </com.one.tomato.thirdpart.emotion.PostKeyboard>
+    <RelativeLayout android:id="@+id/rl_loading" android:background="@color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/loadingBack" android:paddingLeft="@dimen/dimen_15" android:paddingRight="@dimen/dimen_15" android:layout_width="wrap_content" android:layout_height="@dimen/common_tab_height" android:src="@drawable/icon_back_black" android:scaleType="centerInside" android:layout_alignParentLeft="true"/>
+        <ImageView android:id="@+id/iv_loading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_loading" android:scaleType="centerCrop" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</RelativeLayout>

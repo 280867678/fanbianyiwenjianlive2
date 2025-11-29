@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/public_white" android:paddingLeft="12dp" android:paddingTop="12dp" android:paddingRight="24dp" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="12dp">
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_user" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.seven.movie.commonres.widget.avatar.AvatarView android:id="@+id/iv_avatar" android:layout_width="wrap_content" android:layout_height="wrap_content" app:avatar_width="52dp"/>
+        </FrameLayout>
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_weight="1">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_main_14_regular" android:layout_gravity="center" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLength="16"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_sign" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="5dp" android:src="@mipmap/common_tag_official"/>
+            </LinearLayout>
+            <TextView android:textAppearance="@style/text_99_11_regular" android:id="@+id/tv_new_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"/>
+        </LinearLayout>
+        <FrameLayout android:layout_gravity="center" android:id="@+id/fl_attention" android:background="@drawable/tv_attention_bg" android:visibility="gone" android:layout_width="64dp" android:layout_height="24dp">
+            <TextView android:textAppearance="@style/text_main_12_regular" android:layout_gravity="center" android:id="@+id/tv_btn_attention" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="关注" android:drawablePadding="4dp"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

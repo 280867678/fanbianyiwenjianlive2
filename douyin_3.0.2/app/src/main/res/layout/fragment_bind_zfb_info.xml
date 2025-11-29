@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginStart="28dp" android:layout_marginEnd="28dp">
+        <TextView android:textSize="15sp" android:textColor="#ff222222" android:id="@+id/et_name_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="姓名" android:layout_centerVertical="true"/>
+        <EditText android:textSize="15sp" android:textColor="#ff222222" android:textColorHint="#ffc9c9c9" android:gravity="end|center_vertical" android:id="@+id/et_name" android:background="@null" android:layout_width="150dp" android:layout_height="match_parent" android:hint="请输入姓名" android:singleLine="true" android:textCursorDrawable="@null" android:layout_marginStart="20dp" android:layout_toEndOf="@+id/et_name_title" android:layout_alignParentEnd="true"/>
+        <View android:background="#fff2f2f2" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginStart="28dp" android:layout_marginEnd="28dp">
+        <TextView android:textSize="15sp" android:textColor="#ff222222" android:id="@+id/et_id_card_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="支付宝账号" android:layout_centerVertical="true"/>
+        <EditText android:textSize="15sp" android:textColor="#ff222222" android:textColorHint="#ffc9c9c9" android:gravity="end|center_vertical" android:id="@+id/et_id_card" android:background="@null" android:layout_width="150dp" android:layout_height="match_parent" android:hint="请输入支付宝账号" android:singleLine="true" android:textCursorDrawable="@null" android:layout_marginStart="20dp" android:layout_toEndOf="@+id/et_id_card_title" android:layout_alignParentEnd="true"/>
+        <View android:background="#fff2f2f2" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:background="#fff4f4f4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:textSize="14sp" android:textColor="#ff222222" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:text="温馨提示：" android:includeFontPadding="false" android:layout_marginStart="19dp" android:layout_marginEnd="19dp"/>
+        <TextView android:textSize="14sp" android:textColor="#ff222222" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:text="1、请填写正确的支付宝信息及姓名，如信息填写错误可能导致提现失败" android:includeFontPadding="false" android:lineSpacingMultiplier="1.2" android:layout_marginStart="19dp" android:layout_marginEnd="19dp"/>
+        <TextView android:textSize="14sp" android:textColor="#ff222222" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:text="2、提现到账时间为1-2个工作日，请随时留意支付宝账单状态注意查收" android:includeFontPadding="false" android:lineSpacingMultiplier="1.2" android:layout_marginStart="19dp" android:layout_marginEnd="19dp"/>
+        <TextView android:textSize="14sp" android:textColor="#ff222222" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:text="3、您的个人信息将严格保密，不会用于任何第三方" android:includeFontPadding="false" android:lineSpacingMultiplier="1.2" android:layout_marginStart="19dp" android:layout_marginEnd="19dp"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/fq_include_activity_title_bar"/>
+    <TextView android:textSize="@dimen/text_size_small_1" android:textColor="@color/fq_up_intro" android:layout_gravity="center_horizontal" android:id="@+id/tv_intro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/fq_up_img_intro"/>
+    <TextView android:textSize="@dimen/text_size_small" android:textColor="@color/fq_colorBlack" android:layout_gravity="center_horizontal" android:id="@+id/tv_live_cover" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/fq_live_cover"/>
+    <com.tomatolive.library.ui.view.widget.SquareRelativeLayout android:layout_gravity="center_horizontal" android:background="#bbbbbb" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_marginTop="10dp" android:layout_weight="2">
+        <ImageView android:id="@+id/iv_add_liveimg" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fq_icons_add" android:layout_centerInParent="true"/>
+        <ImageView android:id="@+id/iv_live_cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        <TextView android:textSize="@dimen/text_size_small_1" android:textColor="@color/fq_bottom_cover_text" android:gravity="center" android:id="@+id/tv_bottom_cover" android:background="@color/fq_bottom_cover_bg" android:layout_width="match_parent" android:layout_height="36dp" android:text="@string/fq_click_for_up" android:layout_alignParentBottom="true"/>
+    </com.tomatolive.library.ui.view.widget.SquareRelativeLayout>
+    <TextView android:textSize="@dimen/text_size_small" android:textColor="@color/fq_colorBlack" android:layout_gravity="center_horizontal" android:id="@+id/tv_nav_cover" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/fq_nav_cover"/>
+    <RelativeLayout android:layout_gravity="center_horizontal" android:background="#bbbbbb" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginLeft="30dp" android:layout_marginTop="10dp" android:layout_marginRight="30dp" android:layout_weight="3">
+        <ImageView android:id="@+id/iv_add_navimg" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fq_icons_add" android:layout_centerInParent="true"/>
+        <ImageView android:id="@+id/iv_nav_cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        <TextView android:textSize="@dimen/text_size_small_1" android:textColor="@color/fq_bottom_cover_text" android:gravity="center" android:id="@+id/tv_bottom_cover2" android:background="@color/fq_bottom_cover_bg" android:layout_width="match_parent" android:layout_height="36dp" android:text="@string/fq_click_for_up" android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:textSize="@dimen/basic_text_size" android:textColor="@color/fq_colorWhite" android:gravity="center" android:id="@+id/tv_start_upload" android:background="@drawable/fq_btn_round_red_selector" android:layout_width="150dp" android:layout_height="45dp" android:layout_marginTop="@dimen/dp_10" android:text="@string/fq_up_cover" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</LinearLayout>

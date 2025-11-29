@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="bottom" android:orientation="vertical" android:background="#88666666" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_bottom_white_coner" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:layout_gravity="center" android:id="@+id/btnFinish" android:background="@drawable/common_shape_solid_gray_corner5" android:layout_width="40dp" android:layout_height="8dp" android:layout_margin="8dp"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/tagRv" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <LinearLayout android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="54dp" android:paddingStart="20dp" android:paddingEnd="20dp">
+            <Button android:textSize="16sp" android:id="@+id/btnReset" android:background="@drawable/shape_tag_reset" android:layout_width="96dp" android:layout_height="40dp" android:layout_margin="4dp" android:text="重置"/>
+            <View android:layout_width="30dp" android:layout_height="0dp"/>
+            <Button android:textSize="16sp" android:textColor="@color/white" android:id="@+id/btnCommit" android:background="@drawable/shape_login_btn_enable" android:layout_width="match_parent" android:layout_height="40dp" android:layout_margin="4dp" android:text="确认"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <ScrollView android:background="@color/settings_content_bg" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:id="@+id/rl_cert_phone" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp">
+                <EditText android:id="@+id/et_cert_input_mobile" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_phone" android:maxLength="11" android:inputType="phone" style="@style/CertEditText"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="30dp" android:src="@drawable/ic_user_login_mobile" android:scaleType="center" android:layout_centerVertical="true"/>
+                <TextView android:enabled="false" android:textSize="14sp" android:textColor="@drawable/user_cert_verify_text_color" android:id="@+id/tv_cert_getCode" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="30dp" android:text="@string/wallet_cert_get_ver_code" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_cert_code" android:background="@drawable/item_bg_selector" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="5dp">
+                <EditText android:id="@+id/et_cert_input_code" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_ver_code" android:inputType="number" style="@style/CertEditText"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="30dp" android:src="@drawable/ic_user_login_pwd" android:scaleType="center" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <Button android:id="@+id/bt_cert_verify" android:text="@string/wallet_cert_verify_phone" style="@style/WalletCertButton"/>
+            <RelativeLayout android:id="@+id/rl_cert_realName" android:background="@drawable/item_bg_selector" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp">
+                <EditText android:id="@+id/et_cert_input_realName" android:paddingLeft="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_name" style="@style/CertEditText"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/rl_cert_icID" android:background="@drawable/item_bg_selector" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="5dp">
+                <EditText android:id="@+id/et_cert_input_icID" android:paddingLeft="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@string/wallet_cert_input_card_num" style="@style/CertEditText"/>
+            </RelativeLayout>
+            <ImageView android:id="@+id/iv_cert_selectImage" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginLeft="15dp" android:layout_marginTop="10dp" android:layout_marginRight="15dp" android:src="@drawable/post_image" android:scaleType="centerInside"/>
+            <Button android:id="@+id/bt_cert_postCard" android:text="@string/wallet_cert_post" style="@style/WalletCertButton"/>
+            <TextView android:textColor="@color/red_color" android:id="@+id/tx_cert_tips" android:background="@color/mine_list_item_title" android:paddingLeft="15dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="照片格式如下："/>
+            <ImageView android:id="@+id/bt_cert_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/cert_sample" android:scaleType="center"/>
+            <TextView android:textColor="#2a90d7" android:id="@+id/tv_photo_tip_1" android:paddingLeft="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/cert_photo_tips"/>
+            <TextView android:textColor="@color/red_color" android:id="@+id/tv_photo_tip_2" android:paddingLeft="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/cert_card_tips"/>
+        </LinearLayout>
+    </ScrollView>
+    <TextView android:textSize="15sp" android:textColor="@color/white_text_color" android:gravity="center" android:id="@+id/tv_waiting" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/wallet_cert_checking"/>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/state_loading" android:background="@color/upload_loading_bg_color" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true">
+        <ProgressBar android:id="@+id/pb_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="true" style="?android:attr/progressBarStyleHorizontal"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_color" android:id="@+id/tv_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_tv_loading"/>
+    </LinearLayout>
+</LinearLayout>

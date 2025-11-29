@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="1" android:versionName="1.0.0" android:compileSdkVersion="30" android:compileSdkVersionCodename="11" package="com.cw.d212e6f5fa7d64e2bb71d840bd365c645" platformBuildVersionCode="30" platformBuildVersionName="11">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="30"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
+    <application android:theme="@style/AppTheme" android:label="@string/app_name" android:icon="@mipmap/ic_launcher_icon_round" android:name="com.limit.cache.SophixStubApplication" android:allowBackup="false" android:hardwareAccelerated="true" android:largeHeap="true" android:supportsRtl="true" android:usesCleartextTraffic="true" android:resizeableActivity="false" android:networkSecurityConfig="@xml/network_security_config" android:roundIcon="@mipmap/ic_launcher_icon_round" android:maxAspectRatio="2.4" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:requestLegacyExternalStorage="true">
+        <meta-data android:name="com.taobao.android.hotfix.IDSECRET" android:value="333615411"/>
+        <meta-data android:name="com.taobao.android.hotfix.APPSECRET" android:value="034340ec43f8421191c327209023e282"/>
+        <meta-data android:name="com.taobao.android.hotfix.RSASECRET" android:value="MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCUvh2HMXj64Ir84CofPNwsup+OqvF0HV8ssjfwVDXOWDPG5+Qj/44x7AjSPzKM1vbeANzF3kMlxDPO+p+lZGzo/nocAeJ2Z5utu7mXX1JI0FiFEd/qRv5abqDcGBMHu/IqCf180QQ/cxOU/WJXMJTzGcD3dFrAc8OjmpIL18J61zd8dEgFrdrFhRGBnEhYR3IFrFSOvkoriswPhdR5GFgQc2o3Beo43VyQnO4uO5GNdH8EQp/64e3Y6iIctTDosw4IX41AHmQKjEk2DHk0NCXW655OLKL6DxpyGGyksc7aGdxJbUddAzgJQkvjHXmhT7Iomfg3fol+5+e6TX2snE19AgMBAAECggEAGQwatNVj5ftB7GtjLHd3LCERFVk75626hTBNsy67ENBRh8Es7dLvAwEYSy9RN95LG/9RLhDLheSQRN53W8aZgHK55VV76SxxTsQ58H+gv5o2DdKAvlbOJjRS6j0zly3TDbk48nfQG08pkQFKOhx4OKexkvoI/jeATmCND2l52m15qv2Ym3mcJat42Egyur26H/124kKlLq3kPWgV3ivsK4Ch0Nl7VP4KDdTIpxjo2tjt5VLdVLruUSrwsCthqp1uUZDOxhipQvjPimfQtB+IeHffBSG43iR29T6M1Xoa3PXqtSSiGKmK3WI4tscUwJK8s7uz0cLSC+POUCyhQrJGgQKBgQDKW878ReL1hrpdZjUeoJILCR0fEMe8jqKlAYZi5oVgUnPyqThDWgrfxVbbqh3Or/BHgSJRMLs9gusuFCMicAH3O73Ndh8oDXNs+6Yh0raZVO6BEF8s9crWv/cddB+qbgKrjIbS58HFw03u7rAusWBLI4Pa4qKjylXwwHiAeBPg2QKBgQC8K+PYBMZbkNMWvt6yI7POCInaeWGMv0J1qWiuY31LQ5fLBy9yBF6Giin+MsxjTNHczotqW1tqADs4zzn1dyKjlLOOc6AMrPlBGyU5sLmpRZOIwjFYsvRBnWdQxDhQ+1YD2cW3+iKm6JXbZo9bRpw8R8qA27Xb5lqcyYOslrZrRQKBgGs0eFPuMm8hEVqp6zpulvCBw4vRt/+NEV2ZkTiUJ9T/2a2VONl1uo0SXxHA7kmxq/o1z5hz2L6dvTqMMJDuBhyU6dkP2zG87omuSDVjDJnvBOwbYFDRZsSerqxL+PqxjXiU2lihr2a2MXODwJL8JaepCRHNP5zGdQE29qAY/W8BAoGAXBGVf6KGc1LfFaf6SmsRlOO0n4L4aedC21MydvES4vqFkL9JRZ5Bqc58UXYFbyitHj6pFDby+WB3mYo7L5FFD4i4eiC01L7ljid8BUgk71+tmiJ6Bo442MntPSVk8KqpIWUySpxGzCfM+vaped2IoC34NShLSPbiqwgmNxHe24kCgYA31T5lKF0uFuhjaC2USiqLfnMFeUrItIG8ociPYz9RF1eA5MUeoeBCjmo1F4ShYep7WKb9Myn/MXw5wGex/CZ8YSlnMT6rjzN99IL5lV1XdCKqjNWwWHNWA3WtFGM82HKb+OBcn5hnvTzFuM0UdZ9PZPRqStivIhMqZ0k3ocB9vw=="/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <meta-data android:name="android.max_aspect" android:value="2.4"/>
+        <meta-data android:name="design_width_in_dp" android:value="720"/>
+        <meta-data android:name="design_height_in_dp" android:value="1280"/>
+        <meta-data android:name="android.notch_support" android:value="true"/>
+        <meta-data android:name="notch.config" android:value="portrait|landscape"/>
+        <meta-data android:name="UMENG_CHANNEL" android:value="8d65aE"/>
+        <meta-data android:name="BaiduMobAd_EXCEPTION_LOG" android:value="true"/>
+        <activity android:theme="@style/WelComeActivityTheme" android:name="com.limit.cache.p342ui.page.main.WelComeActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.limit.cache.p342ui.page.main.MainActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.login.LoginKmActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.login.LoginKmSmsActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.login.LoginObActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.login.RegisterKmActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/AppThemeNew1" android:name="com.limit.cache.ui.page.main.SplashActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.MoviesDetailActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity android:name="com.limit.cache.p342ui.page.like.MyLikeActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity android:name="com.limit.cache.p342ui.page.like.MyLikeShortPlayActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.HomeMoreActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.SpecialDetailActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.search.SearchActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="stateVisible"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.MyShareActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity android:name="com.limit.cache.ui.page.main.MyPromotionActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.ClassifyActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.SettingsActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.NoticeActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.WebViewHtmlDataActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.vip.MyVipActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.vip.MyBuyVideoActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.vip.RechargeHistoryActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.pay.PayWaitActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.pwd.ForgotPwdSmsActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.pwd.SetAccountPwdActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity" android:name="com.limit.cache.p342ui.page.dialogAct.PaySuccessfulDialogActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity" android:name="com.limit.cache.p342ui.page.dialogAct.RestartAppDialogActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity" android:name="com.limit.cache.p342ui.page.dialogAct.NoNetworkDialogActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity" android:name="com.limit.cache.p342ui.page.dialogAct.HintDialog1BtnActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity_offSite" android:name="com.limit.cache.p342ui.page.dialogAct.OffSiteDialogActivity" android:launchMode="singleTask"/>
+        <activity android:theme="@style/dialog_help" android:name="com.limit.cache.p342ui.page.dialogAct.CustomerServiceDialogActivity"/>
+        <activity android:name="com.limit.cache.p342ui.page.vip.RechargeActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.BrowseHistoryActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.UserMangerActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.TagFilterActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.user.BindPhoneActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.NoticeWebViewActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.CacheActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.TagActivityNew" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.TagResultActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.main.SheetDetailActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.LocalVideoPlayActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.MySheetFolderActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.MySheetFolderActivityV2" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.ProductListActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.FunctionActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.main.ChannelActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.StarsActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.ProductDetailActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.StarDetailActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.StarMoviesActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.cw.d212e6f5fa7d64e2bb71d840bd365c645.fileProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <activity android:name="com.limit.cache.p342ui.page.main.ProductDetailListActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.MySheetDetailActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.web.AppWebViewActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.web.AppWebSportActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.web.GameWebViewActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.wallet.WalletKmActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.yalantis.ucrop.UCropActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.shortVideo.ShortVideoPublishActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.shortVideo.ShortVideoHomeActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.shortVideo.MyPublishVideoActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.shortVideo.HotShortVideoActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.shortVideo.ShortVideoTagActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.chat.ChatRoomActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity android:name="com.limit.cache.ui.page.chat.ChatConversationActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.ui.page.chat.ChatUserActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.MyFollowActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:theme="@style/dialog_activity" android:name="com.limit.cache.p342ui.page.dialogAct.NoticeDialogActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.main.ScanActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.user.AccountProofActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.limit.cache.p342ui.page.mine.user.UpdateAccountActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name="com.basics.frame.activity.SingleFragmentActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.basics.frame.activity.backup.Backup1Activity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.basics.frame.activity.backup.Backup2Activity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name="com.basics.frame.activity.backup.Backup3Activity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:theme="@style/ActivityTranslucent" android:name="com.blankj.utilcode.util.UtilsTransActivity4MainProcess" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:theme="@style/ActivityTranslucent" android:name="com.blankj.utilcode.util.UtilsTransActivity" android:multiprocess="true" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <provider android:name="com.blankj.utilcode.util.UtilsFileProvider" android:exported="false" android:authorities="com.cw.d212e6f5fa7d64e2bb71d840bd365c645.utilcode.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/util_code_provider_paths"/>
+        </provider>
+        <service android:name="com.blankj.utilcode.util.MessengerUtils.ServerService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.cw.d212e6f5fa7d64e2bb71d840bd365c645.messenger"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.taobao.sophix.aidl.DownloadService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.taobao.hotfix.action"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <activity android:theme="@style/EasyPhotosTheme" android:name="com.huantansheng.easyphotos.p331ui.EasyPhotosActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@style/EasyPhotosFullscreenTheme" android:name="com.huantansheng.easyphotos.p331ui.PreviewActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity android:theme="@style/EasyPhotosTheme" android:name="com.huantansheng.easyphotos.p331ui.PuzzleActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/EasyPhotosTheme" android:name="com.huantansheng.easyphotos.p331ui.PuzzleSelectorActivity" android:screenOrientation="portrait" android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <service android:name="com.snail.antifake.jni.EmulatorCheckService" android:process=":EmulatorCheckService"/>
+        <meta-data android:name="com.bumptech.glide.integration.webp.WebpGlideModule" android:value="GlideModule"/>
+        <provider android:name="com.just.agentweb.AgentWebFileProvider" android:exported="false" android:authorities="com.cw.d212e6f5fa7d64e2bb71d840bd365c645.AgentWebFileProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/web_files_public"/>
+        </provider>
+        <activity android:theme="@style/actionActivity" android:name="com.just.agentweb.ActionActivity" android:exported="false" android:launchMode="standard" android:configChanges="screenSize|orientation|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <provider android:name="com.download.library.DownloadFileProvider" android:exported="false" android:authorities="com.cw.d212e6f5fa7d64e2bb71d840bd365c645.DownloadFileProvider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/download_files_public"/>
+        </provider>
+        <receiver android:name="com.download.library.NotificationCancelReceiver" android:exported="false"/>
+    </application>
+</manifest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="oval">
+            <solid android:color="@color/vip_progress_light"/>
+            <size android:height="32dp"/>
+            <size android:width="32dp"/>
+        </shape>
+    </item>
+    <item android:left="6dp" android:top="6dp" android:right="6dp" android:bottom="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/white"/>
+            <size android:height="13dp"/>
+            <size android:width="13dp"/>
+        </shape>
+    </item>
+</layer-list>

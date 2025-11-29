@@ -1,0 +1,121 @@
+package com.amazonaws.services.cognitoidentityprovider.model;
+
+import com.alipay.sdk.util.C1047i;
+import com.amazonaws.AmazonWebServiceRequest;
+import com.seven.movie.commonres.utils.CommonUtils;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+
+/* loaded from: classes.dex */
+public class GetUserAttributeVerificationCodeRequest extends AmazonWebServiceRequest implements Serializable {
+    private String accessToken;
+    private String attributeName;
+    private Map<String, String> clientMetadata;
+
+    public String getAccessToken() {
+        return this.accessToken;
+    }
+
+    public void setAccessToken(String str) {
+        this.accessToken = str;
+    }
+
+    public GetUserAttributeVerificationCodeRequest withAccessToken(String str) {
+        this.accessToken = str;
+        return this;
+    }
+
+    public String getAttributeName() {
+        return this.attributeName;
+    }
+
+    public void setAttributeName(String str) {
+        this.attributeName = str;
+    }
+
+    public GetUserAttributeVerificationCodeRequest withAttributeName(String str) {
+        this.attributeName = str;
+        return this;
+    }
+
+    public Map<String, String> getClientMetadata() {
+        return this.clientMetadata;
+    }
+
+    public void setClientMetadata(Map<String, String> map) {
+        this.clientMetadata = map;
+    }
+
+    public GetUserAttributeVerificationCodeRequest withClientMetadata(Map<String, String> map) {
+        this.clientMetadata = map;
+        return this;
+    }
+
+    public GetUserAttributeVerificationCodeRequest addClientMetadataEntry(String str, String str2) {
+        if (this.clientMetadata == null) {
+            this.clientMetadata = new HashMap();
+        }
+        if (!this.clientMetadata.containsKey(str)) {
+            this.clientMetadata.put(str, str2);
+            return this;
+        }
+        throw new IllegalArgumentException("Duplicated keys (" + str.toString() + ") are provided.");
+    }
+
+    public GetUserAttributeVerificationCodeRequest clearClientMetadataEntries() {
+        this.clientMetadata = null;
+        return this;
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{");
+        if (getAccessToken() != null) {
+            sb.append("AccessToken: " + getAccessToken() + CommonUtils.COMMA_STR);
+        }
+        if (getAttributeName() != null) {
+            sb.append("AttributeName: " + getAttributeName() + CommonUtils.COMMA_STR);
+        }
+        if (getClientMetadata() != null) {
+            sb.append("ClientMetadata: " + getClientMetadata());
+        }
+        sb.append(C1047i.f651d);
+        return sb.toString();
+    }
+
+    public int hashCode() {
+        int i = 0;
+        int hashCode = ((((getAccessToken() == null ? 0 : getAccessToken().hashCode()) + 31) * 31) + (getAttributeName() == null ? 0 : getAttributeName().hashCode())) * 31;
+        if (getClientMetadata() != null) {
+            i = getClientMetadata().hashCode();
+        }
+        return hashCode + i;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof GetUserAttributeVerificationCodeRequest)) {
+            return false;
+        }
+        GetUserAttributeVerificationCodeRequest getUserAttributeVerificationCodeRequest = (GetUserAttributeVerificationCodeRequest) obj;
+        if ((getUserAttributeVerificationCodeRequest.getAccessToken() == null) ^ (getAccessToken() == null)) {
+            return false;
+        }
+        if (getUserAttributeVerificationCodeRequest.getAccessToken() != null && !getUserAttributeVerificationCodeRequest.getAccessToken().equals(getAccessToken())) {
+            return false;
+        }
+        if ((getUserAttributeVerificationCodeRequest.getAttributeName() == null) ^ (getAttributeName() == null)) {
+            return false;
+        }
+        if (getUserAttributeVerificationCodeRequest.getAttributeName() != null && !getUserAttributeVerificationCodeRequest.getAttributeName().equals(getAttributeName())) {
+            return false;
+        }
+        if ((getUserAttributeVerificationCodeRequest.getClientMetadata() == null) ^ (getClientMetadata() == null)) {
+            return false;
+        }
+        return getUserAttributeVerificationCodeRequest.getClientMetadata() == null || getUserAttributeVerificationCodeRequest.getClientMetadata().equals(getClientMetadata());
+    }
+}

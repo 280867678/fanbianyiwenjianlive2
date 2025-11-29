@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.slzhibo.library.ui.view.widget.RoundRelativeLayout android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="12dp" app:rlClipBackground="true" app:rlRadius="@dimen/fq_ml_cover_round_corners">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/coordinatorLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="140dp" app:layout_scrollFlags="0x3">
+                    <ImageView android:id="@+id/iv_ml_avatar_bg" android:paddingLeft="0.6dp" android:paddingTop="0.8dp" android:paddingRight="0.6dp" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/fq_ic_ml_avatar_bg" android:scaleType="fitXY"/>
+                    <RelativeLayout android:id="@+id/rl_name_bg" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                        <TextView android:textSize="18dp" android:textColor="@color/fq_colorWhite" android:id="@+id/tv_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="3dp"/>
+                        <TextView android:textSize="10dp" android:textColor="@color/fq_ml_status_kx" android:gravity="center" android:id="@+id/tv_status" android:background="@drawable/fq_ml_shape_status_kx_bg" android:paddingLeft="5dp" android:paddingTop="1dp" android:paddingRight="5dp" android:paddingBottom="1dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableLeft="@drawable/fq_ml_shape_dot_kx_bg" android:drawablePadding="2dp" android:layout_centerVertical="true" android:layout_toEndOf="@+id/tv_nick_name"/>
+                        <ImageView android:id="@+id/iv_more" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/fq_ic_ml_more_w" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                    </RelativeLayout>
+                    <TextView android:textSize="12dp" android:textColor="@color/fq_colorWhite" android:ellipsize="end" android:id="@+id/tv_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginTop="5dp" android:layout_marginRight="15dp" android:maxLines="2" android:layout_toLeftOf="@+id/rl_avatar_bg" android:layout_below="@+id/rl_name_bg"/>
+                    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_attention_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="5dp" android:layout_above="@+id/ll_fans_bg">
+                        <TextView android:textSize="12sp" android:textColor="#b0ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_attention_num"/>
+                        <TextView android:textSize="12sp" android:textColor="@color/fq_colorWhite" android:id="@+id/tv_attention_num" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_fans_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15dp" android:layout_marginRight="15dp" android:layout_marginBottom="12dp" android:layout_alignParentBottom="true">
+                        <TextView android:textSize="12sp" android:textColor="#b0ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_fans_num"/>
+                        <TextView android:textSize="12sp" android:textColor="@color/fq_colorWhite" android:id="@+id/tv_fans_num" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <RelativeLayout android:id="@+id/rl_avatar_bg" android:layout_width="70dp" android:layout_height="94dp" android:layout_marginBottom="8dp" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:layout_marginEnd="10dp">
+                        <ImageView android:id="@+id/iv_avatar" android:padding="2dp" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginTop="-15dp" android:src="@drawable/fq_ic_placeholder_avatar" android:layout_below="@+id/iv_avatar_hg" android:layout_centerHorizontal="true"/>
+                        <ImageView android:layout_width="60dp" android:layout_height="60dp" android:layout_marginTop="-15dp" android:src="@drawable/fq_ic_ml_avatar_frame" android:layout_below="@+id/iv_avatar_hg" android:layout_centerHorizontal="true"/>
+                        <ImageView android:id="@+id/iv_avatar_hg" android:layout_width="41dp" android:layout_height="36dp" android:src="@drawable/fq_ic_ml_avatar_hg" android:layout_alignParentRight="true"/>
+                        <ImageView android:layout_width="70dp" android:layout_height="32dp" android:src="@drawable/fq_ic_ml_avatar_hf" android:layout_alignParentBottom="true"/>
+                        <ImageView android:layout_width="58dp" android:layout_height="52dp" android:layout_marginTop="-12dp" android:src="@drawable/fq_ic_ml_avatar_star" android:layout_below="@+id/iv_avatar_hg" android:layout_centerHorizontal="true"/>
+                    </RelativeLayout>
+                </RelativeLayout>
+                <RelativeLayout android:background="@color/fq_colorWhite" android:layout_width="match_parent" android:layout_height="37dp">
+                    <com.slzhibo.library.ui.view.widget.magicindicator.MagicIndicator android:id="@+id/magic_indicator" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+                    <ImageView android:id="@+id/iv_anchor_avatar" android:visibility="invisible" android:layout_width="25dp" android:layout_height="25dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_marginEnd="15dp"/>
+                </RelativeLayout>
+            </com.google.android.material.appbar.AppBarLayout>
+            <androidx.viewpager.widget.ViewPager android:id="@+id/view_pager" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:background="@color/fq_colorWhite" android:paddingLeft="15dp" android:paddingRight="15dp" android:layout_width="match_parent" android:layout_height="@dimen/fq_ml_user_detail_bottom_action_bg_height">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_live_room_bg" android:background="@drawable/fq_ml_shape_btn_shadow_bg" android:layout_width="0dp" android:layout_height="@dimen/fq_ml_user_detail_bottom_action_btn_height" android:layout_weight="1">
+                    <TextView android:textSize="12dp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center" android:id="@+id/tl_ta_live" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_ta_live_room"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="@dimen/fq_ml_user_detail_bottom_action_btn_height" android:layout_weight="1">
+                    <TextView android:textSize="12dp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center" android:id="@+id/tv_btn_attention" android:background="@drawable/fq_ml_shape_btn_shadow_bg" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/fq_home_btn_attention"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/ll_start_video_chat_bg" android:background="@drawable/fq_ml_shape_btn_red_shadow_bg" android:layout_width="0dp" android:layout_height="@dimen/fq_ml_user_detail_bottom_action_btn_height" android:layout_weight="1">
+                    <TextView android:textSize="12dp" android:textColor="@color/fq_colorWhite" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_start_video_chat" android:includeFontPadding="false"/>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="16dp" android:textColor="@color/fq_colorWhite" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+                        <TextView android:textSize="12dp" android:textColor="@color/fq_colorWhite" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_price_minute_unit" android:includeFontPadding="false"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll_optimal_friends_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:background="#f4f4f4" android:layout_width="match_parent" android:layout_height="37dp" android:paddingStart="10dp" android:paddingEnd="14dp">
+                <TextView android:textSize="14dp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center_vertical" android:id="@+id/tv_optimal_friends" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_optimal_friends" android:drawableLeft="@drawable/fq_ic_achieve_back_black" android:layout_centerVertical="true"/>
+                <TextView android:textSize="12dp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center" android:id="@+id/tv_hide_my_info" android:background="@drawable/fq_ml_shape_btn_shadow_bg" android:paddingLeft="14dp" android:paddingTop="8dp" android:paddingRight="14dp" android:paddingBottom="8dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_ml_hide_my_info" android:layout_toLeftOf="@+id/iv_help" android:layout_centerVertical="true" android:layout_marginEnd="8dp"/>
+                <ImageView android:id="@+id/iv_help" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/fq_ic_ml_help_b" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view_ranking" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+                <com.slzhibo.library.ui.view.widget.Html5WebView android:id="@+id/web_view" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </com.slzhibo.library.ui.view.widget.RoundRelativeLayout>
+</RelativeLayout>

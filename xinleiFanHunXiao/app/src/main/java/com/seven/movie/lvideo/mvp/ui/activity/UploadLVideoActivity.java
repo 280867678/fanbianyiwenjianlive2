@@ -1,0 +1,605 @@
+package com.seven.movie.lvideo.mvp.ui.activity;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.CheckedTextView;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.NestedScrollView;
+import com.alibaba.android.arouter.facade.annotation.Route;
+import com.common.use.delayclick.HOnClickListener;
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.utils.DeviceUtils;
+import com.seven.movie.common.base.HLWBaseActivity;
+import com.seven.movie.common.utils.StartActivityUtils;
+import com.seven.movie.commonsdk.core.RouterHub;
+import com.seven.movie.commonservice.lvideo.bean.UploadInfoConfig;
+import com.seven.movie.lvideo.R;
+import com.seven.movie.lvideo.di.component.DaggerUploadLVideoComponent;
+import com.seven.movie.lvideo.di.module.UploadLVideoModule;
+import com.seven.movie.lvideo.mvp.contract.UploadLVideoContract;
+import com.seven.movie.lvideo.mvp.model.data.TagDataManager;
+import com.seven.movie.lvideo.mvp.model.data.VideoPicManager;
+import com.seven.movie.lvideo.mvp.model.entity.TagBean;
+import com.seven.movie.lvideo.mvp.presenter.UploadLVideoPresenter;
+import com.seven.movie.lvideo.mvp.ui.widget.UpLoadVideoView;
+import com.seven.movie.lvideo.mvp.ui.widget.UploadTimeView;
+import com.seven.movie.lvideo.mvp.ui.widget.VideoTagDialogView;
+import com.seven.movie.lvideo.mvp.ui.widget.VideoTagView;
+import com.slzhibo.library.analytics.AopConstants;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt__StringsKt;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Route(path = RouterHub.LVideo.LVIDEO_UPLOAD_ACTIVITY)
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000f\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u0003B\u0005¢\u0006\u0002\u0010\u0004J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u0005\u001a\u00020\bH\u0016J\b\u0010\u001c\u001a\u00020\u0006H\u0016J\b\u0010\u001d\u001a\u00020\u001eH\u0016J\b\u0010\u001f\u001a\u00020\u0006H\u0016J\b\u0010 \u001a\u00020\u0006H\u0014J\b\u0010!\u001a\u00020\u0006H\u0016J\b\u0010\"\u001a\u00020\u0006H\u0016J\b\u0010#\u001a\u00020$H\u0016J\u0018\u0010%\u001a\u0012\u0012\u0004\u0012\u00020\u00190&j\b\u0012\u0004\u0012\u00020\u0019`'H\u0016J\b\u0010(\u001a\u00020\u001bH\u0016J\b\u0010)\u001a\u00020\u001bH\u0002J\b\u0010*\u001a\u00020\u001bH\u0002J\b\u0010+\u001a\u00020\u001bH\u0002J\b\u0010,\u001a\u00020\u001bH\u0014J\u0006\u0010-\u001a\u00020\u001bJ\b\u0010.\u001a\u00020\u001bH\u0014J\u0010\u0010/\u001a\u00020\u001b2\u0006\u0010\u0011\u001a\u00020\bH\u0016J\b\u00100\u001a\u00020\u001bH\u0016J\"\u00101\u001a\u00020\u001b2\u0006\u00102\u001a\u00020\u00062\u0006\u00103\u001a\u00020\u00062\b\u00104\u001a\u0004\u0018\u000105H\u0014J\b\u00106\u001a\u00020\u001bH\u0014J\b\u00107\u001a\u00020\u001bH\u0002J\u0010\u00108\u001a\u00020\u001b2\u0006\u00109\u001a\u00020\bH\u0002J\u0012\u0010:\u001a\u00020\u001b2\b\u0010;\u001a\u0004\u0018\u00010$H\u0016J\b\u0010<\u001a\u00020\u001bH\u0002J\u001e\u0010=\u001a\u00020\u001b2\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\u0006\u0010>\u001a\u00020\u0006H\u0016J \u0010?\u001a\u00020\u001b2\u0006\u0010@\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0006H\u0016J\u0010\u0010A\u001a\u00020\u001b2\u0006\u0010B\u001a\u00020$H\u0016J\u0010\u0010C\u001a\u00020\u001b2\u0006\u0010B\u001a\u00020$H\u0016J\u0010\u0010D\u001a\u00020\u001b2\u0006\u0010B\u001a\u00020$H\u0016J\u0010\u0010E\u001a\u00020\u001b2\u0006\u0010F\u001a\u00020\bH\u0016J\b\u0010G\u001a\u00020\u001bH\u0002J\u0018\u0010H\u001a\u00020\u001b2\u0006\u0010I\u001a\u00020J2\u0006\u0010>\u001a\u00020\u0006H\u0016J\u0010\u0010K\u001a\u00020\u001b2\u0006\u0010L\u001a\u00020MH\u0016J\u0010\u0010N\u001a\u00020\u001b2\u0006\u0010O\u001a\u00020$H\u0016J\b\u0010P\u001a\u00020\u001bH\u0016J\u0010\u0010Q\u001a\u00020\u001b2\u0006\u0010R\u001a\u00020\bH\u0016J\u0010\u0010S\u001a\u00020\u001b2\u0006\u0010R\u001a\u00020\bH\u0016R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u000b\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006T"}, d2 = {"Lcom/seven/movie/lvideo/mvp/ui/activity/UploadLVideoActivity;", "Lcom/seven/movie/common/base/HLWBaseActivity;", "Lcom/seven/movie/lvideo/mvp/presenter/UploadLVideoPresenter;", "Lcom/seven/movie/lvideo/mvp/contract/UploadLVideoContract$View;", "()V", "agree", "", "hasAgreeDownload", "", "hasAgreeTips", "hasTag", "hasTitle", "getHasTitle", "()Z", "setHasTitle", "(Z)V", "hasVideo", "isSet", "maxDuration", "minDuration", "minSize", "noAgree", "scrollviewHeight", "tags", "", "Lcom/seven/movie/lvideo/mvp/model/entity/TagBean;", "agreeExplanation", "", "canDownload", "getBitmap", "Landroid/graphics/Bitmap;", "getEndreeTime", "getLayoutId", "getPrice", "getStartFreeTime", "getVideoTitle", "", "getVodTagNames", "Ljava/util/ArrayList;", "Lkotlin/collections/ArrayList;", "hiddenLoading", "initAgreeDownloadBtn", "initAgreeTips", "initInputTitle", "initTitleBarView", "initView", "initWidget", "isSetPrice", "killMyself", "onActivityResult", "requestCode", "resultCode", "data", "Landroid/content/Intent;", "onRightTitleClick", "scrollView", "setCheckAgree", "check", "setCutVideo", "videoUrl", "setHasAgreeTips", "setHotLabel", "type", "setMovieDuration", AopConstants.TIME_KEY, "setPriceInfo", "priceInfo", "setPriceInfoThree", "setPriceInfoTwo", "setSubmitEnable", "enable", "setSubmitInfo", "setTips", "uploadInfoConfig", "Lcom/seven/movie/commonservice/lvideo/bean/UploadInfoConfig;", "setupActivityComponent", "appComponent", "Lcom/jess/arms/di/component/AppComponent;", "showConfigInfo", "text", "showLoadingView", "showPrice", "show", "showThreeText", "module_little_video_hlwRelease"}, k = 1, mv = {1, 4, 0})
+/* loaded from: classes14.dex */
+public final class UploadLVideoActivity extends HLWBaseActivity<UploadLVideoPresenter> implements UploadLVideoContract.View {
+    private HashMap _$_findViewCache;
+    private boolean hasAgreeDownload;
+    private boolean hasAgreeTips;
+    private boolean hasTag;
+    private boolean hasTitle;
+    private boolean hasVideo;
+    private boolean isSet;
+    private final int noAgree;
+    private int scrollviewHeight;
+    private List<? extends TagBean> tags;
+    private final int agree = 1;
+    private final int minSize = 4;
+    private int maxDuration = 10;
+    private int minDuration = 10;
+
+    public void _$_clearFindViewByIdCache() {
+        HashMap hashMap = this._$_findViewCache;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+    }
+
+    public View _$_findCachedViewById(int i) {
+        if (this._$_findViewCache == null) {
+            this._$_findViewCache = new HashMap();
+        }
+        View view = (View) this._$_findViewCache.get(Integer.valueOf(i));
+        if (view != null) {
+            return view;
+        }
+        View findViewById = findViewById(i);
+        this._$_findViewCache.put(Integer.valueOf(i), findViewById);
+        return findViewById;
+    }
+
+    public static final /* synthetic */ UploadLVideoPresenter access$getMPresenter$p(UploadLVideoActivity uploadLVideoActivity) {
+        return (UploadLVideoPresenter) uploadLVideoActivity.mPresenter;
+    }
+
+    public final boolean getHasTitle() {
+        return this.hasTitle;
+    }
+
+    public final void setHasTitle(boolean z) {
+        this.hasTitle = z;
+    }
+
+    @Override // com.jess.arms.base.delegate.IActivity
+    public void setupActivityComponent(@NotNull AppComponent appComponent) {
+        Intrinsics.checkNotNullParameter(appComponent, "appComponent");
+        DaggerUploadLVideoComponent.builder().appComponent(appComponent).uploadLVideoModule(new UploadLVideoModule(this)).build().inject(this);
+    }
+
+    @Override // com.seven.movie.common.base.HLWBaseActivity
+    protected int getLayoutId() {
+        return R.layout.activity_upload_lvideo;
+    }
+
+    @Override // com.seven.movie.common.base.HLWBaseActivity
+    protected void initTitleBarView() {
+        this.mTitleBarView.hasBackAndTitleAndRTxt("上传视频", "我的上传");
+        this.mTitleBarView.chooseWhiteTheme();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.seven.movie.common.base.HLWBaseActivity
+    public void onRightTitleClick() {
+        StartActivityUtils.upload();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.seven.movie.common.base.HLWBaseActivity
+    public void initWidget() {
+        super.initWidget();
+        NestedScrollView scrollView = (NestedScrollView) _$_findCachedViewById(R.id.scrollView);
+        Intrinsics.checkNotNullExpressionValue(scrollView, "scrollView");
+        scrollView.setNestedScrollingEnabled(false);
+        ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).setDatas(new ArrayList());
+        initView();
+        initLoading();
+    }
+
+    public final void initView() {
+        initAgreeDownloadBtn();
+        initInputTitle();
+        ((TextView) _$_findCachedViewById(R.id.tvSubmit)).setOnClickListener(new HOnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$1
+            /* JADX WARN: Code restructure failed: missing block: B:13:0x0072, code lost:
+                if (r4 < r0) goto L_0x0074;
+             */
+            @Override // com.common.use.delayclick.HOnClickListener
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public void onMultiClick(@Nullable View view) {
+                int i;
+                int i2;
+                int i3;
+                int i4;
+                int price = UploadLVideoActivity.this.getPrice();
+                if (price != 0) {
+                    UploadLVideoPresenter access$getMPresenter$p = UploadLVideoActivity.access$getMPresenter$p(UploadLVideoActivity.this);
+                    Intrinsics.checkNotNull(access$getMPresenter$p);
+                    if (price > access$getMPresenter$p.getPrice()) {
+                        UploadLVideoActivity uploadLVideoActivity = UploadLVideoActivity.this;
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("输入金额不能大于");
+                        UploadLVideoPresenter access$getMPresenter$p2 = UploadLVideoActivity.access$getMPresenter$p(UploadLVideoActivity.this);
+                        Intrinsics.checkNotNull(access$getMPresenter$p2);
+                        sb.append(access$getMPresenter$p2.getPrice() / 100);
+                        sb.append("元");
+                        uploadLVideoActivity.showMessage(sb.toString());
+                        return;
+                    }
+                }
+                if (UploadLVideoActivity.this.getPrice() != 0) {
+                    int endreeTime = UploadLVideoActivity.this.getEndreeTime() - UploadLVideoActivity.this.getStartFreeTime();
+                    i = UploadLVideoActivity.this.maxDuration;
+                    if (endreeTime <= i) {
+                        int endreeTime2 = UploadLVideoActivity.this.getEndreeTime() - UploadLVideoActivity.this.getStartFreeTime();
+                        i4 = UploadLVideoActivity.this.minDuration;
+                    }
+                    UploadLVideoActivity uploadLVideoActivity2 = UploadLVideoActivity.this;
+                    StringBuilder sb2 = new StringBuilder();
+                    sb2.append("试看片段在");
+                    i2 = UploadLVideoActivity.this.minDuration;
+                    sb2.append(i2);
+                    sb2.append('-');
+                    i3 = UploadLVideoActivity.this.maxDuration;
+                    sb2.append(i3);
+                    sb2.append("秒之间！");
+                    uploadLVideoActivity2.showMessage(sb2.toString());
+                    return;
+                }
+                UploadLVideoActivity.this.showLoadingView();
+                UploadLVideoActivity.this.setSubmitEnable(false);
+                UploadLVideoPresenter access$getMPresenter$p3 = UploadLVideoActivity.access$getMPresenter$p(UploadLVideoActivity.this);
+                if (access$getMPresenter$p3 != null) {
+                    EditText edtTitle = (EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.edtTitle);
+                    Intrinsics.checkNotNullExpressionValue(edtTitle, "edtTitle");
+                    String obj = edtTitle.getText().toString();
+                    UpLoadVideoView uploadView = (UpLoadVideoView) UploadLVideoActivity.this._$_findCachedViewById(R.id.uploadView);
+                    Intrinsics.checkNotNullExpressionValue(uploadView, "uploadView");
+                    access$getMPresenter$p3.validateUpLevelUpload(obj, uploadView.getUrl());
+                }
+            }
+        });
+        initAgreeTips();
+        ((UpLoadVideoView) _$_findCachedViewById(R.id.uploadView)).setListener(new UpLoadVideoView.UpLoadVideoListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$2
+            @Override // com.seven.movie.lvideo.mvp.ui.widget.UpLoadVideoView.UpLoadVideoListener
+            public final void isShowVideo(boolean z) {
+                UploadLVideoActivity.this.hasVideo = z;
+                UploadLVideoActivity.this.setSubmitInfo();
+            }
+        });
+        ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).addViewListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$3
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                ((EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.edtTitle)).clearFocus();
+            }
+        });
+        ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).setSelectTagsListener(new VideoTagView.SelectTagsListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$4
+            @Override // com.seven.movie.lvideo.mvp.ui.widget.VideoTagView.SelectTagsListener
+            public final void selectTagsData(List<TagBean> list) {
+                UploadLVideoActivity.this.hasTag = list.size() > 0;
+                UploadLVideoActivity.this.setSubmitInfo();
+            }
+        });
+        ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).setOnMoreListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$5
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                List list;
+                list = UploadLVideoActivity.this.tags;
+                ((VideoTagDialogView) UploadLVideoActivity.this._$_findCachedViewById(R.id.videoTagView)).addDatas(TagDataManager.getFifteenAfter(list));
+            }
+        });
+        ((NestedScrollView) _$_findCachedViewById(R.id.scrollView)).setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$6
+            @Override // androidx.core.widget.NestedScrollView.OnScrollChangeListener
+            public final void onScrollChange(@Nullable NestedScrollView nestedScrollView, int i, int i2, int i3, int i4) {
+                UploadLVideoActivity uploadLVideoActivity = UploadLVideoActivity.this;
+                Integer valueOf = nestedScrollView != null ? Integer.valueOf(nestedScrollView.getScrollY()) : null;
+                Intrinsics.checkNotNull(valueOf);
+                uploadLVideoActivity.scrollviewHeight = valueOf.intValue();
+            }
+        });
+        ((UploadTimeView) _$_findCachedViewById(R.id.uploadTime)).setOnStartTimeOnClick(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$7
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                UploadLVideoActivity.this.scrollView();
+            }
+        });
+        ((UploadTimeView) _$_findCachedViewById(R.id.uploadTime)).setOnEndTimeOnClick(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initView$8
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                UploadLVideoActivity.this.scrollView();
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void scrollView() {
+        if (this.scrollviewHeight - DeviceUtils.dpToPixel(this, 320.0f) < 0) {
+            ((NestedScrollView) _$_findCachedViewById(R.id.scrollView)).smoothScrollTo(0, (int) DeviceUtils.dpToPixel(this, 320.0f));
+        }
+    }
+
+    private final void initInputTitle() {
+        ((EditText) _$_findCachedViewById(R.id.edtTitle)).addTextChangedListener(new TextWatcher() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initInputTitle$1
+            @Override // android.text.TextWatcher
+            public void beforeTextChanged(@Nullable CharSequence charSequence, int i, int i2, int i3) {
+            }
+
+            @Override // android.text.TextWatcher
+            public void onTextChanged(@Nullable CharSequence charSequence, int i, int i2, int i3) {
+            }
+
+            /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
+                if (r5 >= r1) goto L_0x0025;
+             */
+            @Override // android.text.TextWatcher
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public void afterTextChanged(@Nullable Editable editable) {
+                int i;
+                UploadLVideoActivity uploadLVideoActivity = UploadLVideoActivity.this;
+                boolean z = true;
+                if (String.valueOf(editable).length() > 0) {
+                    int length = String.valueOf(editable).length();
+                    i = UploadLVideoActivity.this.minSize;
+                }
+                z = false;
+                uploadLVideoActivity.setHasTitle(z);
+                UploadLVideoActivity.this.setSubmitInfo();
+            }
+        });
+        ((EditText) _$_findCachedViewById(R.id.etPrice)).addTextChangedListener(new TextWatcher() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initInputTitle$2
+            @Override // android.text.TextWatcher
+            public void beforeTextChanged(@Nullable CharSequence charSequence, int i, int i2, int i3) {
+            }
+
+            @Override // android.text.TextWatcher
+            public void onTextChanged(@Nullable CharSequence charSequence, int i, int i2, int i3) {
+            }
+
+            @Override // android.text.TextWatcher
+            public void afterTextChanged(@Nullable Editable editable) {
+                boolean z;
+                z = UploadLVideoActivity.this.isSet;
+                if (z || !(!Intrinsics.areEqual(String.valueOf(editable), "0"))) {
+                    UploadLVideoPresenter access$getMPresenter$p = UploadLVideoActivity.access$getMPresenter$p(UploadLVideoActivity.this);
+                    Integer valueOf = access$getMPresenter$p != null ? Integer.valueOf(access$getMPresenter$p.getPrice()) : null;
+                    Intrinsics.checkNotNull(valueOf);
+                    int intValue = valueOf.intValue() / 100;
+                    String valueOf2 = String.valueOf(editable);
+                    if ((valueOf2 == null || valueOf2.length() == 0) || Long.parseLong(String.valueOf(editable)) <= intValue || intValue == 0) {
+                        String valueOf3 = String.valueOf(editable);
+                        if ((valueOf3 == null || valueOf3.length() == 0) || !(!Intrinsics.areEqual(String.valueOf(editable), "0"))) {
+                            ((UploadTimeView) UploadLVideoActivity.this._$_findCachedViewById(R.id.uploadTime)).setEnable(false);
+                        } else {
+                            ((UploadTimeView) UploadLVideoActivity.this._$_findCachedViewById(R.id.uploadTime)).setEnable(true);
+                        }
+                    } else {
+                        ((EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.etPrice)).setText(String.valueOf(intValue));
+                        EditText etPrice = (EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.etPrice);
+                        Intrinsics.checkNotNullExpressionValue(etPrice, "etPrice");
+                        ((EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.etPrice)).setSelection(etPrice.getText().length());
+                        ((UploadTimeView) UploadLVideoActivity.this._$_findCachedViewById(R.id.uploadTime)).setEnable(true);
+                    }
+                } else {
+                    ((EditText) UploadLVideoActivity.this._$_findCachedViewById(R.id.etPrice)).setText("0");
+                    ((UploadTimeView) UploadLVideoActivity.this._$_findCachedViewById(R.id.uploadTime)).setEnable(false);
+                }
+            }
+        });
+    }
+
+    private final void initAgreeTips() {
+        ((RelativeLayout) _$_findCachedViewById(R.id.rlAgree)).setOnClickListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initAgreeTips$1
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                boolean z;
+                UploadLVideoActivity uploadLVideoActivity = UploadLVideoActivity.this;
+                z = uploadLVideoActivity.hasAgreeTips;
+                uploadLVideoActivity.hasAgreeTips = !z;
+                UploadLVideoActivity.this.setHasAgreeTips();
+            }
+        });
+        ((TextView) _$_findCachedViewById(R.id.tvUploadTips)).setOnClickListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initAgreeTips$2
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                Bundle bundle = new Bundle();
+                UploadLVideoPresenter access$getMPresenter$p = UploadLVideoActivity.access$getMPresenter$p(UploadLVideoActivity.this);
+                bundle.putInt("type", access$getMPresenter$p != null ? access$getMPresenter$p.getType() : 2);
+                StartActivityUtils.uploadExplanation(bundle);
+            }
+        });
+    }
+
+    private final void initAgreeDownloadBtn() {
+        ((CheckedTextView) _$_findCachedViewById(R.id.tvAgreeDownload)).setOnClickListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initAgreeDownloadBtn$1
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                CheckedTextView tvAgreeDownload = (CheckedTextView) UploadLVideoActivity.this._$_findCachedViewById(R.id.tvAgreeDownload);
+                Intrinsics.checkNotNullExpressionValue(tvAgreeDownload, "tvAgreeDownload");
+                if (!tvAgreeDownload.isChecked()) {
+                    UploadLVideoActivity.this.setCheckAgree(true);
+                }
+            }
+        });
+        ((CheckedTextView) _$_findCachedViewById(R.id.tvNoAgreeDownload)).setOnClickListener(new View.OnClickListener() { // from class: com.seven.movie.lvideo.mvp.ui.activity.UploadLVideoActivity$initAgreeDownloadBtn$2
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                CheckedTextView tvNoAgreeDownload = (CheckedTextView) UploadLVideoActivity.this._$_findCachedViewById(R.id.tvNoAgreeDownload);
+                Intrinsics.checkNotNullExpressionValue(tvNoAgreeDownload, "tvNoAgreeDownload");
+                if (!tvNoAgreeDownload.isChecked()) {
+                    UploadLVideoActivity.this.setCheckAgree(false);
+                }
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void setCheckAgree(boolean z) {
+        this.hasAgreeDownload = true;
+        if (z) {
+            CheckedTextView tvAgreeDownload = (CheckedTextView) _$_findCachedViewById(R.id.tvAgreeDownload);
+            Intrinsics.checkNotNullExpressionValue(tvAgreeDownload, "tvAgreeDownload");
+            tvAgreeDownload.setChecked(true);
+            CheckedTextView tvNoAgreeDownload = (CheckedTextView) _$_findCachedViewById(R.id.tvNoAgreeDownload);
+            Intrinsics.checkNotNullExpressionValue(tvNoAgreeDownload, "tvNoAgreeDownload");
+            tvNoAgreeDownload.setChecked(false);
+        } else {
+            CheckedTextView tvAgreeDownload2 = (CheckedTextView) _$_findCachedViewById(R.id.tvAgreeDownload);
+            Intrinsics.checkNotNullExpressionValue(tvAgreeDownload2, "tvAgreeDownload");
+            tvAgreeDownload2.setChecked(false);
+            CheckedTextView tvNoAgreeDownload2 = (CheckedTextView) _$_findCachedViewById(R.id.tvNoAgreeDownload);
+            Intrinsics.checkNotNullExpressionValue(tvNoAgreeDownload2, "tvNoAgreeDownload");
+            tvNoAgreeDownload2.setChecked(true);
+        }
+        setSubmitInfo();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void setSubmitInfo() {
+        boolean z = this.hasTitle && this.hasAgreeDownload && this.hasAgreeTips && this.hasVideo && this.hasTag;
+        TextView tvSubmit = (TextView) _$_findCachedViewById(R.id.tvSubmit);
+        Intrinsics.checkNotNullExpressionValue(tvSubmit, "tvSubmit");
+        tvSubmit.setEnabled(z);
+        ((TextView) _$_findCachedViewById(R.id.tvSubmit)).setBackgroundResource(z ? R.drawable.lv_upload_submit_bg : R.drawable.btn_white_enable_nomal);
+        ((TextView) _$_findCachedViewById(R.id.tvSubmit)).setTextColor(ContextCompat.getColor(this, z ? R.color.text_button_change : R.color.public_white));
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setSubmitEnable(boolean z) {
+        TextView tvSubmit = (TextView) _$_findCachedViewById(R.id.tvSubmit);
+        Intrinsics.checkNotNullExpressionValue(tvSubmit, "tvSubmit");
+        tvSubmit.setEnabled(z);
+    }
+
+    @Override // com.seven.movie.common.base.HLWBaseActivity, com.jess.arms.mvp.IView
+    public void killMyself() {
+        finish();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onActivityResult(int i, int i2, @Nullable Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        if (i == 1001 && intent != null) {
+            int intExtra = intent.getIntExtra("position", 0);
+            UpLoadVideoView uploadView = (UpLoadVideoView) _$_findCachedViewById(R.id.uploadView);
+            Intrinsics.checkNotNullExpressionValue(uploadView, "uploadView");
+            uploadView.setBitmap(VideoPicManager.getInstance().getBitmap(intExtra));
+            ((UpLoadVideoView) _$_findCachedViewById(R.id.uploadView)).setPosition(intExtra);
+        }
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    @NotNull
+    public Bitmap getBitmap() {
+        UpLoadVideoView uploadView = (UpLoadVideoView) _$_findCachedViewById(R.id.uploadView);
+        Intrinsics.checkNotNullExpressionValue(uploadView, "uploadView");
+        Bitmap bitmap = uploadView.getBitmap();
+        Intrinsics.checkNotNullExpressionValue(bitmap, "uploadView.bitmap");
+        return bitmap;
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void showPrice(boolean z) {
+        LinearLayout llPrice = (LinearLayout) _$_findCachedViewById(R.id.llPrice);
+        Intrinsics.checkNotNullExpressionValue(llPrice, "llPrice");
+        llPrice.setVisibility(z ? 0 : 8);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setTips(@NotNull UploadInfoConfig uploadInfoConfig, int i) {
+        Intrinsics.checkNotNullParameter(uploadInfoConfig, "uploadInfoConfig");
+        ((UpLoadVideoView) _$_findCachedViewById(R.id.uploadView)).setTips(uploadInfoConfig, i);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public int canDownload() {
+        CheckedTextView tvAgreeDownload = (CheckedTextView) _$_findCachedViewById(R.id.tvAgreeDownload);
+        Intrinsics.checkNotNullExpressionValue(tvAgreeDownload, "tvAgreeDownload");
+        return tvAgreeDownload.isChecked() ? this.agree : this.noAgree;
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    @NotNull
+    public String getVideoTitle() {
+        EditText edtTitle = (EditText) _$_findCachedViewById(R.id.edtTitle);
+        Intrinsics.checkNotNullExpressionValue(edtTitle, "edtTitle");
+        return edtTitle.getText().toString();
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    @NotNull
+    public ArrayList<TagBean> getVodTagNames() {
+        VideoTagDialogView videoTagView = (VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView);
+        Intrinsics.checkNotNullExpressionValue(videoTagView, "videoTagView");
+        ArrayList<TagBean> selectTagBean = videoTagView.getSelectTagBean();
+        Intrinsics.checkNotNullExpressionValue(selectTagBean, "videoTagView.selectTagBean");
+        return selectTagBean;
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public int getPrice() {
+        CharSequence trim;
+        CharSequence trim2;
+        EditText etPrice = (EditText) _$_findCachedViewById(R.id.etPrice);
+        Intrinsics.checkNotNullExpressionValue(etPrice, "etPrice");
+        String obj = etPrice.getText().toString();
+        if (obj != null) {
+            trim = StringsKt__StringsKt.trim((CharSequence) obj);
+            if (TextUtils.isEmpty(trim.toString())) {
+                return 0;
+            }
+            EditText etPrice2 = (EditText) _$_findCachedViewById(R.id.etPrice);
+            Intrinsics.checkNotNullExpressionValue(etPrice2, "etPrice");
+            String obj2 = etPrice2.getText().toString();
+            if (obj2 != null) {
+                trim2 = StringsKt__StringsKt.trim((CharSequence) obj2);
+                return (int) (Float.parseFloat(trim2.toString()) * 100);
+            }
+            throw new NullPointerException("null cannot be cast to non-null type kotlin.CharSequence");
+        }
+        throw new NullPointerException("null cannot be cast to non-null type kotlin.CharSequence");
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setCutVideo(@Nullable String str) {
+        ((UpLoadVideoView) _$_findCachedViewById(R.id.uploadView)).setShowVideo(str);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void setHasAgreeTips() {
+        ((ImageView) _$_findCachedViewById(R.id.ivAgree)).setImageResource(this.hasAgreeTips ? R.mipmap.common_rb_pre_red : R.mipmap.common_rb_nor_gray);
+        setSubmitInfo();
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void agreeExplanation(boolean z) {
+        this.hasAgreeTips = z;
+        setHasAgreeTips();
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setHotLabel(@NotNull List<? extends TagBean> tags, int i) {
+        Intrinsics.checkNotNullParameter(tags, "tags");
+        this.tags = tags;
+        boolean z = true;
+        if (i == 1) {
+            ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).setDatas(TagDataManager.getFifteenBefore(tags));
+        } else {
+            ((VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView)).setDatas(tags);
+        }
+        VideoTagDialogView videoTagDialogView = (VideoTagDialogView) _$_findCachedViewById(R.id.videoTagView);
+        if (tags.size() <= 15) {
+            z = false;
+        }
+        videoTagDialogView.setType(i, z);
+    }
+
+    @Override // com.seven.movie.common.base.HLWBaseActivity, com.jess.arms.mvp.IView
+    public void showLoadingView() {
+        this.mLoadingDialog.showDialog();
+    }
+
+    @Override // com.seven.movie.common.base.HLWBaseActivity, com.jess.arms.mvp.IView
+    public void hiddenLoading() {
+        this.mLoadingDialog.hiddenDialog();
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void showConfigInfo(@NotNull String text) {
+        Intrinsics.checkNotNullParameter(text, "text");
+        TextView tvConfigInfo = (TextView) _$_findCachedViewById(R.id.tvConfigInfo);
+        Intrinsics.checkNotNullExpressionValue(tvConfigInfo, "tvConfigInfo");
+        tvConfigInfo.setText(text);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setPriceInfo(@NotNull String priceInfo) {
+        Intrinsics.checkNotNullParameter(priceInfo, "priceInfo");
+        TextView tvPriceInfo = (TextView) _$_findCachedViewById(R.id.tvPriceInfo);
+        Intrinsics.checkNotNullExpressionValue(tvPriceInfo, "tvPriceInfo");
+        tvPriceInfo.setText(priceInfo);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setPriceInfoTwo(@NotNull String priceInfo) {
+        Intrinsics.checkNotNullParameter(priceInfo, "priceInfo");
+        TextView tvPriceInfoTwo = (TextView) _$_findCachedViewById(R.id.tvPriceInfoTwo);
+        Intrinsics.checkNotNullExpressionValue(tvPriceInfoTwo, "tvPriceInfoTwo");
+        tvPriceInfoTwo.setText(priceInfo);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void isSetPrice(boolean z) {
+        this.isSet = z;
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void showThreeText(boolean z) {
+        TextView tvPriceInfoThree = (TextView) _$_findCachedViewById(R.id.tvPriceInfoThree);
+        Intrinsics.checkNotNullExpressionValue(tvPriceInfoThree, "tvPriceInfoThree");
+        tvPriceInfoThree.setVisibility(z ? 0 : 8);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setPriceInfoThree(@NotNull String priceInfo) {
+        Intrinsics.checkNotNullParameter(priceInfo, "priceInfo");
+        TextView tvPriceInfoThree = (TextView) _$_findCachedViewById(R.id.tvPriceInfoThree);
+        Intrinsics.checkNotNullExpressionValue(tvPriceInfoThree, "tvPriceInfoThree");
+        tvPriceInfoThree.setText(priceInfo);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public void setMovieDuration(int i, int i2, int i3) {
+        this.maxDuration = i3;
+        this.minDuration = i2;
+        ((UploadTimeView) _$_findCachedViewById(R.id.uploadTime)).setTime(i, i2, i3);
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public int getEndreeTime() {
+        return ((UploadTimeView) _$_findCachedViewById(R.id.uploadTime)).getEndTime();
+    }
+
+    @Override // com.seven.movie.lvideo.mvp.contract.UploadLVideoContract.View
+    public int getStartFreeTime() {
+        return ((UploadTimeView) _$_findCachedViewById(R.id.uploadTime)).getStartTime();
+    }
+}

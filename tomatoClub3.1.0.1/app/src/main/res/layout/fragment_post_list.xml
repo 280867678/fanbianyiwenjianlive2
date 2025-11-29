@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/colorPrimary" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/recyclerview_layout"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_net" android:background="#ff4260" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_40">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_net_error_tip"/>
+        <TextView android:textSize="@dimen/text_subtitle" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_5" android:text="@string/common_no_network"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_notice" android:background="@color/text_color_gb" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dimen_40">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <com.one.tomato.widget.MarqueeTextView android:textSize="@dimen/text_subtitle" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@+id/tv_notice" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_delete_notice" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/post_notice_delete" android:scaleType="centerInside"/>
+    </LinearLayout>
+</RelativeLayout>

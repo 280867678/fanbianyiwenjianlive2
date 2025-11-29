@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/ll_top" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:padding="@dimen/dp_5" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/iv_back" android:padding="@dimen/dp_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_back"/>
+            <TextView android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_title" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:text="title" android:layout_weight="1" style="@style/tab_title"/>
+            <TextView android:gravity="center" android:id="@+id/tv_feature" android:padding="@dimen/dp_5" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="功能键" style="@style/title3"/>
+        </LinearLayout>
+        <View android:background="@color/line" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+    </LinearLayout>
+    <android.support.design.widget.CoordinatorLayout android:id="@+id/cl" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <android.support.design.widget.AppBarLayout android:id="@+id/apl" android:background="@color/dd_page_bg" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.constraint.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x9">
+                <TextView android:id="@+id/tv_channel_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_my_channel_label" app:layout_constraintBottom_toBottomOf="@+id/iv_toggle" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="@+id/iv_toggle" style="@style/subtitle2"/>
+                <TextView android:textColor="@color/dd_desc" android:id="@+id/tv_channel_des" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_my_channel_auto" app:layout_constraintBottom_toBottomOf="@+id/iv_toggle" app:layout_constraintRight_toLeftOf="@+id/iv_toggle" app:layout_constraintTop_toTopOf="@+id/iv_toggle" style="@style/subtitle2"/>
+                <ImageView android:id="@+id/iv_toggle" android:paddingTop="@dimen/dp_1" android:layout_width="wrap_content" android:layout_height="@dimen/dp_28" android:layout_marginTop="@dimen/dp_10" android:src="@drawable/home_sort_icon_automatic" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+                <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_my_channel" android:paddingBottom="@dimen/dimen_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_5" app:layout_constraintTop_toBottomOf="@+id/iv_toggle"/>
+            </android.support.constraint.ConstraintLayout>
+        </android.support.design.widget.AppBarLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/ll" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <com.androidkun.xtablayout.XTabLayout android:id="@+id/tl_horizontal" android:fadingEdge="horizontal" android:layout_width="match_parent" android:layout_height="40dp" app:xTabIndicatorColor="@color/dd_theme" app:xTabIndicatorHeight="@dimen/dp_2" app:xTabIndicatorWidth="@dimen/dp_20" app:xTabMode="0" app:xTabSelectedTextColor="@color/dd_theme" app:xTabSelectedTextSize="@dimen/sp_16" app:xTabTextColor="@color/dd_desc" app:xTabTextSize="@dimen/sp_15"/>
+            <android.support.p022v7.widget.RecyclerView android:id="@+id/rv_vertical" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:layout_constraintBottom_toBottomOf="0"/>
+        </LinearLayout>
+    </android.support.design.widget.CoordinatorLayout>
+</LinearLayout>

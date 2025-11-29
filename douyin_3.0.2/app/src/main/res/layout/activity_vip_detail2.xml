@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/darkTwo" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_title_bar"/>
+    <com.niming.weipa.p274ui.profile.widget.CustomTabLayout android:id="@+id/mTab" android:paddingTop="20dp" android:paddingBottom="10dp" android:layout_width="wrap_content" android:layout_height="60dp" android:layout_marginLeft="5dp" app:defaultTextSize="16dp" app:offsetTestSize="17dp" app:slidingRef="@drawable/shape_tab_blue_red_r4" app:slidingSelectedTextColor="@color/white" app:slidingTextColor="#ff999999"/>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/mVp" android:background="@color/darkFive" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

@@ -1,0 +1,92 @@
+package p063c.p064a.p073b.p074a.p077c.p081f;
+
+import com.p381uc.crashsdk.export.LogType;
+
+/* renamed from: c.a.b.a.c.f.g */
+/* loaded from: classes.dex */
+public class C1409g {
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: c.a.b.a.c.f.g$b */
+    /* loaded from: classes.dex */
+    public static class C1411b {
+
+        /* renamed from: a */
+        int[] f6612a;
+
+        /* renamed from: b */
+        int f6613b;
+
+        /* renamed from: c */
+        int f6614c;
+
+        private C1411b() {
+            this.f6612a = new int[LogType.UNEXP];
+        }
+    }
+
+    /* renamed from: a */
+    private static byte[] m7313a(byte[] bArr, C1411b c1411b) {
+        if (bArr == null || c1411b == null) {
+            return null;
+        }
+        int i = c1411b.f6613b;
+        int i2 = c1411b.f6614c;
+        for (int i3 = 0; i3 < bArr.length; i3++) {
+            i = (i + 1) % LogType.UNEXP;
+            int[] iArr = c1411b.f6612a;
+            i2 = (iArr[i] + i2) % LogType.UNEXP;
+            int i4 = iArr[i];
+            iArr[i] = iArr[i2];
+            iArr[i2] = i4;
+            int i5 = (iArr[i] + iArr[i2]) % LogType.UNEXP;
+            bArr[i3] = (byte) (iArr[i5] ^ bArr[i3]);
+        }
+        c1411b.f6613b = i;
+        c1411b.f6614c = i2;
+        return bArr;
+    }
+
+    /* renamed from: b */
+    private static C1411b m7314b(String str) {
+        if (str != null) {
+            C1411b c1411b = new C1411b();
+            for (int i = 0; i < 256; i++) {
+                c1411b.f6612a[i] = i;
+            }
+            c1411b.f6613b = 0;
+            c1411b.f6614c = 0;
+            int i2 = 0;
+            int i3 = 0;
+            for (int i4 = 0; i4 < 256; i4++) {
+                try {
+                    char charAt = str.charAt(i2);
+                    int[] iArr = c1411b.f6612a;
+                    i3 = ((charAt + iArr[i4]) + i3) % LogType.UNEXP;
+                    int i5 = iArr[i4];
+                    iArr[i4] = iArr[i3];
+                    iArr[i3] = i5;
+                    i2 = (i2 + 1) % str.length();
+                } catch (Exception unused) {
+                    return null;
+                }
+            }
+            return c1411b;
+        }
+        return null;
+    }
+
+    /* renamed from: c */
+    public static byte[] m7315c(byte[] bArr) {
+        return m7316d(bArr, "QrMgt8GGYI6T52ZY5AnhtxkLzb8egpFn3j5JELI8H6wtACbUnZ5cc3aYTsTRbmkAkRJeYbtx92LPBWm7nBO9UIl7y5i5MQNmUZNf5QENurR5tGyo7yJ2G0MBjWvy6iAtlAbacKP0SwOUeUWx5dsBdyhxa7Id1APtybSdDgicBDuNjI0mlZFUzZSS9dmN8lBD0WTVOMz0pRZbR3cysomRXOO1ghqjJdTcyDIxzpNAEszN8RMGjrzyU7Hjbmwi6YNK");
+    }
+
+    /* renamed from: d */
+    private static byte[] m7316d(byte[] bArr, String str) {
+        C1411b m7314b;
+        if (bArr == null || str == null || (m7314b = m7314b(str)) == null) {
+            return null;
+        }
+        return m7313a(bArr, m7314b);
+    }
+}

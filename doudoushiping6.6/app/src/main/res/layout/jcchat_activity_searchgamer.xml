@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_root" android:background="#f8f8f9" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:contentInsetStart="0dp" app:theme="@style/jcchat_ToolbarThemeDefault">
+        <RelativeLayout android:id="@+id/search_top_bar" android:paddingLeft="0dp" android:paddingTop="7dp" android:paddingRight="9dp" android:paddingBottom="7dp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <EditText android:textSize="16sp" android:textColor="#212121" android:textColorHint="#999999" android:id="@+id/searchTextView" android:background="@null" android:paddingLeft="@dimen/jccore_search_view_text_padding" android:paddingRight="@dimen/jccore_search_view_text_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="输入用户ID/群ID搜索" android:singleLine="true" android:maxLength="15" android:inputType="number" android:imeOptions="flagNoExtractUi|flagNoFullscreen|actionSearch"/>
+                <ImageButton android:id="@+id/action_up_btn" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/jccore_ic_action_navigation_arrow_back" android:layout_centerVertical="true" style="@style/jccore_MSV_ImageButton"/>
+                <ImageButton android:id="@+id/action_empty_btn" android:visibility="gone" android:src="@drawable/jccore_ic_action_navigation_close" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" style="@style/jccore_MSV_ImageButton"/>
+            </RelativeLayout>
+        </RelativeLayout>
+    </android.support.p022v7.widget.Toolbar>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/jccore_layout_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="122dp" android:layout_centerHorizontal="true">
+            <ImageView android:background="@drawable/jccore_default_bg_result" android:layout_width="150dp" android:layout_height="150dp"/>
+            <TextView android:textSize="14sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="没有找到相关内容"/>
+        </LinearLayout>
+        <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycler_view_list" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </RelativeLayout>
+</LinearLayout>

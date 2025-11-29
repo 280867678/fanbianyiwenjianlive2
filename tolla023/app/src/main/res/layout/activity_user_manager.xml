@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll" android:background="@color/color_F5F5F5" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_head" android:background="@color/white" android:layout_width="match_parent" android:layout_height="56dp" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10">
+                <LinearLayout android:gravity="left" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="头像"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <View android:layout_gravity="center_vertical" android:id="@+id/view_head" android:background="@drawable/shape_red_point" android:visibility="gone" android:layout_width="@dimen/dp_7" android:layout_height="@dimen/dp_7" android:layout_marginEnd="5dp"/>
+                    <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/civ_head" android:layout_width="@dimen/dp_40" android:layout_height="@dimen/dp_40"/>
+                </LinearLayout>
+                <ImageView android:id="@+id/ivHeadArrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+            </LinearLayout>
+            <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_nickname" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="昵称"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <View android:id="@+id/view_nickname" android:background="@drawable/shape_red_point" android:visibility="gone" android:layout_width="@dimen/dp_7" android:layout_height="@dimen/dp_7" android:layout_marginEnd="@dimen/dimen_5"/>
+                        <TextView android:textSize="14sp" android:textColor="@color/color_33" android:ellipsize="end" android:gravity="right" android:id="@+id/tv_modify_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未设定" android:maxLines="1" android:maxLength="13"/>
+                    </LinearLayout>
+                    <ImageView android:id="@+id/ivNameArrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+                </LinearLayout>
+                <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_name" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="用户名"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="（用户名只能修改一次）" android:drawablePadding="8dp"/>
+                        <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:id="@+id/tv_modify_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--"/>
+                    </LinearLayout>
+                    <ImageView android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+                </LinearLayout>
+                <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_id" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ID"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:id="@+id/tv_modify_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--"/>
+                        <TextView android:textSize="10sp" android:textColor="@color/white" android:gravity="center_vertical" android:background="@drawable/shape_pink_r15" android:paddingLeft="@dimen/dp_10" android:paddingTop="@dimen/dp_5" android:paddingRight="@dimen/dp_10" android:paddingBottom="@dimen/dp_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="复制" android:layout_marginStart="@dimen/dp_3"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_sex" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="性别"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                        <TextView android:textSize="12sp" android:textColor="@color/color_999999" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="（性别只能修改一次）" android:drawablePadding="8dp"/>
+                        <View android:id="@+id/view_sex" android:background="@drawable/shape_red_point" android:visibility="gone" android:layout_width="@dimen/dp_7" android:layout_height="@dimen/dp_7" android:layout_marginEnd="@dimen/dimen_5"/>
+                        <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="center_vertical" android:id="@+id/tv_modify_sex" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="性别" android:drawablePadding="8dp"/>
+                    </LinearLayout>
+                    <ImageView android:id="@+id/iv_sex" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+                </LinearLayout>
+                <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_phone" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/color_33" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="手机号"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <View android:id="@+id/view_phone" android:background="@drawable/shape_red_point" android:visibility="gone" android:layout_width="@dimen/dp_7" android:layout_height="@dimen/dp_7" android:layout_marginEnd="@dimen/dimen_5"/>
+                        <TextView android:textSize="12sp" android:textColor="@color/color_666666" android:gravity="right" android:id="@+id/tv_modify_phone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="可用手机号登陆或找回密码"/>
+                    </LinearLayout>
+                    <ImageView android:id="@+id/iv_phone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+                </LinearLayout>
+                <View android:background="@color/colorDiver" android:layout_width="match_parent" android:layout_height="1px" android:layout_marginStart="10dp"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_modify_pwd" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="@dimen/dp_10">
+                    <TextView android:textColor="@color/color_33" android:gravity="right" android:id="@+id/tv_modify_pwd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="修改密码"/>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <View android:id="@+id/view_pwd" android:background="@drawable/shape_red_point" android:visibility="gone" android:layout_width="@dimen/dp_7" android:layout_height="@dimen/dp_7" android:layout_marginEnd="@dimen/dimen_5"/>
+                        <TextView android:textColor="@color/color_666666" android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/right_gray" android:layout_marginStart="@dimen/dp_10"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="@dimen/sp_14" android:textColor="@color/color_33" android:gravity="center" android:layout_gravity="center" android:id="@+id/bt_logout" android:background="@color/white" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:text="退出登录"/>
+            <TextView android:textSize="@dimen/sp_14" android:textColor="@color/colorDiver" android:gravity="center" android:layout_gravity="center" android:id="@+id/bt_logout_debug" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

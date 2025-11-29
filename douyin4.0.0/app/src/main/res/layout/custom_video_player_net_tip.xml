@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/ll_net_change" android:background="#ff000000" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="14sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/tv_net_change_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前为非WIFI网络\10将使用流量播放" android:lineSpacingExtra="8dp"/>
+    <Button android:textSize="14sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/btn_net_change_play" android:background="@drawable/shape_details_try_see" android:layout_width="100dp" android:layout_height="30dp" android:layout_marginTop="20dp" android:text="继续播放"/>
+</LinearLayout>

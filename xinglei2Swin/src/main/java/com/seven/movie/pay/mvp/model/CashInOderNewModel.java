@@ -1,0 +1,26 @@
+package com.seven.movie.pay.mvp.model;
+
+import com.jess.arms.di.scope.ActivityScope;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.common.model.HBaseModel;
+import com.seven.movie.commonservice.api.BasePageReq;
+import com.seven.movie.commonservice.api.BaseRep;
+import com.seven.movie.commonservice.pay.bean.rep.AccountDetailp;
+import com.seven.movie.commonservice.pay.bean.req.AccountRecordq;
+import com.seven.movie.pay.mvp.contract.CashInOderNewContract.Model;
+import com.seven.movie.pay.mvp.model.api.Api;
+import io.reactivex.Observable;
+import java.util.List;
+import javax.inject.Inject;
+
+@ActivityScope
+public class CashInOderNewModel extends HBaseModel implements Model {
+    @Inject
+    public CashInOderNewModel(IRepositoryManager iRepositoryManager) {
+        super(iRepositoryManager);
+    }
+
+    public Observable<BaseRep<List<AccountDetailp>>> findExchangeRecord(BasePageReq<AccountRecordq> basePageReq) {
+        return ((Api) this.mRepositoryManager.obtainRetrofitService(Api.class)).findExchangeRecordPage(basePageReq);
+    }
+}

@@ -1,0 +1,21 @@
+package com.alipay.sdk.app;
+
+import android.app.Activity;
+import android.webkit.SslErrorHandler;
+import com.alipay.sdk.widget.e;
+
+class c implements Runnable {
+    final /* synthetic */ Activity a;
+    final /* synthetic */ SslErrorHandler b;
+    final /* synthetic */ b c;
+
+    c(b bVar, Activity activity, SslErrorHandler sslErrorHandler) {
+        this.c = bVar;
+        this.a = activity;
+        this.b = sslErrorHandler;
+    }
+
+    public void run() {
+        e.a(this.a, "安全警告", "安全连接证书校验无效，将无法保证访问数据的安全性，请安装支付宝后重试。", "确定", new d(this), null, null);
+    }
+}

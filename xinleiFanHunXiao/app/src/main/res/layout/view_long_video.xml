@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:id="@+id/ll_user_download" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="120dp">
+    <androidx.cardview.widget.CardView android:layout_gravity="center" android:id="@+id/cv_img" android:layout_width="150dp" android:layout_height="100dp" android:layout_marginLeft="12dp" app:cardCornerRadius="4dp" app:cardElevation="0dp">
+        <FrameLayout android:id="@+id/fl_img_poster" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_img_poster" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <ImageView android:id="@+id/iv_label" android:layout_width="56dp" android:layout_height="56dp"/>
+            <ImageView android:id="@+id/iv_top" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="8dp" android:src="@mipmap/commu_info_top"/>
+            <TextView android:textAppearance="@style/text_btn_11_regular" android:gravity="center" android:layout_gravity="right" android:id="@+id/tv_video_type_label" android:background="@drawable/video_type_label_bg" android:visibility="gone" android:layout_width="36dp" android:layout_height="18dp" android:layout_marginTop="6dp" android:layout_marginRight="6dp"/>
+            <FrameLayout android:layout_gravity="bottom" android:background="@drawable/poster_sharp_bottom" android:paddingBottom="4dp" android:layout_width="match_parent" android:layout_height="32dp">
+                <TextView android:textAppearance="@style/text_white_10_regular" android:gravity="center" android:layout_gravity="bottom|left" android:id="@+id/tv_play_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:drawableLeft="@mipmap/home_cover_icon_amount" android:layout_weight="1"/>
+                <TextView android:textAppearance="@style/text_white_10_regular" android:gravity="center" android:layout_gravity="bottom|center_horizontal" android:id="@+id/tv_like_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableLeft="@mipmap/home_cover_icon_rate"/>
+                <TextView android:textAppearance="@style/text_white_10_regular" android:gravity="center" android:layout_gravity="bottom|right" android:id="@+id/tv_video_duration" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:layout_weight="1"/>
+            </FrameLayout>
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+    <LinearLayout android:orientation="vertical" android:id="@+id/rl_movie_info_containers" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:layout_marginRight="16dp">
+        <TextView android:textAppearance="@style/text_main_14_regular" android:ellipsize="end" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="大圣归来: 大圣归来大圣归来大圣归来wewerwer" android:maxLines="2"/>
+        <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_theme1_13_bold" android:layout_gravity="center" android:id="@+id/tv_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp"/>
+                <TextView android:textAppearance="@style/text_aa_12_regular" android:ellipsize="end" android:layout_gravity="center" android:id="@+id/tv_film_name" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1"/>
+                <ImageView android:layout_gravity="center" android:id="@+id/iv_sign" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="6dp" android:src="@mipmap/common_tag_official"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp10" android:layout_alignParentBottom="true">
+                <com.seven.movie.commonres.widget.tag.TagView android:id="@+id/tag_type" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:labelBackground="@drawable/tag_movie_bg" app:labelTextColor="@color/color_dtl_tag_text" app:labelTextPaddingBottom="4dp" app:labelTextPaddingLeft="8dp" app:labelTextPaddingRight="8dp" app:labelTextPaddingTop="4dp" app:labelTextSize="12dp" app:lineMargin="12dp" app:maxSelect="0" app:selectType="1" app:wordMargin="12dp"/>
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

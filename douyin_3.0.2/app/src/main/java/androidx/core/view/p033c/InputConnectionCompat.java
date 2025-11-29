@@ -1,0 +1,191 @@
+package androidx.core.view.p033c;
+
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/* renamed from: androidx.core.view.c.b */
+/* loaded from: classes.dex */
+public final class InputConnectionCompat {
+
+    /* renamed from: a */
+    public static final int f4006a = 1;
+
+    /* renamed from: b */
+    private static final String f4007b = "androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT";
+
+    /* renamed from: c */
+    private static final String f4008c = "android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT";
+
+    /* renamed from: d */
+    private static final String f4009d = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+
+    /* renamed from: e */
+    private static final String f4010e = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+
+    /* renamed from: f */
+    private static final String f4011f = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+
+    /* renamed from: g */
+    private static final String f4012g = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+
+    /* renamed from: h */
+    private static final String f4013h = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
+
+    /* renamed from: i */
+    private static final String f4014i = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
+
+    /* renamed from: j */
+    private static final String f4015j = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
+
+    /* renamed from: k */
+    private static final String f4016k = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
+
+    /* renamed from: l */
+    private static final String f4017l = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
+
+    /* renamed from: m */
+    private static final String f4018m = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
+
+    /* renamed from: n */
+    private static final String f4019n = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
+
+    /* renamed from: o */
+    private static final String f4020o = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
+
+    /* compiled from: InputConnectionCompat.java */
+    /* renamed from: androidx.core.view.c.b$a */
+    /* loaded from: classes.dex */
+    public interface AbstractC0495a {
+        /* renamed from: a */
+        boolean m34737a(InputContentInfoCompat cVar, int i, Bundle bundle);
+    }
+
+    /* renamed from: a */
+    static boolean m34738a(@Nullable String str, @NonNull Bundle bundle, @NonNull AbstractC0495a aVar) {
+        boolean z;
+        Throwable th;
+        ResultReceiver resultReceiver;
+        int i = 0;
+        if (bundle == null) {
+            return false;
+        }
+        if (TextUtils.equals(f4007b, str)) {
+            z = false;
+        } else if (!TextUtils.equals(f4008c, str)) {
+            return false;
+        } else {
+            z = true;
+        }
+        try {
+            resultReceiver = (ResultReceiver) bundle.getParcelable(z ? f4020o : f4019n);
+            try {
+                Uri uri = (Uri) bundle.getParcelable(z ? f4010e : f4009d);
+                ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(z ? f4012g : f4011f);
+                boolean a = (uri == null || clipDescription == null) ? false : aVar.m34737a(new InputContentInfoCompat(uri, clipDescription, (Uri) bundle.getParcelable(z ? f4014i : f4013h)), bundle.getInt(z ? f4018m : f4017l), (Bundle) bundle.getParcelable(z ? f4016k : f4015j));
+                if (resultReceiver != null) {
+                    if (a) {
+                        i = 1;
+                    }
+                    resultReceiver.send(i, null);
+                }
+                return a;
+            } catch (Throwable th2) {
+                th = th2;
+                if (resultReceiver != null) {
+                    resultReceiver.send(0, null);
+                }
+                throw th;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            resultReceiver = null;
+        }
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* renamed from: a */
+    public static boolean m34739a(@NonNull InputConnection inputConnection, @NonNull EditorInfo editorInfo, @NonNull InputContentInfoCompat cVar, int i, @Nullable Bundle bundle) {
+        boolean z;
+        ClipDescription b = cVar.m34734b();
+        String[] a = EditorInfoCompat.m34743a(editorInfo);
+        int length = a.length;
+        boolean z2 = false;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= length) {
+                z = false;
+                break;
+            } else if (b.hasMimeType(a[i2])) {
+                z = true;
+                break;
+            } else {
+                i2++;
+            }
+        }
+        if (!z) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 25) {
+            return inputConnection.commitContent((InputContentInfo) cVar.m34732d(), i, bundle);
+        }
+        switch (EditorInfoCompat.m34741b(editorInfo)) {
+            case 2:
+                z2 = true;
+                break;
+            case 3:
+            case 4:
+                break;
+            default:
+                return false;
+        }
+        Bundle bundle2 = new Bundle();
+        bundle2.putParcelable(z2 ? f4010e : f4009d, cVar.m34736a());
+        bundle2.putParcelable(z2 ? f4012g : f4011f, cVar.m34734b());
+        bundle2.putParcelable(z2 ? f4014i : f4013h, cVar.m34733c());
+        bundle2.putInt(z2 ? f4018m : f4017l, i);
+        bundle2.putParcelable(z2 ? f4016k : f4015j, bundle);
+        return inputConnection.performPrivateCommand(z2 ? f4008c : f4007b, bundle2);
+    }
+
+    @NonNull
+    /* renamed from: a */
+    public static InputConnection m34740a(@NonNull InputConnection inputConnection, @NonNull EditorInfo editorInfo, @NonNull final AbstractC0495a aVar) {
+        if (inputConnection == null) {
+            throw new IllegalArgumentException("inputConnection must be non-null");
+        } else if (editorInfo == null) {
+            throw new IllegalArgumentException("editorInfo must be non-null");
+        } else if (aVar == null) {
+            throw new IllegalArgumentException("onCommitContentListener must be non-null");
+        } else if (Build.VERSION.SDK_INT >= 25) {
+            return new InputConnectionWrapper(inputConnection, false) { // from class: androidx.core.view.c.b.1
+                @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+                public boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+                    if (aVar.m34737a(InputContentInfoCompat.m34735a(inputContentInfo), i, bundle)) {
+                        return true;
+                    }
+                    return super.commitContent(inputContentInfo, i, bundle);
+                }
+            };
+        } else {
+            return EditorInfoCompat.m34743a(editorInfo).length == 0 ? inputConnection : new InputConnectionWrapper(inputConnection, false) { // from class: androidx.core.view.c.b.2
+                @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+                public boolean performPrivateCommand(String str, Bundle bundle) {
+                    if (InputConnectionCompat.m34738a(str, bundle, aVar)) {
+                        return true;
+                    }
+                    return super.performPrivateCommand(str, bundle);
+                }
+            };
+        }
+    }
+}

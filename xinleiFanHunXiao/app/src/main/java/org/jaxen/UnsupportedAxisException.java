@@ -1,0 +1,10 @@
+package org.jaxen;
+
+/* loaded from: classes11.dex */
+public class UnsupportedAxisException extends JaxenException {
+    private static final long serialVersionUID = 3385500112257420949L;
+
+    public UnsupportedAxisException(String str) {
+        super(str);
+    }
+}

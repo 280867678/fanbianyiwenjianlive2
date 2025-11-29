@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_44">
+        <ImageView android:id="@+id/iv_back" android:paddingLeft="@dimen/dimen_12" android:paddingRight="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/return_normal_white"/>
+        <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的上传" android:layout_centerInParent="true" style="@style/title2"/>
+        <TextView android:gravity="center" android:id="@+id/tv_edit" android:paddingLeft="@dimen/dimen_12" android:paddingRight="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/txt_edit" android:layout_centerVertical="true" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+    </RelativeLayout>
+    <include layout="@layout/head_my_video"/>
+    <com.flyco.tablayout.SlidingTabLayout android:id="@+id/tab_layout" android:layout_width="match_parent" android:layout_height="@dimen/dp_48" android:paddingStart="@dimen/dp_5" android:paddingEnd="@dimen/dp_5" app:layout_constraintTop_toBottomOf="@+id/ll_top" app:tl_indicator_color="@color/dd_theme" app:tl_indicator_margin_left="@dimen/dp_2" app:tl_indicator_margin_right="@dimen/dp_2" app:tl_indicator_style="2" app:tl_tab_space_equal="true" app:tl_textSelectColor="@color/dd_title" app:tl_textUnselectColor="@color/dd_desc"/>
+    <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_edit" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:gravity="center" android:id="@+id/tv_select_all" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_60" android:text="@string/txt_check_all" android:layout_weight="1" style="@style/title2"/>
+        <View android:layout_gravity="center" android:background="@color/dd_page_bg_white" android:layout_width="@dimen/dimen_1" android:layout_height="@dimen/dp_20"/>
+        <TextView android:textColor="@color/dd_theme" android:gravity="center" android:id="@+id/tv_delete" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_60" android:text="@string/txt_delete" android:layout_weight="1" style="@style/title2"/>
+    </LinearLayout>
+</LinearLayout>

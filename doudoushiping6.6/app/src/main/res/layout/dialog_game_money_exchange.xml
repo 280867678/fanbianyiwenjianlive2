@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/dialog_alert_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_26" android:paddingEnd="@dimen/dp_26">
+    <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_18" android:text="额度转换" style="@style/title1"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_22">
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="转出：" style="@style/subtitle2"/>
+        <EditText android:textColor="@color/dd_black_title" android:textColorHint="@color/dd_black_desc" android:id="@+id/et_game_money" android:background="@drawable/shape_4_transparent_gray" android:paddingLeft="@dimen/dp_4" android:layout_width="@dimen/dp_147" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dp_11" android:inputType="none" android:paddingEnd="@dimen/dp_4" style="@style/subtitle3"/>
+        <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_fast_recharge" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dp_9" android:text="快速充值" style="@style/subtitle2"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10">
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="转入：" style="@style/subtitle2"/>
+        <EditText android:textColor="@color/dd_black_title" android:textColorHint="@color/dd_black_desc" android:id="@+id/et_money_tran" android:background="@drawable/shape_4_transparent_gray" android:paddingLeft="@dimen/dp_4" android:layout_width="@dimen/dp_147" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dp_11" android:paddingEnd="@dimen/dp_4" style="@style/subtitle3"/>
+        <TextView android:textColor="@color/dd_black_title" android:gravity="center" android:id="@+id/tv_retry" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dp_9" android:text="重新获取" style="@style/subtitle2"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_10">
+        <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="金额：" style="@style/subtitle2"/>
+        <EditText android:textColor="@color/dd_black_title" android:textColorHint="@color/dd_black_desc" android:id="@+id/et_money" android:background="@drawable/shape_4_transparent_gray" android:paddingLeft="@dimen/dp_4" android:layout_width="@dimen/dp_147" android:layout_height="@dimen/dimen_40" android:layout_marginLeft="@dimen/dp_11" android:hint="请输入整数金额" android:inputType="number" android:paddingEnd="@dimen/dp_4" style="@style/subtitle2"/>
+        <TextView android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_9" android:text="快速充值" style="@style/subtitle2"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_30" android:layout_marginBottom="@dimen/dimen_22">
+        <TextView android:id="@+id/tv_start_game" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:text="直接游戏" style="@style/DialogBtnNegative"/>
+        <TextView android:id="@+id/tv_sure" android:layout_width="@dimen/dp_122" android:layout_height="@dimen/dp_40" android:text="确认转账" android:layout_marginStart="@dimen/dp_24" style="@style/DialogBtnPositive"/>
+    </LinearLayout>
+</LinearLayout>

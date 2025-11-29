@@ -1,0 +1,26 @@
+package com.slzhibo.library.p018ui.view.headview;
+
+import android.content.Context;
+import android.support.annotation.Nullable;
+import android.util.AttributeSet;
+import android.widget.LinearLayout;
+import com.slzhibo.library.R$layout;
+
+/* renamed from: com.slzhibo.library.ui.view.headview.QMHdRecordHeadView */
+/* loaded from: classes2.dex */
+public class QMHdRecordHeadView extends LinearLayout {
+    public QMHdRecordHeadView(Context context) {
+        super(context);
+        m14481a(context);
+    }
+
+    /* renamed from: a */
+    public final void m14481a(Context context) {
+        LinearLayout.inflate(context, R$layout.fq_layout_head_view_qm_hd_record, this);
+    }
+
+    public QMHdRecordHeadView(Context context, @Nullable AttributeSet attributeSet) {
+        super(context, attributeSet);
+        m14481a(context);
+    }
+}

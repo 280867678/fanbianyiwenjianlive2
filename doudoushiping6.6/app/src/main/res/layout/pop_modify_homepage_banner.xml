@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/background" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:gravity="center" android:id="@+id/tv_default_head" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:text="@string/txt_take_photo" style="@style/title2"/>
+    <TextView android:gravity="center" android:id="@+id/tv_choice_album" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:layout_marginTop="@dimen/dimen_1" android:text="@string/head_from_album" style="@style/title2"/>
+    <TextView android:gravity="center" android:id="@+id/tv_cancel" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="@dimen/dp_50" android:layout_marginTop="@dimen/dp_9" android:text="@string/cancel" style="@style/title2"/>
+</LinearLayout>

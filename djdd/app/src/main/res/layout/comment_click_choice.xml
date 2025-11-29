@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingLeft="15dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_0" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/context_menu_replay_comment"/>
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_1" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/copy_comment"/>
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_2" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/complain_comment"/>
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_3" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/del_comment"/>
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/blacklist"/>
+    <TextView android:textSize="15sp" android:textColor="@color/common_dialog_title_color" android:gravity="center" android:id="@+id/tv_action_more_5" android:visibility="gone" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/del_all_comment"/>
+</LinearLayout>

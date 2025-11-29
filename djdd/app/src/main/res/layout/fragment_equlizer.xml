@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/eq_header_layout" android:background="@color/header_title_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="5dp">
+        <include layout="@layout/sub_fragment_header"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/eq_close_layout" android:layout_width="match_parent" android:layout_height="30dp" android:layout_below="@+id/eq_header_layout">
+        <TextView android:textSize="15sp" android:textColor="#fff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:text="音效"/>
+        <Switch android:id="@+id/eq_switch" android:layout_width="50dp" android:layout_height="30dp" android:layout_marginLeft="10dp" android:thumb="@drawable/switch_thumb" android:track="@drawable/switch_track"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/eq_db_layout" android:paddingTop="10dp" android:layout_width="50dp" android:layout_height="170dp" android:layout_below="@+id/eq_close_layout">
+        <TextView android:textColor="#ffffff" android:gravity="top|center_horizontal" android:id="@+id/tv_max_level" android:layout_width="match_parent" android:layout_height="0dp" android:text="15dp" android:layout_weight="1"/>
+        <TextView android:textColor="#ffffff" android:gravity="center" android:id="@+id/tv_0_level" android:layout_width="50dp" android:layout_height="0dp" android:text="0dp" android:layout_weight="1"/>
+        <TextView android:textColor="#ffffff" android:gravity="bottom|center_horizontal" android:id="@+id/tv_min_level" android:layout_width="50dp" android:layout_height="0dp" android:text="15dp" android:layout_weight="1"/>
+    </LinearLayout>
+    <android.support.v7.widget.RecyclerView android:id="@+id/eq_recyclerView" android:layout_width="match_parent" android:layout_height="200dp" android:layout_toRightOf="@+id/eq_db_layout" android:layout_below="@+id/eq_close_layout"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_above="@+id/eq_save_bt" android:layout_below="@+id/eq_recyclerView">
+        <com.duoduo.ui.widgets.DJFlowLayout android:id="@+id/presetName_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp"/>
+    </ScrollView>
+    <Button android:enabled="false" android:id="@+id/eq_save_bt" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginLeft="10dp" android:layout_marginTop="10dp" android:layout_marginRight="10dp" android:layout_marginBottom="10dp" android:text="保存自定义音效" android:layout_alignParentBottom="true" style="@style/SaveEqualizerButton"/>
+</RelativeLayout>

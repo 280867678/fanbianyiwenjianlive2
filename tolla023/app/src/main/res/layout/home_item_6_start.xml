@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/color_33" android:id="@+id/tv_title" android:paddingTop="@dimen/dp_12" android:layout_width="0dp" android:layout_height="wrap_content" android:text="--" android:drawablePadding="5dp" android:layout_weight="1" android:layout_marginStart="@dimen/dimen_8"/>
+        <TextView android:textSize="@dimen/sp_12" android:textColor="@color/color_grey99" android:gravity="center" android:layout_gravity="end" android:id="@+id/tv_more" android:paddingLeft="8dp" android:paddingTop="@dimen/dp_12" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/more" android:drawableEnd="@drawable/main_more" android:layout_marginEnd="7dp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_list" android:paddingLeft="@dimen/dp_8" android:paddingRight="@dimen/dp_8" android:focusable="false" android:focusableInTouchMode="false" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:overScrollMode="never" app:fastScrollEnabled="false"/>
+</LinearLayout>

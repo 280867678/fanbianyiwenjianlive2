@@ -1,0 +1,32 @@
+package com.google.android.gms.ads.mediation;
+
+import androidx.annotation.RecentlyNonNull;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.formats.NativeCustomTemplateAd;
+
+@Deprecated
+/* loaded from: classes6.dex */
+public interface MediationNativeListener {
+    void onAdClicked(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    void onAdClosed(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    @Deprecated
+    void onAdFailedToLoad(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter, int i);
+
+    void onAdFailedToLoad(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter, @RecentlyNonNull AdError adError);
+
+    void onAdImpression(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    void onAdLeftApplication(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    void onAdLoaded(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter, @RecentlyNonNull UnifiedNativeAdMapper unifiedNativeAdMapper);
+
+    void onAdOpened(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    void onVideoEnd(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter);
+
+    void zzc(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter, @RecentlyNonNull NativeCustomTemplateAd nativeCustomTemplateAd);
+
+    void zze(@RecentlyNonNull MediationNativeAdapter mediationNativeAdapter, @RecentlyNonNull NativeCustomTemplateAd nativeCustomTemplateAd, @RecentlyNonNull String str);
+}

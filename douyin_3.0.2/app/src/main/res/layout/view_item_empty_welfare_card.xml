@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:layout_marginBottom="40dp" android:layout_centerInParent="true">
+            <ImageView android:id="@+id/iv_icon" android:layout_width="100dp" android:layout_height="100dp" android:src="@drawable/icon_weipa"/>
+            <TextView android:textSize="14sp" android:textColor="#ffffffff" android:gravity="center" android:id="@+id/tv_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="很抱歉,你暂时不能观看相关内容"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

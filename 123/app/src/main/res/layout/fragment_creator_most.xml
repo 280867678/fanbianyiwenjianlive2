@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.seven.movie.user.widget.CreatorMostHeadView android:id="@+id/cmhv_head" android:visibility="gone" android:layout_width="match_parent" android:layout_height="184dp"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_list" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never"/>
+                <include android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/view_empty"/>
+                <include android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/view_error"/>
+                <include android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/view_loading"/>
+                <TextView android:textAppearance="@style/text_99_14_regular" android:gravity="top|center_horizontal" android:id="@+id/tv_text" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72dp"/>
+            </FrameLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

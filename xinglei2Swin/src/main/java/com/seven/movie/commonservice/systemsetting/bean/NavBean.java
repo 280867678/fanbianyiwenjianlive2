@@ -1,0 +1,45 @@
+package com.seven.movie.commonservice.systemsetting.bean;
+
+import java.util.List;
+
+public class NavBean {
+    public static final String NAV_MODE_CHANNEL = "2";
+    public static final String NAV_MODE_LITTLE_VIDEO = "3";
+    public static final String NAV_MODE_WELFARE = "1";
+    private String code;
+    private int id;
+    private List<NavItem> list;
+    private int sidePromotionSwitch;
+
+    public int getSidePromotionSwitch() {
+        return this.sidePromotionSwitch;
+    }
+
+    public void setSidePromotionSwitch(int i) {
+        this.sidePromotionSwitch = i;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public void setId(int i) {
+        this.id = i;
+    }
+
+    public List<NavItem> getList() {
+        return this.list;
+    }
+
+    public void setList(List<NavItem> list) {
+        this.list = list;
+    }
+
+    public String getCode() {
+        return this.code;
+    }
+
+    public void setCode(String str) {
+        this.code = str;
+    }
+}

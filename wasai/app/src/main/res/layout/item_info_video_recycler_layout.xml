@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/content_fl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="2.5dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/default_back_small" android:scaleType="center" android:contentDescription="@null"/>
+        <ImageView android:id="@+id/content_iv" android:layout_width="match_parent" android:layout_height="240dp" android:scaleType="fitXY" android:contentDescription="@null"/>
+    </FrameLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_marginStart="5dp">
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:maxLines="1"/>
+    </LinearLayout>
+    <ImageView android:layout_gravity="end" android:id="@+id/play_iv" android:background="@drawable/icon_video_new" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:contentDescription="@null" android:layout_marginEnd="5dp"/>
+    <TextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:id="@+id/gold_tv" android:background="@drawable/shape_gold_text_new_back" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_marginTop="5dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:layout_marginStart="5dp"/>
+    <FrameLayout android:layout_gravity="center" android:id="@+id/lock_fl" android:background="@drawable/shape_lock_fl_back" android:visibility="gone" android:layout_width="48dp" android:layout_height="48dp">
+        <ImageView android:layout_gravity="center" android:background="@drawable/shape_lock_iv_back" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/lock_white_big" android:scaleType="center" android:contentDescription="@null"/>
+    </FrameLayout>
+</FrameLayout>

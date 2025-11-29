@@ -1,0 +1,17 @@
+package com.slzhibo.library.utils.litepal.crud.async;
+
+/* loaded from: classes3.dex */
+public abstract class AsyncExecutor {
+    private Runnable pendingTask;
+
+    public void submit(Runnable runnable) {
+        this.pendingTask = runnable;
+    }
+
+    public void execute() {
+        Runnable runnable = this.pendingTask;
+        if (runnable != null) {
+            new Thread(runnable).start();
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.basics.frame.widget.ReHeader android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_srlSpinnerStyle="0"/>
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.stx.xhb.xbanner.XBanner android:id="@+id/banner" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="0dp" app:AutoPlayTime="3000" app:clipChildrenLeftRightMargin="16dp" app:isClipChildrenMode="true" app:isClipChildrenModeLessThree="true" app:isHandLoop="true" app:isShowIndicatorOnlyOne="true" app:isShowNumberIndicator="false" app:layout_constraintDimensionRatio="351:179" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:pageChangeDuration="800" app:pointContainerLeftRightPadding="10dp" app:pointNormal="@drawable/dot_normal" app:pointSelect="@drawable/dot_hover" app:pointsContainerBackground="@android:color/transparent" app:pointsPosition="1"/>
+                    <ImageView android:id="@+id/ivLaba" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/icon_home_notice" android:layout_marginStart="9dp" app:layout_constraintBottom_toBottomOf="@+id/marqueeView" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@+id/marqueeView"/>
+                    <com.basics.frame.widget.MyAdMarqueeView android:id="@+id/marqueeView" android:padding="5dp" android:layout_width="0dp" android:layout_height="40dp" app:layout_constraintStart_toEndOf="@+id/ivLaba" app:layout_constraintTop_toBottomOf="@+id/banner"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rly_ad" android:paddingLeft="@dimen/dp_16" android:paddingRight="@dimen/dp_16" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/dp_10" android:overScrollMode="never"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="wrap_content" app:srlClassicsSpinnerStyle="0"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:gravity="center" android:id="@+id/surface_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/thumbImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+    </RelativeLayout>
+    <ImageView android:id="@+id/video_water_mark" android:visibility="visible" android:layout_width="@dimen/dp_100" android:layout_height="@dimen/dp_20" android:layout_margin="@dimen/dp_4" android:layout_alignParentTop="true" android:layout_alignParentEnd="true"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <RelativeLayout android:id="@+id/rl_skip_left_bg" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.one.cucumber.widget.draw.shapes.ArcView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="@dimen/dp_10" android:elevation="0dp" app:shape_arc_height="@dimen/dp_40" app:shape_arc_position="4">
+                    <RelativeLayout android:background="#50000000" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                </com.one.cucumber.widget.draw.shapes.ArcView>
+            </RelativeLayout>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <RelativeLayout android:id="@+id/rl_skip_right_bg" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.one.cucumber.widget.draw.shapes.ArcView android:background="@color/remind" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="@dimen/dp_10" android:elevation="0dp" app:shape_arc_height="@dimen/dp_40" app:shape_arc_position="3">
+                    <RelativeLayout android:background="#30000000" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                </com.one.cucumber.widget.draw.shapes.ArcView>
+            </RelativeLayout>
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <com.shuyu.gsyvideoplayer.video.WaveView android:id="@+id/wave_left" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="-400dp" android:layout_alignParentEnd="true"/>
+            <ImageView android:id="@+id/img_skip_left" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dp_18" android:src="@drawable/left_skip_animation_list" android:layout_centerInParent="true"/>
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/white" android:id="@+id/tv_left_skip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_below="@+id/img_skip_left" android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <com.shuyu.gsyvideoplayer.video.WaveView android:id="@+id/wave_right" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="-400dp" android:layout_alignParentEnd="true"/>
+            <ImageView android:id="@+id/img_skip_right" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dp_18" android:src="@drawable/right_skip_animation_list" android:layout_centerInParent="true"/>
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/white" android:id="@+id/tv_right_skip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_below="@+id/img_skip_right" android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <RelativeLayout android:gravity="center" android:id="@+id/surface_top" android:background="@color/transparent" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_1"/>
+    <RelativeLayout android:id="@+id/thumb" android:background="@color/black" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" android:layout_alignParentStart="true" android:layout_alignParentEnd="true"/>
+    <ImageView android:id="@+id/img_loading_bg" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/video_bg" android:scaleType="centerCrop"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_bottom" android:background="@drawable/draw_video_pause_bg" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/dp_80" android:layout_alignParentBottom="true">
+        <LinearLayout android:gravity="bottom" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:layout_marginStart="@dimen/dp_8" android:layout_marginEnd="@dimen/dp_8">
+            <ImageView android:id="@+id/back_second" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:layout_marginBottom="@dimen/dp_4" android:src="@drawable/video_back_15seconds_icon" android:layout_marginStart="@dimen/dp_4" android:layout_marginEnd="@dimen/dp_4"/>
+            <ImageView android:layout_gravity="top|center_horizontal" android:id="@+id/restart_or_pause" android:visibility="gone" android:layout_width="@dimen/dp_32" android:layout_height="@dimen/dp_32" android:src="@drawable/video_play_icon"/>
+            <ImageView android:id="@+id/skip_second" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:layout_marginBottom="@dimen/dp_4" android:src="@drawable/video_forward_15seconds_icon" android:layout_marginStart="@dimen/dp_4" android:layout_marginEnd="@dimen/dp_12"/>
+            <TextView android:layout_gravity="center" android:id="@+id/current" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:layout_marginStart="@dimen/dp_3" style="@style/timer_des"/>
+            <TextView android:layout_gravity="start|center_vertical" android:id="@+id/tv_normal_current" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00/00:00" android:layout_marginStart="@dimen/dp_8" style="@style/timer_des"/>
+            <SeekBar android:layout_gravity="center" android:id="@+id/progress" android:background="@null" android:layout_width="0dp" android:layout_height="wrap_content" android:maxHeight="1.5dp" android:max="100" android:progressDrawable="@drawable/seek_progress" android:minHeight="1.5dp" android:thumb="@drawable/video_time_axis_point" android:layout_weight="1"/>
+            <TextView android:layout_gravity="center" android:id="@+id/total" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" style="@style/timer_des"/>
+            <TextView android:layout_gravity="center" android:id="@+id/tv_play_speed" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/play_speed" android:layout_marginStart="@dimen/dp_20" android:layout_marginEnd="@dimen/dp_20" style="@style/pic_title"/>
+            <TextView android:layout_gravity="center" android:id="@+id/clarity" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dp_20" style="@style/pic_title"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/fullscreen" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/video_half_screen_icon" android:scaleType="centerInside"/>
+            <View android:id="@+id/view_screen" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_1"/>
+        </LinearLayout>
+    </LinearLayout>
+    <Space android:id="@+id/space_center" android:layout_width="1px" android:layout_height="1px" android:layout_centerInParent="true"/>
+    <ImageView android:id="@+id/back_tiny" android:visibility="gone" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginTop="6dp" android:layout_marginStart="6dp"/>
+    <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@+id/loading" android:visibility="invisible" android:layout_width="@dimen/dp_35" android:layout_height="@dimen/dp_35" android:layout_centerInParent="true" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/loading"/>
+    <TextView android:id="@+id/loading_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/buffer_wait" android:layout_below="@+id/loading" android:layout_centerHorizontal="true" style="@style/pic_title"/>
+    <TextView android:id="@+id/speed" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/loading_text" android:layout_centerHorizontal="true" style="@style/theme_subtitle"/>
+    <ImageView android:id="@+id/start" android:visibility="gone" android:layout_width="@dimen/dp_45" android:layout_height="@dimen/dp_45" android:src="@drawable/video_click_play_selector" android:layout_centerInParent="true"/>
+    <ImageView android:id="@+id/small_close" android:visibility="gone" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:src="@drawable/video_small_close" android:scaleType="centerInside"/>
+    <ImageView android:id="@+id/lock_screen" android:visibility="gone" android:layout_width="@dimen/dp_44" android:layout_height="@dimen/dp_44" android:layout_marginBottom="@dimen/dp_12" android:src="@drawable/video_unlock_screen_icon" android:layout_above="@+id/space_center" android:layout_marginStart="@dimen/dp_20" android:layout_alignParentStart="true"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/ll_top_btn_zone" android:layout_width="wrap_content" android:layout_height="@dimen/dp_48" android:layout_alignParentEnd="true">
+        <ImageView android:id="@+id/img_share_to_tv" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:src="@drawable/icon_cast_screen" android:scaleType="centerInside"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_top_btn_zone_fullscreen" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dp_48">
+            <ImageView android:id="@+id/img_video_vr" android:visibility="gone" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:src="@drawable/icon_video_vr_screening" android:scaleType="centerInside"/>
+            <ImageView android:id="@+id/iv_hor_share" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:src="@drawable/video_share_screen_icon" android:scaleType="centerInside"/>
+            <ImageView android:id="@+id/iv_more_screen" android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:src="@drawable/video_more_screen" android:scaleType="centerInside"/>
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout android:id="@+id/preview_layout" android:visibility="gone" android:layout_width="@dimen/seek_bar_image" android:layout_height="@dimen/dp_100" android:layout_marginBottom="@dimen/dp_30" android:layout_above="@+id/layout_bottom" android:layout_alignParentBottom="true">
+        <ImageView android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <RelativeLayout android:id="@+id/preview_inner_layout" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/white" android:id="@+id/tv_preview_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_10" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+    </RelativeLayout>
+    <TextView android:textSize="@dimen/textSize_16" android:textColor="@color/white" android:id="@+id/tv_switch_clarity_tip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_40" android:text="正在切换清晰度，请稍等..." android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_50"/>
+    <include layout="@layout/custom_video_player_middle"/>
+    <RelativeLayout android:gravity="center_vertical" android:id="@+id/layout_top" android:layout_width="match_parent" android:layout_height="@dimen/dp_48" android:minHeight="@dimen/dp_48" android:layout_toStartOf="@+id/ll_top_btn_zone">
+        <ImageView android:id="@+id/back" style="@style/VideoBackImg"/>
+        <TextView android:textSize="@dimen/sp_16" android:textColor="@color/white" android:ellipsize="end" android:gravity="start|center_vertical" android:id="@+id/title" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="1" android:maxLength="24" android:paddingEnd="@dimen/dp_10" android:layout_toEndOf="@+id/back"/>
+    </RelativeLayout>
+    <RelativeLayout android:id="@+id/rl_screen" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/ad_back" android:visibility="visible" style="@style/VideoBackImg"/>
+    </RelativeLayout>
+    <View android:id="@+id/view_bottom" android:background="@color/layer_background" android:visibility="visible" android:layout_width="match_parent" android:layout_height="1dp" android:layout_alignParentBottom="true"/>
+    <com.one.cucumber.widget.component.VideoPlayerGuideView android:id="@+id/video_player_guide_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</RelativeLayout>

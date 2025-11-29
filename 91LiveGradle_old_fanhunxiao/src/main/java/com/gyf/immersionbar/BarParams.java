@@ -1,0 +1,62 @@
+package com.gyf.immersionbar;
+
+import android.support.annotation.ColorInt;
+import android.support.annotation.FloatRange;
+import android.view.View;
+import com.slzhibo.library.utils.ConstantUtils;
+import java.util.HashMap;
+import java.util.Map;
+
+public class BarParams implements Cloneable {
+    @FloatRange(from = 0.0d, mo94to = ConstantUtils.COMPONENTS_HEIGHT_PROPORTION)
+    public float autoNavigationBarDarkModeAlpha = 0.0f;
+    public boolean autoNavigationBarDarkModeEnable = false;
+    @FloatRange(from = 0.0d, mo94to = ConstantUtils.COMPONENTS_HEIGHT_PROPORTION)
+    public float autoStatusBarDarkModeAlpha = 0.0f;
+    public boolean autoStatusBarDarkModeEnable = false;
+    public BarHide barHide = BarHide.FLAG_SHOW_BAR;
+    public int defaultNavigationBarColor = -16777216;
+    public boolean fits = false;
+    @ColorInt
+    public int flymeOSStatusBarFontColor;
+    public boolean fullScreen = false;
+    public boolean hideNavigationBar = false;
+    public boolean isSupportActionBar = false;
+    public boolean keyboardEnable = false;
+    public int keyboardMode = 18;
+    @FloatRange(from = 0.0d, mo94to = ConstantUtils.COMPONENTS_HEIGHT_PROPORTION)
+    public float navigationBarAlpha = 0.0f;
+    @ColorInt
+    public int navigationBarColor = -16777216;
+    @ColorInt
+    public int navigationBarColorTransform = -16777216;
+    public boolean navigationBarDarkIcon = false;
+    public boolean navigationBarEnable = true;
+    public boolean navigationBarWithEMUI3Enable = true;
+    public boolean navigationBarWithKitkatEnable = true;
+    OnKeyboardListener onKeyboardListener;
+    OnNavigationBarListener onNavigationBarListener;
+    @FloatRange(from = 0.0d, mo94to = ConstantUtils.COMPONENTS_HEIGHT_PROPORTION)
+    public float statusBarAlpha = 0.0f;
+    @ColorInt
+    public int statusBarColor = 0;
+    public boolean statusBarColorEnabled = true;
+    @ColorInt
+    public int statusBarColorTransform = -16777216;
+    public boolean statusBarDarkFont = false;
+    public View statusBarView;
+    public View titleBarView;
+    @FloatRange(from = 0.0d, mo94to = ConstantUtils.COMPONENTS_HEIGHT_PROPORTION)
+    public float viewAlpha = 0.0f;
+    Map<View, Map<Integer, Integer>> viewMap = new HashMap();
+
+    /* access modifiers changed from: protected */
+    @Override // java.lang.Object
+    public BarParams clone() {
+        try {
+            return (BarParams) super.clone();
+        } catch (CloneNotSupportedException unused) {
+            return null;
+        }
+    }
+}

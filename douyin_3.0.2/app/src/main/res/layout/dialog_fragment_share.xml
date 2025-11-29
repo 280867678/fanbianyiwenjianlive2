@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="200dp">
+        <TextView android:textSize="14dp" android:textColor="#ff2b2b2b" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/share_to"/>
+        <View android:background="#ffeeeeee" android:layout_width="match_parent" android:layout_height="1dp"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" android:overScrollMode="never"/>
+        </RelativeLayout>
+        <View android:background="#ffeeeeee" android:layout_width="match_parent" android:layout_height="1dp"/>
+        <TextView android:textSize="14dp" android:textColor="#ff2b2b2b" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_cancel" android:background="@drawable/ll_share_selector" android:layout_width="match_parent" android:layout_height="45dp" android:text="@string/share_cancel"/>
+    </LinearLayout>
+</LinearLayout>

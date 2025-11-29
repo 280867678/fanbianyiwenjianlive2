@@ -1,0 +1,66 @@
+package com.cooltechworks.views.shimmer;
+
+import me.pzyhe.gdlrup.R;
+
+/* loaded from: classes.dex */
+public final class R$styleable {
+    public static final int CoordinatorLayout_Layout_android_layout_gravity = 0;
+    public static final int CoordinatorLayout_Layout_layout_anchor = 1;
+    public static final int CoordinatorLayout_Layout_layout_anchorGravity = 2;
+    public static final int CoordinatorLayout_Layout_layout_behavior = 3;
+    public static final int CoordinatorLayout_Layout_layout_dodgeInsetEdges = 4;
+    public static final int CoordinatorLayout_Layout_layout_insetEdge = 5;
+    public static final int CoordinatorLayout_Layout_layout_keyline = 6;
+    public static final int CoordinatorLayout_keylines = 0;
+    public static final int CoordinatorLayout_statusBarBackground = 1;
+    public static final int FontFamilyFont_android_font = 0;
+    public static final int FontFamilyFont_android_fontStyle = 2;
+    public static final int FontFamilyFont_android_fontVariationSettings = 4;
+    public static final int FontFamilyFont_android_fontWeight = 1;
+    public static final int FontFamilyFont_android_ttcIndex = 3;
+    public static final int FontFamilyFont_font = 5;
+    public static final int FontFamilyFont_fontStyle = 6;
+    public static final int FontFamilyFont_fontVariationSettings = 7;
+    public static final int FontFamilyFont_fontWeight = 8;
+    public static final int FontFamilyFont_ttcIndex = 9;
+    public static final int FontFamily_fontProviderAuthority = 0;
+    public static final int FontFamily_fontProviderCerts = 1;
+    public static final int FontFamily_fontProviderFetchStrategy = 2;
+    public static final int FontFamily_fontProviderFetchTimeout = 3;
+    public static final int FontFamily_fontProviderPackage = 4;
+    public static final int FontFamily_fontProviderQuery = 5;
+    public static final int RecyclerView_android_descendantFocusability = 1;
+    public static final int RecyclerView_android_orientation = 0;
+    public static final int RecyclerView_fastScrollEnabled = 2;
+    public static final int RecyclerView_fastScrollHorizontalThumbDrawable = 3;
+    public static final int RecyclerView_fastScrollHorizontalTrackDrawable = 4;
+    public static final int RecyclerView_fastScrollVerticalThumbDrawable = 5;
+    public static final int RecyclerView_fastScrollVerticalTrackDrawable = 6;
+    public static final int RecyclerView_layoutManager = 7;
+    public static final int RecyclerView_reverseLayout = 8;
+    public static final int RecyclerView_spanCount = 9;
+    public static final int RecyclerView_stackFromEnd = 10;
+    public static final int ShimmerLayout_shimmer_angle = 0;
+    public static final int ShimmerLayout_shimmer_animation_duration = 1;
+    public static final int ShimmerLayout_shimmer_auto_start = 2;
+    public static final int ShimmerLayout_shimmer_color = 3;
+    public static final int ShimmerLayout_shimmer_gradient_center_color_width = 4;
+    public static final int ShimmerLayout_shimmer_mask_width = 5;
+    public static final int ShimmerLayout_shimmer_reverse_animation = 6;
+    public static final int ShimmerRecyclerView_shimmer_demo_angle = 0;
+    public static final int ShimmerRecyclerView_shimmer_demo_child_count = 1;
+    public static final int ShimmerRecyclerView_shimmer_demo_duration = 2;
+    public static final int ShimmerRecyclerView_shimmer_demo_grid_child_count = 3;
+    public static final int ShimmerRecyclerView_shimmer_demo_layout = 4;
+    public static final int ShimmerRecyclerView_shimmer_demo_layout_manager_type = 5;
+    public static final int ShimmerRecyclerView_shimmer_demo_reverse_animation = 6;
+    public static final int ShimmerRecyclerView_shimmer_demo_shimmer_color = 7;
+    public static final int ShimmerRecyclerView_shimmer_demo_view_holder_item_background = 8;
+    public static final int[] CoordinatorLayout = {R.attr.keylines, R.attr.statusBarBackground};
+    public static final int[] CoordinatorLayout_Layout = {16842931, R.attr.layout_anchor, R.attr.layout_anchorGravity, R.attr.layout_behavior, R.attr.layout_dodgeInsetEdges, R.attr.layout_insetEdge, R.attr.layout_keyline};
+    public static final int[] FontFamily = {R.attr.fontProviderAuthority, R.attr.fontProviderCerts, R.attr.fontProviderFetchStrategy, R.attr.fontProviderFetchTimeout, R.attr.fontProviderPackage, R.attr.fontProviderQuery};
+    public static final int[] FontFamilyFont = {16844082, 16844083, 16844095, 16844143, 16844144, R.attr.font, R.attr.fontStyle, R.attr.fontVariationSettings, R.attr.fontWeight, R.attr.ttcIndex};
+    public static final int[] RecyclerView = {16842948, 16842993, R.attr.fastScrollEnabled, R.attr.fastScrollHorizontalThumbDrawable, R.attr.fastScrollHorizontalTrackDrawable, R.attr.fastScrollVerticalThumbDrawable, R.attr.fastScrollVerticalTrackDrawable, R.attr.layoutManager, R.attr.reverseLayout, R.attr.spanCount, R.attr.stackFromEnd};
+    public static final int[] ShimmerLayout = {R.attr.shimmer_angle, R.attr.shimmer_animation_duration, R.attr.shimmer_auto_start, R.attr.shimmer_color, R.attr.shimmer_gradient_center_color_width, R.attr.shimmer_mask_width, R.attr.shimmer_reverse_animation};
+    public static final int[] ShimmerRecyclerView = {R.attr.shimmer_demo_angle, R.attr.shimmer_demo_child_count, R.attr.shimmer_demo_duration, R.attr.shimmer_demo_grid_child_count, R.attr.shimmer_demo_layout, R.attr.shimmer_demo_layout_manager_type, R.attr.shimmer_demo_reverse_animation, R.attr.shimmer_demo_shimmer_color, R.attr.shimmer_demo_view_holder_item_background};
+}

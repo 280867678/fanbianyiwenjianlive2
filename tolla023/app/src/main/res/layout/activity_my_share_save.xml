@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="375dp" android:layout_height="570dp">
+    <RelativeLayout android:id="@+id/cly_my_share_save" android:background="@mipmap/share_save_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/iv_my_share_save_qr" android:layout_width="100dp" android:layout_height="100dp" android:layout_marginBottom="@dimen/dp_35" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_35"/>
+        <ImageView android:layout_width="273dp" android:layout_height="30dp" android:layout_marginTop="210dp" android:src="@mipmap/my_share_hint_bg" android:layout_centerHorizontal="true"/>
+        <TextView android:textSize="@dimen/sp_18" android:textColor="@color/color_f53b2f" android:id="@+id/iv_my_share_save_code" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="47dp" android:layout_alignParentBottom="true" android:layout_marginStart="162dp"/>
+    </RelativeLayout>
+    <View android:background="#f7c239" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

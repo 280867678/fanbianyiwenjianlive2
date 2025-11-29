@@ -1,0 +1,31 @@
+package com.seven.movie.permission.app.service;
+
+import android.app.Dialog;
+import com.jess.arms.integration.AppManager;
+import com.seven.movie.commonres.widget.dialog.LoginDialog;
+import com.seven.movie.commonservice.cache.entity.ISessionUser;
+import com.seven.movie.commonservice.cache.entity.SessionUser;
+import com.seven.movie.commonservice.cache.session.SessionManager;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016¨\u0006\u0005"}, d2 = {"Lcom/seven/movie/permission/app/service/UserPermissionImpl;", "Lcom/seven/movie/permission/app/service/UserPermission;", "()V", "checkLogin", "", "module_permission_hlwRelease"}, k = 1, mv = {1, 4, 0})
+public final class UserPermissionImpl implements UserPermission {
+    public boolean checkLogin() {
+        ISessionUser iSessionUser = SessionManager.getDefault();
+        Intrinsics.checkNotNullExpressionValue(iSessionUser, "MMKVSessionManager.getDefault()");
+        SessionUser sessionUser = iSessionUser.getSessionUser();
+        Boolean valueOf = sessionUser != null ? Boolean.valueOf(sessionUser.isLogin()) : null;
+        Intrinsics.checkNotNull(valueOf);
+        if (valueOf.booleanValue()) {
+            return true;
+        }
+        AppManager appManager = AppManager.getAppManager();
+        Intrinsics.checkNotNullExpressionValue(appManager, "AppManager.getAppManager()");
+        Dialog loginDialog = new LoginDialog(appManager.getTopActivity());
+        loginDialog.setText("使用此功能，请先登录");
+        loginDialog.setRightOnClickListener(UserPermissionImpl$checkLogin$1.INSTANCE);
+        loginDialog.show();
+        return false;
+    }
+}

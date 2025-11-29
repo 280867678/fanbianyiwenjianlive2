@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/layout_root" android:background="#f8f8f9" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.p022v7.widget.Toolbar android:id="@+id/toolbar" android:background="@color/white" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/jcchat_ToolbarThemeDefault"/>
+    <TextView android:textSize="17sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@+id/tv_addmgr" android:background="@drawable/jcchat_button_item" android:paddingLeft="15dp" android:paddingRight="15dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="48dp" android:text="添加管理员" android:drawableRight="@drawable/jcchat_list_icon_forward"/>
+    <TextView android:textSize="17sp" android:textColor="#999999" android:gravity="center_vertical" android:id="@+id/tv_groupmgr_title" android:background="@color/white" android:paddingLeft="15dp" android:layout_width="match_parent" android:layout_height="37dp" android:layout_marginTop="10dp" android:text="群管理员"/>
+    <co.tinode.tinodesdk.basic.recycler.LoadRecyclerView android:id="@+id/recycleVieworder" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

@@ -1,0 +1,50 @@
+package com.gen.mh.webapp_extensions.plugins;
+
+import com.gen.mh.webapp_extensions.views.dialog.SelectDialog;
+import com.gen.mh.webapp_extensions.views.dialog.SheetCallBack;
+import com.gen.mh.webapps.Plugin;
+import com.google.gson.Gson;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class SheetPlugin extends Plugin {
+    SelectDialog sheetDialog;
+
+    public SheetPlugin() {
+        super("actionsheet");
+    }
+
+    @Override // com.gen.mh.webapps.Plugin
+    public void process(String str, final Plugin.PluginCallback pluginCallback) {
+        List<String> list = (List) ((Map) new Gson().fromJson(str, Map.class)).get("itemList");
+        if (list != null) {
+            if (this.sheetDialog == null) {
+                this.sheetDialog = new SelectDialog(getWebViewFragment().getContext());
+                this.sheetDialog.setSheetCallBack(new SheetCallBack() {
+                    /* class com.gen.mh.webapp_extensions.plugins.SheetPlugin.AnonymousClass1 */
+
+                    @Override // com.gen.mh.webapp_extensions.views.dialog.SheetCallBack
+                    public void onSelect(int i, String str) {
+                        HashMap hashMap = new HashMap();
+                        hashMap.put("success", true);
+                        hashMap.put("tapIndex", Integer.valueOf(i));
+                        pluginCallback.response(hashMap);
+                    }
+
+                    @Override // com.gen.mh.webapp_extensions.views.dialog.SheetCallBack
+                    public void onCancel() {
+                        HashMap hashMap = new HashMap();
+                        hashMap.put("success", true);
+                        hashMap.put("cancel", true);
+                        pluginCallback.response(hashMap);
+                    }
+                });
+            }
+            this.sheetDialog.show();
+            this.sheetDialog.refreshData(list);
+            return;
+        }
+        pluginCallback.response(null);
+    }
+}

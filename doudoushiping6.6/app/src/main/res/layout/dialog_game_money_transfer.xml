@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/dialog_alert_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/dp_300" android:paddingStart="@dimen/dp_24" android:paddingEnd="@dimen/dp_24">
+    <TextView android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_18" android:text="额度转换" style="@style/title1"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginTop="@dimen/dp_18">
+        <TextView android:textColor="@color/dd_black_title" android:textColorHint="@color/dd_black_desc" android:gravity="start|center_vertical" android:id="@+id/tv_balance" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/f_game_wali_balance" android:layout_weight="1" android:inputType="none" android:layout_marginStart="@dimen/dp_2" android:layout_marginEnd="@dimen/dp_2" style="@style/subtitle3"/>
+        <TextView android:textColor="@color/blue" android:gravity="center" android:id="@+id/tv_fast_recharge" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_40" android:text="充值" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle2"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginTop="@dimen/dimen_10">
+        <EditText android:textColor="@color/dd_black_title" android:textColorHint="@color/dd_black_desc" android:id="@+id/et_money" android:background="@drawable/shape_4_transparent_gray" android:layout_width="0dp" android:layout_height="match_parent" android:hint="请输入转入金额（整数）" android:layout_weight="1" android:inputType="number" android:paddingStart="@dimen/dp_12" android:paddingEnd="@dimen/dp_12" style="@style/subtitle2"/>
+        <TextView android:textColor="@color/blue" android:gravity="center" android:id="@+id/tv_trans_all" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="全部转入" android:layout_marginStart="@dimen/dp_12" style="@style/subtitle2"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/dp_40" android:layout_marginTop="@dimen/dp_18" android:layout_marginBottom="@dimen/dimen_22">
+        <TextView android:id="@+id/tv_cancel" android:layout_width="0dp" android:layout_height="match_parent" android:text="取消" android:layout_weight="1" style="@style/DialogBtnNegative"/>
+        <View android:layout_width="@dimen/dp_18" android:layout_height="@dimen/dp_1"/>
+        <TextView android:id="@+id/tv_sure" android:layout_width="0dp" android:layout_height="match_parent" android:text="确定" android:layout_weight="1" style="@style/DialogBtnPositive"/>
+    </LinearLayout>
+</LinearLayout>

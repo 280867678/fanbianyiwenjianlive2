@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <Button android:id="@+id/footer_more_btn" android:background="@color/page_bg_color" android:paddingTop="15dp" android:paddingBottom="15dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/click_for_more" android:layout_centerInParent="true" style="@style/MineListItemTitle"/>
+    <ProgressBar android:id="@+id/footer_more_loading" android:visibility="invisible" android:layout_width="30dp" android:layout_height="30dp" android:layout_toLeftOf="@+id/footer_more_btn" android:layout_centerVertical="true"/>
+</RelativeLayout>

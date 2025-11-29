@@ -1,0 +1,40 @@
+package com.one.cucumber.entity;
+
+import java.io.Serializable;
+
+/* loaded from: classes4.dex */
+public class PartTagBean implements Serializable {
+    private String eTag;
+    private int partNumber;
+
+    public PartTagBean(int i, String str) {
+        this.partNumber = i;
+        this.eTag = str;
+    }
+
+    public int getPartNumber() {
+        return this.partNumber;
+    }
+
+    public void setPartNumber(int i) {
+        this.partNumber = i;
+    }
+
+    public PartTagBean withPartNumber(int i) {
+        this.partNumber = i;
+        return this;
+    }
+
+    public String getETag() {
+        return this.eTag;
+    }
+
+    public void setETag(String str) {
+        this.eTag = str;
+    }
+
+    public PartTagBean withETag(String str) {
+        this.eTag = str;
+        return this;
+    }
+}

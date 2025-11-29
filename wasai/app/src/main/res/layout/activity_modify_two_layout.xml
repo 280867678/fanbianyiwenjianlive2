@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="15dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <EditText android:textSize="13sp" android:textColor="@color/black_text" android:textColorHint="@color/gray_right_text" android:id="@+id/input_et" android:background="@color/transparent" android:paddingTop="15dp" android:paddingBottom="15dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/please_input_phone" android:inputType="text" android:paddingStart="5dp" android:paddingEnd="5dp"/>
+    <View style="@style/HorizontalDivideLine"/>
+    <TextView android:textSize="18sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/finish_tv" android:background="@drawable/shape_share_button_background" android:layout_width="250dp" android:layout_height="50dp" android:layout_marginTop="40dp" android:text="@string/confirm"/>
+</LinearLayout>

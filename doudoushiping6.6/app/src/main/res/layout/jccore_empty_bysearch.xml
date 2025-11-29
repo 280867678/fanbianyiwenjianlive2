@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/jccore_layout_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/jccore_default_bg_result"/>
+    <TextView android:textSize="15sp" android:textColor="#999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="未搜索到"/>
+</LinearLayout>

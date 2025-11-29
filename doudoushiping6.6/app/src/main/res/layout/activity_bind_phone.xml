@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="44dp">
+        <ImageView android:id="@+id/img_back" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="12dp" android:src="@drawable/return_normal_white" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <TextView android:id="@+id/tv_login_type_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="24dp" android:layout_marginTop="80dp" android:text="@string/bind_phone" style="@style/login_title"/>
+    <RelativeLayout android:id="@+id/rl_login" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_below="@+id/tv_login_type_name">
+        <RelativeLayout android:id="@+id/rl_country_info" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginLeft="24dp" android:layout_marginTop="12dp" android:layout_marginRight="24dp">
+            <TextView android:id="@+id/tv_country" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9dp" android:text="@string/country" android:layout_alignParentBottom="true" style="@style/subtitle1"/>
+            <View android:id="@+id/view_country" android:background="@color/line" android:layout_width="1dp" android:layout_height="16dp" android:layout_marginLeft="79dp" android:layout_marginBottom="10dp" android:layout_alignParentBottom="true"/>
+            <TextView android:id="@+id/tv_country_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="23dp" android:layout_marginBottom="9dp" android:text="@string/unknown_country" android:layout_toRightOf="@+id/view_country" android:layout_alignParentBottom="true" style="@style/subtitle1"/>
+            <ImageView android:layout_width="@dimen/dp_18" android:layout_height="@dimen/dp_18" android:layout_marginBottom="@dimen/dp_8" android:src="@drawable/common_icon_more_right" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+            <View android:layout_alignParentBottom="true" style="@style/DivideLine"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_phone_info" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginLeft="24dp" android:layout_marginRight="24dp" android:layout_below="@+id/rl_country_info">
+            <LinearLayout android:id="@+id/ll_choose_country" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:layout_alignParentBottom="true">
+                <ImageView android:layout_gravity="center_vertical" android:background="@drawable/login_phone_icon" android:layout_width="@dimen/dimen_24" android:layout_height="@dimen/dimen_24"/>
+                <TextView android:layout_gravity="center_vertical" android:background="@null" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dp_2" android:text="+" style="@style/title2"/>
+                <EditText android:textSize="@dimen/sp_16" android:textColor="@color/title" android:layout_gravity="center_vertical" android:id="@+id/et_country_code" android:background="@null" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dp_2" android:minWidth="36dp" android:singleLine="true" android:maxLength="4" android:inputType="number"/>
+            </LinearLayout>
+            <EditText android:textSize="14sp" android:textColor="@color/title" android:textColorHint="@color/desc" android:layout_gravity="center_vertical" android:id="@+id/et_phone" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="23dp" android:layout_marginRight="24dp" android:layout_marginBottom="9dp" android:hint="@string/input_login_phone_hint" android:singleLine="true" android:maxLength="30" android:layout_weight="1" android:layout_toRightOf="@+id/view_phone" android:layout_alignParentBottom="true" android:inputType="phone"/>
+            <View android:id="@+id/view_phone" android:background="@color/line" android:layout_width="1dp" android:layout_height="16dp" android:layout_marginLeft="79dp" android:layout_marginBottom="10dp" android:layout_alignParentBottom="true"/>
+            <View android:layout_alignParentBottom="true" style="@style/DivideLine"/>
+        </RelativeLayout>
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:id="@+id/rl_password" android:layout_width="match_parent" android:layout_height="@dimen/dp_58" android:layout_marginLeft="24dp" android:layout_marginRight="24dp" android:minHeight="@dimen/dp_58" android:layout_below="@+id/rl_login" android:layout_centerHorizontal="true">
+        <EditText android:textSize="14sp" android:textColor="@color/title" android:textColorHint="@color/desc" android:layout_gravity="center_vertical" android:id="@+id/et_pin_entry" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="100dp" android:layout_marginBottom="9dp" android:hint="@string/please_enter_the_verification_code" android:singleLine="true" android:maxLength="40" android:layout_weight="1" android:layout_centerVertical="true" android:inputType="textPassword"/>
+        <TextView android:gravity="center" android:id="@+id/get_Verification_number" android:background="@drawable/shape_30_background" android:layout_width="130dp" android:layout_height="40dp" android:text="@string/click_get" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/subtitle2"/>
+        <View android:id="@+id/view_line2" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" style="@style/DivideLine"/>
+    </RelativeLayout>
+    <TextView android:enabled="false" android:id="@+id/tv_bind_phone" android:layout_width="match_parent" android:layout_marginLeft="24dp" android:layout_marginTop="24dp" android:layout_marginRight="24dp" android:text="@string/determine_binding" android:layout_below="@+id/rl_password" style="@style/BtnTheme"/>
+</RelativeLayout>

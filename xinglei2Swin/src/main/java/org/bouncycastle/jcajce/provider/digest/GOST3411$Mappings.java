@@ -1,0 +1,81 @@
+package org.bouncycastle.jcajce.provider.digest;
+
+import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
+import org.bouncycastle.asn1.rosstandart.RosstandartObjectIdentifiers;
+import org.bouncycastle.jcajce.provider.config.ConfigurableProvider;
+
+public class GOST3411$Mappings extends DigestAlgorithmProvider {
+    private static final String PREFIX = GOST3411.class.getName();
+
+    public void configure(ConfigurableProvider configurableProvider) {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(PREFIX);
+        stringBuilder.append("$Digest");
+        configurableProvider.addAlgorithm("MessageDigest.GOST3411", stringBuilder.toString());
+        String str = "GOST3411";
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST", str);
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST-3411", str);
+        StringBuilder stringBuilder2 = new StringBuilder();
+        String str2 = "Alg.Alias.MessageDigest.";
+        stringBuilder2.append(str2);
+        stringBuilder2.append(CryptoProObjectIdentifiers.gostR3411);
+        configurableProvider.addAlgorithm(stringBuilder2.toString(), str);
+        stringBuilder2 = new StringBuilder();
+        stringBuilder2.append(PREFIX);
+        stringBuilder2.append("$HashMac");
+        String stringBuilder3 = stringBuilder2.toString();
+        StringBuilder stringBuilder4 = new StringBuilder();
+        stringBuilder4.append(PREFIX);
+        stringBuilder4.append("$KeyGenerator");
+        addHMACAlgorithm(configurableProvider, str, stringBuilder3, stringBuilder4.toString());
+        addHMACAlias(configurableProvider, str, CryptoProObjectIdentifiers.gostR3411);
+        stringBuilder = new StringBuilder();
+        stringBuilder.append(PREFIX);
+        stringBuilder.append("$Digest2012_256");
+        configurableProvider.addAlgorithm("MessageDigest.GOST3411-2012-256", stringBuilder.toString());
+        str = "GOST3411-2012-256";
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST-2012-256", str);
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST-3411-2012-256", str);
+        stringBuilder2 = new StringBuilder();
+        stringBuilder2.append(str2);
+        stringBuilder2.append(RosstandartObjectIdentifiers.id_tc26_gost_3411_12_256);
+        configurableProvider.addAlgorithm(stringBuilder2.toString(), str);
+        stringBuilder2 = new StringBuilder();
+        stringBuilder2.append(PREFIX);
+        stringBuilder2.append("$HashMac2012_256");
+        stringBuilder3 = stringBuilder2.toString();
+        stringBuilder4 = new StringBuilder();
+        stringBuilder4.append(PREFIX);
+        stringBuilder4.append("$KeyGenerator2012_256");
+        addHMACAlgorithm(configurableProvider, str, stringBuilder3, stringBuilder4.toString());
+        addHMACAlias(configurableProvider, str, RosstandartObjectIdentifiers.id_tc26_hmac_gost_3411_12_256);
+        stringBuilder = new StringBuilder();
+        stringBuilder.append(PREFIX);
+        stringBuilder.append("$Digest2012_512");
+        configurableProvider.addAlgorithm("MessageDigest.GOST3411-2012-512", stringBuilder.toString());
+        str = "GOST3411-2012-512";
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST-2012-512", str);
+        configurableProvider.addAlgorithm("Alg.Alias.MessageDigest.GOST-3411-2012-512", str);
+        stringBuilder2 = new StringBuilder();
+        stringBuilder2.append(str2);
+        stringBuilder2.append(RosstandartObjectIdentifiers.id_tc26_gost_3411_12_512);
+        configurableProvider.addAlgorithm(stringBuilder2.toString(), str);
+        stringBuilder2 = new StringBuilder();
+        stringBuilder2.append(PREFIX);
+        stringBuilder2.append("$HashMac2012_512");
+        stringBuilder3 = stringBuilder2.toString();
+        StringBuilder stringBuilder5 = new StringBuilder();
+        stringBuilder5.append(PREFIX);
+        stringBuilder5.append("$KeyGenerator2012_512");
+        addHMACAlgorithm(configurableProvider, str, stringBuilder3, stringBuilder5.toString());
+        addHMACAlias(configurableProvider, str, RosstandartObjectIdentifiers.id_tc26_hmac_gost_3411_12_512);
+        stringBuilder = new StringBuilder();
+        stringBuilder.append(PREFIX);
+        stringBuilder.append("$PBEWithMacKeyFactory");
+        configurableProvider.addAlgorithm("SecretKeyFactory.PBEWITHHMACGOST3411", stringBuilder.toString());
+        stringBuilder = new StringBuilder();
+        stringBuilder.append("Alg.Alias.SecretKeyFactory.");
+        stringBuilder.append(CryptoProObjectIdentifiers.gostR3411);
+        configurableProvider.addAlgorithm(stringBuilder.toString(), "PBEWITHHMACGOST3411");
+    }
+}

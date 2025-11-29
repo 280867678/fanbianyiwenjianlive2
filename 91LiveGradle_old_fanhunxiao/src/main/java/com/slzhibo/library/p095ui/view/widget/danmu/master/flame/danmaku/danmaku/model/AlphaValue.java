@@ -1,0 +1,7 @@
+package com.slzhibo.library.p095ui.view.widget.danmu.master.flame.danmaku.danmaku.model;
+
+/* renamed from: com.slzhibo.library.ui.view.widget.danmu.master.flame.danmaku.danmaku.model.AlphaValue */
+public class AlphaValue {
+    public static int MAX = 255;
+    public static int TRANSPARENT;
+}

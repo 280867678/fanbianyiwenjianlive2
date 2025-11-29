@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@drawable/jccustomer_shape_orderstatus_bg_normal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/jccustomer_shape_item_goods_normal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="left" android:orientation="vertical" android:background="@drawable/jccore_qipao_duifangfasong" android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingBottom="30dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="15sp" android:textColor="#333333" android:gravity="center" android:layout_width="wrap_content" android:layout_height="41.5dp" android:text="请您对我的服务作出评价，谢谢！"/> /&gt; 
+            </RelativeLayout>
+            <View android:background="#cccccc" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginBottom="30dp"/>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/layout_problems" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RatingBar android:id="@+id/ratingBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:rating="0" android:stepSize="1" style="@style/jccustomer_myRatingBar_chat"/>
+                <TextView android:textSize="20sp" android:textColor="#333333" android:id="@+id/tv_ratingBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="0.0"/>
+            </LinearLayout>
+            <com.toad.jccustomer.widgets.androidtagview.TagContainerLayout android:id="@+id/tagcontainerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="30dp" app:container_background_color="#ffffff" app:container_border_color="#ffffff" app:container_enable_drag="false" app:horizontal_interval="9dp" app:jccustomer_tag_theme="2" app:tag_clickable="true" app:tag_corner_radius="2dp" app:tag_selectable="true" app:vertical_interval="16dp"/>
+            <TextView android:enabled="false" android:textColor="#ffffff" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/tv_submit" android:background="@drawable/jccustomer_button_yellow" android:clickable="true" android:layout_width="161dp" android:layout_height="44dp" android:layout_marginTop="30dp" android:text="提交"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

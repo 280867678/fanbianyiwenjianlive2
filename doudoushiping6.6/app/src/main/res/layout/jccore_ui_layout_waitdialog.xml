@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/jccore_ui_shape_waitdialog_bg" android:layout_width="60dp" android:layout_height="60dp">
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateDrawable="@drawable/jccore_ui_rotate_loading_360" android:indeterminateDuration="1800"/>
+</LinearLayout>

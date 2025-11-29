@@ -1,0 +1,125 @@
+package com.amazonaws.services.cognitosync.model;
+
+import com.alipay.sdk.util.i;
+import com.amazonaws.AmazonWebServiceRequest;
+import java.io.Serializable;
+
+/* loaded from: classes.dex */
+public class SubscribeToDatasetRequest extends AmazonWebServiceRequest implements Serializable {
+    private String datasetName;
+    private String deviceId;
+    private String identityId;
+    private String identityPoolId;
+
+    public String getIdentityPoolId() {
+        return this.identityPoolId;
+    }
+
+    public void setIdentityPoolId(String str) {
+        this.identityPoolId = str;
+    }
+
+    public SubscribeToDatasetRequest withIdentityPoolId(String str) {
+        this.identityPoolId = str;
+        return this;
+    }
+
+    public String getIdentityId() {
+        return this.identityId;
+    }
+
+    public void setIdentityId(String str) {
+        this.identityId = str;
+    }
+
+    public SubscribeToDatasetRequest withIdentityId(String str) {
+        this.identityId = str;
+        return this;
+    }
+
+    public String getDatasetName() {
+        return this.datasetName;
+    }
+
+    public void setDatasetName(String str) {
+        this.datasetName = str;
+    }
+
+    public SubscribeToDatasetRequest withDatasetName(String str) {
+        this.datasetName = str;
+        return this;
+    }
+
+    public String getDeviceId() {
+        return this.deviceId;
+    }
+
+    public void setDeviceId(String str) {
+        this.deviceId = str;
+    }
+
+    public SubscribeToDatasetRequest withDeviceId(String str) {
+        this.deviceId = str;
+        return this;
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{");
+        if (getIdentityPoolId() != null) {
+            sb.append("IdentityPoolId: " + getIdentityPoolId() + ",");
+        }
+        if (getIdentityId() != null) {
+            sb.append("IdentityId: " + getIdentityId() + ",");
+        }
+        if (getDatasetName() != null) {
+            sb.append("DatasetName: " + getDatasetName() + ",");
+        }
+        if (getDeviceId() != null) {
+            sb.append("DeviceId: " + getDeviceId());
+        }
+        sb.append(i.d);
+        return sb.toString();
+    }
+
+    public int hashCode() {
+        int i = 0;
+        int hashCode = ((((((getIdentityPoolId() == null ? 0 : getIdentityPoolId().hashCode()) + 31) * 31) + (getIdentityId() == null ? 0 : getIdentityId().hashCode())) * 31) + (getDatasetName() == null ? 0 : getDatasetName().hashCode())) * 31;
+        if (getDeviceId() != null) {
+            i = getDeviceId().hashCode();
+        }
+        return hashCode + i;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof SubscribeToDatasetRequest)) {
+            return false;
+        }
+        SubscribeToDatasetRequest subscribeToDatasetRequest = (SubscribeToDatasetRequest) obj;
+        if ((subscribeToDatasetRequest.getIdentityPoolId() == null) ^ (getIdentityPoolId() == null)) {
+            return false;
+        }
+        if (subscribeToDatasetRequest.getIdentityPoolId() != null && !subscribeToDatasetRequest.getIdentityPoolId().equals(getIdentityPoolId())) {
+            return false;
+        }
+        if ((subscribeToDatasetRequest.getIdentityId() == null) ^ (getIdentityId() == null)) {
+            return false;
+        }
+        if (subscribeToDatasetRequest.getIdentityId() != null && !subscribeToDatasetRequest.getIdentityId().equals(getIdentityId())) {
+            return false;
+        }
+        if ((subscribeToDatasetRequest.getDatasetName() == null) ^ (getDatasetName() == null)) {
+            return false;
+        }
+        if (subscribeToDatasetRequest.getDatasetName() != null && !subscribeToDatasetRequest.getDatasetName().equals(getDatasetName())) {
+            return false;
+        }
+        if ((subscribeToDatasetRequest.getDeviceId() == null) ^ (getDeviceId() == null)) {
+            return false;
+        }
+        return subscribeToDatasetRequest.getDeviceId() == null || subscribeToDatasetRequest.getDeviceId().equals(getDeviceId());
+    }
+}

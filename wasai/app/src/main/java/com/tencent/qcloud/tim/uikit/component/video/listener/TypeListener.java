@@ -1,0 +1,8 @@
+package com.tencent.qcloud.tim.uikit.component.video.listener;
+
+/* loaded from: classes.dex */
+public interface TypeListener {
+    void cancel();
+
+    void confirm();
+}

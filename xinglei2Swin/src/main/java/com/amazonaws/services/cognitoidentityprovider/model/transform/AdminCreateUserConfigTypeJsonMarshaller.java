@@ -1,0 +1,38 @@
+package com.amazonaws.services.cognitoidentityprovider.model.transform;
+
+import com.amazonaws.services.cognitoidentityprovider.model.AdminCreateUserConfigType;
+import com.amazonaws.util.json.AwsJsonWriter;
+
+class AdminCreateUserConfigTypeJsonMarshaller {
+    private static AdminCreateUserConfigTypeJsonMarshaller instance;
+
+    AdminCreateUserConfigTypeJsonMarshaller() {
+    }
+
+    public void marshall(AdminCreateUserConfigType adminCreateUserConfigType, AwsJsonWriter awsJsonWriter) throws Exception {
+        awsJsonWriter.beginObject();
+        if (adminCreateUserConfigType.getAllowAdminCreateUserOnly() != null) {
+            Boolean allowAdminCreateUserOnly = adminCreateUserConfigType.getAllowAdminCreateUserOnly();
+            awsJsonWriter.name("AllowAdminCreateUserOnly");
+            awsJsonWriter.value(allowAdminCreateUserOnly.booleanValue());
+        }
+        if (adminCreateUserConfigType.getUnusedAccountValidityDays() != null) {
+            Number unusedAccountValidityDays = adminCreateUserConfigType.getUnusedAccountValidityDays();
+            awsJsonWriter.name("UnusedAccountValidityDays");
+            awsJsonWriter.value(unusedAccountValidityDays);
+        }
+        if (adminCreateUserConfigType.getInviteMessageTemplate() != null) {
+            adminCreateUserConfigType = adminCreateUserConfigType.getInviteMessageTemplate();
+            awsJsonWriter.name("InviteMessageTemplate");
+            MessageTemplateTypeJsonMarshaller.getInstance().marshall(adminCreateUserConfigType, awsJsonWriter);
+        }
+        awsJsonWriter.endObject();
+    }
+
+    public static AdminCreateUserConfigTypeJsonMarshaller getInstance() {
+        if (instance == null) {
+            instance = new AdminCreateUserConfigTypeJsonMarshaller();
+        }
+        return instance;
+    }
+}

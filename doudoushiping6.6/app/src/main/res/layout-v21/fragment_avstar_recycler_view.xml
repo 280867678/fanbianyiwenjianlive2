@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <include android:id="@+id/layout_header" android:visibility="gone" layout="@layout/common_layout_recyclerview_header"/>
+    <android.support.p022v7.widget.RecyclerView android:id="@+id/recyclerview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:nestedScrollingEnabled="false"/>
+    <include android:id="@+id/layout_footer" android:visibility="gone" layout="@layout/common_layout_av_footer"/>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.duoduo.ui.widgets.BackgroundAnimationImageView android:id="@+id/iv_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/theme_default_sel_bg" android:scaleType="centerCrop"/>
+    <android.support.v7.widget.RecyclerView android:id="@+id/recycler_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <TextView android:textSize="20sp" android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="选 择 主 题 皮 肤" android:layout_above="@+id/layout_indicator"/>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/layout_indicator" android:paddingLeft="90dp" android:paddingRight="90dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:layout_above="@+id/tv_open_app">
+        <ImageView android:id="@+id/iv_theme_default_indicator" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/theme_default_indicator_selector" android:layout_weight="1"/>
+        <ImageView android:id="@+id/iv_theme_red_indicator" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/theme_red_indicator_selector" android:layout_weight="1"/>
+    </LinearLayout>
+    <TextView android:textColor="@color/white_color" android:gravity="center" android:id="@+id/tv_open_app" android:background="@drawable/btn_theme_selector" android:layout_width="220dp" android:layout_height="44dp" android:layout_marginBottom="@dimen/theme_sel_btn_bottom_margin" android:text="开启DJ多多" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+</RelativeLayout>

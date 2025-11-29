@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.viewpager2.widget.ViewPager2 android:id="@+id/dsp_container" android:background="@color/fg_action_bar_bg" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <ImageView android:id="@+id/icon_dsp_search" android:background="@drawable/selector_toolbar_common_background" android:padding="14dp" android:visibility="gone" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginTop="70dp" android:src="@drawable/icon_search" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

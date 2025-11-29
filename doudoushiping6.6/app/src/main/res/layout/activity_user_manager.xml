@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/activity_title"/>
+        <RelativeLayout android:gravity="center_vertical" android:id="@+id/rl_head" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dimen_60" android:layout_marginTop="@dimen/dp_9">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/civ_head" android:layout_width="@dimen/dp_47" android:layout_height="@dimen/dp_47" android:src="@drawable/mine_default_head" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dimen_2"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/change_head" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_name" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_9">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_5" android:text="@string/nickname" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_setting" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_intro" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_intro" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:ellipsize="end" android:id="@+id/tv_intro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/dp_208" android:text="@string/no_setting" android:lines="1" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_sex" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gender_star" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_sex" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_setting" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_age" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/age_star" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_age" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_setting" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_job" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/career_star" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:gravity="right" android:id="@+id/tv_job" android:layout_width="@dimen/dp_180" android:layout_height="wrap_content" android:text="@string/no_setting" android:singleLine="true" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_marriage" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comple_star" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:id="@+id/tv_marriage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_setting" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/rl_movie_habit" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="@dimen/dp_60" android:layout_marginTop="@dimen/dp_1">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/watch_pre_star" android:layout_centerVertical="true" style="@style/subtitle2"/>
+            <TextView android:gravity="right" android:id="@+id/tv_movie_habit" android:layout_width="@dimen/dp_180" android:layout_height="wrap_content" android:text="@string/no_setting" android:singleLine="true" android:drawablePadding="@dimen/dp_8" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_arrow_right_gary" android:layout_alignParentEnd="true" style="@style/subtitle3"/>
+        </RelativeLayout>
+        <TextView android:textSize="@dimen/sp_13" android:textColor="@color/desc" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dimen_20" android:layout_marginTop="@dimen/dimen_20" android:layout_marginRight="@dimen/dimen_20" android:text="@string/user_info_prompt"/>
+    </LinearLayout>
+</LinearLayout>

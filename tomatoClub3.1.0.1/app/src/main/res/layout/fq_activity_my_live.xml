@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/fq_include_activity_title_bar"/>
+    <android.support.v4.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <FrameLayout android:id="@+id/fl_content_view" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <RelativeLayout android:id="@+id/rl_live_grade" android:layout_marginTop="10dp" style="@style/fq_setting_item_bg_style">
+                    <TextView android:textSize="15sp" android:textColor="@color/fq_text_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_my_live_grade" android:drawableLeft="@drawable/fq_ic_my_live_grade" android:drawablePadding="10dp"/>
+                    <TextView android:textSize="13sp" android:textColor="@color/fq_text_gray" android:id="@+id/tv_live_grade" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <include layout="@layout/fq_include_divider_view"/>
+                <RelativeLayout android:id="@+id/rl_auth" style="@style/fq_setting_item_bg_style">
+                    <TextView android:textSize="15sp" android:textColor="@color/fq_text_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_anchor_identy" android:drawableLeft="@drawable/fq_ic_my_live_auth" android:drawablePadding="10dp"/>
+                    <TextView android:textSize="13sp" android:textColor="@color/fq_text_gray" android:id="@+id/tv_auth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                </RelativeLayout>
+                <include layout="@layout/fq_include_divider_view"/>
+                <TextView android:id="@+id/tv_income_record" android:text="@string/fq_my_live_income_record" android:drawableLeft="@drawable/fq_ic_my_live_income_record" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                <include layout="@layout/fq_include_divider_view"/>
+                <TextView android:id="@+id/tv_watch_record" android:text="@string/fq_my_live_watch_record" android:drawableLeft="@drawable/fq_ic_my_live_watch" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                <LinearLayout android:orientation="vertical" android:id="@+id/ll_my_car_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <include layout="@layout/fq_include_divider_view"/>
+                    <TextView android:id="@+id/tv_my_car" android:text="@string/fq_my_live_my_car" android:drawableLeft="@drawable/fq_ic_my_live_car" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="10dp"/>
+                <LinearLayout android:orientation="vertical" android:id="@+id/ll_anchor_grade_bg" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <RelativeLayout android:id="@+id/rl_live_anchor_grade" style="@style/fq_setting_item_bg_style">
+                        <TextView android:textSize="15sp" android:textColor="@color/fq_text_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_my_live_anchor_grade" android:drawableLeft="@drawable/fq_ic_my_live_anchor_grade" android:drawablePadding="10dp"/>
+                        <TextView android:textSize="13sp" android:textColor="@color/fq_text_gray" android:id="@+id/tv_live_anchor_grade" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+                    </RelativeLayout>
+                    <include layout="@layout/fq_include_divider_view"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_my_income" android:visibility="invisible" android:text="@string/fq_my_live_my_income" android:drawableLeft="@drawable/fq_ic_my_live_my_income" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                <LinearLayout android:orientation="vertical" android:id="@+id/ll_anchor_bg" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <include layout="@layout/fq_include_divider_view"/>
+                    <TextView android:id="@+id/tv_dedicate" android:text="@string/fq_my_live_dedicate" android:drawableLeft="@drawable/fq_ic_my_live_rankinglist" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                    <include layout="@layout/fq_include_divider_view"/>
+                    <TextView android:id="@+id/tv_house_setting" android:text="@string/fq_my_live_house_setting" android:drawableLeft="@drawable/fq_ic_my_live_house" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                    <include layout="@layout/fq_include_divider_view"/>
+                    <TextView android:id="@+id/tv_banned_setting" android:text="@string/fq_my_live_banned_setting" android:drawableLeft="@drawable/fq_ic_my_live_banned" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                    <include layout="@layout/fq_include_divider_view"/>
+                    <TextView android:id="@+id/tv_live_pre_notice" android:text="@string/fq_my_live_pre_notice" android:drawableLeft="@drawable/fq_ic_my_live_pre_notice" android:drawableRight="@drawable/fq_ic_arrow_right_gray" android:drawablePadding="10dp" style="@style/fq_setting_item_text_bg_style"/>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </android.support.v4.widget.NestedScrollView>
+</LinearLayout>

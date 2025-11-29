@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="horizontal" android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="50dp">
+            <TextView android:textAppearance="@style/text_main_16_bold" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="上传反馈图片或视频"/>
+            <TextView android:textAppearance="@style/text_66_14_regular" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="（非必填）"/>
+        </LinearLayout>
+    </LinearLayout>
+    <com.seven.movie.commonres.widget.SelectPicOrVideoView android:id="@+id/sv_select" android:layout_width="match_parent" android:layout_height="wrap_content" app:is_example="true"/>
+    <View android:background="@color/public_white" android:layout_width="match_parent" android:layout_height="8dp"/>
+</LinearLayout>

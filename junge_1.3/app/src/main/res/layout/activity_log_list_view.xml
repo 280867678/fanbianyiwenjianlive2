@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="@color/colorPrimary" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:layout_constraintTop_toTopOf="0" app:popupTheme="@style/AppTheme.PopupOverlay" app:title="日志列表" app:titleTextColor="@color/white"/>
+    <EditText android:textSize="14sp" android:gravity="center" android:id="@+id/search" android:background="@color/white" android:padding="10dp" android:layout_width="match_parent" android:layout_height="48dp" android:hint="搜索字符串" android:maxLines="1"/>
+    <TextView android:background="@color/ghostwhite" android:layout_width="match_parent" android:layout_height="5dp"/>
+    <ListView android:id="@+id/ImageListView" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent" style="@style/recy_vertical_style"/>
+</LinearLayout>

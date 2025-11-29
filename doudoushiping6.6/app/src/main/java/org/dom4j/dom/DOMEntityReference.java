@@ -1,0 +1,232 @@
+package org.dom4j.dom;
+
+import org.dom4j.AbstractC20395i;
+import org.dom4j.AbstractC20441m;
+import org.dom4j.tree.DefaultEntity;
+import org.w3c.dom.DOMException;
+import org.w3c.dom.Document;
+import org.w3c.dom.EntityReference;
+import org.w3c.dom.NamedNodeMap;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.w3c.dom.UserDataHandler;
+
+/* loaded from: classes.dex */
+public class DOMEntityReference extends DefaultEntity implements EntityReference {
+    @Override // org.w3c.dom.Node
+    public NamedNodeMap getAttributes() {
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getNodeValue() throws DOMException {
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public void setNodeValue(String str) throws DOMException {
+    }
+
+    public DOMEntityReference(String str) {
+        super(str);
+    }
+
+    public DOMEntityReference(String str, String str2) {
+        super(str, str2);
+    }
+
+    public DOMEntityReference(AbstractC20395i iVar, String str, String str2) {
+        super(iVar, str, str2);
+    }
+
+    public boolean supports(String str, String str2) {
+        return C20388b.m6707a(this, str, str2);
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getNamespaceURI() {
+        return C20388b.m6709a(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getPrefix() {
+        return C20388b.m6699b(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public void setPrefix(String str) throws DOMException {
+        C20388b.m6708a(this, str);
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getLocalName() {
+        return C20388b.m6692c(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getNodeName() {
+        return getName();
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node getParentNode() {
+        return C20388b.m6690e(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public NodeList getChildNodes() {
+        return C20388b.m6689f(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node getFirstChild() {
+        return C20388b.m6688g(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node getLastChild() {
+        return C20388b.m6687h(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node getPreviousSibling() {
+        return C20388b.m6686i(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node getNextSibling() {
+        return C20388b.m6685j(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Document getOwnerDocument() {
+        return C20388b.m6683l(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node insertBefore(Node node, Node node2) throws DOMException {
+        m6725a(node);
+        return C20388b.m6705a(this, node, node2);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node replaceChild(Node node, Node node2) throws DOMException {
+        m6725a(node);
+        return C20388b.m6695b(this, node, node2);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node removeChild(Node node) throws DOMException {
+        return C20388b.m6706a((AbstractC20441m) this, node);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node appendChild(Node node) throws DOMException {
+        m6725a(node);
+        return C20388b.m6696b((AbstractC20441m) this, node);
+    }
+
+    /* renamed from: a */
+    private void m6725a(Node node) throws DOMException {
+        short nodeType = node.getNodeType();
+        if (nodeType != 1 && nodeType != 3 && nodeType != 8 && nodeType != 7 && nodeType != 4 && nodeType != 5) {
+            throw new DOMException((short) 3, "Given node cannot be a child of an entity reference");
+        }
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean hasChildNodes() {
+        return C20388b.m6682m(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public Node cloneNode(boolean z) {
+        return C20388b.m6704a(this, z);
+    }
+
+    @Override // org.w3c.dom.Node
+    public void normalize() {
+        C20388b.m6681n(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean isSupported(String str, String str2) {
+        return C20388b.m6697b(this, str, str2);
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean hasAttributes() {
+        return C20388b.m6680o(this);
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getBaseURI() {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public short compareDocumentPosition(Node node) throws DOMException {
+        C20388b.m6721a();
+        return (short) 0;
+    }
+
+    @Override // org.w3c.dom.Node
+    public String getTextContent() throws DOMException {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public void setTextContent(String str) throws DOMException {
+        C20388b.m6721a();
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean isSameNode(Node node) {
+        C20388b.m6721a();
+        return false;
+    }
+
+    @Override // org.w3c.dom.Node
+    public String lookupPrefix(String str) {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean isDefaultNamespace(String str) {
+        C20388b.m6721a();
+        return false;
+    }
+
+    @Override // org.w3c.dom.Node
+    public String lookupNamespaceURI(String str) {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public boolean isEqualNode(Node node) {
+        C20388b.m6721a();
+        return false;
+    }
+
+    @Override // org.w3c.dom.Node
+    public Object getFeature(String str, String str2) {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public Object setUserData(String str, Object obj, UserDataHandler userDataHandler) {
+        C20388b.m6721a();
+        return null;
+    }
+
+    @Override // org.w3c.dom.Node
+    public Object getUserData(String str) {
+        C20388b.m6721a();
+        return null;
+    }
+}

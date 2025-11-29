@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tl="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/toolbar">
+        <com.flyco.tablayout.SlidingTabLayout android:id="@+id/tabLayout" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" style="@style/tab_style3"/>
+        <androidx.viewpager.widget.ViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" tl:layout_constraintBottom_toTopOf="@+id/favor_bottom_root_l" tl:layout_constraintEnd_toEndOf="0" tl:layout_constraintStart_toStartOf="0" tl:layout_constraintTop_toBottomOf="@+id/tabLayout"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/favor_bottom_root_l" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_55" android:elevation="5dp">
+        <CheckBox android:textSize="16sp" android:textColor="@color/color_33" android:id="@+id/favor_all_t" android:background="?attr/selectableItemBackgroundBorderless" android:layout_width="wrap_content" android:layout_height="match_parent" android:button="@drawable/rb_select" android:text="全选" android:paddingStart="5dp" android:paddingEnd="10dp" android:layout_marginStart="5dp"/>
+        <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <TextView android:textSize="16sp" android:textColor="@color/color_F29B3B" android:gravity="center" android:id="@+id/favor_clear_t" android:background="?attr/selectableItemBackgroundBorderless" android:paddingLeft="16sp" android:paddingRight="16sp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="删除"/>
+    </LinearLayout>
+</RelativeLayout>

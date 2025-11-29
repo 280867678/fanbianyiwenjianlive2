@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="17sp" android:textColor="#333333" android:gravity="center_vertical" android:paddingLeft="15dp" android:layout_width="match_parent" android:layout_height="match_parent" android:text="我的订单："/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/layout_myorder" android:background="@drawable/ui_button_myorder" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="15dp" android:layout_marginTop="16dp" android:layout_marginRight="15dp" android:layout_marginBottom="12dp">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="48dp">
+            <TextView android:textSize="14sp" android:textColor="#999999" android:gravity="center_vertical" android:paddingLeft="13.8dp" android:layout_width="match_parent" android:layout_height="match_parent" android:text="当前进行中"/>
+            <View android:layout_gravity="bottom" android:background="#f5f5f5" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp"/>
+        </FrameLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="91dp">
+            <ImageView android:layout_gravity="center" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="14dp" android:src="@drawable/ui_icon_enter_grey"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:paddingBottom="7dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="#333333" android:paddingLeft="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="小额订单："/>
+                    <TextView android:textSize="17sp" android:textColor="#fe5223" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4"/>
+                    <TextView android:textSize="17sp" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  个"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="top" android:orientation="horizontal" android:paddingTop="7dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="17sp" android:textColor="#333333" android:paddingLeft="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="普通订单："/>
+                    <TextView android:textSize="17sp" android:textColor="#fe5223" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4"/>
+                    <TextView android:textSize="17sp" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  个"/>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

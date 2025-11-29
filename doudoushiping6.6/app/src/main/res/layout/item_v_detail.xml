@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_img1" android:layout_width="@dimen/dimen_44" android:layout_height="@dimen/dimen_44" android:layout_marginTop="@dimen/dimen_12" android:src="@drawable/list_v" android:layout_marginStart="@dimen/dp_11"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="@dimen/dimen_44" android:layout_marginTop="@dimen/dimen_13" android:layout_marginStart="@dimen/dimen_12" android:layout_toEndOf="@+id/iv_img1">
+        <TextView android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="700V币兑换1个月VIP" style="@style/subtitle2"/>
+        <TextView android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="时间" style="@style/desc3"/>
+    </LinearLayout>
+    <TextView android:textSize="@dimen/sp_20" android:id="@+id/tv_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_19" android:text="-500" android:layout_marginEnd="@dimen/dimen_12" android:layout_alignParentEnd="true" style="@style/title1"/>
+    <View android:id="@+id/line" android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dimen_1" android:layout_marginTop="@dimen/dimen_10" android:layout_below="@+id/iv_img1" android:layout_marginStart="@dimen/dp_66"/>
+</RelativeLayout>

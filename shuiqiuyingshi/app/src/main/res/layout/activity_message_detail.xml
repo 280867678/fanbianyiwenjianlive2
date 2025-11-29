@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/item_title"/>
+    <TextView android:textColor="@color/selection_un_select_bg" android:id="@+id/tv_title" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:gravity="center" android:id="@+id/tv_time" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-10dp"/>
+    <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/red" android:gravity="center" android:id="@+id/tv_intro" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-10dp"/>
+</LinearLayout>

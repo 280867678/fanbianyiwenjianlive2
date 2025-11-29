@@ -1,0 +1,63 @@
+package org.apache.http.conn.util;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+
+/* loaded from: classes3.dex */
+public final class PublicSuffixListParser {
+    /* renamed from: a */
+    public List<PublicSuffixList> m1769a(Reader reader) throws IOException {
+        ArrayList arrayList = new ArrayList(2);
+        BufferedReader bufferedReader = new BufferedReader(reader);
+        new StringBuilder(256);
+        DomainType domainType = null;
+        while (true) {
+            ArrayList arrayList2 = null;
+            ArrayList arrayList3 = null;
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine == null) {
+                    return arrayList;
+                }
+                if (!readLine.isEmpty()) {
+                    if (readLine.startsWith("//")) {
+                        if (domainType == null) {
+                            if (readLine.contains("===BEGIN ICANN DOMAINS===")) {
+                                domainType = DomainType.ICANN;
+                            } else if (readLine.contains("===BEGIN PRIVATE DOMAINS===")) {
+                                domainType = DomainType.PRIVATE;
+                            }
+                        } else if (readLine.contains("===END ICANN DOMAINS===") || readLine.contains("===END PRIVATE DOMAINS===")) {
+                            break;
+                        }
+                    } else if (domainType != null) {
+                        if (readLine.startsWith(".")) {
+                            readLine = readLine.substring(1);
+                        }
+                        boolean startsWith = readLine.startsWith("!");
+                        if (startsWith) {
+                            readLine = readLine.substring(1);
+                        }
+                        if (startsWith) {
+                            if (arrayList3 == null) {
+                                arrayList3 = new ArrayList();
+                            }
+                            arrayList3.add(readLine);
+                        } else {
+                            if (arrayList2 == null) {
+                                arrayList2 = new ArrayList();
+                            }
+                            arrayList2.add(readLine);
+                        }
+                    }
+                }
+            }
+            if (arrayList2 != null) {
+                arrayList.add(new PublicSuffixList(domainType, arrayList2, arrayList3));
+            }
+        }
+    }
+}

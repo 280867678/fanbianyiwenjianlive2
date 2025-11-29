@@ -1,0 +1,19 @@
+package com.kwad.sdk.api.core;
+
+import android.app.Activity;
+import android.os.Bundle;
+
+/* loaded from: classes6.dex */
+public interface KSLifecycleListener {
+    void onActivityCreated(Activity activity, Bundle bundle);
+
+    void onActivityDestroyed(Activity activity);
+
+    void onActivityPaused(Activity activity);
+
+    void onActivityResumed(Activity activity);
+
+    void onBackToBackground();
+
+    void onBackToForeground();
+}

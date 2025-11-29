@@ -1,0 +1,102 @@
+package io.reactivex.schedulers;
+
+import io.reactivex.Scheduler;
+import io.reactivex.internal.schedulers.ComputationScheduler;
+import io.reactivex.internal.schedulers.IoScheduler;
+import io.reactivex.internal.schedulers.NewThreadScheduler;
+import io.reactivex.internal.schedulers.SingleScheduler;
+import io.reactivex.internal.schedulers.TrampolineScheduler;
+import io.reactivex.plugins.RxJavaPlugins;
+import java.util.concurrent.Callable;
+
+/* loaded from: classes4.dex */
+public final class Schedulers {
+    static final Scheduler COMPUTATION = RxJavaPlugins.initComputationScheduler(new ComputationTask());
+    static final Scheduler IO = RxJavaPlugins.initIoScheduler(new IOTask());
+    static final Scheduler TRAMPOLINE = TrampolineScheduler.instance();
+    static final Scheduler NEW_THREAD = RxJavaPlugins.initNewThreadScheduler(new NewThreadTask());
+
+    /* loaded from: classes4.dex */
+    public static final class ComputationHolder {
+        static final Scheduler DEFAULT = new ComputationScheduler();
+    }
+
+    /* loaded from: classes4.dex */
+    public static final class IoHolder {
+        static final Scheduler DEFAULT = new IoScheduler();
+    }
+
+    /* loaded from: classes4.dex */
+    public static final class NewThreadHolder {
+        static final Scheduler DEFAULT = new NewThreadScheduler();
+    }
+
+    /* loaded from: classes4.dex */
+    public static final class SingleHolder {
+        static final Scheduler DEFAULT = new SingleScheduler();
+    }
+
+    static {
+        RxJavaPlugins.initSingleScheduler(new SingleTask());
+    }
+
+    public static Scheduler computation() {
+        return RxJavaPlugins.onComputationScheduler(COMPUTATION);
+    }
+
+    public static Scheduler io() {
+        return RxJavaPlugins.onIoScheduler(IO);
+    }
+
+    public static Scheduler trampoline() {
+        return TRAMPOLINE;
+    }
+
+    public static Scheduler newThread() {
+        return RxJavaPlugins.onNewThreadScheduler(NEW_THREAD);
+    }
+
+    /* loaded from: classes4.dex */
+    static final class IOTask implements Callable<Scheduler> {
+        IOTask() {
+        }
+
+        @Override // java.util.concurrent.Callable
+        public Scheduler call() throws Exception {
+            return IoHolder.DEFAULT;
+        }
+    }
+
+    /* loaded from: classes4.dex */
+    static final class NewThreadTask implements Callable<Scheduler> {
+        NewThreadTask() {
+        }
+
+        @Override // java.util.concurrent.Callable
+        public Scheduler call() throws Exception {
+            return NewThreadHolder.DEFAULT;
+        }
+    }
+
+    /* loaded from: classes4.dex */
+    static final class SingleTask implements Callable<Scheduler> {
+        SingleTask() {
+        }
+
+        @Override // java.util.concurrent.Callable
+        public Scheduler call() throws Exception {
+            return SingleHolder.DEFAULT;
+        }
+    }
+
+    /* loaded from: classes4.dex */
+    static final class ComputationTask implements Callable<Scheduler> {
+        ComputationTask() {
+        }
+
+        @Override // java.util.concurrent.Callable
+        public Scheduler call() throws Exception {
+            return ComputationHolder.DEFAULT;
+        }
+    }
+}

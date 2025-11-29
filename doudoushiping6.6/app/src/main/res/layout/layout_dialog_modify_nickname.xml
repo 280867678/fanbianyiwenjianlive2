@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <android.support.p022v7.widget.CardView android:layout_width="@dimen/dp_310" android:layout_height="wrap_content" android:layout_centerHorizontal="true" app:cardCornerRadius="@dimen/dp_6" app:cardElevation="@dimen/dp_0">
+        <LinearLayout android:orientation="vertical" android:background="@color/dd_page_bg_white" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/dd_btn_negative_bg" android:layout_width="match_parent" android:layout_height="@dimen/dp_60">
+                <TextView android:textSize="@dimen/textSize_18" android:textColor="@color/dd_black_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="起一个好听的名字吧～" android:layout_marginStart="@dimen/dp_24"/>
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/dp_24" android:paddingRight="@dimen/dp_24" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_64">
+                <EditText android:textSize="@dimen/sp_16" android:textColor="@color/dd_dialog_title" android:textColorHint="@color/dd_dialog_desc" android:id="@+id/etName" android:background="@color/transparent" android:paddingTop="@dimen/dp_12" android:paddingBottom="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="请输入新的昵称" android:maxLength="7"/>
+                <TextView android:textColor="@color/dd_dialog_desc" android:gravity="center" android:id="@+id/tvCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignTop="@+id/etName" android:layout_alignBottom="@+id/etName" android:layout_marginEnd="@dimen/dp_10" android:layout_alignParentEnd="true" style="@style/subtitle2"/>
+                <View android:layout_height="@dimen/dp_1" android:layout_below="@+id/etName" style="@style/DivideLineGray"/>
+                <TextView android:textColor="@color/dd_dialog_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:hint="@string/nickname_hint" android:layout_below="@+id/etName" android:layout_marginStart="@dimen/dp_2" style="@style/subtitle2"/>
+            </RelativeLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/dp_24" android:paddingRight="@dimen/dp_24" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_73" android:layout_marginBottom="@dimen/dp_24">
+                <TextView android:id="@+id/tvCancel" android:layout_width="0dp" android:layout_height="@dimen/dp_44" android:text="取消" android:layout_weight="1" style="@style/DialogBtnNegative"/>
+                <Space android:layout_width="@dimen/dp_12" android:layout_height="@dimen/dp_1"/>
+                <TextView android:id="@+id/tvSave" android:layout_width="0dp" android:layout_height="@dimen/dp_44" android:text="保存" android:layout_weight="1" style="@style/DialogBtnPositive"/>
+            </LinearLayout>
+        </LinearLayout>
+    </android.support.p022v7.widget.CardView>
+</RelativeLayout>

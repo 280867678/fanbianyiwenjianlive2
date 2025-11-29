@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@drawable/splash" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/splash_ad_view" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+    <com.qq.ssw.v2.widget.TimerCountdownView
+        android:id="@+id/timer_count_down" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginTop="48dp" android:layout_marginRight="8dp" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/host_checking_ui" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/host_check_bg" android:background="@drawable/hg_launch_bg" android:layout_width="150dp" android:layout_height="150dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="@+id/loading_tips" app:layout_constraintRight_toRightOf="@+id/loading_tips" app:layout_constraintTop_toTopOf="0"/>
+        <com.github.ybq.android.spinkit.SpinKitView android:layout_gravity="center_horizontal" android:id="@+id/loading_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:SpinKit_Color="@color/white" app:layout_constraintBottom_toTopOf="@+id/loading_tips" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="@+id/host_check_bg" style="@style/SpinKitView.DoubleBounce"/>
+        <TextView android:textSize="18dp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@+id/loading_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="正在匹配\10最近加速通道" app:layout_constraintBottom_toBottomOf="@+id/host_check_bg" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toBottomOf="@+id/loading_view"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#eeeeee">
+    <item android:id="@+id/mybg">
+        <shape android:shape="oval">
+            <solid android:color="#ffac48"/>
+            <size android:height="44dp" android:width="44dp"/>
+        </shape>
+    </item>
+    <item android:gravity="center" android:id="@+id/myarrow" android:height="30dp" android:width="30dp" android:drawable="@drawable/jccore_chat_btn_send_a"/>
+</ripple>

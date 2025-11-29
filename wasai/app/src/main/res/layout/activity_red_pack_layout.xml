@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="185dp">
+        <ImageView android:background="@drawable/red_pack_head_background" android:layout_width="match_parent" android:layout_height="150dp" android:contentDescription="@null"/>
+        <ImageView android:layout_gravity="bottom|center_horizontal" android:id="@+id/head_iv" android:layout_width="75dp" android:layout_height="75dp" android:contentDescription="@null"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:layout_gravity="end" android:padding="4dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/red_history" android:layout_marginEnd="5dp"/>
+        <ImageView android:id="@+id/back_iv" android:paddingTop="10dp" android:paddingBottom="6dp" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:src="@drawable/icon_back_white" android:scaleType="center" android:contentDescription="@null" android:paddingStart="12dp" android:paddingEnd="10dp"/>
+    </FrameLayout>
+    <TextView android:textSize="15sp" android:textColor="@color/black_text" android:id="@+id/nick_one_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"/>
+    <TextView android:textSize="12sp" android:textColor="@color/gray_666666" android:id="@+id/des_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+    <TextView android:textSize="12sp" android:textColor="@color/gray_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/congratulation"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp">
+        <TextView android:textSize="50sp" android:textColor="@color/black_text" android:id="@+id/gold_number_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/zero"/>
+        <TextView android:textSize="16sp" android:textColor="@color/black_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/gold" android:layout_marginStart="5dp"/>
+    </LinearLayout>
+    <TextView android:textSize="12sp" android:textColor="@color/pink_main" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/have_save"/>
+</LinearLayout>

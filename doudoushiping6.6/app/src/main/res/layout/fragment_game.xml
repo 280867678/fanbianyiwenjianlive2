@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_root" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:gravity="center" android:id="@+id/tv_title" android:background="@color/white" android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:text="@string/game" style="@style/tab_title"/>
+    <com.one.cucumber.widget.FixTabLayout android:id="@+id/tabLayout" android:clickable="false" android:layout_width="match_parent" android:layout_height="@dimen/dp_44" app:tabBackground="@color/layer_background" app:tabGravity="1" app:tabIndicatorColor="@color/theme" app:tabMode="0" app:tabSelectedTextColor="@color/title" app:tabTextColor="@color/desc"/>
+    <TextView android:background="@color/line" android:layout_width="match_parent" android:layout_height="@dimen/dp_1" android:layout_marginTop="4dp"/>
+    <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_24"/>
+</LinearLayout>

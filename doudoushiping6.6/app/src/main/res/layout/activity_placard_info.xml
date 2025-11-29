@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/activity_title"/>
+    <TextView android:id="@+id/placecard_info_title" android:paddingLeft="@dimen/dp_10" android:paddingTop="@dimen/dimen_20" android:paddingRight="@dimen/dp_10" android:paddingBottom="@dimen/dimen_20" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/tab_title"/>
+    <com.one.cucumber.widget.AppThemeWebView android:id="@+id/placard_info_web" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

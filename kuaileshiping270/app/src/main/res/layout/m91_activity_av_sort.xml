@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/bar" android:background="#ffffff" android:layout_width="match_parent" android:layout_height="50dp">
+        <ImageView android:id="@+id/back" android:padding="12dp" android:layout_width="50dp" android:layout_height="50dp" android:src="@mipmap/left_back" android:layout_marginStart="-10dp" app:tint="#333"/>
+        <TextView android:textSize="14sp" android:textColor="#333" android:ellipsize="end" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="全部AV" android:maxLength="12"/>
+    </FrameLayout>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/sort" android:layout_width="match_parent" android:layout_height="30dp" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="#f682a2" app:tabTextColor="#333"/>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/coded" android:layout_width="match_parent" android:layout_height="30dp" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="#f682a2" app:tabTextColor="#333"/>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/chinese" android:layout_width="match_parent" android:layout_height="30dp" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="#f682a2" app:tabTextColor="#333"/>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/category" android:layout_width="match_parent" android:layout_height="30dp" app:tabIndicatorHeight="0dp" app:tabMode="0" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="#f682a2" app:tabTextColor="#333"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@+id/srl" android:padding="4dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

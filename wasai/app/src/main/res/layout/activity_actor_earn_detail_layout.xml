@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25dp">
+        <ImageView android:id="@+id/head_iv" android:layout_width="50dp" android:layout_height="50dp" android:contentDescription="@null"/>
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="30dp">
+            <TextView android:textSize="16sp" android:textColor="@color/black_text" android:id="@+id/nick_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:textSize="13sp" android:textColor="@color/blue_006bff" android:id="@+id/total_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/earn_gold_des"/>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:background="@color/gray_divine_color" android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="29dp"/>
+    <TextView android:textSize="17sp" android:textColor="@color/red_f31269" android:gravity="center" android:id="@+id/today_tv" android:background="@color/gray_fafafa" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/today_earn_des"/>
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.scwang.smartrefresh.layout.header.ClassicsHeader android:layout_width="match_parent" android:layout_height="40dp"/>
+        <android.support.p036v7.widget.RecyclerView android:id="@+id/content_rv" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+        <com.scwang.smartrefresh.layout.footer.ClassicsFooter android:layout_width="match_parent" android:layout_height="40dp"/>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+</LinearLayout>

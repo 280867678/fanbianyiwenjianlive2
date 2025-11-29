@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/linear_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dimen_52">
+        <TextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="@color/text_dark" android:gravity="start|center_vertical" android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="@dimen/dimen_6" android:layout_centerVertical="true" android:drawableStart="@drawable/cinema_title_bg"/>
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/color_999999" android:gravity="center" android:id="@+id/text_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ciname_text_more" android:drawablePadding="@dimen/dimen_6" android:layout_centerVertical="true" android:drawableEnd="@drawable/icon_arrow_right_grey" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <android.support.v7.widget.RecyclerView android:id="@+id/recycler_view_hot" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

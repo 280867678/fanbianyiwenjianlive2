@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/fq_colorWhite" android:paddingLeft="15dp" android:paddingTop="8dp" android:paddingRight="15dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="15dp" android:paddingVertical="8dp">
+    <TextView android:textSize="16dp" android:textColor="@color/fq_ml_text_black_39" android:gravity="center" android:id="@+id/tv_num" android:layout_width="20dp" android:layout_height="wrap_content" android:layout_marginEnd="18dp"/>
+    <ImageView android:id="@+id/iv_avatar" android:layout_width="45dp" android:layout_height="45dp" android:layout_marginEnd="10dp"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_content_bg" android:paddingLeft="8dp" android:paddingTop="4dp" android:paddingRight="10dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="200dp">
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_mystery_bg" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="14dp" android:textColor="@color/fq_colorBlack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5dp" android:text="@string/fq_mystery_man"/>
+                <TextView android:textSize="10dp" android:textColor="@color/fq_text_white_color" android:gravity="center" android:background="@drawable/fq_shape_nobility_stealth_label" android:paddingLeft="3dp" android:paddingRight="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5dp" android:text="@string/fq_mystery_man_invisible"/>
+                <TextView android:textSize="10dp" android:textColor="@color/fq_text_white_color" android:gravity="center" android:id="@+id/tv_me" android:background="@drawable/fq_shape_red_label_bg" android:paddingLeft="3dp" android:paddingRight="3dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fq_mystery_me"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_user_nickname_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dp">
+                <TextView android:textSize="14sp" android:textColor="@color/fq_ml_text_black_39" android:id="@+id/tv_nick_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="3dp"/>
+                <TextView android:textSize="10dp" android:textColor="@color/fq_ml_status_kx" android:gravity="center" android:id="@+id/tv_status" android:background="@drawable/fq_ml_shape_status_kx_bg" android:paddingLeft="5dp" android:paddingTop="1dp" android:paddingRight="5dp" android:paddingBottom="1dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableLeft="@drawable/fq_ml_shape_dot_kx_bg" android:drawablePadding="2dp" android:paddingHorizontal="5dp" android:paddingVertical="1dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <TextView android:textSize="12sp" android:textColor="@color/fq_ml_text_gray_9D" android:ellipsize="end" android:id="@+id/tv_contribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1"/>
+    </LinearLayout>
+</LinearLayout>

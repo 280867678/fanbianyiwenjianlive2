@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:id="@+id/rl_title" android:background="@color/colorWindowBlackBg" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:id="@+id/iv_back" android:padding="8dp" android:layout_width="48dp" android:layout_height="match_parent" android:src="@drawable/icon_back" android:scaleType="fitXY"/>
+        <TextView android:textSize="@dimen/title_size" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/scan" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <p272cn.bingoogolapple.qrcode.zxing.ZXingView android:id="@+id/zxingview" android:layout_width="match_parent" android:layout_height="match_parent" app:qrcv_animTime="1000" app:qrcv_borderColor="@android:color/white" app:qrcv_borderSize="1dp" app:qrcv_cornerColor="@color/color_ccb084" app:qrcv_cornerLength="20dp" app:qrcv_cornerSize="3dp" app:qrcv_customScanLineDrawable="@drawable/scan_image" app:qrcv_maskColor="#33ffffff" app:qrcv_rectWidth="200dp" app:qrcv_topOffset="90dp"/>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:layout_gravity="bottom|center_horizontal" android:id="@+id/tv_chose_pic" android:background="@drawable/two_state_btn_selector" android:paddingLeft="15dp" android:paddingTop="5dp" android:paddingRight="15dp" android:paddingBottom="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="60dp" android:text="选取本地图片"/>
+    </FrameLayout>
+</LinearLayout>

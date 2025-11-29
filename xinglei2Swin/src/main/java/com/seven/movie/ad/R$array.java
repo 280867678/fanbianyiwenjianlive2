@@ -1,0 +1,73 @@
+package com.seven.movie.ad;
+
+public final class R$array {
+    public static final int actress_list = 2130903042;
+    public static final int actress_list_av = 2130903043;
+    public static final int agent_permission_name = 2130903044;
+    public static final int audit_name = 2130903045;
+    public static final int audit_type = 2130903046;
+    public static final int charge_sub_title = 2130903049;
+    public static final int code_buy = 2130903050;
+    public static final int creator_name = 2130903051;
+    public static final int creator_type = 2130903052;
+    public static final int feedback_name = 2130903054;
+    public static final int feedback_type = 2130903056;
+    public static final int filter_age = 2130903057;
+    public static final int filter_area = 2130903058;
+    public static final int filter_area_anime = 2130903059;
+    public static final int filter_area_anime_type = 2130903060;
+    public static final int filter_area_movie = 2130903061;
+    public static final int filter_area_movie_type = 2130903062;
+    public static final int filter_area_tv = 2130903063;
+    public static final int filter_area_tv_type = 2130903064;
+    public static final int filter_area_variety = 2130903065;
+    public static final int filter_area_variety_type = 2130903066;
+    public static final int filter_av_type = 2130903067;
+    public static final int filter_chinese = 2130903068;
+    public static final int filter_free = 2130903069;
+    public static final int filter_mcn = 2130903070;
+    public static final int filter_moive_type = 2130903071;
+    public static final int filter_more_type = 2130903072;
+    public static final int filter_mosaic = 2130903073;
+    public static final int filter_publish = 2130903074;
+    public static final int filter_publish_filter = 2130903075;
+    public static final int filter_time = 2130903076;
+    public static final int filter_time_long = 2130903077;
+    public static final int filter_time_short = 2130903078;
+    public static final int filter_up = 2130903079;
+    public static final int filter_year = 2130903080;
+    public static final int game_name = 2130903141;
+    public static final int game_type = 2130903142;
+    public static final int gplus_colors = 2130903143;
+    public static final int main_tab = 2130903147;
+    public static final int mylist_name = 2130903148;
+    public static final int mylist_type = 2130903149;
+    public static final int mywallet_list = 2130903150;
+    public static final int pay_type = 2130903152;
+    public static final int payment_name = 2130903153;
+    public static final int payment_type = 2130903154;
+    public static final int person_name = 2130903155;
+    public static final int person_type = 2130903156;
+    public static final int purchase_half_years = 2130903159;
+    public static final int purchase_months = 2130903160;
+    public static final int purchase_name = 2130903161;
+    public static final int purchase_promotion = 2130903162;
+    public static final int purchase_years = 2130903163;
+    public static final int search_tag_list = 2130903165;
+    public static final int set_icon_list = 2130903166;
+    public static final int ssvip_des = 2130903167;
+    public static final int svip_des = 2130903169;
+    public static final int transaction_type = 2130903171;
+    public static final int transaction_type_name = 2130903172;
+    public static final int video_resolution = 2130903173;
+    public static final int video_resolution_value = 2130903174;
+    public static final int vip_buy = 2130903175;
+    public static final int vip_des = 2130903176;
+    public static final int vip_status = 2130903177;
+    public static final int wallet_des = 2130903178;
+    public static final int wallet_list = 2130903179;
+    public static final int withdraw_record = 2130903180;
+
+    private R$array() {
+    }
+}

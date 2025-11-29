@@ -1,0 +1,407 @@
+package org.apache.commons.compress.archivers.zip;
+
+import com.seven.movie.common.utils.IOUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.NoSuchElementException;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipException;
+import okhttp3.internal.p137ws.WebSocketProtocol;
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ExtraFieldUtils;
+
+/* loaded from: classes12.dex */
+public class ZipArchiveEntry extends ZipEntry implements ArchiveEntry {
+    private static final byte[] EMPTY = new byte[0];
+    public static final int PLATFORM_FAT = 0;
+    public static final int PLATFORM_UNIX = 3;
+    private static final int SHORT_MASK = 65535;
+    private static final int SHORT_SHIFT = 16;
+    private long externalAttributes;
+    private LinkedHashMap<ZipShort, ZipExtraField> extraFields;
+    private GeneralPurposeBit gpb;
+    private int internalAttributes;
+    private int method;
+    private String name;
+    private int platform;
+    private byte[] rawName;
+    private long size;
+    private UnparseableExtraFieldData unparseableExtra;
+
+    public ZipArchiveEntry(String str) {
+        super(str);
+        this.method = -1;
+        this.size = -1L;
+        this.internalAttributes = 0;
+        this.platform = 0;
+        this.externalAttributes = 0L;
+        this.extraFields = null;
+        this.unparseableExtra = null;
+        this.name = null;
+        this.rawName = null;
+        this.gpb = new GeneralPurposeBit();
+        setName(str);
+    }
+
+    public ZipArchiveEntry(ZipEntry zipEntry) throws ZipException {
+        super(zipEntry);
+        this.method = -1;
+        this.size = -1L;
+        this.internalAttributes = 0;
+        this.platform = 0;
+        this.externalAttributes = 0L;
+        this.extraFields = null;
+        this.unparseableExtra = null;
+        this.name = null;
+        this.rawName = null;
+        this.gpb = new GeneralPurposeBit();
+        setName(zipEntry.getName());
+        byte[] extra = zipEntry.getExtra();
+        if (extra != null) {
+            setExtraFields(ExtraFieldUtils.parse(extra, true, ExtraFieldUtils.UnparseableExtraField.READ));
+        } else {
+            setExtra();
+        }
+        setMethod(zipEntry.getMethod());
+        this.size = zipEntry.getSize();
+    }
+
+    public ZipArchiveEntry(ZipArchiveEntry zipArchiveEntry) throws ZipException {
+        this((ZipEntry) zipArchiveEntry);
+        setInternalAttributes(zipArchiveEntry.getInternalAttributes());
+        setExternalAttributes(zipArchiveEntry.getExternalAttributes());
+        setExtraFields(zipArchiveEntry.getExtraFields(true));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public ZipArchiveEntry() {
+        this("");
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ZipArchiveEntry(File file, String str) {
+        this(str);
+        if (file.isDirectory() && !str.endsWith("/")) {
+            str = str + "/";
+        }
+        if (file.isFile()) {
+            setSize(file.length());
+        }
+        setTime(file.lastModified());
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public Object clone() {
+        ZipArchiveEntry zipArchiveEntry = (ZipArchiveEntry) super.clone();
+        zipArchiveEntry.setInternalAttributes(getInternalAttributes());
+        zipArchiveEntry.setExternalAttributes(getExternalAttributes());
+        zipArchiveEntry.setExtraFields(getExtraFields(true));
+        return zipArchiveEntry;
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public int getMethod() {
+        return this.method;
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public void setMethod(int i) {
+        if (i >= 0) {
+            this.method = i;
+            return;
+        }
+        throw new IllegalArgumentException("ZIP compression method can not be negative: " + i);
+    }
+
+    public int getInternalAttributes() {
+        return this.internalAttributes;
+    }
+
+    public void setInternalAttributes(int i) {
+        this.internalAttributes = i;
+    }
+
+    public long getExternalAttributes() {
+        return this.externalAttributes;
+    }
+
+    public void setExternalAttributes(long j) {
+        this.externalAttributes = j;
+    }
+
+    public void setUnixMode(int i) {
+        int i2 = 0;
+        int i3 = ((i & 128) == 0 ? 1 : 0) | (i << 16);
+        if (isDirectory()) {
+            i2 = 16;
+        }
+        setExternalAttributes(i3 | i2);
+        this.platform = 3;
+    }
+
+    public int getUnixMode() {
+        if (this.platform != 3) {
+            return 0;
+        }
+        return (int) ((getExternalAttributes() >> 16) & WebSocketProtocol.PAYLOAD_SHORT_MAX);
+    }
+
+    public boolean isUnixSymlink() {
+        return (getUnixMode() & 40960) == 40960;
+    }
+
+    public int getPlatform() {
+        return this.platform;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void setPlatform(int i) {
+        this.platform = i;
+    }
+
+    public void setExtraFields(ZipExtraField[] zipExtraFieldArr) {
+        this.extraFields = new LinkedHashMap<>();
+        for (ZipExtraField zipExtraField : zipExtraFieldArr) {
+            if (zipExtraField instanceof UnparseableExtraFieldData) {
+                this.unparseableExtra = (UnparseableExtraFieldData) zipExtraField;
+            } else {
+                this.extraFields.put(zipExtraField.getHeaderId(), zipExtraField);
+            }
+        }
+        setExtra();
+    }
+
+    public ZipExtraField[] getExtraFields() {
+        return getExtraFields(false);
+    }
+
+    public ZipExtraField[] getExtraFields(boolean z) {
+        UnparseableExtraFieldData unparseableExtraFieldData;
+        UnparseableExtraFieldData unparseableExtraFieldData2;
+        LinkedHashMap<ZipShort, ZipExtraField> linkedHashMap = this.extraFields;
+        if (linkedHashMap == null) {
+            return (!z || (unparseableExtraFieldData2 = this.unparseableExtra) == null) ? new ZipExtraField[0] : new ZipExtraField[]{unparseableExtraFieldData2};
+        }
+        ArrayList arrayList = new ArrayList(linkedHashMap.values());
+        if (z && (unparseableExtraFieldData = this.unparseableExtra) != null) {
+            arrayList.add(unparseableExtraFieldData);
+        }
+        return (ZipExtraField[]) arrayList.toArray(new ZipExtraField[0]);
+    }
+
+    public void addExtraField(ZipExtraField zipExtraField) {
+        if (zipExtraField instanceof UnparseableExtraFieldData) {
+            this.unparseableExtra = (UnparseableExtraFieldData) zipExtraField;
+        } else {
+            if (this.extraFields == null) {
+                this.extraFields = new LinkedHashMap<>();
+            }
+            this.extraFields.put(zipExtraField.getHeaderId(), zipExtraField);
+        }
+        setExtra();
+    }
+
+    public void addAsFirstExtraField(ZipExtraField zipExtraField) {
+        if (zipExtraField instanceof UnparseableExtraFieldData) {
+            this.unparseableExtra = (UnparseableExtraFieldData) zipExtraField;
+        } else {
+            LinkedHashMap<ZipShort, ZipExtraField> linkedHashMap = this.extraFields;
+            this.extraFields = new LinkedHashMap<>();
+            this.extraFields.put(zipExtraField.getHeaderId(), zipExtraField);
+            if (linkedHashMap != null) {
+                linkedHashMap.remove(zipExtraField.getHeaderId());
+                this.extraFields.putAll(linkedHashMap);
+            }
+        }
+        setExtra();
+    }
+
+    public void removeExtraField(ZipShort zipShort) {
+        LinkedHashMap<ZipShort, ZipExtraField> linkedHashMap = this.extraFields;
+        if (linkedHashMap == null) {
+            throw new NoSuchElementException();
+        } else if (linkedHashMap.remove(zipShort) != null) {
+            setExtra();
+        } else {
+            throw new NoSuchElementException();
+        }
+    }
+
+    public void removeUnparseableExtraFieldData() {
+        if (this.unparseableExtra != null) {
+            this.unparseableExtra = null;
+            setExtra();
+            return;
+        }
+        throw new NoSuchElementException();
+    }
+
+    public ZipExtraField getExtraField(ZipShort zipShort) {
+        LinkedHashMap<ZipShort, ZipExtraField> linkedHashMap = this.extraFields;
+        if (linkedHashMap != null) {
+            return linkedHashMap.get(zipShort);
+        }
+        return null;
+    }
+
+    public UnparseableExtraFieldData getUnparseableExtraFieldData() {
+        return this.unparseableExtra;
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public void setExtra(byte[] bArr) throws RuntimeException {
+        try {
+            mergeExtraFields(ExtraFieldUtils.parse(bArr, true, ExtraFieldUtils.UnparseableExtraField.READ), true);
+        } catch (ZipException e) {
+            throw new RuntimeException("Error parsing extra fields for entry: " + getName() + " - " + e.getMessage(), e);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void setExtra() {
+        super.setExtra(ExtraFieldUtils.mergeLocalFileDataData(getExtraFields(true)));
+    }
+
+    public void setCentralDirectoryExtra(byte[] bArr) {
+        try {
+            mergeExtraFields(ExtraFieldUtils.parse(bArr, false, ExtraFieldUtils.UnparseableExtraField.READ), false);
+        } catch (ZipException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+
+    public byte[] getLocalFileDataExtra() {
+        byte[] extra = getExtra();
+        return extra != null ? extra : EMPTY;
+    }
+
+    public byte[] getCentralDirectoryExtra() {
+        return ExtraFieldUtils.mergeCentralDirectoryData(getExtraFields(true));
+    }
+
+    @Override // java.util.zip.ZipEntry, org.apache.commons.compress.archivers.ArchiveEntry
+    public String getName() {
+        String str = this.name;
+        return str == null ? super.getName() : str;
+    }
+
+    @Override // java.util.zip.ZipEntry, org.apache.commons.compress.archivers.ArchiveEntry
+    public boolean isDirectory() {
+        return getName().endsWith("/");
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void setName(String str) {
+        if (str != null && getPlatform() == 0 && str.indexOf("/") == -1) {
+            str = str.replace(IOUtils.DIR_SEPARATOR_WINDOWS, IOUtils.DIR_SEPARATOR_UNIX);
+        }
+        this.name = str;
+    }
+
+    @Override // java.util.zip.ZipEntry, org.apache.commons.compress.archivers.ArchiveEntry
+    public long getSize() {
+        return this.size;
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public void setSize(long j) {
+        if (j >= 0) {
+            this.size = j;
+            return;
+        }
+        throw new IllegalArgumentException("invalid entry size");
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void setName(String str, byte[] bArr) {
+        setName(str);
+        this.rawName = bArr;
+    }
+
+    public byte[] getRawName() {
+        byte[] bArr = this.rawName;
+        if (bArr == null) {
+            return null;
+        }
+        byte[] bArr2 = new byte[bArr.length];
+        System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+        return bArr2;
+    }
+
+    @Override // java.util.zip.ZipEntry
+    public int hashCode() {
+        return getName().hashCode();
+    }
+
+    public GeneralPurposeBit getGeneralPurposeBit() {
+        return this.gpb;
+    }
+
+    public void setGeneralPurposeBit(GeneralPurposeBit generalPurposeBit) {
+        this.gpb = generalPurposeBit;
+    }
+
+    private void mergeExtraFields(ZipExtraField[] zipExtraFieldArr, boolean z) throws ZipException {
+        ZipExtraField zipExtraField;
+        if (this.extraFields == null) {
+            setExtraFields(zipExtraFieldArr);
+            return;
+        }
+        for (ZipExtraField zipExtraField2 : zipExtraFieldArr) {
+            if (zipExtraField2 instanceof UnparseableExtraFieldData) {
+                zipExtraField = this.unparseableExtra;
+            } else {
+                zipExtraField = getExtraField(zipExtraField2.getHeaderId());
+            }
+            if (zipExtraField == null) {
+                addExtraField(zipExtraField2);
+            } else if (z) {
+                byte[] localFileDataData = zipExtraField2.getLocalFileDataData();
+                zipExtraField.parseFromLocalFileData(localFileDataData, 0, localFileDataData.length);
+            } else {
+                byte[] centralDirectoryData = zipExtraField2.getCentralDirectoryData();
+                zipExtraField.parseFromCentralDirectoryData(centralDirectoryData, 0, centralDirectoryData.length);
+            }
+        }
+        setExtra();
+    }
+
+    @Override // org.apache.commons.compress.archivers.ArchiveEntry
+    public Date getLastModifiedDate() {
+        return new Date(getTime());
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        ZipArchiveEntry zipArchiveEntry = (ZipArchiveEntry) obj;
+        String name = getName();
+        String name2 = zipArchiveEntry.getName();
+        if (name == null) {
+            if (name2 != null) {
+                return false;
+            }
+        } else if (!name.equals(name2)) {
+            return false;
+        }
+        String comment = getComment();
+        String comment2 = zipArchiveEntry.getComment();
+        if (comment == null) {
+            comment = "";
+        }
+        if (comment2 == null) {
+            comment2 = "";
+        }
+        return getTime() == zipArchiveEntry.getTime() && comment.equals(comment2) && getInternalAttributes() == zipArchiveEntry.getInternalAttributes() && getPlatform() == zipArchiveEntry.getPlatform() && getExternalAttributes() == zipArchiveEntry.getExternalAttributes() && getMethod() == zipArchiveEntry.getMethod() && getSize() == zipArchiveEntry.getSize() && getCrc() == zipArchiveEntry.getCrc() && getCompressedSize() == zipArchiveEntry.getCompressedSize() && Arrays.equals(getCentralDirectoryExtra(), zipArchiveEntry.getCentralDirectoryExtra()) && Arrays.equals(getLocalFileDataExtra(), zipArchiveEntry.getLocalFileDataExtra()) && this.gpb.equals(zipArchiveEntry.gpb);
+    }
+}

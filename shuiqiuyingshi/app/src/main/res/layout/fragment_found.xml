@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/activity_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:background="@mipmap/icon_found_bg" android:layout_width="match_parent" android:layout_height="300dp"/>
+    <com.google.android.material.tabs.TabLayout android:layout_gravity="center" android:id="@+id/tl_found_tab" android:background="@color/float_transparent" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="90dp" android:layout_centerHorizontal="true" app:tabBackground="@null" app:tabGravity="0" app:tabIndicatorHeight="0dp" app:tabMode="1" app:tabRippleColor="@null"/>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/vp_found_content" android:background="@drawable/my_bg_shape" android:padding="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="-5dp" android:layout_marginBottom="10dp" android:layout_below="@+id/tl_found_tab" android:overScrollMode="never" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+</RelativeLayout>

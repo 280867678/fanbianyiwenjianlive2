@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/pop_content_layout" android:background="@color/white_color" android:padding="0dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+    <TextView android:textColor="@color/black" android:id="@+id/tv_coin_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="15dp" android:layout_marginRight="10dp" android:text="@string/gift_title" android:layout_alignParentTop="true" style="@style/MineListItemTitle"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/tv_coin_title">
+        <GridView android:id="@+id/lv_gift_list" android:padding="10dp" android:clickable="true" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="110dp" android:listSelector="@null" android:numColumns="4" android:layout_weight="1" android:layout_below="@+id/tv_dl_sel_title" style="@style/MineListView"/>
+    </LinearLayout>
+    <include android:id="@+id/state_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading"/>
+    <include android:id="@+id/state_loading_error" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" layout="@layout/sub_fragment_loading_error"/>
+    <include android:id="@+id/state_no_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" layout="@layout/sub_fragment_nocontent"/>
+</RelativeLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:background="@mipmap/my_balance_bg" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="120dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp">
+            <TextView android:textAppearance="@style/text_white_14_regular_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="账户余额" android:layout_weight="1"/>
+            <TextView android:textAppearance="@style/text_white_14_regular_80" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="代理未划转"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+            <TextView android:textAppearance="@style/text_theme2_32_bold" android:textSize="@dimen/public_font_32sp" android:layout_gravity="center" android:id="@+id/tv_money" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:maxLength="10" android:layout_weight="1"/>
+            <LinearLayout android:layout_gravity="right" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textAppearance="@style/text_theme2_24_bold" android:layout_gravity="right" android:id="@+id/tv_unused_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00"/>
+                <TextView android:textAppearance="@style/text_theme2_11_regular_70" android:id="@+id/tv_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="38dp">
+        <TextView android:textSize="13sp" android:textColor="@color/text_title" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_time" android:paddingLeft="16dp" android:paddingRight="12dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="时间" android:drawableRight="@mipmap/common_triangle_12_black" android:drawablePadding="4dp"/>
+        <TextView android:textSize="13sp" android:textColor="@color/text_title" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_filter" android:paddingLeft="16dp" android:paddingRight="12dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="筛选" android:drawableRight="@mipmap/common_triangle_12_black" android:drawablePadding="4dp"/>
+        <androidx.legacy.widget.Space android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <FrameLayout android:layout_gravity="center" android:id="@+id/fl_filter" android:paddingLeft="12dp" android:paddingTop="6dp" android:paddingRight="12dp" android:paddingBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@mipmap/common_set_planar"/>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

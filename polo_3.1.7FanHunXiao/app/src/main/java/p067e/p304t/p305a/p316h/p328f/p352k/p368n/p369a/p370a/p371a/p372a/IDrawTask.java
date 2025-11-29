@@ -1,0 +1,75 @@
+package p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p372a;
+
+import p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p373b.p374a.AbsDisplayer;
+import p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p373b.p374a.BaseDanmaku;
+import p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p373b.p374a.IDanmakus;
+import p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p373b.p377b.BaseDanmakuParser;
+import p067e.p304t.p305a.p316h.p328f.p352k.p368n.p369a.p370a.p371a.p373b.p378c.IRenderer;
+
+/* renamed from: e.t.a.h.f.k.n.a.a.a.a.h */
+/* loaded from: classes2.dex */
+public interface IDrawTask {
+
+    /* compiled from: IDrawTask.java */
+    /* renamed from: e.t.a.h.f.k.n.a.a.a.a.h$a */
+    /* loaded from: classes2.dex */
+    public interface AbstractC5856a {
+        /* renamed from: a */
+        void mo2485a();
+
+        /* renamed from: a */
+        void mo2484a(BaseDanmaku dVar);
+
+        /* renamed from: b */
+        void mo2483b();
+
+        /* renamed from: b */
+        void mo2482b(BaseDanmaku dVar);
+
+        /* renamed from: c */
+        void mo2481c();
+    }
+
+    /* renamed from: a */
+    IRenderer.C5872b mo2494a(AbsDisplayer bVar);
+
+    /* renamed from: a */
+    void mo2498a();
+
+    /* renamed from: a */
+    void mo2497a(int i);
+
+    /* renamed from: a */
+    void mo2496a(long j);
+
+    /* renamed from: a */
+    void mo2495a(long j, long j2, long j3);
+
+    /* renamed from: a */
+    void mo2493a(BaseDanmaku dVar);
+
+    /* renamed from: a */
+    void mo2492a(BaseDanmakuParser aVar);
+
+    /* renamed from: b */
+    void mo2491b();
+
+    /* renamed from: b */
+    void mo2490b(long j);
+
+    /* renamed from: c */
+    IDanmakus mo2488c(long j);
+
+    /* renamed from: c */
+    void mo2489c();
+
+    /* renamed from: d */
+    void mo2487d();
+
+    /* renamed from: e */
+    void mo2486e();
+
+    void prepare();
+
+    void start();
+}

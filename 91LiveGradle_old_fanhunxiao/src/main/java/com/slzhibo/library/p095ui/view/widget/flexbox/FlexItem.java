@@ -1,0 +1,39 @@
+package com.slzhibo.library.p095ui.view.widget.flexbox;
+
+import android.os.Parcelable;
+
+/* access modifiers changed from: package-private */
+/* renamed from: com.slzhibo.library.ui.view.widget.flexbox.FlexItem */
+public interface FlexItem extends Parcelable {
+    int getAlignSelf();
+
+    float getFlexBasisPercent();
+
+    float getFlexGrow();
+
+    float getFlexShrink();
+
+    int getHeight();
+
+    int getMarginBottom();
+
+    int getMarginLeft();
+
+    int getMarginRight();
+
+    int getMarginTop();
+
+    int getMaxHeight();
+
+    int getMaxWidth();
+
+    int getMinHeight();
+
+    int getMinWidth();
+
+    int getOrder();
+
+    int getWidth();
+
+    boolean isWrapBefore();
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#fff" android:layout_width="match_parent" android:layout_height="45dp">
+    <View android:background="#e3e2e2" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_alignParentBottom="true"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/page_title_left_group" android:paddingLeft="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="80dp" android:layout_centerVertical="true">
+        <ImageView android:id="@+id/page_title_left_icon" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10dp" android:src="@drawable/title_bar_back"/>
+        <TextView android:textSize="14sp" android:textColor="@color/black_font_color" android:gravity="center" android:id="@+id/page_title_left_text" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <TextView android:textSize="16.3sp" android:textStyle="bold" android:textColor="@color/black_font_color" android:gravity="center" android:id="@+id/page_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" android:layout_centerInParent="true"/>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/page_title_right_group" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="80dp" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+        <TextView android:textSize="14sp" android:textColor="@color/black_font_color" android:gravity="right" android:id="@+id/page_title_right_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:id="@+id/page_title_right_icon" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp"/>
+    </LinearLayout>
+</RelativeLayout>

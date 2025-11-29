@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/merge_title_bar"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dimen_50">
+        <com.one.tomato.widget.PagerSlidingTabStrip android:id="@+id/tab_layout" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dimen_12" android:layout_marginRight="@dimen/dimen_70" android:layout_marginBottom="@dimen/dimen_6" android:layout_toRightOf="@+id/image_back" app:pstsDividerColor="@color/transparent" app:pstsIndicatorColor="@color/colorAccent" app:pstsUnderlineColor="@color/transparent" app:pstsUnderlineHeight="0dp"/>
+        <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/text_dark" android:gravity="center" android:id="@+id/text_choose_area" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/location_pick" android:drawablePadding="@dimen/dimen_4" android:layout_centerVertical="true" android:drawableStart="@drawable/peri_location" android:layout_marginEnd="@dimen/dimen_16" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <com.luck.picture.lib.widget.PreviewViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

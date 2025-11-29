@@ -1,0 +1,191 @@
+package com.seven.movie.community.di.component;
+
+import android.app.Application;
+import com.google.gson.Gson;
+import com.jess.arms.base.BaseActivity_MembersInjector;
+import com.jess.arms.di.component.AppComponent;
+import com.jess.arms.http.imageloader.ImageLoader;
+import com.jess.arms.integration.AppManager;
+import com.jess.arms.integration.IRepositoryManager;
+import com.seven.movie.community.di.module.CommunityDetailModule;
+import com.seven.movie.community.di.module.CommunityDetailModule_ProvideCommunityDetailModelFactory;
+import com.seven.movie.community.di.module.CommunityDetailModule_ProvideCommunityDetailViewFactory;
+import com.seven.movie.community.mvp.contract.CommunityDetailContract;
+import com.seven.movie.community.mvp.model.CommunityDetailModel;
+import com.seven.movie.community.mvp.model.CommunityDetailModel_Factory;
+import com.seven.movie.community.mvp.presenter.CommunityDetailPresenter;
+import com.seven.movie.community.mvp.presenter.CommunityDetailPresenter_Factory;
+import com.seven.movie.community.mvp.ui.activity.CommunityDetailActivity;
+import dagger.internal.DoubleCheck;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+import me.jessyan.rxerrorhandler.core.RxErrorHandler;
+
+/* loaded from: classes11.dex */
+public final class DaggerCommunityDetailComponent implements CommunityDetailComponent {
+    private com_jess_arms_di_component_AppComponent_appManager appManagerProvider;
+    private com_jess_arms_di_component_AppComponent_application applicationProvider;
+    private Provider<CommunityDetailModel> communityDetailModelProvider;
+    private Provider<CommunityDetailPresenter> communityDetailPresenterProvider;
+    private com_jess_arms_di_component_AppComponent_gson gsonProvider;
+    private com_jess_arms_di_component_AppComponent_imageLoader imageLoaderProvider;
+    private Provider<CommunityDetailContract.Model> provideCommunityDetailModelProvider;
+    private Provider<CommunityDetailContract.View> provideCommunityDetailViewProvider;
+    private com_jess_arms_di_component_AppComponent_repositoryManager repositoryManagerProvider;
+    private com_jess_arms_di_component_AppComponent_rxErrorHandler rxErrorHandlerProvider;
+
+    private DaggerCommunityDetailComponent(Builder builder) {
+        initialize(builder);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    private void initialize(Builder builder) {
+        this.repositoryManagerProvider = new com_jess_arms_di_component_AppComponent_repositoryManager(builder.appComponent);
+        this.gsonProvider = new com_jess_arms_di_component_AppComponent_gson(builder.appComponent);
+        this.applicationProvider = new com_jess_arms_di_component_AppComponent_application(builder.appComponent);
+        this.communityDetailModelProvider = DoubleCheck.provider(CommunityDetailModel_Factory.create(this.repositoryManagerProvider, this.gsonProvider, this.applicationProvider));
+        this.provideCommunityDetailModelProvider = DoubleCheck.provider(CommunityDetailModule_ProvideCommunityDetailModelFactory.create(builder.communityDetailModule, this.communityDetailModelProvider));
+        this.provideCommunityDetailViewProvider = DoubleCheck.provider(CommunityDetailModule_ProvideCommunityDetailViewFactory.create(builder.communityDetailModule));
+        this.rxErrorHandlerProvider = new com_jess_arms_di_component_AppComponent_rxErrorHandler(builder.appComponent);
+        this.imageLoaderProvider = new com_jess_arms_di_component_AppComponent_imageLoader(builder.appComponent);
+        this.appManagerProvider = new com_jess_arms_di_component_AppComponent_appManager(builder.appComponent);
+        this.communityDetailPresenterProvider = DoubleCheck.provider(CommunityDetailPresenter_Factory.create(this.provideCommunityDetailModelProvider, this.provideCommunityDetailViewProvider, this.rxErrorHandlerProvider, this.applicationProvider, this.imageLoaderProvider, this.appManagerProvider, this.repositoryManagerProvider));
+    }
+
+    @Override // com.seven.movie.community.di.component.CommunityDetailComponent
+    public void inject(CommunityDetailActivity communityDetailActivity) {
+        injectCommunityDetailActivity(communityDetailActivity);
+    }
+
+    private CommunityDetailActivity injectCommunityDetailActivity(CommunityDetailActivity communityDetailActivity) {
+        BaseActivity_MembersInjector.injectMPresenter(communityDetailActivity, this.communityDetailPresenterProvider.get());
+        return communityDetailActivity;
+    }
+
+    /* loaded from: classes10.dex */
+    public static final class Builder {
+        private AppComponent appComponent;
+        private CommunityDetailModule communityDetailModule;
+
+        private Builder() {
+        }
+
+        public CommunityDetailComponent build() {
+            if (this.communityDetailModule == null) {
+                throw new IllegalStateException(CommunityDetailModule.class.getCanonicalName() + " must be set");
+            } else if (this.appComponent != null) {
+                return new DaggerCommunityDetailComponent(this);
+            } else {
+                throw new IllegalStateException(AppComponent.class.getCanonicalName() + " must be set");
+            }
+        }
+
+        public Builder communityDetailModule(CommunityDetailModule communityDetailModule) {
+            this.communityDetailModule = (CommunityDetailModule) Preconditions.checkNotNull(communityDetailModule);
+            return this;
+        }
+
+        public Builder appComponent(AppComponent appComponent) {
+            this.appComponent = (AppComponent) Preconditions.checkNotNull(appComponent);
+            return this;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_repositoryManager implements Provider<IRepositoryManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_repositoryManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public IRepositoryManager get() {
+            return (IRepositoryManager) Preconditions.checkNotNull(this.appComponent.repositoryManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_gson implements Provider<Gson> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_gson(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public Gson get() {
+            return (Gson) Preconditions.checkNotNull(this.appComponent.gson(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_application implements Provider<Application> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_application(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public Application get() {
+            return (Application) Preconditions.checkNotNull(this.appComponent.application(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_rxErrorHandler implements Provider<RxErrorHandler> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_rxErrorHandler(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        @Override // javax.inject.Provider
+        public RxErrorHandler get() {
+            return (RxErrorHandler) Preconditions.checkNotNull(this.appComponent.rxErrorHandler(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_imageLoader implements Provider<ImageLoader> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_imageLoader(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public ImageLoader get() {
+            return (ImageLoader) Preconditions.checkNotNull(this.appComponent.imageLoader(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes11.dex */
+    public static class com_jess_arms_di_component_AppComponent_appManager implements Provider<AppManager> {
+        private final AppComponent appComponent;
+
+        com_jess_arms_di_component_AppComponent_appManager(AppComponent appComponent) {
+            this.appComponent = appComponent;
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // javax.inject.Provider
+        public AppManager get() {
+            return (AppManager) Preconditions.checkNotNull(this.appComponent.appManager(), "Cannot return null from a non-@Nullable component method");
+        }
+    }
+}

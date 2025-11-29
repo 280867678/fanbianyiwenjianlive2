@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@drawable/post_reward_dialog_" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="85dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dimen_52">
+            <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/color_46455A" android:id="@+id/text_reply_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+            <ImageView android:id="@+id/image_close" android:padding="@dimen/dimen_16" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/post_reward_close" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+        <View android:background="@color/divider" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <android.support.v7.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/dimen_50" android:layout_marginBottom="@dimen/dimen_35" android:layout_alignParentBottom="true" android:paddingStart="@dimen/dimen_16" android:paddingEnd="@dimen/dimen_16">
+        <ImageView android:id="@+id/image_emo" android:layout_width="@dimen/dimen_24" android:layout_height="@dimen/dimen_24" android:src="@drawable/topic_image_emo" android:layout_centerVertical="true"/>
+        <com.one.tomato.thirdpart.emotion.EmotionEditText android:textSize="@dimen/text_content" android:textColor="@color/text_middle" android:gravity="center_vertical" android:id="@+id/et_input" android:background="@drawable/shape_post_input_comment" android:paddingLeft="@dimen/dimen_10" android:paddingRight="@dimen/dimen_10" android:focusable="false" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="@dimen/dimen_32" android:minHeight="32dp" android:hint="参与话题讨论" android:singleLine="true" android:layout_centerVertical="true" android:imeOptions="actionSend" android:layout_marginStart="@dimen/dimen_12" android:layout_toEndOf="@+id/image_emo"/>
+    </RelativeLayout>
+</RelativeLayout>

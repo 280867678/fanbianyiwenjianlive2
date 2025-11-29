@@ -1,0 +1,65 @@
+package com.seven.movie.commonservice.permission;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\u0003\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u0005¢\u0006\u0002\u0010\u0002J\u000e\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\rRB\u0010\u0003\u001a*\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u00060\u0004j\u0014\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u0006`\u0007X\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b¨\u0006\u0010"}, d2 = {"Lcom/seven/movie/commonservice/permission/Permission;", "", "()V", "map", "Ljava/util/HashMap;", "", "", "Lkotlin/collections/HashMap;", "getMap", "()Ljava/util/HashMap;", "setMap", "(Ljava/util/HashMap;)V", "obtainPermission", "", "permissionArray", "Companion", "CommonService_release"}, k = 1, mv = {1, 4, 0})
+public final class Permission {
+    public static final Companion Companion = new Companion();
+    public static final int GROUP_PLAY = 10;
+    public static final int LOGIN = 1;
+    public static final int VIP = 2;
+    @NotNull
+    private HashMap<Integer, Integer[]> map = new HashMap();
+
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004XT¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004XT¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004XT¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lcom/seven/movie/commonservice/permission/Permission$Companion;", "", "()V", "GROUP_PLAY", "", "LOGIN", "VIP", "CommonService_release"}, k = 1, mv = {1, 4, 0})
+    public static final class Companion {
+        private Companion() {
+        }
+    }
+
+    public Permission() {
+        this.map.put(Integer.valueOf(10), new Integer[]{Integer.valueOf(1), Integer.valueOf(2)});
+    }
+
+    @NotNull
+    public final HashMap<Integer, Integer[]> getMap() {
+        return this.map;
+    }
+
+    public final void setMap(@NotNull HashMap<Integer, Integer[]> hashMap) {
+        Intrinsics.checkNotNullParameter(hashMap, "<set-?>");
+        this.map = hashMap;
+    }
+
+    @NotNull
+    public final int[] obtainPermission(@NotNull int[] iArr) {
+        Intrinsics.checkNotNullParameter(iArr, "permissionArray");
+        Collection linkedHashSet = new LinkedHashSet();
+        for (int i : iArr) {
+            if (this.map.containsKey(Integer.valueOf(i))) {
+                Object[] objArr = (Object[]) this.map.get(Integer.valueOf(i));
+                Object obj = 1;
+                if (objArr != null) {
+                    if ((objArr.length == 0 ? 1 : null) == null) {
+                        obj = null;
+                    }
+                }
+                if (obj == null) {
+                    Integer[] numArr = (Integer[]) this.map.get(Integer.valueOf(i));
+                    if (numArr != null) {
+                        Intrinsics.checkNotNullExpressionValue(numArr, "it");
+                        CollectionsKt.addAll(linkedHashSet, numArr);
+                    }
+                }
+            }
+            linkedHashSet.add(Integer.valueOf(i));
+        }
+        return CollectionsKt.toIntArray(linkedHashSet);
+    }
+}

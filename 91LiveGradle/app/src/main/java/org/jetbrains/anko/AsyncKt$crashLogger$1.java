@@ -1,0 +1,28 @@
+package org.jetbrains.anko;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+
+/* compiled from: Async.kt */
+/* loaded from: classes.dex */
+final class AsyncKt$crashLogger$1 extends Lambda implements Function1<Throwable, Unit> {
+    public static final AsyncKt$crashLogger$1 INSTANCE = new AsyncKt$crashLogger$1();
+
+    AsyncKt$crashLogger$1() {
+        super(1);
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+        invoke2(th);
+        return Unit.INSTANCE;
+    }
+
+    /* renamed from: invoke */
+    public final void invoke2(Throwable throwable) {
+        Intrinsics.checkParameterIsNotNull(throwable, "throwable");
+        throwable.printStackTrace();
+    }
+}

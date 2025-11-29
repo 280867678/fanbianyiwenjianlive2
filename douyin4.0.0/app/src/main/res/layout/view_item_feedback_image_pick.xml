@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/clContentContainer" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_image" android:layout_width="match_parent" android:layout_height="0dp" android:layout_margin="8dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintDimensionRatio="w,1:1" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <ImageView android:id="@+id/iv_delete" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/hongse_jianhao" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/clAddContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp">
+        <View android:background="@drawable/shape_dian_r10" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintDimensionRatio="w,1:1" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <ImageView android:id="@+id/ivAddIcon" android:layout_width="26dp" android:layout_height="22dp" android:src="@drawable/add_video" app:layout_constraintBottom_toTopOf="@+id/tvAddContent" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_chainStyle="2"/>
+        <TextView android:textSize="12sp" android:textColor="@color/color_text_gray" android:id="@+id/tvAddContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="上传视频" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="@+id/ivAddIcon" app:layout_constraintRight_toRightOf="@+id/ivAddIcon" app:layout_constraintTop_toBottomOf="@+id/ivAddIcon"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

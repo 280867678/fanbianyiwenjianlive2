@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/transparent" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_triangle" android:layout_width="12dp" android:layout_height="12dp" android:layout_marginLeft="84dp" android:layout_marginTop="-6dp" android:layout_marginRight="16dp" android:src="@drawable/chat_more_triangle_up"/>
+    <com.flyco.roundview.RoundLinearLayout android:orientation="vertical" android:layout_width="116dp" android:layout_height="wrap_content" android:layout_marginRight="16dp" app:rv_backgroundColor="@color/color_main" app:rv_cornerRadius="4dp">
+        <TextView android:textAppearance="@style/text_white_14_regular_80" android:id="@+id/tv_des" android:paddingLeft="16dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="52dp" android:text="玩法说明" android:drawableLeft="@mipmap/oneyuan_play" android:drawablePadding="8dp"/>
+        <View android:background="@color/color_333" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <TextView android:textAppearance="@style/text_white_14_regular_80" android:id="@+id/tv_past_activity" android:paddingLeft="16dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="52dp" android:text="往期活动" android:drawableLeft="@mipmap/oneyuan_past_act" android:drawablePadding="8dp"/>
+        <View android:background="@color/color_333" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <TextView android:textAppearance="@style/text_white_14_regular_80" android:id="@+id/tv_my_invest" android:paddingLeft="16dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="52dp" android:text="我的投入" android:drawableLeft="@mipmap/oneyuan_input" android:drawablePadding="8dp"/>
+        <View android:id="@+id/view_session_definition" android:background="@color/color_333" android:layout_width="match_parent" android:layout_height="0.5dp"/>
+        <TextView android:textAppearance="@style/text_white_14_regular_80" android:id="@+id/tv_session_definition" android:paddingLeft="16dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="52dp" android:text="场次定义" android:drawableLeft="@mipmap/oneyuan_definition" android:drawablePadding="8dp"/>
+    </com.flyco.roundview.RoundLinearLayout>
+</LinearLayout>

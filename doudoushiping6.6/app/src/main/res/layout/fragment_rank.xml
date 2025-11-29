@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.AppBarLayout android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <android.support.design.widget.CollapsingToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="@color/transparent" app:expandedTitleMarginBottom="100dp" app:layout_scrollFlags="0x3">
+            <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.one.cucumber.widget.SlidingTabLayout android:id="@+id/tablayout" android:background="@drawable/ranked_watchvideo_img" android:layout_width="match_parent" android:layout_height="@dimen/dp_212" android:overScrollMode="never" app:tabBackground="@android:color/transparent" app:tabIndicatorHeight="0dp" app:tabMode="0"/>
+                <ImageView android:id="@+id/iv_back" android:padding="@dimen/dimen_12" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_30" android:src="@drawable/common_icon_back_white"/>
+            </RelativeLayout>
+        </android.support.design.widget.CollapsingToolbarLayout>
+    </android.support.design.widget.AppBarLayout>
+    <android.support.p019v4.widget.NestedScrollView android:id="@+id/n_scroll_view" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <android.support.p019v4.view.ViewPager android:id="@+id/viewpager" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+        </LinearLayout>
+    </android.support.p019v4.widget.NestedScrollView>
+</android.support.design.widget.CoordinatorLayout>

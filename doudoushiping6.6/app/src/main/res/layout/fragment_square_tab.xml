@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/dd_page_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/fake_status_bar" android:layout_width="match_parent" android:layout_height="@dimen/statusbar_view_height" app:layout_constraintTop_toTopOf="0"/>
+    <android.support.design.widget.CoordinatorLayout android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/fake_status_bar">
+        <android.support.design.widget.AppBarLayout android:background="@color/layer_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.design.widget.CollapsingToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="0x3">
+                <android.support.constraint.ConstraintLayout android:padding="@dimen/dp_10" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:id="@+id/btn_lf" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/img_square_lf" android:scaleType="fitCenter" android:adjustViewBounds="true" android:layout_marginEnd="@dimen/dp_5" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toStartOf="@+id/btn_airborne" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+                    <ImageView android:id="@+id/btn_airborne" android:layout_width="0dp" android:layout_height="wrap_content" android:src="@drawable/img_square_airborne" android:scaleType="fitCenter" android:adjustViewBounds="true" android:layout_marginStart="@dimen/dp_5" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@+id/btn_lf" app:layout_constraintTop_toTopOf="0"/>
+                </android.support.constraint.ConstraintLayout>
+            </android.support.design.widget.CollapsingToolbarLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_45" android:paddingStart="@dimen/dp_10" android:paddingEnd="@dimen/dp_10">
+                <com.one.cucumber.main.SlidingTabLayout android:id="@+id/tab_layout" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="5" app:tl_indicator_color="@color/theme" app:tl_indicator_corner_radius="@dimen/dp_2" app:tl_indicator_height="@dimen/dp_2" app:tl_indicator_style="0" app:tl_indicator_width="@dimen/dp_30" app:tl_tab_padding="0dp" app:tl_tab_space_equal="true" app:tl_textSelectColor="@color/dd_theme" app:tl_textUnselectColor="@color/dd_desc" app:tl_textsize="@dimen/textSize_14"/>
+                <android.support.constraint.ConstraintLayout android:id="@+id/layout_notice" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/iv_notice" android:padding="@dimen/dp_1" android:layout_width="@dimen/dp_26" android:layout_height="@dimen/dp_26" android:src="@drawable/ic_mine_notice" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+                    <ImageView android:id="@+id/iv_notice_flag" android:background="@drawable/shape_red_30" android:visibility="invisible" android:layout_width="@dimen/dp_6" android:layout_height="@dimen/dp_6" app:layout_constraintEnd_toEndOf="@+id/iv_notice" app:layout_constraintTop_toTopOf="@+id/iv_notice"/>
+                </android.support.constraint.ConstraintLayout>
+            </LinearLayout>
+        </android.support.design.widget.AppBarLayout>
+        <android.support.p019v4.view.ViewPager android:id="@+id/view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    </android.support.design.widget.CoordinatorLayout>
+    <include layout="@layout/layout_square_marquee"/>
+    <ImageView android:id="@+id/iv_post" android:visibility="gone" android:layout_width="@dimen/dp_75" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_12" android:src="@drawable/icon_post" android:scaleType="fitCenter" android:adjustViewBounds="true" app:layout_constraintBottom_toTopOf="@+id/layout_marquee" app:layout_constraintEnd_toEndOf="0"/>
+</android.support.constraint.ConstraintLayout>

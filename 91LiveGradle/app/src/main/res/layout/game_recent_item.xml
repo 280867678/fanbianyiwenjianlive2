@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="117dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dimen_8">
+    <com.one.tomato.thirdpart.roundimage.RoundedImageView android:id="@+id/round_view_recent" android:layout_width="match_parent" android:layout_height="87dp" android:src="@color/color_D8D8D8" app:riv_corner_radius="@dimen/dimen_4"/>
+    <TextView android:textSize="@dimen/text_size_12" android:textColor="@color/text_dark" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/text_recent_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_4" android:lines="1"/>
+</LinearLayout>

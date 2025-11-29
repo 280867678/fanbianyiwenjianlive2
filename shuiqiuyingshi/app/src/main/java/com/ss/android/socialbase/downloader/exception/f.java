@@ -1,0 +1,9 @@
+package com.ss.android.socialbase.downloader.exception;
+
+/* compiled from: DownloadRetryNeedlessException.java */
+/* loaded from: classes6.dex */
+public class f extends BaseException {
+    public f(int i, String str) {
+        super(i, str);
+    }
+}

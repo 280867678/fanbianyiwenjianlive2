@@ -1,0 +1,47 @@
+package android.support.p001v4.util;
+
+import android.support.annotation.RestrictTo;
+import android.util.Log;
+import java.io.Writer;
+
+@RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
+/* renamed from: android.support.v4.util.LogWriter */
+/* loaded from: classes.dex */
+public class LogWriter extends Writer {
+    public StringBuilder mBuilder = new StringBuilder(128);
+    public final String mTag;
+
+    public LogWriter(String str) {
+        this.mTag = str;
+    }
+
+    private void flushBuilder() {
+        if (this.mBuilder.length() > 0) {
+            Log.d(this.mTag, this.mBuilder.toString());
+            StringBuilder sb = this.mBuilder;
+            sb.delete(0, sb.length());
+        }
+    }
+
+    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+    public void close() {
+        flushBuilder();
+    }
+
+    @Override // java.io.Writer, java.io.Flushable
+    public void flush() {
+        flushBuilder();
+    }
+
+    @Override // java.io.Writer
+    public void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                flushBuilder();
+            } else {
+                this.mBuilder.append(c);
+            }
+        }
+    }
+}

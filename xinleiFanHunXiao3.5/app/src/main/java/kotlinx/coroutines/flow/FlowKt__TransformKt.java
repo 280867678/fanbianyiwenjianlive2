@@ -1,0 +1,275 @@
+package kotlinx.coroutines.flow;
+
+import androidx.exifinterface.media.ExifInterface;
+import com.google.android.exoplayer2.extractor.p034ts.TsExtractor;
+import kotlin.BuilderInference;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.IndexedValue;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.Ref;
+import kotlinx.coroutines.ExperimentalCoroutinesApi;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(m106bv = {1, 0, 3}, m105d1 = {"\u0000<\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\u001aM\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00012$\b\u0004\u0010\u0003\u001a\u001e\b\u0001\u0012\u0004\u0012\u0002H\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0004H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\b\u001a\u001f\u0010\t\u001a\b\u0012\u0004\u0012\u0002H\n0\u0001\"\u0006\b\u0000\u0010\n\u0018\u0001*\u0006\u0012\u0002\b\u00030\u0001H\u0086\b\u001aM\u0010\u000b\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00012$\b\u0004\u0010\u0003\u001a\u001e\b\u0001\u0012\u0004\u0012\u0002H\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0004H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\b\u001a\"\u0010\f\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0007*\n\u0012\u0006\u0012\u0004\u0018\u0001H\u00020\u0001\u001ab\u0010\r\u001a\b\u0012\u0004\u0012\u0002H\n0\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\n*\b\u0012\u0004\u0012\u0002H\u00020\u000123\b\u0004\u0010\u000e\u001a-\b\u0001\u0012\u0013\u0012\u0011H\u0002¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\n0\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0004H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\b\u001ah\u0010\u0012\u001a\b\u0012\u0004\u0012\u0002H\n0\u0001\"\u0004\b\u0000\u0010\u0002\"\b\b\u0001\u0010\n*\u00020\u0007*\b\u0012\u0004\u0012\u0002H\u00020\u000125\b\u0004\u0010\u000e\u001a/\b\u0001\u0012\u0013\u0012\u0011H\u0002¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u0001H\n0\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0004H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\b\u001aH\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00012\"\u0010\u0014\u001a\u001e\b\u0001\u0012\u0004\u0012\u0002H\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0004ø\u0001\u0000¢\u0006\u0002\u0010\b\u001a~\u0010\u0016\u001a\b\u0012\u0004\u0012\u0002H\n0\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\n*\b\u0012\u0004\u0012\u0002H\u00020\u00012\u0006\u0010\u0017\u001a\u0002H\n2H\b\u0001\u0010\u0018\u001aB\b\u0001\u0012\u0013\u0012\u0011H\n¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u001a\u0012\u0013\u0012\u0011H\u0002¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\n0\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0019H\u0007ø\u0001\u0000¢\u0006\u0002\u0010\u001b\u001an\u0010\u001c\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00012F\u0010\u0018\u001aB\b\u0001\u0012\u0013\u0012\u0011H\u0002¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u001a\u0012\u0013\u0012\u0011H\u0002¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0019H\u0007ø\u0001\u0000¢\u0006\u0002\u0010\u001d\u001a$\u0010\u001e\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u001f0\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0001H\u0007\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006 "}, m104d2 = {"filter", "Lkotlinx/coroutines/flow/Flow;", ExifInterface.GPS_DIRECTION_TRUE, "predicate", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "", "(Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;", "filterIsInstance", "R", "filterNot", "filterNotNull", "map", "transform", "Lkotlin/ParameterName;", "name", "value", "mapNotNull", "onEach", "action", "", "scan", "initial", "operation", "Lkotlin/Function3;", "accumulator", "(Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;", "scanReduce", "(Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;", "withIndex", "Lkotlin/collections/IndexedValue;", "kotlinx-coroutines-core"}, m103k = 5, m102mv = {1, 1, 16}, m99xs = "kotlinx/coroutines/flow/FlowKt")
+/* loaded from: classes12.dex */
+public final /* synthetic */ class FlowKt__TransformKt {
+    @NotNull
+    public static final <T> Flow<T> filter(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Boolean>, ? extends Object> function2) {
+        return new FlowKt__TransformKt$filter$$inlined$unsafeTransform$1(flow, function2);
+    }
+
+    @NotNull
+    public static final <T> Flow<T> filterNot(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Boolean>, ? extends Object> function2) {
+        return new FlowKt__TransformKt$filterNot$$inlined$unsafeTransform$1(flow, function2);
+    }
+
+    @NotNull
+    public static final <T> Flow<T> filterNotNull(@NotNull final Flow<? extends T> flow) {
+        return new Flow<T>() { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$filterNotNull$$inlined$unsafeTransform$1
+            @Override // kotlinx.coroutines.flow.Flow
+            @Nullable
+            public Object collect(@NotNull final FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object coroutine_suspended;
+                Object collect = Flow.this.collect(new FlowCollector<T>() { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$filterNotNull$$inlined$unsafeTransform$1.2
+                    @Override // kotlinx.coroutines.flow.FlowCollector
+                    @Nullable
+                    public Object emit(Object obj, @NotNull Continuation continuation2) {
+                        Object coroutine_suspended2;
+                        FlowCollector flowCollector2 = FlowCollector.this;
+                        if (obj == null) {
+                            return Unit.INSTANCE;
+                        }
+                        Object emit = flowCollector2.emit(obj, continuation2);
+                        coroutine_suspended2 = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                        return emit == coroutine_suspended2 ? emit : Unit.INSTANCE;
+                    }
+                }, continuation);
+                coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                return collect == coroutine_suspended ? collect : Unit.INSTANCE;
+            }
+        };
+    }
+
+    @NotNull
+    public static final <T, R> Flow<R> map(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super R>, ? extends Object> function2) {
+        return new FlowKt__TransformKt$map$$inlined$unsafeTransform$1(flow, function2);
+    }
+
+    @NotNull
+    public static final <T, R> Flow<R> mapNotNull(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super R>, ? extends Object> function2) {
+        return new FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1(flow, function2);
+    }
+
+    @ExperimentalCoroutinesApi
+    @NotNull
+    public static final <T> Flow<IndexedValue<T>> withIndex(@NotNull final Flow<? extends T> flow) {
+        return (Flow<IndexedValue<? extends T>>) new Flow<IndexedValue<? extends T>>() { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$$inlined$unsafeFlow$1
+            @Override // kotlinx.coroutines.flow.Flow
+            @Nullable
+            public Object collect(@NotNull final FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object coroutine_suspended;
+                final Ref.IntRef intRef = new Ref.IntRef();
+                intRef.element = 0;
+                Object collect = Flow.this.collect(new FlowCollector<T>() { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$$inlined$unsafeFlow$1$lambda$1
+                    @Override // kotlinx.coroutines.flow.FlowCollector
+                    @Nullable
+                    public Object emit(Object obj, @NotNull Continuation continuation2) {
+                        Object coroutine_suspended2;
+                        FlowCollector flowCollector2 = FlowCollector.this;
+                        Ref.IntRef intRef2 = intRef;
+                        int i = intRef2.element;
+                        intRef2.element = i + 1;
+                        if (i >= 0) {
+                            Object emit = flowCollector2.emit(new IndexedValue(i, obj), continuation2);
+                            coroutine_suspended2 = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                            return emit == coroutine_suspended2 ? emit : Unit.INSTANCE;
+                        }
+                        throw new ArithmeticException("Index overflow has happened");
+                    }
+                }, continuation);
+                coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                return collect == coroutine_suspended ? collect : Unit.INSTANCE;
+            }
+        };
+    }
+
+    @NotNull
+    public static final <T> Flow<T> onEach(@NotNull final Flow<? extends T> flow, @NotNull final Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2) {
+        return new Flow<T>() { // from class: kotlinx.coroutines.flow.FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1
+
+            @Metadata(m106bv = {1, 0, 3}, m105d1 = {"\u0000\u007f\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0004\n\u0002\b\u0004\n\u0002\b\u0004\n\u0002\b\u0005*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u0019\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00028\u0000H\u0096@ø\u0001\u0000¢\u0006\u0002\u0010\u0005\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006\u0006¸\u0006\b"}, m104d2 = {"kotlinx/coroutines/flow/FlowKt__CollectKt$collect$3", "Lkotlinx/coroutines/flow/FlowCollector;", "emit", "", "value", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core", "kotlinx/coroutines/flow/FlowKt__TransformKt$$special$$inlined$collect$8", "kotlinx/coroutines/flow/FlowKt__TransformKt$unsafeTransform$$inlined$unsafeFlow$7$lambda$1"}, m103k = 1, m102mv = {1, 1, 16})
+            /* renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1$2 */
+            /* loaded from: classes12.dex */
+            public static final class C95002 implements FlowCollector<T> {
+                final /* synthetic */ FlowCollector $this_unsafeFlow$inlined;
+                final /* synthetic */ FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1 this$0;
+
+                @Metadata(m106bv = {1, 0, 3}, m105d1 = {"\u0000\u0082\u0001\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u00022\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005H\u0096@¨\u0006\t"}, m104d2 = {"emit", "", ExifInterface.GPS_DIRECTION_TRUE, "value", "continuation", "Lkotlin/coroutines/Continuation;", "", "kotlinx/coroutines/flow/FlowKt__CollectKt$collect$3$emit$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$$special$$inlined$collect$8$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$unsafeTransform$$inlined$unsafeFlow$7$lambda$1$1"}, m103k = 3, m102mv = {1, 1, 16})
+                @DebugMetadata(m96c = "kotlinx.coroutines.flow.FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1$2", m95f = "Transform.kt", m94i = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1}, m93l = {TsExtractor.TS_STREAM_TYPE_DTS, 139}, m92m = "emit", m91n = {"this", "value", "continuation", "value", "continuation", "value", "$receiver", "this", "value", "continuation", "value", "continuation", "value", "$receiver"}, m90s = {"L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6"})
+                /* renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1$2$1 */
+                /* loaded from: classes12.dex */
+                public static final class C95011 extends ContinuationImpl {
+                    Object L$0;
+                    Object L$1;
+                    Object L$2;
+                    Object L$3;
+                    Object L$4;
+                    Object L$5;
+                    Object L$6;
+                    int label;
+                    /* synthetic */ Object result;
+
+                    public C95011(Continuation continuation) {
+                        super(continuation);
+                    }
+
+                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Nullable
+                    public final Object invokeSuspend(@NotNull Object obj) {
+                        this.result = obj;
+                        this.label |= Integer.MIN_VALUE;
+                        return C95002.this.emit(null, this);
+                    }
+                }
+
+                public C95002(FlowCollector flowCollector, FlowKt__TransformKt$onEach$$inlined$unsafeTransform$1 flowKt__TransformKt$onEach$$inlined$unsafeTransform$1) {
+                    this.$this_unsafeFlow$inlined = flowCollector;
+                    this.this$0 = flowKt__TransformKt$onEach$$inlined$unsafeTransform$1;
+                }
+
+                /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
+                /* JADX WARN: Removed duplicated region for block: B:16:0x0064  */
+                /* JADX WARN: Removed duplicated region for block: B:22:0x00a1 A[RETURN] */
+                @Override // kotlinx.coroutines.flow.FlowCollector
+                @Nullable
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public Object emit(Object obj, @NotNull Continuation continuation) {
+                    C95011 r0;
+                    Object coroutine_suspended;
+                    int i;
+                    FlowCollector flowCollector;
+                    C95002 r8;
+                    Object obj2;
+                    Continuation continuation2;
+                    Object obj3;
+                    Continuation continuation3;
+                    Object obj4;
+                    if (continuation instanceof C95011) {
+                        r0 = (C95011) continuation;
+                        int i2 = r0.label;
+                        if ((i2 & Integer.MIN_VALUE) != 0) {
+                            r0.label = i2 - Integer.MIN_VALUE;
+                            Object obj5 = r0.result;
+                            coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                            i = r0.label;
+                            if (i != 0) {
+                                ResultKt.throwOnFailure(obj5);
+                                FlowCollector flowCollector2 = this.$this_unsafeFlow$inlined;
+                                Function2 function2 = function2;
+                                r0.L$0 = this;
+                                r0.L$1 = obj;
+                                r0.L$2 = r0;
+                                r0.L$3 = obj;
+                                r0.L$4 = r0;
+                                r0.L$5 = obj;
+                                r0.L$6 = flowCollector2;
+                                r0.label = 1;
+                                if (function2.invoke(obj, r0) == coroutine_suspended) {
+                                    return coroutine_suspended;
+                                }
+                                r8 = this;
+                                obj4 = obj;
+                                obj3 = obj4;
+                                obj2 = obj3;
+                                flowCollector = flowCollector2;
+                                continuation3 = r0;
+                                continuation2 = continuation3;
+                            } else if (i == 1) {
+                                flowCollector = (FlowCollector) r0.L$6;
+                                obj4 = r0.L$5;
+                                continuation3 = (Continuation) r0.L$4;
+                                obj3 = r0.L$3;
+                                continuation2 = (C95011) r0.L$2;
+                                obj2 = r0.L$1;
+                                r8 = (C95002) r0.L$0;
+                                ResultKt.throwOnFailure(obj5);
+                            } else if (i == 2) {
+                                FlowCollector flowCollector3 = (FlowCollector) r0.L$6;
+                                Object obj6 = r0.L$5;
+                                Continuation continuation4 = (Continuation) r0.L$4;
+                                Object obj7 = r0.L$3;
+                                C95011 r10 = (C95011) r0.L$2;
+                                Object obj8 = r0.L$1;
+                                C95002 r102 = (C95002) r0.L$0;
+                                ResultKt.throwOnFailure(obj5);
+                                return Unit.INSTANCE;
+                            } else {
+                                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                            }
+                            r0.L$0 = r8;
+                            r0.L$1 = obj2;
+                            r0.L$2 = continuation2;
+                            r0.L$3 = obj3;
+                            r0.L$4 = continuation3;
+                            r0.L$5 = obj4;
+                            r0.L$6 = flowCollector;
+                            r0.label = 2;
+                            if (flowCollector.emit(obj4, r0) == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                            return Unit.INSTANCE;
+                        }
+                    }
+                    r0 = new C95011(continuation);
+                    Object obj52 = r0.result;
+                    coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                    i = r0.label;
+                    if (i != 0) {
+                    }
+                    r0.L$0 = r8;
+                    r0.L$1 = obj2;
+                    r0.L$2 = continuation2;
+                    r0.L$3 = obj3;
+                    r0.L$4 = continuation3;
+                    r0.L$5 = obj4;
+                    r0.L$6 = flowCollector;
+                    r0.label = 2;
+                    if (flowCollector.emit(obj4, r0) == coroutine_suspended) {
+                    }
+                    return Unit.INSTANCE;
+                }
+            }
+
+            @Override // kotlinx.coroutines.flow.Flow
+            @Nullable
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object coroutine_suspended;
+                Object collect = Flow.this.collect(new C95002(flowCollector, this), continuation);
+                coroutine_suspended = IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                return collect == coroutine_suspended ? collect : Unit.INSTANCE;
+            }
+        };
+    }
+
+    @ExperimentalCoroutinesApi
+    @NotNull
+    public static final <T, R> Flow<R> scan(@NotNull Flow<? extends T> flow, R r, @BuilderInference @NotNull Function3<? super R, ? super T, ? super Continuation<? super R>, ? extends Object> function3) {
+        return new FlowKt__TransformKt$scan$$inlined$unsafeFlow$1(flow, r, function3);
+    }
+
+    @ExperimentalCoroutinesApi
+    @NotNull
+    public static final <T> Flow<T> scanReduce(@NotNull Flow<? extends T> flow, @NotNull Function3<? super T, ? super T, ? super Continuation<? super T>, ? extends Object> function3) {
+        return new FlowKt__TransformKt$scanReduce$$inlined$unsafeFlow$1(flow, function3);
+    }
+}

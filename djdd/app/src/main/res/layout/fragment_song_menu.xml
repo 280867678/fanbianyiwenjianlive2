@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <android.support.design.widget.CoordinatorLayout android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <android.support.design.widget.AppBarLayout android:id="@+id/layout_app_abr" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+            <android.support.design.widget.CollapsingToolbarLayout android:id="@+id/collapsingLayout" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="@color/transparent" app:layout_scrollFlags="0x3" app:statusBarScrim="@color/transparent">
+                <include layout="@layout/song_menu_detail_header"/>
+                <android.support.v7.widget.Toolbar android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="45dp"/>
+            </android.support.design.widget.CollapsingToolbarLayout>
+        </android.support.design.widget.AppBarLayout>
+        <RelativeLayout android:orientation="vertical" android:id="@+id/layout_ctrl" android:background="@color/song_menu_detail_rv_bg" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <RelativeLayout android:id="@+id/centerBar" android:layout_width="match_parent" android:layout_height="50dp">
+                <ImageView android:id="@+id/iv_play" android:padding="8dp" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginLeft="7dp" android:src="@drawable/ic_song_menu_play" android:layout_centerVertical="true"/>
+                <TextView android:textSize="14sp" android:textColor="@color/mine_list_item_title" android:id="@+id/tv_play" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="播放全部" android:layout_toRightOf="@+id/iv_play" android:layout_centerVertical="true"/>
+                <TextView android:textSize="12sp" android:textColor="@color/mine_list_item_title" android:id="@+id/tv_cnt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:text="(共0首)" android:layout_toRightOf="@+id/tv_play" android:layout_centerVertical="true"/>
+                <ImageView android:id="@+id/iv_batch_edit" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/icon_batch_edit" android:scaleType="centerInside" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <android.support.v7.widget.RecyclerView android:id="@+id/data_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/centerBar"/>
+        </RelativeLayout>
+        <FrameLayout android:id="@+id/header_view" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="45dp">
+            <View android:id="@+id/view_header_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="45dp">
+                <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_back" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/back" android:scaleType="centerInside" android:layout_weight="2"/>
+                <TextView android:textSize="17sp" android:textColor="@color/white_color" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_header_title" android:layout_width="0dp" android:layout_height="match_parent" android:text="歌单" android:lines="1" android:layout_weight="10"/>
+                <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2"/>
+            </LinearLayout>
+        </FrameLayout>
+        <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/layout_state"/>
+    </android.support.design.widget.CoordinatorLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/layout_controller" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
